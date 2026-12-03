@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>The Black Hole · Star Citizen Org</title>
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0b0912;--bg2:#120e1c;--card:#16111f;--card2:#1d1629;--ln:#2e2540;--tx:#efe9f6;--mu:#a094b4;--ac:#ff8a2b;--ac2:#ffb067;--pu:#9a5cff;--ok:#4fd68d;--bad:#ff6b7a;--glow:#ff8a2b33;color-scheme:dark;font-family:"IBM Plex Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f2fa;--bg2:#ece5f4;--card:#fff;--card2:#f4eefa;--ln:#d9cde8;--tx:#1b1426;--mu:#6a5d7c;--ac:#d9600a;--ac2:#b34a00;--pu:#6e35d6;--ok:#12803f;--bad:#c42b3d;--glow:#ff8a2b22;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f6f2fa;--bg2:#ece5f4;--card:#fff;--card2:#f4eefa;--ln:#d9cde8;--tx:#1b1426;--mu:#6a5d7c;--ac:#d9600a;--ac2:#b34a00;--pu:#6e35d6;--ok:#12803f;--bad:#c42b3d;--glow:#ff8a2b22;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 40% at 50% -5%,color-mix(in srgb,var(--pu) 28%,transparent),transparent 70%),radial-gradient(ellipse 40% 30% at 100% 30%,color-mix(in srgb,var(--ac) 12%,transparent),transparent 70%);pointer-events:none}
+h1,h2,h3,.brand,.btn,nav button,th,.num{font-family:"Chakra Petch",system-ui,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 -16px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.lg{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 1px var(--ln),0 0 18px var(--glow)}
+.brand{font-weight:700;font-size:19px;letter-spacing:.06em;text-transform:uppercase}.brand span{color:var(--ac)}
+nav{display:flex;gap:6px;overflow-x:auto;margin-left:auto;max-width:100%;scrollbar-width:none;padding:2px}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;background:transparent;border:1px solid transparent;color:var(--mu);border-radius:10px;padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer;transition:color .15s,background .15s}
+nav button:hover{color:var(--tx);background:var(--card)}
+nav button.on{color:var(--tx);background:var(--card2);border-color:var(--ln);box-shadow:inset 0 -2px 0 var(--ac)}
+main{max-width:1040px;margin:0 auto;padding:22px 0 70px}
+h2{margin:6px 0 14px;font-size:24px;letter-spacing:.02em}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:14px}
+input,select{font:inherit;background:var(--bg2);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:9px 11px;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
+.btn{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#1a0d00;border:0;border-radius:10px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px var(--glow)}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.row>input[type=search]{flex:1 1 180px}
+.it{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--ln)}
+.it:last-child{border-bottom:0}.it>div{min-width:0}
+.ph{width:56px;height:56px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,hsl(var(--h) 50% 20%),hsl(var(--h) 58% 34%));color:hsl(var(--h) 95% 86%);box-shadow:inset 0 0 0 1px hsl(var(--h) 70% 60%/.35),0 4px 14px hsl(var(--h) 70% 40%/.25)}
+.ph svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .ph{background:linear-gradient(145deg,hsl(var(--h) 70% 90%),hsl(var(--h) 70% 78%));color:hsl(var(--h) 70% 25%)}}
+:root[data-theme="light"] .ph{background:linear-gradient(145deg,hsl(var(--h) 70% 90%),hsl(var(--h) 70% 78%));color:hsl(var(--h) 70% 25%)}
+.mu{color:var(--mu);font-size:13px}.err{color:var(--bad)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.qc{display:flex;gap:6px;align-items:center}.qc input{width:88px}
+.x{background:none;border:0;color:var(--bad);font-size:18px;cursor:pointer}
+.sc{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{color:var(--mu);font-weight:600;font-size:13px;letter-spacing:.04em;white-space:nowrap}
+tr:hover td{background:color-mix(in srgb,var(--card2) 60%,transparent)}
+summary{cursor:pointer;font-weight:700;color:var(--ac);font-family:"Chakra Petch",sans-serif;font-size:16px}
+.num{font-weight:700;font-size:18px;color:var(--ac2)}
+.hero{text-align:center;padding:30px 0 10px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.disc{position:relative;width:min(250px,64vw);aspect-ratio:1;border-radius:50%}
+.disc::before{content:"";position:absolute;inset:-26%;border-radius:50%;background:conic-gradient(from 0deg,transparent,var(--ac),var(--pu),transparent 70%);filter:blur(34px);opacity:.55;animation:spin 14s linear infinite}
+.disc img{position:relative;width:100%;height:100%;border-radius:50%;display:block;box-shadow:0 0 0 1px var(--ln)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.disc::before{animation:none}}
+.hero h1{font-size:clamp(34px,8vw,60px);line-height:1.05;margin:6px 0 0;letter-spacing:.08em;text-transform:uppercase}
+.lead{max-width:560px;color:var(--mu);margin:0;font-size:16px;text-wrap:balance}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;width:100%;max-width:720px;margin-top:10px}
+.stat{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;text-align:left}
+.stat b{display:block;font-family:"Chakra Petch",sans-serif;font-size:30px;line-height:1.1;color:var(--ac2)}
+.stat span{color:var(--mu);font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.steps .card{margin:0}.steps h3{margin:0 0 4px;font-size:17px;color:var(--ac)}.steps p{margin:0;color:var(--mu);font-size:14px}
+.gh{font-weight:700;color:var(--ac);padding:12px 0 4px;border-bottom:1px solid var(--ln)}.sub{padding-left:18px}
+@media (max-width:520px){.it{grid-template-columns:48px minmax(0,1fr);gap:10px}.it .qc,.it>b,.it>.num{grid-column:2}.ph{width:48px;height:48px}nav{margin-left:0;width:100%}}
+
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}.ph.has{background:#000;padding:0}
+.discord{display:inline-flex;align-items:center;gap:10px;background:#5865f2;color:#fff;border:0;border-radius:12px;padding:12px 22px;font:700 16px "Chakra Petch",sans-serif;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.discord:hover{transform:translateY(-1px);box-shadow:0 8px 24px #5865f255}.discord svg{width:22px;height:22px;fill:#fff}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--card2);border:1px solid var(--ln);padding:10px 16px;border-radius:12px;z-index:50;max-width:90vw;box-shadow:0 10px 30px #0006}.toast.err{border-color:var(--bad);color:var(--bad)}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 9px;border:1px solid var(--ln);color:var(--mu)}.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.warn{color:var(--ac);border-color:var(--ac)}
+.center{max-width:460px;margin:30px auto;text-align:center}
+</style></head><body>
+<header><img class="lg" src="logo.jpg" alt=""><span class="brand">The <span>Black</span> Hole</span><nav id="nav"></nav></header>
+<main id="app"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+const CFG=window.CFG||{};
+const $=s=>document.querySelector(s),num=v=>Math.round(v*1000)/1000;
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x in e?e[x]=a[x]:e.setAttribute(x,a[x]);e.append(...k.filter(v=>v!=null));return e};
+const app=$('#app');let CAT,sb,me=null,M={},ST=[],BP=[],PL=[],LG=[],tab='home',orgM='',loading=0;
+const toast=(t,err)=>{const d=el('div',{className:'toast'+(err?' err':''),textContent:t});document.body.append(d);setTimeout(()=>d.remove(),4000)};
+const fail=r=>{if(r&&r.error){toast(r.error.message||'Errore',1);return true}return false};
+// ---------- icone e immagini ----------
+const hue=s=>[...s].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360,nm=id=>id.slice(id.indexOf(':')+1).split('|')[0].replace(/#+$/,'');
+const IC={m:'M6 3h12l4 6-10 12L2 9zM2 9h20M9 3l-2 6 5 12 5-12-2-6',qd:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8zM12 1v3M12 20v3',pp:'M13 2L4 14h7l-1 8 9-12h-7z',sg:'M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5zM12 7v6',co:'M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3l3 2 3-2M9 21l3-2 3 2',ra:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7a5 5 0 100 10 5 5 0 000-10zM12 12l6-6',ml:'M3 21L13 11M13 11l-1-6 6 1M16 8l5-5M18 12l3 1M12 18l1 3',sv:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',fp:'M3 10h13l3-3h2v4l-3 1h-3v5H9v-5H3z',ar:'M5 14a7 7 0 0114 0v6H5zM9 14h6M12 7v3'};
+const HUE={qd:265,pp:38,sg:205,co:182,ra:150,ml:10,sv:52,fp:350,ar:225};
+const TYPES={m:'/api/commodities',qd:'/api/items?filter[type]=QuantumDrive',pp:'/api/items?filter[type]=PowerPlant',sg:'/api/items?filter[type]=Shield',co:'/api/items?filter[type]=Cooler',ra:'/api/items?filter[type]=Radar',ml:'/api/items?filter[type]=WeaponMining',sv:'/api/items?filter[type]=SalvageModifier',fp:'/api/items?filter[type]=WeaponPersonal',ar:'/api/items?filter[category]=fps-armor'};
+const nk=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,''),IK=/image|thumb|icon|picture|media|photo/i;
+const fi=(o,k='',d=0)=>{if(typeof o==='string')return /^https?:/.test(o)&&(IK.test(k)||/\.(png|jpe?g|webp|gif)(\?|$)/i.test(o))?o:'';if(!o||typeof o!=='object'||d>4)return '';for(const x in o){const r=fi(o[x],IK.test(x)?x:k,d+1);if(r)return r}return ''};
+const IM={};
+async function imgs(id){if(IM[id])return IM[id];const ck='bhimg_'+id;try{const c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<2592e5)return IM[id]=c.d}catch(e){}
+ const m={};let u=(CFG.API||'')+TYPES[id]+(TYPES[id].includes('?')?'&':'?')+'page[size]=100';
+ try{for(let p=0;u&&p<40;p++){const r=await fetch(u);if(!r.ok)break;const j=await r.json();(j.data||[]).forEach(i=>{const n=i.name||i.title||i.class_name,im=fi(i);if(n&&im)m[nk(n)]=im});u=j.links&&j.links.next||null}}catch(e){}
+ if(Object.keys(m).length)try{localStorage.setItem(ck,JSON.stringify({t:Date.now(),d:m}))}catch(e){}
+ return IM[id]=m}
+const imgFor=(m,n)=>{const k=nk(n);if(m[k])return m[k];if(k.length<4)return '';const f=Object.keys(m).find(x=>x.includes(k));return f?m[f]:''};
+let Q=[];
+const pic=(id,n)=>{const s=id.split(':')[0],d=el('div',{className:'ph'});d.style.setProperty('--h',s==='m'?hue(n):(HUE[s]??30));d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(IC[s]||IC.m)+'"/></svg>';Q.push([s,n,d]);return d};
+async function flush(){setTimeout(async()=>{const q=Q;Q=[];for(const id of new Set(q.map(x=>x[0]))){const m=await imgs(id);q.filter(x=>x[0]===id).forEach(([,n,d])=>{const u=imgFor(m,n);if(!u)return;const i=new Image();i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.onload=()=>{d.textContent='';d.append(i);d.classList.add('has')};i.src=u})}},0)}
+const show=(...n)=>{app.textContent='';app.append(...n);flush()};
+const hn=u=>(M[u]&&M[u].handle)||'Membro';
+// ---------- dati ----------
+async function all(t){const out=[];for(let f=0;;f+=1000){const{data,error}=await sb.from(t).select('*').range(f,f+999);if(error)throw error;out.push(...data);if(data.length<1000)break}return out}
+async function load(which){const w=which||['members','stock','bp','plans','logs'];const r=await Promise.all(w.map(all));w.forEach((t,i)=>{if(t==='members'){M={};r[i].forEach(m=>M[m.id]=m)}else if(t==='stock')ST=r[i];else if(t==='bp')BP=r[i];else if(t==='plans')PL=r[i];else LG=r[i]})}
+const myStock=()=>ST.filter(r=>r.user_id===me.id);
+// ---------- accesso ----------
+const DS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>';
+const logo=()=>el('div',{className:'disc'},el('img',{src:'logo.jpg',alt:'Logo The Black Hole'}));
+function loginV(){const m=el('p',{className:'mu'});show(el('div',{className:'center'},logo(),el('h1',{textContent:'The Black Hole',style:'letter-spacing:.08em;text-transform:uppercase;font-size:34px;margin:18px 0 6px'}),el('p',{className:'lead',style:'margin:0 auto 18px',textContent:'Accedi con il tuo account Discord per usare il magazzino dell’org.'}),
+ (()=>{const b=el('button',{className:'discord',onclick:async()=>{const{error}=await sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}});if(error){m.textContent=error.message;m.className='err'}}});b.innerHTML=DS+'Accedi con Discord';return b})(),m))}
+function registerV(u){const md=u.user_metadata||{},i=el('input',{id:'handle',maxLength:30,value:(md.custom_claims&&md.custom_claims.global_name)||md.full_name||md.name||''});
+ show(el('div',{className:'card center'},el('h2',{textContent:'Scegli il tuo nome'}),el('p',{className:'mu',textContent:'È il nome che vedranno gli altri membri. Se avevi un magazzino nel file Excel, usa lo stesso nome per ritrovare quantità e blueprint.'}),i,' ',
+ el('button',{className:'btn',textContent:'Conferma',onclick:async()=>{const v=i.value.trim();if(!v)return;const r=await sb.from('members').insert({id:u.id,handle:v});if(r.error)return toast(r.error.code==='23505'?'Questo nome è già in uso: scegline un altro.':r.error.message,1);start()}})))}
+function pendingV(){show(el('div',{className:'card center'},el('h2',{textContent:'Richiesta inviata'}),el('p',{className:'mu',textContent:'Un amministratore dell’org deve approvare il tuo accesso. Quando succede, ricarica la pagina.'}),el('div',{className:'row',style:'justify-content:center'},el('button',{className:'btn',textContent:'Ricontrolla',onclick:start}),el('button',{className:'btn ghost',textContent:'Esci',onclick:()=>sb.auth.signOut()}))))}
+// ---------- home ----------
+function homeT(){const uni=new Set(ST.map(r=>r.item_id)).size,bps=new Set(BP.map(r=>r.bp_id)).size,mem=Object.values(M).filter(m=>m.approved).length;
+ const st=(n,l)=>el('div',{className:'stat'},el('b',{textContent:n}),el('span',{textContent:l})),step=(t,p)=>el('div',{className:'card'},el('h3',{textContent:t}),el('p',{textContent:p}));
+ show(el('section',{className:'hero'},logo(),el('h1',{textContent:'The Black Hole'}),el('p',{className:'lead',textContent:'Il magazzino condiviso della nostra org. Ognuno segna cosa ha nell’hangar, tutti vedono cosa possiamo costruire insieme.'}),
+  el('div',{className:'stats'},st(mem,'membri'),st(uni,'articoli diversi'),st(ST.length,'voci nei magazzini'),st(bps,'blueprint posseduti')),
+  el('div',{className:'row',style:'justify-content:center;margin-top:8px'},el('button',{className:'btn',textContent:'Aggiorna il mio magazzino',onclick:()=>go('mine')}),el('button',{className:'btn ghost',textContent:'Guarda il magazzino ORG',onclick:()=>go('org')}))),
+  el('div',{className:'steps'},step('Aggiungi','Cerca un componente o un minerale nella tua pagina e inserisci la quantità. Per i minerali scegli anche la qualità.'),step('Condividi','Quello che aggiungi compare subito nel Magazzino ORG, con il totale e il nome di chi lo possiede.'),step('Costruisci','Il Craft Planner confronta i materiali dell’org con le ricette e dice cosa si può produrre.')))}
+// ---------- la mia pagina ----------
+function mineT(){const S=CAT.s,sel=el('select',{id:'m-sec'}),f=el('input',{type:'search',id:'m-f',placeholder:'Cerca nel catalogo…'}),res=el('div'),own=el('div',{className:'card'}),tm={};
+ S.forEach(s=>sel.append(el('option',{value:s.id,textContent:s.t})));
+ const mine={};myStock().forEach(r=>mine[r.item_id]={n:r.name,c:r.cat,q:+r.qty});
+ const save=(k)=>{clearTimeout(tm[k]);tm[k]=setTimeout(async()=>{const r=mine[k];let x;if(r&&r.q>0){x=await sb.from('stock').upsert({user_id:me.id,item_id:k,name:r.n,cat:r.c,qty:r.q,updated_at:new Date().toISOString()},{onConflict:'user_id,item_id'})}else x=await sb.from('stock').delete().eq('user_id',me.id).eq('item_id',k);fail(x)},500)};
+ const drawOwn=()=>{own.textContent='';Object.entries(mine).filter(([,r])=>r.q>0).sort((a,b)=>a[1].c.localeCompare(b[1].c)||a[1].n.localeCompare(b[1].n)).forEach(([k,r])=>{
+   const inp=el('input',{type:'number',min:0,step:'any',value:r.q,'aria-label':'Quantità '+r.n,oninput:e=>{r.q=parseFloat(e.target.value)||0;save(k)},onchange:()=>{if(!(r.q>0)){delete mine[k];drawOwn()}}});
+   let w=0;const x=el('button',{className:'x',title:'Elimina dal magazzino',textContent:'✕',onclick:()=>{if(!w){w=1;x.textContent='Elimina?';x.style.fontSize='13px';x.style.fontWeight='700';setTimeout(()=>{if(w){w=0;x.textContent='✕';x.style.fontSize='';x.style.fontWeight=''}},3000);return}r.q=0;save(k);delete mine[k];drawOwn()}});
+   own.append(el('div',{className:'it'},pic(k,nm(k)),el('div',{},r.n,el('div',{className:'mu',textContent:r.c})),el('div',{className:'qc'},inp,x)))});
+  if(!own.children.length)own.textContent='Non hai ancora aggiunto nulla: usa “Aggiungi” qui sopra.';flush()};
+ const add=(sec,i,v)=>{if(!(v>0))return;const c=mine[i[0]];if(c)c.q=num(c.q+v);else mine[i[0]]={n:i[4]?i[4]+' · '+i[1]:i[1],c:sec.t,q:v};save(i[0]);drawOwn()};
+ const drawRes=()=>{res.textContent='';const sec=S.find(x=>x.id===sel.value),t=f.value.toLowerCase();
+  const line=(k,title,sub,extra,get)=>{const q=el('input',{type:'number',min:0,step:'any',value:1,'aria-label':'Quantità da aggiungere'});res.append(el('div',{className:'it'},pic(sec.id,k),el('div',{},title,sub?el('div',{className:'mu',textContent:sub}):null,extra),el('div',{className:'qc'},q,el('button',{className:'btn',textContent:'Aggiungi',onclick:()=>add(sec,get(),parseFloat(q.value))}))))};
+  if(sec.id==='m')[...new Set(sec.i.map(i=>i[4]))].filter(m=>!t||m.toLowerCase().includes(t)).slice(0,40).forEach(m=>{const qs=sec.i.filter(i=>i[4]===m),qsel=el('select',{},...qs.map(i=>el('option',{value:i[0],textContent:i[1]})));line(m,m,'Scegli la qualità:',qsel,()=>qs.find(i=>i[0]===qsel.value))});
+  else sec.i.filter(i=>!t||i[1].toLowerCase().includes(t)).slice(0,40).forEach(i=>line(i[1],i[1],i[3],null,()=>i));
+  if(!res.children.length)res.textContent='Nessun risultato.';flush()};
+ sel.onchange=f.oninput=drawRes;
+ show(el('h2',{textContent:'La mia pagina · '+me.handle}),el('details',{open:true,className:'card'},el('summary',{textContent:'Aggiungi componenti e materiali'}),el('div',{className:'row',style:'margin-top:10px'},sel,f),res),el('h2',{textContent:'Il mio magazzino'}),own);drawRes();drawOwn()}
+// ---------- magazzino org (sola lettura) ----------
+const plN=()=>{const t={};PL.forEach(p=>t[p.item_id]=num((t[p.item_id]||0)+ +p.qty));return t};
+const OF={s:'',f:''};
+function orgT(){const sel=el('select',{id:'o-cat'},el('option',{value:'',textContent:'Tutte le categorie'}),...CAT.s.map(s=>el('option',{textContent:s.t}))),ms=el('select',{id:'o-mem'},el('option',{value:'',textContent:'Tutti i membri'}),...Object.values(M).filter(m=>m.approved).map(m=>el('option',{value:m.id,textContent:m.handle}))),f=el('input',{type:'search',id:'o-f',placeholder:'Cerca…'}),box=el('div',{className:'card'}),pl=plN();
+ sel.value=OF.s;f.value=OF.f;ms.value=orgM;
+ const d=()=>{OF.s=sel.value;OF.f=f.value;orgM=ms.value;box.textContent='';const s=f.value.toLowerCase(),g={};
+  ST.filter(r=>(!sel.value||r.cat===sel.value)&&(!ms.value||r.user_id===ms.value)).forEach(r=>{const x=g[r.item_id]=g[r.item_id]||{k:r.item_id,n:r.name,c:r.cat,t:0,w:[]};x.t+=+r.qty;x.w.push(hn(r.user_id)+': '+num(+r.qty))});
+  Object.values(g).filter(x=>!s||x.n.toLowerCase().includes(s)).sort((p,q)=>p.n.localeCompare(q.n)).forEach(x=>box.append(el('div',{className:'it'},pic(x.k,nm(x.k)),el('div',{},x.n,el('div',{className:'mu',textContent:x.c+' · '+x.w.join(' · ')+(pl[x.k]?' · da usare: '+num(pl[x.k]):'')})),el('b',{className:'num',textContent:num(x.t)}))));
+  if(!box.children.length)box.textContent='Nessun articolo.';flush()};
+ sel.onchange=ms.onchange=f.oninput=d;show(el('h2',{textContent:'Magazzino ORG'}),el('p',{className:'mu',textContent:'Solo lettura: ognuno modifica il proprio magazzino dalla sua pagina.'}),el('div',{className:'row'},sel,ms,f),box);d()}
+// ---------- da usare ----------
+function useT(){const mine=myStock().filter(r=>r.qty>0).sort((a,b)=>a.name.localeCompare(b.name)),sel=el('select',{id:'u-item'}),q=el('input',{type:'number',min:0,step:'any',value:1,id:'u-qty','aria-label':'Quantità'}),note=el('input',{type:'text',id:'u-note',placeholder:'Per cosa lo usi (es. craft Quantum Drive)',maxLength:80,style:'flex:1 1 220px'}),list=el('div',{className:'card'});
+ mine.forEach(r=>sel.append(el('option',{value:r.item_id,textContent:r.name+' (hai '+num(+r.qty)+')'})));
+ const sm={};mine.forEach(r=>sm[r.item_id]=r);
+ PL.slice().sort((a,b)=>a.created_at<b.created_at?1:-1).forEach(p=>{const mineP=p.user_id===me.id,have=mineP&&sm[p.item_id]?+sm[p.item_id].qty:0,acts=el('div',{className:'qc'});
+  if(mineP)acts.append(el('button',{className:'btn',textContent:'Usato',title:'Scala dal magazzino, registra nel log e rimuove la voce',onclick:async()=>{if(fail(await sb.rpc('use_plan',{p_id:p.id})))return;await load(['stock','plans','logs']);toast('Scalato dal magazzino: '+p.name);useT()}}),el('button',{className:'btn ghost',textContent:'Annulla',title:'Rimuove la voce senza scalare',onclick:async()=>{if(fail(await sb.from('plans').delete().eq('id',p.id)))return;await load(['plans']);useT()}}));
+  list.append(el('div',{className:'it'},pic(p.item_id,nm(p.item_id)),el('div',{},p.name+'  ×'+num(+p.qty),el('div',{className:'mu',textContent:hn(p.user_id)+(p.note?' · '+p.note:'')+(mineP&&have<+p.qty?' · attenzione: nel magazzino ne hai solo '+num(have):'')})),acts))});
+ if(!list.children.length)list.textContent='Nessuno ha ancora segnato materiali da usare.';
+ show(el('h2',{textContent:'Da usare'}),el('p',{className:'mu',textContent:'Segna quello che stai per usare, così gli altri lo vedono. Quando premi “Usato” la quantità viene tolta dal tuo magazzino, l’utilizzo finisce nel Log e la voce sparisce.'}),
+  el('div',{className:'card'},el('div',{className:'row'},sel,q,note,el('button',{className:'btn',textContent:'Aggiungi',onclick:async()=>{const r=sm[sel.value],v=parseFloat(q.value);if(!r||!(v>0))return toast('Scegli un articolo del tuo magazzino e una quantità.',1);if(fail(await sb.from('plans').insert({user_id:me.id,item_id:r.item_id,name:r.name,cat:r.cat,qty:v,note:note.value.trim()})))return;await load(['plans']);useT()}}))),list)}
+// ---------- log ----------
+function logT(){const rows0=LG.slice().sort((a,b)=>a.created_at<b.created_at?1:-1),ms=el('select',{id:'l-m'},el('option',{value:'',textContent:'Tutti i membri'}),...Object.values(M).filter(m=>m.approved).map(m=>el('option',{value:m.id,textContent:m.handle}))),f=el('input',{type:'search',id:'l-f',placeholder:'Cerca materiale o motivo…'}),box=el('div',{className:'card sc'}),sum=el('p',{className:'mu'});
+ const d=()=>{const s=f.value.toLowerCase(),rows=rows0.filter(r=>(!ms.value||r.user_id===ms.value)&&(!s||(r.name+' '+(r.note||'')).toLowerCase().includes(s)));box.textContent='';
+  if(!rows.length){box.textContent=rows0.length?'Nessun risultato.':'Ancora nessun utilizzo registrato. Le voci compaiono qui quando premi “Usato” nella pagina Da usare.';sum.textContent='';return}
+  const T=el('table');T.append(el('tr',{},...['Data','Membro','Materiale','Quantità','Per cosa'].map(x=>el('th',{textContent:x}))));
+  rows.slice(0,300).forEach(r=>T.append(el('tr',{},el('td',{className:'mu',style:'white-space:nowrap',textContent:new Date(r.created_at).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'})}),el('td',{textContent:hn(r.user_id)}),el('td',{textContent:r.name}),el('td',{className:'num',textContent:num(+r.qty)}),el('td',{textContent:r.note||'—'}))));
+  box.append(T);sum.textContent=rows.length+' utilizzi'+(rows.length>300?' (mostrati i più recenti 300)':'')};
+ ms.onchange=f.oninput=d;show(el('h2',{textContent:'Log utilizzi'}),el('p',{className:'mu',textContent:'Tutti i materiali usati dall’org e per cosa. Le voci non si possono modificare né cancellare.'}),el('div',{className:'row'},ms,f),sum,box);d()}
+// ---------- craft planner ----------
+function craftT(){const t={};ST.forEach(r=>{if(r.item_id.startsWith('m:')){const m=r.item_id.slice(2).split('|')[0];t[m]=num((t[m]||0)+ +r.qty)}});
+ const tipi=[...new Set(CAT.c.map(r=>r[1]))],sel=el('select',{id:'c-t'},el('option',{value:'',textContent:'Tutte le tipologie'}),...tipi.map(x=>el('option',{textContent:x}))),f=el('input',{type:'search',id:'c-f',placeholder:'Cerca…'}),z=el('input',{type:'checkbox',id:'c-z'}),box=el('div',{className:'card sc'});
+ const d=()=>{const s=f.value.toLowerCase(),T=el('table');T.append(el('tr',{},...['Prodotto','Tipologia','Size · Grade','Classe','Priorità','Materiali (serve / ORG)','Craftabili'].map(x=>el('th',{textContent:x}))));
+  CAT.c.forEach(r=>{if((sel.value&&r[1]!==sel.value)||(s&&!r[0].toLowerCase().includes(s)))return;const need={};r[6].forEach(([m,n])=>need[m]=num((need[m]||0)+n));const ks=Object.keys(need),cr=Math.min(...ks.map(k=>Math.floor((t[k]||0)/need[k])));if(z.checked&&!(cr>0))return;
+   const mt=el('td');ks.forEach((k,j)=>mt.append(el('span',{className:(t[k]||0)>=need[k]?'ok':'bad',textContent:(j?' · ':'')+k+' '+need[k]+' / '+(t[k]||0)})));
+   T.append(el('tr',{},el('td',{textContent:r[0]}),el('td',{textContent:r[1]}),el('td',{textContent:[r[2],r[3]].filter(Boolean).join(' · ')}),el('td',{textContent:r[4]}),el('td',{textContent:r[5]}),mt,el('td',{textContent:cr})))});box.textContent='';box.append(T)};
+ sel.onchange=f.oninput=z.onchange=d;show(el('h2',{textContent:'Craft Planner'}),el('p',{className:'mu',textContent:'I fabbisogni sommano tutte le qualità del minerale nel magazzino dell’org.'}),el('div',{className:'row'},sel,f,el('label',{},z,' solo craftabili')),box);d()}
+// ---------- blueprint ----------
+function bpT(){const own={};BP.forEach(r=>(own[r.bp_id]=own[r.bp_id]||[]).push(r.user_id));const mineS=new Set(BP.filter(r=>r.user_id===me.id).map(r=>r.bp_id));
+ const tipi=[...new Set(CAT.b.map(r=>r[2]))].sort(),sel=el('select',{id:'b-t'},el('option',{value:'',textContent:'Tutte le tipologie'}),...tipi.map(x=>el('option',{textContent:x}))),f=el('input',{type:'search',id:'b-f',placeholder:'Cerca…'}),z=el('input',{type:'checkbox',id:'b-z'}),box=el('div',{className:'card sc'});
+ const d=()=>{const s=f.value.toLowerCase(),T=el('table');T.append(el('tr',{},...['Blueprint','Tipologia','Size','Mio','Posseduto da'].map(x=>el('th',{textContent:x}))));let n=0;
+  for(const r of CAT.b){const others=(own[r[0]]||[]).filter(u=>u!==me.id);if((sel.value&&r[2]!==sel.value)||(s&&!r[1].toLowerCase().includes(s))||(z.checked&&(others.length||mineS.has(r[0]))))continue;if(++n>300)break;
+   const ow=el('td'),paint=()=>{const l=others.map(hn);if(mineS.has(r[0]))l.unshift(hn(me.id));ow.textContent=l.length?l.join(', '):'NON POSSEDUTO';ow.className=l.length?'':'bad'};paint();
+   const cb=el('input',{type:'checkbox',checked:mineS.has(r[0]),'aria-label':'Posseggo '+r[1],onchange:async e=>{const x=e.target.checked,res=x?await sb.from('bp').insert({user_id:me.id,bp_id:r[0]}):await sb.from('bp').delete().eq('user_id',me.id).eq('bp_id',r[0]);if(fail(res)){e.target.checked=!x;return}x?mineS.add(r[0]):mineS.delete(r[0]);paint()}});
+   T.append(el('tr',{},el('td',{textContent:r[1]}),el('td',{textContent:r[2]}),el('td',{textContent:r[3]}),el('td',{},cb),ow))}
+  box.textContent='';box.append(T);if(n>300)box.append(el('p',{className:'mu',textContent:'Mostrati i primi 300: usa la ricerca o i filtri.'}))};
+ sel.onchange=f.oninput=z.onchange=d;show(el('h2',{textContent:'Blueprint'}),el('p',{className:'mu',textContent:'Spunta “Mio” sui blueprint che possiedi.'}),el('div',{className:'row'},sel,f,el('label',{},z,' solo non posseduti')),box);d()}
+// ---------- membri e amministrazione ----------
+function memT(){const admin=me.role==='admin',n={},p={};ST.forEach(r=>n[r.user_id]=(n[r.user_id]||0)+1);BP.forEach(r=>p[r.user_id]=(p[r.user_id]||0)+1);
+ const T=el('table');T.append(el('tr',{},...['Membro','Stato','Voci','Blueprint',''].map(x=>el('th',{textContent:x}))));
+ const act=async(id,patch)=>{if(fail(await sb.from('members').update(patch).eq('id',id)))return;await load(['members']);nav();memT()};
+ Object.values(M).sort((a,b)=>(a.approved-b.approved)||a.handle.localeCompare(b.handle)).forEach(m=>{const c=el('td',{className:'qc'});
+  if(m.approved)c.append(el('button',{className:'btn ghost',textContent:'Vedi magazzino',onclick:()=>{orgM=m.id;go('org')}}));
+  if(admin&&m.id!==me.id){if(!m.approved)c.append(el('button',{className:'btn',textContent:'Approva',onclick:()=>act(m.id,{approved:true})}));else c.append(el('button',{className:'btn ghost',textContent:'Revoca',onclick:()=>act(m.id,{approved:false})}),m.role==='admin'?el('button',{className:'btn ghost',textContent:'Togli admin',onclick:()=>act(m.id,{role:'member'})}):el('button',{className:'btn ghost',textContent:'Rendi admin',onclick:()=>act(m.id,{role:'admin'})}))}
+  T.append(el('tr',{},el('td',{textContent:m.handle}),el('td',{},el('span',{className:'pill '+(m.approved?'ok':'warn'),textContent:m.approved?(m.role==='admin'?'admin':'membro'):'in attesa'})),el('td',{textContent:n[m.id]||0}),el('td',{textContent:p[m.id]||0}),c))});
+ show(el('h2',{textContent:'Membri ('+Object.values(M).filter(m=>m.approved).length+')'}),admin?el('p',{className:'mu',textContent:'Chi accede per la prima volta resta “in attesa” finché non lo approvi.'}):null,el('div',{className:'card sc'},T))}
+const T={home:['Home',homeT],mine:['La mia pagina',mineT],use:['Da usare',useT],org:['Magazzino ORG',orgT],craft:['Craft Planner',craftT],bp:['Blueprint',bpT],log:['Log',logT],mem:['Membri',memT]};
+function nav(){const n=$('#nav');n.textContent='';const pend=me&&me.role==='admin'?Object.values(M).filter(m=>!m.approved).length:0;
+ Object.entries(T).forEach(([k,[t]])=>n.append(el('button',{textContent:t+(k==='mem'&&pend?' ('+pend+')':''),className:k===tab?'on':'',onclick:()=>go(k)})));n.append(el('button',{textContent:'Esci',onclick:()=>sb.auth.signOut()}))}
+async function go(k){tab=k;nav();if(k!=='mine'&&k!=='home'){try{await load()}catch(e){}}if(tab===k)T[k][1]()}
+async function start(){try{CAT=CAT||await(await fetch('catalog.json')).json()}catch(e){return show(el('div',{className:'card err',textContent:'catalog.json non trovato: caricalo insieme agli altri file.'}))}
+ $('#nav').textContent='';const{data:{session}}=await sb.auth.getSession();if(!session)return loginV();
+ const{data:m,error}=await sb.from('members').select('*').eq('id',session.user.id).maybeSingle();if(error)return show(el('div',{className:'card err',textContent:'Database non raggiungibile: '+error.message}));
+ if(!m)return registerV(session.user);if(!m.approved)return pendingV();
+ me=m;await sb.rpc('claim_import');try{await load()}catch(e){return show(el('div',{className:'card err',textContent:'Errore di lettura: '+e.message}))}nav();T[tab][1]()}
+(()=>{if(!CFG.URL||CFG.URL.includes('INCOLLA')){return show(el('div',{className:'card center'},el('h2',{textContent:'Configurazione mancante'}),el('p',{className:'mu',textContent:'Apri config.js e incolla l’indirizzo e la chiave del tuo progetto Supabase.'})))}
+ sb=supabase.createClient(CFG.URL,CFG.KEY);sb.auth.onAuthStateChange((e)=>{if(e==='SIGNED_IN'||e==='SIGNED_OUT')start()});start()})();
+</script></body></html>
