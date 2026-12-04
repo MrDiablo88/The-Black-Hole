@@ -1107,15 +1107,13 @@ async function evT(){
   });
 
   const dC=el('input',{type:'checkbox',checked:!!mm?.notify_discord});
-  const eC=el('input',{type:'checkbox',checked:!!mm?.notify_email});
   const sv=el('button',{type:'button',className:'btn',textContent:'Salva preferenze',onclick:async()=>{
-    if(fail(await sb.rpc('set_notify',{p_discord:dC.checked,p_email:eC.checked})))return;
+    if(fail(await sb.rpc('set_notify',{p_discord:dC.checked,p_email:false})))return;
     toast('Preferenze salvate');
   }});
   const notify=el('div',{className:'card'},el('h3',{textContent:'Promemoria'}),
     el('label',{},dC,' Discord (messaggio privato dal bot)'),el('br'),
-    el('label',{},eC,' Email'),
-    el('p',{className:'mu',textContent:'Il promemoria arriva 24 ore e 1 ora prima dell’evento. Discord funziona solo se hai effettuato l’accesso con Discord.'}),sv);
+    el('p',{className:'mu',textContent:'Il promemoria arriva 24 ore e 1 ora prima dell’evento. Funziona solo se hai effettuato l’accesso con Discord.'}),sv);
 
   show(el('h2',{textContent:'Eventi di mining e hauling'}),
     el('p',{className:'mu',textContent:'Ogni membro verificato e approvato può creare un evento e dare la propria disponibilità.'}),
