@@ -1057,9 +1057,77 @@ async function newsFill(box,n){box.textContent='';box.append(el('p',{className:'
  try{const l=(await newsGet()).slice(0,n);box.textContent='';l.forEach(x=>box.append(newsCard(x)))}catch(e){box.textContent='';box.append(el('div',{className:'card',style:'grid-column:1/-1'},el('p',{style:'margin:0 0 10px',textContent:'Non riesco a caricare le news dall’API in questo momento.'}),el('a',{className:'btn',href:'https://robertsspaceindustries.com/comm-link',target:'_blank',rel:'noopener noreferrer',textContent:'Apri il Comm-Link ufficiale'})))}}
 function socialGrid(){return el('div',{className:'sg'},...SOCIAL.map(([n,u,d,ic,h])=>{const i=el('i',{textContent:ic,'aria-hidden':'true'});i.style.setProperty('--h',h);return el('a',{className:'sl',href:u,target:'_blank',rel:'noopener noreferrer'},i,el('div',{},el('b',{textContent:n}),el('span',{textContent:d})))}))}
 function newsT(){const box=el('div',{className:'ng'});show(el('h2',{textContent:'News di Star Citizen'}),el('p',{className:'mu',textContent:'Gli ultimi articoli del Comm-Link ufficiale di Roberts Space Industries. Si aprono sul sito del gioco.'}),box,el('h2',{textContent:'Canali ufficiali e link utili'}),socialGrid());newsFill(box,12)}
-const T={home:['Home',homeT],news:['News',newsT],org:['Magazzino ORG',orgT],use:['Da usare',useT],log:['Log',logT],craft:['Craft Planner',craftT],bp:['Blueprint',bpT],mem:['Membri',memT],gal:['Hangar',galT],ut:['Siti utili',utT],db:['Database',dbT],mp:['Profilo',mpT],ms:['Il mio magazzino',msT]};
+async function evT(){
+  const isAdmin=me.role==='admin';
+  const since=new Date(Date.now()-864e5).toISOString();
+  const {data:evs}=await sb.from('events').select('id,kind,title,location,description,starts_at,created_by').gte('starts_at',since).order('starts_at',{ascending:true}).limit(60);
+  const list=evs||[];
+  const ids=list.map(e=>e.id);
+  const {data:rs}=ids.length?await sb.from('event_rsvp').select('event_id,member_id,status').in('event_id',ids):{data:[]};
+  const creators=[...new Set(list.map(e=>e.created_by))];
+  const {data:cm}=creators.length?await sb.from('members').select('id,handle').in('id',creators):{data:[]};
+  const nm=new Map((cm||[]).map(m=>[m.id,m.handle]));
+  const {data:mm}=await sb.from('members').select('notify_discord,notify_email').eq('id',me.id).maybeSingle();
+
+  const kindS=el('select',{},el('option',{value:'mining',textContent:'Mining'}),el('option',{value:'hauling',textContent:'Hauling'}));
+  const ti=el('input',{type:'text',maxLength:120,placeholder:'Titolo, es. Mining Aaron Halo'});
+  const dt=el('input',{type:'datetime-local'});
+  const lo=el('input',{type:'text',maxLength:200,placeholder:'Luogo (sistema, pianeta, zona)'});
+  const de=el('textarea',{maxLength:2000,placeholder:'Dettagli: nave, ruolo, note'});
+  const cr=el('button',{type:'button',className:'btn',textContent:'Crea evento',onclick:async()=>{
+    if(!ti.value.trim()||!dt.value)return toast('Titolo e data sono obbligatori',true);
+    cr.disabled=true;
+    const r=await sb.from('events').insert({kind:kindS.value,title:ti.value.trim(),location:lo.value.trim()||null,description:de.value.trim()||null,starts_at:new Date(dt.value).toISOString()});
+    cr.disabled=false;
+    if(fail(r))return;
+    toast('Evento creato');evT();
+  }});
+  const form=el('div',{className:'card'},el('h3',{textContent:'Nuovo evento'}),kindS,ti,dt,lo,de,cr);
+
+  const cards=list.map(ev=>{
+    const mine=(rs||[]).filter(r=>r.event_id===ev.id);
+    const cnt=s=>mine.filter(r=>r.status===s).length;
+    const my=mine.find(r=>r.member_id===me.id)?.status||'';
+    const when=new Date(ev.starts_at).toLocaleString('it-IT',{dateStyle:'full',timeStyle:'short'});
+    const opts={yes:'Parteciperò',maybe:'Forse',no:'Non posso'};
+    const btns=Object.keys(opts).map(s=>el('button',{type:'button',className:my===s?'btn':'btn ghost',textContent:opts[s],onclick:async()=>{
+      if(fail(await sb.from('event_rsvp').upsert({event_id:ev.id,member_id:me.id,status:s},{onConflict:'event_id,member_id'})))return;
+      evT();
+    }}));
+    if(isAdmin||ev.created_by===me.id)btns.push(el('button',{type:'button',className:'btn ghost',textContent:'Elimina',onclick:async()=>{
+      if(!confirm('Eliminare questo evento?'))return;
+      if(fail(await sb.from('events').delete().eq('id',ev.id)))return;
+      evT();
+    }}));
+    return el('div',{className:'card'},
+      el('p',{className:'mu',textContent:(ev.kind==='mining'?'Mining':'Hauling')+' · '+when+(ev.location?' · '+ev.location:'')}),
+      el('h3',{textContent:ev.title}),
+      ev.description?el('p',{textContent:ev.description}):null,
+      el('p',{className:'mu',textContent:'Organizza: '+(nm.get(ev.created_by)||'—')+' · Sì '+cnt('yes')+' · Forse '+cnt('maybe')+' · No '+cnt('no')}),
+      el('div',{},...btns));
+  });
+
+  const dC=el('input',{type:'checkbox',checked:!!mm?.notify_discord});
+  const eC=el('input',{type:'checkbox',checked:!!mm?.notify_email});
+  const sv=el('button',{type:'button',className:'btn',textContent:'Salva preferenze',onclick:async()=>{
+    if(fail(await sb.rpc('set_notify',{p_discord:dC.checked,p_email:eC.checked})))return;
+    toast('Preferenze salvate');
+  }});
+  const notify=el('div',{className:'card'},el('h3',{textContent:'Promemoria'}),
+    el('label',{},dC,' Discord (messaggio privato dal bot)'),el('br'),
+    el('label',{},eC,' Email'),
+    el('p',{className:'mu',textContent:'Il promemoria arriva 24 ore e 1 ora prima dell’evento. Discord funziona solo se hai effettuato l’accesso con Discord.'}),sv);
+
+  show(el('h2',{textContent:'Eventi di mining e hauling'}),
+    el('p',{className:'mu',textContent:'Ogni membro verificato e approvato può creare un evento e dare la propria disponibilità.'}),
+    form,
+    el('h2',{textContent:'In programma'}),
+    ...(cards.length?cards:[el('p',{className:'mu',textContent:'Nessun evento in programma.'})]),
+    notify);
+}
+const T={home:['Home',homeT],news:['News',newsT],ev:['Eventi',evT],org:['Magazzino ORG',orgT],use:['Da usare',useT],log:['Log',logT],craft:['Craft Planner',craftT],bp:['Blueprint',bpT],mem:['Membri',memT],gal:['Hangar',galT],ut:['Siti utili',utT],db:['Database',dbT],mp:['Profilo',mpT],ms:['Il mio magazzino',msT]};
 const ICO=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
-const G=[['home','Home',ICO('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>'),['home','news'],'Novità e riepilogo della org','Home'],
+const G=[['home','Home',ICO('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>'),['home','news','ev'],'Novità e riepilogo della org','Home'],
  ['wh','Magazzino',ICO('<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'),['org','use','log'],'Scorte della org, cosa stai usando e il registro','Magazzino'],
  ['cr','Craft',ICO('<path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/>'),['craft','bp'],'Cosa possiamo costruire e chi ha i blueprint','Craft'],
  ['co','Membri',ICO('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.5 3.5 6"/>'),['mem','gal'],'I membri, i loro profili e gli hangar','Membri'],
