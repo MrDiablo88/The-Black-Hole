@@ -205,7 +205,8 @@ tr:hover td{background:color-mix(in srgb,var(--card2) 60%,transparent)}
 #evcd{position:sticky;top:var(--hh,64px);z-index:19;text-align:center;padding:14px 16px;font:800 18px/1.3 var(--fd);letter-spacing:.01em;color:#1a0d00;background:linear-gradient(180deg,var(--ac2),var(--ac));box-shadow:0 4px 18px -4px var(--glow);cursor:pointer}
 @media (max-width:700px){#evcd{font-size:15px;padding:10px 12px}}
 @media (min-width:701px){#nav{min-width:0;flex:1 1 auto;justify-content:center}#nav button{flex:none}}
-@media (min-width:701px) and (max-width:1600px){#nav button span{display:none}#nav button{padding:8px 9px}.brand{display:none}}
+@media (min-width:701px){#nav button span{display:none}#nav button{padding:8px 9px}}
+@media (min-width:701px) and (max-width:1240px){.brand{display:none}}
 #evcd.soon{animation:evblink 1.2s ease-in-out infinite}
 #evcd.now{background:linear-gradient(180deg,#5fdc8a,#2ea55c);color:#06200f}
 .evpop{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:81;max-width:min(92vw,380px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:var(--card2);border:1px solid var(--ln2);border-left:4px solid var(--acc,#7ad);padding:12px 14px;border-radius:13px;box-shadow:var(--e2);animation:tin .2s ease}.evpop b{flex-basis:100%;font:700 13px/1.2 var(--fd)}.evpop span{flex:1;min-width:0;font-size:13px;color:var(--mu,inherit)}
@@ -993,13 +994,16 @@ function chatToggle(v){CH.open=v===undefined?!CH.open:v;const p=$('#chatp'),f=$(
  if(CH.open){CH.sig='';chatPaint();const l=$('#chatl');l.scrollTop=l.scrollHeight;if(!matchMedia('(pointer:coarse)').matches)$('#chati').focus();chatLoad()}else chatBadge()}
 async function chatSend(){const i=$('#chati'),v=i.value.trim();if(!v||CH.busy)return;CH.busy=true;const r=await sb.from('chat').insert({user_id:me.id,body:v}).select().single();CH.busy=false;if(fail(r))return;i.value='';CH.msgs.push(r.data);CH.sig='';chatPaint();const l=$('#chatl');l.scrollTop=l.scrollHeight}
 // ---------- avviso nuovi eventi (tempo reale, come la chat) ----------
-const EV={sub:null,n:0,next:null,bar:null,tick:null,poll:null};
-function evDestroy(){if(EV.sub){try{sb.removeChannel(EV.sub)}catch(e){}}clearInterval(EV.tick);clearInterval(EV.poll);if(EV.bar)EV.bar.remove();EV.sub=null;EV.bar=null;EV.next=null;EV.n=0;document.querySelectorAll('.evpop').forEach(x=>x.remove())}
-function evInit(){if(EV.sub||!me)return;
- try{EV.sub=sb.channel('events-room').on('postgres_changes',{event:'*',schema:'public',table:'events'},p=>{if(p.eventType==='INSERT')evNew(p.new);evNext()}).subscribe()}catch(e){}
+const EV={sub:null,n:0,next:null,bar:null,tick:null,poll:null,ids:new Set(),since:null};
+// Controllo di riserva: se il tempo reale non consegna un evento, lo cerca la pagina ogni 30 secondi.
+async function evPoll(){if(!me||!EV.since)return;const r=await sb.from('events').select('id,kind,title,starts_at,created_by,created_at').gt('created_at',EV.since).order('created_at',{ascending:true}).limit(20);
+ if(r.error||!r.data)return;r.data.forEach(ev=>{if(EV.ids.has(ev.id))return;EV.ids.add(ev.id);if(ev.created_at>EV.since)EV.since=ev.created_at;evNew(ev)})}
+function evDestroy(){if(EV.sub){try{sb.removeChannel(EV.sub)}catch(e){}}clearInterval(EV.tick);clearInterval(EV.poll);if(EV.bar)EV.bar.remove();EV.sub=null;EV.bar=null;EV.next=null;EV.n=0;EV.ids=new Set();EV.since=null;document.querySelectorAll('.evpop').forEach(x=>x.remove())}
+function evInit(){if(EV.sub||!me)return;EV.since=new Date().toISOString();
+ try{EV.sub=sb.channel('events-room').on('postgres_changes',{event:'*',schema:'public',table:'events'},p=>{if(p.eventType==='INSERT'&&p.new&&!EV.ids.has(p.new.id)){EV.ids.add(p.new.id);evNew(p.new)}evNext()}).subscribe()}catch(e){}
  if(!EV.bar){EV.bar=el('div',{id:'evcd',role:'status','aria-live':'polite',title:'Apri la scheda Eventi',hidden:true,onclick:()=>go('ev')});const h=$('header');if(h)h.after(EV.bar);else document.body.prepend(EV.bar);
   const hh=()=>document.documentElement.style.setProperty('--hh',(h?h.offsetHeight:64)+'px');hh();window.addEventListener('resize',hh)}
- evNext();EV.tick=setInterval(evPaint,1000);EV.poll=setInterval(evNext,60000)}
+ evNext();EV.tick=setInterval(evPaint,1000);EV.poll=setInterval(()=>{evNext();evPoll()},30000)}
 async function evNext(){if(!me)return;const r=await sb.from('events').select('id,kind,title,starts_at').gte('starts_at',new Date(Date.now()-2*36e5).toISOString()).order('starts_at',{ascending:true}).limit(1);
  EV.next=(!r.error&&r.data&&r.data[0])||null;evPaint()}
 function evPaint(){const b=EV.bar;if(!b)return;const ev=EV.next;if(!ev){b.hidden=true;return}
