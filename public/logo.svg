@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="The Black Hole">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="72%">
+      <stop offset="0" stop-color="#2b1247"/>
+      <stop offset=".55" stop-color="#0e0a18"/>
+      <stop offset="1" stop-color="#040307"/>
+    </radialGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1ecf8"/>
+      <stop offset=".46" stop-color="#8f88a6"/>
+      <stop offset=".54" stop-color="#3b3352"/>
+      <stop offset="1" stop-color="#15101f"/>
+    </linearGradient>
+    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a3f63"/>
+      <stop offset="1" stop-color="#0a0812"/>
+    </linearGradient>
+    <linearGradient id="disk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffe1b8"/>
+      <stop offset=".35" stop-color="#ff8a2b"/>
+      <stop offset=".7" stop-color="#9a5cff"/>
+      <stop offset="1" stop-color="#ffb067"/>
+    </linearGradient>
+    <linearGradient id="slash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb067"/>
+      <stop offset="1" stop-color="#a84a0c"/>
+    </linearGradient>
+    <clipPath id="tile"><rect x="8" y="8" width="496" height="496" rx="88"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#tile)">
+    <!-- sfondo -->
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <!-- tacche diagonali da guerra -->
+    <polygon points="0,0 150,0 0,150" fill="url(#slash)" opacity=".95"/>
+    <polygon points="512,512 362,512 512,362" fill="url(#slash)" opacity=".95"/>
+
+    <!-- Idris-M stilizzata (sagoma originale, non il modello ufficiale) -->
+    <g>
+      <path d="M22 372 L120 350 L220 348 L292 348 L392 350 L490 372 L446 388 L330 394 L180 394 L66 388 Z" fill="url(#hull)"/>
+      <path d="M232 348 L236 316 L282 316 L288 348 Z" fill="url(#hull)"/>
+      <rect x="150" y="340" width="54" height="12" rx="3" fill="url(#hull)"/>
+      <rect x="308" y="340" width="54" height="12" rx="3" fill="url(#hull)"/>
+      <path d="M22 372 L120 350 L220 348 L292 348 L392 350 L490 372" fill="none" stroke="#ff8a2b" stroke-width="2.5" opacity=".75"/>
+      <path d="M292 344 L380 332" stroke="#c9c2d9" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="30" cy="378" r="6" fill="#ffb067"/>
+      <circle cx="482" cy="378" r="6" fill="#ffb067"/>
+    </g>
+
+    <!-- anello di accrescimento: parte posteriore -->
+    <g transform="rotate(-16 256 210)">
+      <ellipse cx="256" cy="210" rx="192" ry="56" fill="none" stroke="url(#disk)" stroke-width="16" opacity=".5"/>
+    </g>
+
+    <!-- buco nero -->
+    <circle cx="256" cy="210" r="92" fill="#000"/>
+    <circle cx="256" cy="210" r="95" fill="none" stroke="#ffb067" stroke-width="3" opacity=".85"/>
+
+    <!-- anello di accrescimento: parte anteriore, sopra il buco -->
+    <g transform="rotate(-16 256 210)">
+      <path d="M64 210 A192 56 0 0 0 448 210" fill="none" stroke="url(#disk)" stroke-width="16" stroke-linecap="round"/>
+    </g>
+
+    <!-- cornice in acciaio -->
+    <rect x="16" y="16" width="480" height="480" rx="84" fill="none" stroke="url(#steel)" stroke-width="12"/>
+  </g>
+</svg>
