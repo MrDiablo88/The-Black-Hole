@@ -115,6 +115,23 @@ async function run() {
     const newsCards = await page.locator('.nw').count();
     ok(label + ': news caricate dal database', newsCards >= 1, 'cards=' + newsCards);
 
+    // 5b) eventi: scheda, creazione evento, RSVP
+    await page.goto(SITE.replace(/index\.html$/,'') + 'index.html#/ev', { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(900);
+    const evTxt = await page.textContent('main');
+    ok(label + ': scheda Eventi mostra il titolo', /Eventi di mining e hauling/.test(evTxt));
+    const evBefore = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'events').length);
+    await page.locator('main input[type=text]').first().fill('Test mining sim');
+    await page.locator('main input[type=datetime-local]').first().fill('2026-12-20T20:00');
+    await page.locator('main button', { hasText: /Crea evento/ }).first().click();
+    await page.waitForTimeout(500);
+    const evAfter = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'events').length);
+    ok(label + ': creazione evento invia insert su events', evAfter === evBefore + 1, 'insert=' + (evAfter - evBefore));
+    await page.locator('main button', { hasText: /Parteciper/ }).first().click().catch(() => {});
+    await page.waitForTimeout(300);
+    const rsvpOps = await page.evaluate(() => window.__SIM.log.filter(x => x.table === 'event_rsvp').length);
+    ok(label + ': RSVP invia upsert su event_rsvp', rsvpOps >= 1, 'ops=' + rsvpOps);
+
     // 6) magazzino: ricerca
     await page.locator(mobile ? '#tabbar button' : '#nav button', { hasText: /Magazzino/ }).first().click().catch(() => {});
     await page.waitForTimeout(500);
