@@ -200,6 +200,7 @@ tr:hover td{background:color-mix(in srgb,var(--card2) 60%,transparent)}
 @keyframes fade{from{opacity:0}}
 @keyframes pop{from{opacity:0;transform:perspective(900px) translateY(14px) rotateX(-8deg) scale(.97)}}
 @keyframes sheet{from{opacity:.4;transform:translateY(60px)}}
+.evpop{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:81;max-width:min(92vw,380px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:var(--card2);border:1px solid var(--ln2);border-left:4px solid var(--acc,#7ad);padding:12px 14px;border-radius:13px;box-shadow:var(--e2);animation:tin .2s ease}.evpop b{flex-basis:100%;font:700 13px/1.2 var(--fd)}.evpop span{flex:1;min-width:0;font-size:13px;color:var(--mu,inherit)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;max-width:min(92vw,520px);background:var(--panel),var(--card2);border:1px solid var(--ln2);padding:11px 16px;border-radius:13px;box-shadow:var(--e2);animation:tin .2s ease}.toast.err{border-color:var(--bad);color:var(--bad)}
 @keyframes tin{from{opacity:0;transform:translate(-50%,8px)}}
 /* assistente */
@@ -983,6 +984,21 @@ function chatPaint(){const l=$('#chatl');if(!l)return;const sig=CH.msgs.map(m=>m
 function chatToggle(v){CH.open=v===undefined?!CH.open:v;const p=$('#chatp'),f=$('#chatfab');p.hidden=!CH.open;f.setAttribute('aria-expanded',String(CH.open));f.classList.toggle('on',CH.open);
  if(CH.open){CH.sig='';chatPaint();const l=$('#chatl');l.scrollTop=l.scrollHeight;if(!matchMedia('(pointer:coarse)').matches)$('#chati').focus();chatLoad()}else chatBadge()}
 async function chatSend(){const i=$('#chati'),v=i.value.trim();if(!v||CH.busy)return;CH.busy=true;const r=await sb.from('chat').insert({user_id:me.id,body:v}).select().single();CH.busy=false;if(fail(r))return;i.value='';CH.msgs.push(r.data);CH.sig='';chatPaint();const l=$('#chatl');l.scrollTop=l.scrollHeight}
+// ---------- avviso nuovi eventi (tempo reale, come la chat) ----------
+const EV={sub:null,n:0};
+function evDestroy(){if(EV.sub){try{sb.removeChannel(EV.sub)}catch(e){}}EV.sub=null;EV.n=0;document.querySelectorAll('.evpop').forEach(x=>x.remove())}
+function evInit(){if(EV.sub||!me)return;try{EV.sub=sb.channel('events-room').on('postgres_changes',{event:'INSERT',schema:'public',table:'events'},p=>evNew(p.new)).subscribe()}catch(e){}}
+function evNew(ev){if(!ev||ev.created_by===me.id)return;
+ if(tab==='ev'){evT();return}
+ EV.n++;nav();evPop(ev)}
+function evPop(ev){document.querySelectorAll('.evpop').forEach(x=>x.remove());
+ const when=new Date(ev.starts_at).toLocaleString('it-IT',{timeZone:'Europe/Rome',dateStyle:'short',timeStyle:'short'}),
+  d=el('div',{className:'evpop',role:'status'},
+   el('b',{textContent:'Nuovo evento · '+(ev.kind==='mining'?'Mining':'Hauling')}),
+   el('span',{textContent:ev.title+' · '+when+' · creato da '+hn(ev.created_by)}),
+   el('button',{type:'button',className:'btn',textContent:'Apri',onclick:()=>{d.remove();go('ev')}}),
+   el('button',{type:'button',className:'x',textContent:'✕','aria-label':'Chiudi l’avviso',onclick:()=>d.remove()}));
+ document.body.append(d);setTimeout(()=>d.remove(),15000)}
 const FLEET={
 'Aegis':['Avenger Stalker','Avenger Titan','Avenger Titan Renegade','Avenger Warlock','Eclipse','Gladius','Gladius Valiant','Hammerhead','Idris-M','Idris-P','Javelin','Nautilus','Reclaimer','Redeemer','Retaliator','Retribution','Sabre','Sabre Comet','Sabre Firebird','Sabre Peregrine','Sabre Raven','Vanguard Harbinger','Vanguard Hoplite','Vanguard Sentinel','Vanguard Warden','Vulcan'],
 'Anvil':['Arrow','Asgard','Ballista','Ballista Dunestalker','Ballista Snowblind','C8 Pisces','C8R Pisces Rescue','C8X Pisces Expedition','Carrack','Crucible','F7A Hornet','F7A Hornet Mk II','F7C Hornet','F7C Hornet Mk II','F7C Hornet Wildfire','F7C-M Super Hornet','F7C-M Super Hornet Mk II','F7C-R Hornet Tracker','F7C-R Hornet Tracker Mk II','F7C-S Hornet Ghost','F7C-S Hornet Ghost Mk II','F8C Lightning','Gladiator','Hawk','Hurricane','Legionnaire','Liberator','Paladin','Spartan','Terrapin','Terrapin Medic','Valkyrie'],
@@ -1057,6 +1073,7 @@ async function newsFill(box,n){box.textContent='';box.append(el('p',{className:'
 function socialGrid(){return el('div',{className:'sg'},...SOCIAL.map(([n,u,d,ic,h])=>{const i=el('i',{textContent:ic,'aria-hidden':'true'});i.style.setProperty('--h',h);return el('a',{className:'sl',href:u,target:'_blank',rel:'noopener noreferrer'},i,el('div',{},el('b',{textContent:n}),el('span',{textContent:d})))}))}
 function newsT(){const box=el('div',{className:'ng'});show(el('h2',{textContent:'News di Star Citizen'}),el('p',{className:'mu',textContent:'Gli ultimi articoli del Comm-Link ufficiale di Roberts Space Industries. Si aprono sul sito del gioco.'}),box,el('h2',{textContent:'Canali ufficiali e link utili'}),socialGrid());newsFill(box,12)}
 async function evT(){
+  if(EV.n){EV.n=0;nav()}
   const isAdmin=me.role==='admin';
   const since=new Date(Date.now()-864e5).toISOString();
   const {data:evs}=await sb.from('events').select('id,kind,title,location,description,starts_at,created_by').gte('starts_at',since).order('starts_at',{ascending:true}).limit(60);
@@ -1135,7 +1152,7 @@ function navClear(){const cf=$('#chatfab');['#nav','#tabbar','#usr'].forEach(i=>
 const pendN=()=>me&&me.role==='admin'?Object.values(M).filter(m=>!m.approved).length:0;
 function nav(){const ab=$('#as');if(ab)ab.hidden=!me;if(!me)return navClear();const pend=pendN(),g=grp(tab),n=$('#nav'),tb=$('#tabbar'),sb2=$('#sub'),u=$('#usr');navClear();
  G.forEach(x=>{const on=x===g,mk=short=>{const b=el('button',{type:'button',className:on?'on':'',onclick:()=>go(lastIn[x[0]]||x[3][0])});b.innerHTML=x[2];b.append(el('span',{textContent:short?x[5]:x[1]}));if(x[0]==='co'&&pend)b.append(el('i',{className:'bdg',textContent:String(pend)}));if(on)b.setAttribute('aria-current','page');return b};n.append(mk(0));tb.append(mk(1))});
- if(g&&g[3].length>1){sb2.hidden=false;g[3].forEach(k=>{const b=el('button',{type:'button',className:k===tab?'on':'',textContent:T[k][0],onclick:()=>go(k)});if(k==='mem'&&pend)b.append(' ',el('i',{className:'bdg',textContent:String(pend)}));sb2.append(b)})}
+ if(g&&g[3].length>1){sb2.hidden=false;g[3].forEach(k=>{const b=el('button',{type:'button',className:k===tab?'on':'',textContent:T[k][0],onclick:()=>go(k)});if(k==='mem'&&pend)b.append(' ',el('i',{className:'bdg',textContent:String(pend)}));if(k==='ev'&&EV.n)b.append(' ',el('i',{className:'bdg',textContent:String(EV.n)}));sb2.append(b)})}
  const um=el('div',{id:'um',role:'menu',hidden:true}),tg=el('button',{type:'button',className:'ub','aria-haspopup':'menu','aria-expanded':'false'},av(me.id,''),el('span',{className:'un',textContent:me.handle}),el('i',{className:'cv'})),shut=()=>{um.hidden=true;tg.setAttribute('aria-expanded','false')};
  [['mp','Il mio profilo','Bio, nave preferita, foto dell’hangar'],['ms','Il mio magazzino','Aggiungi e modifica le tue scorte'],['hg','Il mio hangar','Le tue foto, come le vedono gli altri']].forEach(([k,t,d])=>um.append(el('button',{type:'button',role:'menuitem',className:tab===k?'on':'',onclick:async()=>{shut();if(k==='hg'){await go('mem');viewM=me.id;msub='ph';memT();window.scrollTo(0,0)}else go(k)}},el('b',{textContent:t}),el('span',{textContent:d}))));
  um.append(el('button',{type:'button',role:'menuitem',className:'out',onclick:()=>{shut();sb.auth.signOut()}},el('b',{textContent:'Esci'})));
@@ -1156,11 +1173,11 @@ function start(){return booting||(booting=(async()=>{
  const[cat,ses]=await Promise.all([CAT||fetch('catalog.json?v='+VER.rev).then(r=>r.ok?r.json():null).catch(()=>null),sb.auth.getSession()]);
  if(!cat)return errV('catalog.json non trovato: caricalo insieme agli altri file del sito.');CAT=cat;
  const session=ses&&ses.data&&ses.data.session;navClear();
- if(!session){me=null;who=null;chatDestroy();return loginV()}
+ if(!session){me=null;who=null;chatDestroy();evDestroy();return loginV()}
  const{data:m,error}=await sb.from('members').select('*').eq('id',session.user.id).maybeSingle();if(error)return errV('Database non raggiungibile: '+error.message);
  if(!m)return registerV(session.user);if(!m.approved)return pendingV();
  me=m;who=m.id;show(el('p',{className:'center mu',textContent:'Carico i dati della org…'}));try{await load()}catch(e){return errV('Errore di lettura: '+e.message)}
- const h=hashTab();if(h)tab=h;history.replaceState(null,'','#/'+tab);document.title=T[tab][0]+' · The Black Hole';nav();T[tab][1]();chatInit();aiProbe()
+ const h=hashTab();if(h)tab=h;history.replaceState(null,'','#/'+tab);document.title=T[tab][0]+' · The Black Hole';nav();T[tab][1]();chatInit();evInit();aiProbe()
 })().finally(()=>{booting=null}))}
 (()=>{if(!window.supabase)return errV('Non riesco a caricare la libreria di Supabase: controlla la connessione e ricarica la pagina.');
  if(!CFG.URL||CFG.URL.includes('INCOLLA')){return show(el('div',{className:'card center'},el('h2',{textContent:'Configurazione mancante'}),el('p',{className:'mu',textContent:'Apri config.js e incolla l’indirizzo e la chiave del tuo progetto Supabase.'})))}
