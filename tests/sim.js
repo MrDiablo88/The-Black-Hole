@@ -1,0 +1,168 @@
+// Simulazione del sito: apre ogni scheda, chat, IA, news e layout su telefono e desktop.
+// Requisiti: Node con il pacchetto 'playwright' e Google Chrome. Avvio: vedi tests/README.md
+const { chromium } = require('playwright');
+const path = require('path');
+const SITE = process.env.SITE_URL || 'http://localhost:8765/index.html';
+const CHROME = process.env.CHROME_PATH || '/usr/bin/google-chrome';
+const fs = require('fs');
+fs.mkdirSync(require('path').join(__dirname,'screenshots'),{recursive:true});
+const SUP = 'https://kvhfeeqgsifuajhnaotm.supabase.co';
+const SESSION = { access_token: 'tok', refresh_token: 'ref', token_type: 'bearer', expires_in: 3600,
+  expires_at: Math.floor(Date.now() / 1000) + 86400, user: { id: 'u-test', aud: 'authenticated', role: 'authenticated', email: 't@t.it' } };
+const DB = {
+  members: [
+    { id: 'u-test', handle: 'Tester', role: 'member', approved: true, avatar: null, spec: null, ship: null, bio: null, fleet: [], hangar: null, created_at: '2026-01-01T00:00:00Z' },
+    { id: 'u-two', handle: 'Altro', role: 'member', approved: true, avatar: null, spec: null, ship: null, bio: null, fleet: [], hangar: null, created_at: '2026-01-02T00:00:00Z' }],
+  stock: [{ user_id: 'u-two', item_id: 'x1', name: 'Stileron', cat: 'Materiali', qty: 1, updated_at: '2026-01-03T00:00:00Z' }],
+  bp: [], plans: [], logs: [], photos: [], ai_usage: [],
+  chat: [{ id: 1, user_id: 'u-two', body: 'Ciao a tutti', created_at: '2026-01-03T10:00:00Z' }],
+  news: [{ rsi_id: 1, channel: 'Comm-Link', title: 'Notizia di prova', url: 'https://robertsspaceindustries.com/comm-link/1', published_at: '2026-12-01T00:00:00Z' }],
+};
+const seq = { chat: 100 };
+const log = { requests: [], errors: [], results: [] };
+const ok = (name, cond, extra = '') => { log.results.push({ name, pass: !!cond, extra }); };
+
+async function mockSupabase(route) {
+  const req = route.request(); const url = new URL(req.url()); const path = url.pathname; const method = req.method();
+  const accept = req.headers()['accept'] || ''; const prefer = req.headers()['prefer'] || '';
+  let body = null; try { body = req.postDataJSON(); } catch (e) {}
+  log.requests.push(method + ' ' + path + (url.search ? '?' + url.search.slice(1, 80) : ''));
+  const json = (status, data) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(data === undefined ? null : data) });
+  if (path.startsWith('/functions/v1/')) {
+    const mode = body && body.mode;
+    return json(200, mode === 'chat' ? { text: 'Risposta di prova dal mock.', quota: { used: 1, limit: 40 } } : { text: 'Briefing di prova.', quota: { used: 2, limit: 40 } });
+  }
+  if (path.startsWith('/storage/')) return json(200, { Key: 'hangar/x.jpg' });
+  if (path.startsWith('/auth/')) return json(200, SESSION.user);
+  if (path.startsWith('/rest/v1/rpc/')) {
+    const fn = path.split('/').pop();
+    if (fn === 'ai_bump') return json(200, 1);
+    return json(200, null);
+  }
+  if (path.startsWith('/rest/v1/')) {
+    const table = path.split('/').pop(); const rows = DB[table] || [];
+    const wantObj = accept.includes('pgrst.object');
+    if (method === 'GET') {
+      const eqs = [...url.searchParams.entries()].filter(([k, v]) => v.startsWith('eq.')).map(([k, v]) => [k, v.slice(3)]);
+      let out = rows.filter(r => eqs.every(([k, v]) => String(r[k]) === v));
+      if (wantObj) return json(out.length ? 200 : 406, out[0] || { message: 'no rows' });
+      return json(200, out);
+    }
+    if (method === 'POST' || method === 'PATCH' || method === 'PUT') {
+      const items = Array.isArray(body) ? body : [body];
+      const saved = items.map(it => { const row = Object.assign({}, it);
+        if (!row.id && table !== 'stock' && table !== 'bp') { seq[table] = (seq[table] || 100) + 1; row.id = seq[table]; }
+        if (table === 'news') row.id = row.id || 1;
+        DB[table] = DB[table] || []; DB[table].push(row); return row; });
+      const rep = prefer.includes('return=representation');
+      if (!rep) return json(201, null);
+      return wantObj ? json(201, saved[0]) : json(201, saved);
+    }
+    if (method === 'DELETE') {
+      const eqs = [...url.searchParams.entries()].filter(([k, v]) => v.startsWith('eq.')).map(([k, v]) => [k, v.slice(3)]);
+      DB[table] = (DB[table] || []).filter(r => !eqs.every(([k, v]) => String(r[k]) === v));
+      return json(204, null);
+    }
+  }
+  return json(200, []);
+}
+
+async function run() {
+  const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
+  const jsdelivr = fs.readFileSync(path.join(__dirname, 'fake-supabase.js'));
+  for (const [label, vp, mobile] of [['mobile360', { width: 360, height: 780 }, true], ['mobile390', { width: 390, height: 844 }, true], ['desktop', { width: 1280, height: 860 }, false]]) {
+    const ctx = await browser.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile });
+    await ctx.addInitScript(([key, val]) => { localStorage.setItem(key, val); }, ['sb-kvhfeeqgsifuajhnaotm-auth-token', JSON.stringify(SESSION)]);
+    await ctx.route(/^(?!http:\/\/localhost).*$/, r => r.abort());
+    await ctx.route(/cdn\.jsdelivr\.net\/npm\/@supabase/, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: jsdelivr }));
+    await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    await ctx.route(/media\.starcitizen\.tools|api\.star-citizen\.wiki|starcitizen\.tools/, r => r.fulfill({ status: 404, body: '{}' }));
+    const page = await ctx.newPage();
+    page.on('dialog', d => d.dismiss());
+    page.on('pageerror', e => log.errors.push(label + ' pageerror: ' + e.message));
+    page.on('console', m => { if (m.type() === 'error' && !/WebSocket|realtime|Failed to load resource|net::ERR/.test(m.text())) log.errors.push(label + ' console: ' + m.text().slice(0, 160)); });
+    await page.goto(SITE.replace(/index\.html$/,'') + 'index.html#/home', { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(1800);
+
+    // 1) layout: nessuno scorrimento orizzontale
+    const sw = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    ok(label + ': nessuno scorrimento orizzontale', sw[0] <= sw[1] + 1, sw.join('/'));
+    // 2) versione
+    const ver = await page.textContent('#ver');
+    ok(label + ': versione BETA 0.8.0', /BETA/.test(ver) && /0\.8\.0/.test(ver) && !/ALPHA/.test(ver), ver.trim());
+    // 3) pulsante chat nella testata
+    const inHeader = await page.evaluate(() => !!document.querySelector('#usr #chatfab'));
+    ok(label + ': pulsante chat nella testata', inHeader);
+    await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-home.png`, fullPage: false });
+
+    // 4) schede: ogni scheda si apre senza errori
+    const tabLabels = mobile ? await page.$$eval('#tabbar button', bs => bs.map(b => b.textContent.trim())) : await page.$$eval('#nav button', bs => bs.map(b => b.textContent.trim()));
+    for (const t of tabLabels) {
+      const sel = (mobile ? '#tabbar button' : '#nav button');
+      await page.locator(sel, { hasText: t }).first().click().catch(() => {});
+      await page.waitForTimeout(500);
+      const n = await page.evaluate(() => document.querySelector('main') ? document.querySelector('main').innerText.trim().length : 0);
+      ok(label + ': scheda "' + t + '" mostra contenuto', n > 20, 'caratteri=' + n);
+      if (label === 'mobile390') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-${t.replace(/\W+/g, '_')}.png` });
+    }
+
+    // 5) news: cards dal database
+    await page.goto(SITE.replace(/index\.html$/,'') + 'index.html#/news', { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(900);
+    const newsCards = await page.locator('.nw').count();
+    ok(label + ': news caricate dal database', newsCards >= 1, 'cards=' + newsCards);
+
+    // 6) magazzino: ricerca
+    await page.locator(mobile ? '#tabbar button' : '#nav button', { hasText: /Magazzino/ }).first().click().catch(() => {});
+    await page.waitForTimeout(500);
+    const search = page.locator('input[type=search], input[placeholder*="Cerca"]').first();
+    if (await search.count()) { await search.fill('Stil'); await page.waitForTimeout(300);
+      const txt = await page.textContent('main'); ok(label + ': ricerca magazzino trova Stileron', /Stileron/.test(txt)); await search.fill(''); }
+
+    // 7) chat: apre, invia, messaggio visibile
+    const before = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'chat').length);
+    await page.locator('#chatfab').click();
+    await page.waitForTimeout(400);
+    const open = await page.evaluate(() => { const p = document.querySelector('#chatp'); return !!p && !p.hidden && p.getBoundingClientRect().height > 100; });
+    ok(label + ': chat si apre', open);
+    await page.fill('#chati', 'Messaggio di prova ' + label);
+    await page.locator('#chatp form button[type=submit]').click();
+    await page.waitForTimeout(900);
+    const after = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'chat').length);
+    ok(label + ': invio chat registrato', after > before);
+    const shown = await page.textContent('#chatl');
+    ok(label + ': messaggio compare in chat', shown.includes('Messaggio di prova ' + label));
+    await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-chat.png` });
+    await page.locator('#chatp .x').first().click().catch(() => {});
+
+    // 8) assistente IA: domanda e risposta
+    await page.locator('#as').click().catch(() => {});
+    await page.waitForTimeout(500);
+    const aiInput = page.locator('.asm').locator('..').locator('input').first();
+    const aiOpen = (await page.locator('.asm').count()) > 0 || (await page.locator('[role=dialog]').count()) > 0;
+    ok(label + ': assistente IA si apre', aiOpen);
+    if (aiOpen) {
+      const inp = page.locator('input[maxlength="1500"]').first();
+      if (await inp.count()) { await inp.fill('Dove mino il Taranite?'); await inp.press('Enter'); await page.waitForTimeout(1200);
+        const reply = await page.textContent('body'); ok(label + ': IA risponde', /Risposta di prova dal mock/.test(reply)); }
+      else ok(label + ': campo domanda IA presente', false);
+      await page.keyboard.press('Escape'); await page.waitForTimeout(200);
+    }
+    await ctx.close();
+  }
+
+  // 9) utente non loggato: schermata di accesso
+  const anon = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
+  await anon.addInitScript(() => { window.__SIM_ANON = true; });
+    await anon.route(/cdn\.jsdelivr\.net\/npm\/@supabase/, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: jsdelivr }));
+  await anon.route(/fonts\.(googleapis|gstatic)\.com|media\.starcitizen|star-citizen\.wiki/, r => r.abort());
+  const ap = await anon.newPage(); await ap.goto(SITE.replace(/index\.html$/,'') + 'index.html#/home', { waitUntil: 'domcontentloaded' }); await ap.waitForTimeout(1500);
+  const loginTxt = await ap.textContent('main');
+  ok('anonimo: mostra accesso Discord', /Accedi con Discord/.test(loginTxt));
+  await anon.close();
+  await browser.close();
+
+  const failed = log.results.filter(r => !r.pass);
+  console.log(JSON.stringify({ total: log.results.length, passed: log.results.length - failed.length, failed, errors: [...new Set(log.errors)].slice(0, 20), requests: 'vedi window.__SIM.log' }, null, 2));
+}
+run().catch(e => { console.error('SIM FAILED', e); process.exit(1); });
