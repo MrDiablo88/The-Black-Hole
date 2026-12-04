@@ -628,11 +628,12 @@ function logT(){const rows0=LG.slice().sort((a,b)=>a.created_at<b.created_at?1:-
   box.append(stk(T));sum.textContent=plur(rows.length,'utilizzo','utilizzi')+(rows.length>300?' (mostrati i più recenti 300)':'')};
  ms.onchange=f.oninput=d;show(el('h2',{textContent:'Log utilizzi'}),el('p',{className:'mu',textContent:'Tutti i materiali usati dall’org e per cosa. Le voci non si possono modificare né cancellare.'}),el('div',{className:'row'},ms,f),sum,box);d()}
 // ---------- craft planner ----------
+function UNIT(n,short){const s=CAT.s.find(x=>x.id==='m'),r=s&&s.i.find(x=>x[4]===n);const pz=r&&r[2]==='PZ';return short?(pz?'pz':'SCU'):(pz?'pezzi':'SCU')}
 function craftT(){const t={};ST.forEach(r=>{if(r.item_id.startsWith('m:')){const m=r.item_id.slice(2).split('|')[0];t[m]=num((t[m]||0)+ +r.qty)}});
  const tipi=[...new Set(CAT.c.map(r=>r[1]))],sel=el('select',{id:'c-t','aria-label':'Tipologia'},el('option',{value:'',textContent:'Tutte le tipologie'}),...tipi.map(x=>el('option',{textContent:x}))),f=el('input',{type:'search',id:'c-f',placeholder:'Cerca…','aria-label':'Cerca un prodotto'}),z=el('input',{type:'checkbox',id:'c-z'}),box=el('div',{className:'card sc'});
  const d=()=>{const s=nrm(f.value),T=el('table');let n=0;T.append(el('tr',{},...['Prodotto','Tipologia','Size · Grade','Classe','Priorità','Materiali (serve / ORG)','Craftabili'].map(x=>el('th',{textContent:x}))));
   CAT.c.forEach(r=>{if((sel.value&&r[1]!==sel.value)||(s&&!nrm(r[0]).includes(s)))return;const need={};r[6].forEach(([m,n])=>need[m]=num((need[m]||0)+n));const ks=Object.keys(need),cr=ks.length?Math.min(...ks.map(k=>Math.floor((t[k]||0)/need[k]))):0;if(z.checked&&!(cr>0))return;n++;
-   const mt=el('td');ks.forEach((k,j)=>mt.append(el('span',{className:(t[k]||0)>=need[k]?'ok':'bad',textContent:(j?' · ':'')+k+' '+need[k]+' / '+(t[k]||0)})));
+   const mt=el('td');ks.forEach((k,j)=>mt.append(el('span',{className:(t[k]||0)>=need[k]?'ok':'bad',textContent:(j?' · ':'')+k+' '+need[k]+' '+UNIT(k,true)+' / '+(t[k]||0)})));
    T.append(el('tr',{},el('td',{textContent:r[0]}),el('td',{textContent:r[1]}),el('td',{textContent:[r[2],r[3]].filter(Boolean).join(' · ')}),el('td',{textContent:r[4]}),el('td',{textContent:r[5]}),mt,el('td',{className:cr>0?'num':'',textContent:cr})))});box.textContent='';box.append(n?stk(T):el('p',{className:'mu',style:'margin:0',textContent:z.checked?'Con le scorte attuali del magazzino ORG non si può craftare nulla.':'Nessun prodotto trovato.'}))};
  sel.onchange=f.oninput=z.onchange=d;show(el('h2',{textContent:'Craft Planner'}),el('p',{className:'mu',textContent:'I fabbisogni sommano tutte le qualità del minerale nel magazzino dell’org.'}),el('div',{className:'row'},sel,f,el('label',{},z,' solo craftabili')),box);d()}
 // ---------- blueprint ----------
@@ -756,8 +757,8 @@ async function asRecipe(rows,label,D,more){const {BD,O}=D;await load(['members',
   l1.append(parts.join(' '))}
  // 2 materiali
  const T=el('table',{className:'kv wide'});T.append(el('tr',{},...['Materiale','Serve','ORG','Tuo','Dove trovarlo'].map(h=>el('th',{textContent:h}))));const missing=[];
- Object.values(tot).sort((a,b)=>a.name.localeCompare(b.name)).forEach(m=>{if(m.k==='resource'){const org=stockOf(m.name),my=stockOf(m.name,me.id),ok=org>=m.q;if(!ok)missing.push([m.name,num(m.q-org)]);T.append(el('tr',{},el('td',{textContent:m.name}),el('td',{textContent:m.q+' SCU'}),el('td',{textContent:String(org),className:ok?'ok':'bad'}),el('td',{textContent:String(my)}),el('td',{textContent:oreWhere(O,m.name)||'—'})))}else T.append(el('tr',{},el('td',{textContent:hum(m.name)}),el('td',{textContent:'× '+m.q}),el('td',{textContent:'—'}),el('td',{textContent:'—'}),el('td',{textContent:'oggetto'})))});
- const l2=el('li',{},el('b',{textContent:'I materiali. '}),missing.length?'Nel magazzino ORG ti mancano: '+missing.map(x=>x[0]+' '+x[1]+' SCU').join(', ')+'. Trovi sotto dove minarli.':'Nel magazzino ORG c’è tutto quello che serve (SCU sommati su tutte le qualità).',el('div',{className:'scx',style:'margin-top:6px'},T));
+ Object.values(tot).sort((a,b)=>a.name.localeCompare(b.name)).forEach(m=>{const U=UNIT(m.name,true),org=stockOf(m.name),my=stockOf(m.name,me.id),ok=org>=m.q;if(!ok)missing.push([m.name,num(m.q-org),U]);T.append(el('tr',{},el('td',{textContent:m.k==='resource'?m.name:hum(m.name)}),el('td',{textContent:m.q+' '+U}),el('td',{textContent:String(org),className:ok?'ok':'bad'}),el('td',{textContent:String(my)}),el('td',{textContent:oreWhere(O,m.name)||'—'})))});
+ const l2=el('li',{},el('b',{textContent:'I materiali. '}),missing.length?'Nel magazzino ORG ti mancano: '+missing.map(x=>x[0]+' '+x[1]+' '+x[2]).join(', ')+'. Trovi sotto dove minarli.':'Nel magazzino ORG c’è tutto quello che serve (quantità sommate su tutte le qualità).',el('div',{className:'scx',style:'margin-top:6px'},T));
  const l3=el('li',{},el('b',{textContent:'Il crafting. '}),'Tempo di crafting indicativo: '+fmtT(time)+(rows.length>1?' in totale per tutti i pezzi':'')+(levels>1?'. Il blueprint ha '+levels+' livelli: qui sono mostrati i materiali del primo.':'.')+' Più alta è la qualità dei minerali, migliori sono le statistiche dell’oggetto.');
  box.append(el('ol',{},l1,l2,l3));
  const bt=el('div',{className:'row'});rows.slice(0,6).forEach(r=>bt.append(abtn('Ricetta: '+r[1],()=>bpDetail(r))));
@@ -775,7 +776,7 @@ async function asAnswer(q){const n=nrm(q),has=r=>r.test(n);
  if(!T.length)return asHelp(true);
  // dove trovo un minerale
  if(oreT.length&&(iWhere||!rest.length)){const key=oreKey(O,oreT[0]),o=O[key],by={};(o.belts||[]).filter(b=>b.place).slice(0,40).forEach(b=>{(by[b.kind]=by[b.kind]||[]).push(b)});await load(['stock']).catch(()=>{});
-  const b=el('div',{},P(el('b',{textContent:cap(key)}),' — dai dati del gioco, ecco i posti migliori per tipo di estrazione. Il magazzino ORG ne ha '+stockOf(key)+' SCU (tuoi: '+stockOf(key,me.id)+').'));
+  const b=el('div',{},P(el('b',{textContent:cap(key)}),' — dai dati del gioco, ecco i posti migliori per tipo di estrazione. Il magazzino ORG ne ha '+stockOf(key)+' '+UNIT(cap(key),true)+' (tuoi: '+stockOf(key,me.id)+').'));
   Object.entries(by).forEach(([k,l])=>b.append(H(KM[k]||hum(k||'Altro')),el('ul',{},...l.slice(0,4).map(x=>el('li',{textContent:x.place+(x.system?' ('+x.system+')':'')+(x.minPercent!=null?' · materiale '+x.minPercent+'–'+x.maxPercent+'%':'')})))));
   if(!Object.keys(by).length)b.append(P('Per questo materiale non risultano punti di estrazione nei dati del gioco.'));b.append(el('div',{className:'row'},abtn('Tutti i luoghi',()=>oreInfo(key),false)));return b}
  // missioni
@@ -871,7 +872,7 @@ const AIT={
  async cosa_craftare({tipologia}){await load(['stock'],15000).catch(()=>{});const t=oreTot(),ok=[],quasi=[];
   CAT.c.forEach(r=>{if(tipologia&&!nrm(r[1]).includes(nrm(tipologia)))return;const need={};r[6].forEach(([m,k])=>need[m]=num((need[m]||0)+k));const ks=Object.keys(need);if(!ks.length)return;
    const cr=Math.min(...ks.map(k=>Math.floor((t[k]||0)/need[k]))),b={prodotto:r[0],tipologia:r[1],taglia_grado:[r[2],r[3]].filter(Boolean).join(' · ')||undefined,minerali_per_pezzo_scu:need};
-   if(cr>0)ok.push({...b,pezzi_possibili:cr});else{const miss=ks.filter(k=>(t[k]||0)<need[k]);if(miss.length===1)quasi.push({...b,manca:miss[0]+' ('+num(need[miss[0]]-(t[miss[0]]||0))+' SCU)'})}});
+   if(cr>0)ok.push({...b,pezzi_possibili:cr});else{const miss=ks.filter(k=>(t[k]||0)<need[k]);if(miss.length===1)quasi.push({...b,manca:miss[0]+' ('+num(need[miss[0]]-(t[miss[0]]||0))+' '+UNIT(miss[0],true)+')'})}});
   return{scorte_minerali_org_scu:t,totale_craftabili:ok.length,craftabili_ora:ok.sort((a,b)=>b.pezzi_possibili-a.pezzi_possibili).slice(0,40),manca_un_solo_minerale:quasi.slice(0,15)}},
  async cerca_database({categoria,query,ordina},R){const ws=words(query||'');
   if(categoria==='navi'){const A=await dget('ships-index.json'),rs=A.filter(r=>hit([r[1],r[2],r[3],r[4]].join(' '),ws));rs.slice(0,3).forEach(r=>R.push([r[1],()=>shipDetail(r)]));
