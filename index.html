@@ -193,7 +193,16 @@ function memT(){const admin=me.role==='admin',n={},p={};ST.forEach(r=>n[r.user_i
   if(admin&&m.id!==me.id){if(!m.approved)c.append(el('button',{className:'btn',textContent:'Approva',onclick:()=>act(m.id,{approved:true})}));else c.append(el('button',{className:'btn ghost',textContent:'Revoca',onclick:()=>act(m.id,{approved:false})}),m.role==='admin'?el('button',{className:'btn ghost',textContent:'Togli admin',onclick:()=>act(m.id,{role:'member'})}):el('button',{className:'btn ghost',textContent:'Rendi admin',onclick:()=>act(m.id,{role:'admin'})}))}
   T.append(el('tr',{},el('td',{textContent:m.handle}),el('td',{},el('span',{className:'pill '+(m.approved?'ok':'warn'),textContent:m.approved?(m.role==='admin'?'admin':'membro'):'in attesa'})),el('td',{textContent:n[m.id]||0}),el('td',{textContent:p[m.id]||0}),c))});
  show(el('h2',{textContent:'Membri ('+Object.values(M).filter(m=>m.approved).length+')'}),admin?el('p',{className:'mu',textContent:'Chi accede per la prima volta resta “in attesa” finché non lo approvi.'}):null,el('div',{className:'card sc'},T))}
-const T={home:['Home',homeT],mine:['La mia pagina',mineT],use:['Da usare',useT],org:['Magazzino ORG',orgT],craft:['Craft Planner',craftT],bp:['Blueprint',bpT],log:['Log',logT],mem:['Membri',memT]};
+// ---------- news (da RSI, aggiornate ogni giorno dal database) ----------
+function newsT(){show(el('h2',{textContent:'News'}),el('p',{className:'mu',textContent:'Ultime notizie dai Comm-Link di RSI. Il titolo porta all’articolo originale.'}));
+ const box=el('div',{className:'card'},'Caricamento…');app.append(box);
+ sb.from('news').select('*').order('published_at',{ascending:false,nullsFirst:false}).limit(50).then(({data,error})=>{
+  box.textContent='';if(error)return box.textContent='Errore: '+error.message;if(!data.length)return box.textContent='Nessuna notizia ancora.';
+  data.forEach(n=>box.append(el('div',{className:'it',style:'grid-template-columns:minmax(0,1fr)'},el('div',{},
+   el('a',{href:n.url,target:'_blank',rel:'noopener noreferrer',textContent:n.title,style:'color:var(--tx);font-weight:700;text-decoration:none'}),
+   el('div',{className:'mu',textContent:(n.published_at?new Date(n.published_at).toLocaleDateString('it-IT'):'')+(n.channel?' · '+n.channel:'')}),
+   n.excerpt?el('p',{style:'margin:6px 0 0',textContent:n.excerpt}):null))))})}
+const T={home:['Home',homeT],mine:['La mia pagina',mineT],use:['Da usare',useT],org:['Magazzino ORG',orgT],craft:['Craft Planner',craftT],bp:['Blueprint',bpT],news:['News',newsT],log:['Log',logT],mem:['Membri',memT]};
 function nav(){const n=$('#nav');n.textContent='';const pend=me&&me.role==='admin'?Object.values(M).filter(m=>!m.approved).length:0;
  Object.entries(T).forEach(([k,[t]])=>n.append(el('button',{textContent:t+(k==='mem'&&pend?' ('+pend+')':''),className:k===tab?'on':'',onclick:()=>go(k)})));n.append(el('button',{textContent:'Esci',onclick:()=>sb.auth.signOut()}))}
 async function go(k){tab=k;nav();if(k!=='mine'&&k!=='home'){try{await load()}catch(e){}}if(tab===k)T[k][1]()}
