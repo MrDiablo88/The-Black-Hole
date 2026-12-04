@@ -1,0 +1,8 @@
+# Configurazione per Cloudflare Workers (sito statico).
+# Cloudflare legge questo file quando il repository è collegato da Workers > the-black-hole > Impostazioni.
+# Vengono pubblicati solo i file dentro public/: il codice Supabase e la documentazione restano fuori.
+name = "the-black-hole"
+compatibility_date = "2025-09-01"
+
+[assets]
+directory = "./public"
