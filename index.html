@@ -99,7 +99,9 @@ async function flush(){setTimeout(async()=>{const q=Q;Q=[];for(const id of new S
 const show=(...n)=>{app.textContent='';app.append(...n);flush()};
 const hn=u=>(M[u]&&M[u].handle)||'Membro';
 // ---------- dati ----------
-async function all(t){const out=[];for(let f=0;;f+=1000){const{data,error}=await sb.from(t).select('*').range(f,f+999);if(error)throw error;out.push(...data);if(data.length<1000)break}return out}
+// chiavi di ordinamento stabili: senza ORDER BY la paginazione a blocchi può saltare o duplicare righe
+const KEYS={members:['id'],stock:['user_id','item_id'],bp:['user_id','bp_id'],plans:['id'],logs:['id']};
+async function all(t){const out=[];for(let f=0;;f+=1000){let q=sb.from(t).select('*');for(const k of KEYS[t]||[])q=q.order(k);const{data,error}=await q.range(f,f+999);if(error)throw error;out.push(...data);if(data.length<1000)break}return out}
 async function load(which){const w=which||['members','stock','bp','plans','logs'];const r=await Promise.all(w.map(all));w.forEach((t,i)=>{if(t==='members'){M={};r[i].forEach(m=>M[m.id]=m)}else if(t==='stock')ST=r[i];else if(t==='bp')BP=r[i];else if(t==='plans')PL=r[i];else LG=r[i]})}
 const myStock=()=>ST.filter(r=>r.user_id===me.id);
 // ---------- accesso ----------
@@ -199,7 +201,7 @@ async function start(){try{CAT=CAT||await(await fetch('catalog.json')).json()}ca
  $('#nav').textContent='';const{data:{session}}=await sb.auth.getSession();if(!session)return loginV();
  const{data:m,error}=await sb.from('members').select('*').eq('id',session.user.id).maybeSingle();if(error)return show(el('div',{className:'card err',textContent:'Database non raggiungibile: '+error.message}));
  if(!m)return registerV(session.user);if(!m.approved)return pendingV();
- me=m;await sb.rpc('claim_import');try{await load()}catch(e){return show(el('div',{className:'card err',textContent:'Errore di lettura: '+e.message}))}nav();T[tab][1]()}
+ me=m;try{await load()}catch(e){return show(el('div',{className:'card err',textContent:'Errore di lettura: '+e.message}))}nav();T[tab][1]()}
 (()=>{if(!CFG.URL||CFG.URL.includes('INCOLLA')){return show(el('div',{className:'card center'},el('h2',{textContent:'Configurazione mancante'}),el('p',{className:'mu',textContent:'Apri config.js e incolla l’indirizzo e la chiave del tuo progetto Supabase.'})))}
  sb=supabase.createClient(CFG.URL,CFG.KEY);sb.auth.onAuthStateChange((e)=>{if(e==='SIGNED_IN'||e==='SIGNED_OUT')start()});start()})();
 </script></body></html>
