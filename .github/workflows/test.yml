@@ -1,0 +1,33 @@
+name: Test simulazione
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Installa Playwright
+        run: npm install --no-save playwright@1.47.2
+      - name: Avvia il sito in locale
+        run: |
+          python3 -m http.server 8765 --directory public > /tmp/server.log 2>&1 &
+          sleep 2
+      - name: Esegui la simulazione
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node tests/sim.js
+      - name: Salva gli screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshot-simulazione
+          path: tests/screenshots/
+          if-no-files-found: ignore

@@ -1,0 +1,16 @@
+{
+  "name": "The Black Hole",
+  "short_name": "Black Hole",
+  "description": "Magazzino condiviso, craft planner, blueprint e assistente IA della org The Black Hole.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07060d",
+  "theme_color": "#07060d",
+  "lang": "it",
+  "icons": [
+    { "src": "logo.jpg", "sizes": "360x360", "type": "image/jpeg", "purpose": "any" },
+    { "src": "logo.jpg", "sizes": "360x360", "type": "image/jpeg", "purpose": "maskable" }
+  ]
+}
