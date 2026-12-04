@@ -183,6 +183,7 @@ async function run() {
   await browser.close();
 
   const failed = log.results.filter(r => !r.pass);
+  if (failed.length) process.exitCode = 1;
   console.log(JSON.stringify({ total: log.results.length, passed: log.results.length - failed.length, failed, errors: [...new Set(log.errors)].slice(0, 20), requests: 'vedi window.__SIM.log' }, null, 2));
 }
 run().catch(e => { console.error('SIM FAILED', e); process.exit(1); });
