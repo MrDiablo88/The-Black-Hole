@@ -6,3 +6,6 @@ compatibility_date = "2025-09-01"
 
 [assets]
 directory = "./public"
+
+# Blocco richiesto da "wrangler preview" (le anteprime delle pull request). Può restare vuoto.
+[previews]
