@@ -280,7 +280,7 @@ footer p{margin:0;flex:1 1 320px}
  .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
  footer{margin-bottom:calc(68px + env(safe-area-inset-bottom,0px));padding-bottom:20px}
 }
-@media (max-width:520px){.it{grid-template-columns:auto minmax(0,1fr);gap:10px}.it .qc,.it>b,.it>.num{grid-column:2}.ph{width:52px;height:52px;border-radius:13px}.ph.has{width:84px}.ph svg{width:28px;height:28px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat b{font-size:26px}}
+@media (max-width:520px){.it{grid-template-columns:auto minmax(0,1fr);gap:10px}.it .qc,.it>b,.it>.num{grid-column:2}.ph{width:52px;height:52px;border-radius:13px}.ph.has{width:84px}.ph svg{width:28px;height:28px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat b{font-size:26px}.stkrow{grid-template-columns:auto minmax(0,1fr) auto}.stkrow>.num{grid-column:auto;white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 @media (max-width:700px){
  main{padding:12px 0 84px}
@@ -608,7 +608,7 @@ function orgT(){const sel=el('select',{id:'o-cat','aria-label':'Categoria'},el('
    const a=el('a',{href:URL.createObjectURL(new Blob(['﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'})),download:'magazzino-org-'+new Date().toISOString().slice(0,10)+'.csv'});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}});
  const d=()=>{OF.s=sel.value;OF.f=f.value;orgM=ms.value;box.textContent='';const s=nrm(f.value),g={};
   ST.filter(r=>(!sel.value||r.cat===sel.value)&&(!ms.value||r.user_id===ms.value)).forEach(r=>{const x=g[r.item_id]=g[r.item_id]||{k:r.item_id,n:r.name,c:r.cat,t:0,w:[]};x.t+=+r.qty;x.w.push(hn(r.user_id)+': '+num(+r.qty))});
-  cur=Object.values(g).filter(x=>!s||nrm(x.n+' '+x.c).includes(s)).sort((p,q)=>p.n.localeCompare(q.n));cur.forEach(x=>box.append(el('div',{className:'it'},pic(x.k,nm(x.k)),el('div',{},x.n,el('div',{className:'mu',textContent:x.c+' · '+x.w.join(' · ')+(pl[x.k]?' · da usare: '+num(pl[x.k]):'')})),el('b',{className:'num',textContent:num(x.t)}))));
+  cur=Object.values(g).filter(x=>!s||nrm(x.n+' '+x.c).includes(s)).sort((p,q)=>p.n.localeCompare(q.n));cur.forEach(x=>box.append(el('div',{className:'it stkrow'},pic(x.k,nm(x.k)),el('div',{},x.n,el('div',{className:'mu',textContent:x.c+' · '+x.w.join(' · ')+(pl[x.k]?' · da usare: '+num(pl[x.k]):'')})),el('b',{className:'num',textContent:num(x.t)}))));
   if(!box.children.length)box.textContent=ST.length?'Nessun articolo con questi filtri.':'Il magazzino ORG è vuoto: ogni membro aggiunge le proprie scorte da “Il mio magazzino”.';flush()};
  sel.onchange=ms.onchange=f.oninput=d;show(el('h2',{textContent:'Magazzino ORG'}),el('p',{className:'mu',textContent:'Solo lettura: ognuno modifica il proprio magazzino dalla sua pagina.'}),el('div',{className:'row'},sel,ms,f,exp),box);d()}
 // ---------- da usare ----------
@@ -700,7 +700,7 @@ function memberV(id){const m=M[id];if(!m){viewM='';return memT()}
  const draw=()=>{body.textContent='';const t=nrm(f.value);
   if(msub==='st'){const rows=sts.filter(r=>!t||nrm(r.name+' '+r.cat).includes(t)).sort((a,b)=>a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name));
    if(!rows.length)body.append(note(sts.length?'Nessun risultato.':m.handle+' non ha ancora aggiunto nulla al magazzino.'));
-   else{const box=el('div',{className:'card'});let last='';rows.forEach(r=>{if(r.cat!==last){last=r.cat;box.append(el('div',{className:'gh',textContent:r.cat}))}box.append(el('div',{className:'it'},pic(r.item_id,nm(r.item_id)),el('div',{textContent:r.name}),el('b',{className:'num',textContent:num(+r.qty)})))});body.append(box)}}
+   else{const box=el('div',{className:'card'});let last='';rows.forEach(r=>{if(r.cat!==last){last=r.cat;box.append(el('div',{className:'gh',textContent:r.cat}))}box.append(el('div',{className:'it stkrow'},pic(r.item_id,nm(r.item_id)),el('div',{textContent:r.name}),el('b',{className:'num',textContent:num(+r.qty)})))});body.append(box)}}
   else if(msub==='bp'){const rows=bps.map(r=>bm.get(r.bp_id)||[r.bp_id,r.bp_id,'—','']).filter(r=>!t||nrm(r[1]+' '+r[2]).includes(t)).sort((a,b)=>String(a[2]).localeCompare(String(b[2]))||a[1].localeCompare(b[1]));
    if(!rows.length)body.append(note(bps.length?'Nessun risultato.':m.handle+' non ha ancora segnato blueprint.'));
    else{body.append(tbl(['Blueprint','Tipologia','Size'],rows.slice(0,400).map(r=>[el('td',{textContent:r[1]}),el('td',{textContent:r[2]}),el('td',{textContent:r[3]||'—'})])));if(rows.length>400)body.append(el('p',{className:'mu',textContent:'Mostrati i primi 400 su '+rows.length+': usa la ricerca.'}))}}
