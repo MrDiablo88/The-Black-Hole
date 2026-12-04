@@ -776,7 +776,10 @@
      "maxPercent": 100
     }
    ],
-   "signatures": []
+   "signatures": [
+    4000,
+    3000
+   ]
   },
   "aslarite": {
    "resources": [
@@ -1234,7 +1237,10 @@
      "maxPercent": 100
     }
    ],
-   "signatures": []
+   "signatures": [
+    4000,
+    3000
+   ]
   },
   "beryl": {
    "resources": [
@@ -1462,7 +1468,9 @@
      "maxPercent": 10
     }
    ],
-   "signatures": []
+   "signatures": [
+    3540
+   ]
   },
   "bexalite": {
    "resources": [
@@ -1680,7 +1688,9 @@
      "maxPercent": 5
     }
    ],
-   "signatures": []
+   "signatures": [
+    3600
+   ]
   },
   "borase": {
    "resources": [
@@ -1898,14 +1908,19 @@
      "maxPercent": 5
     }
    ],
-   "signatures": []
+   "signatures": [
+    3570
+   ]
   },
   "carinite": {
    "resources": [
     "Carinite"
    ],
    "belts": [],
-   "signatures": []
+   "signatures": [
+    4000,
+    3000
+   ]
   },
   "carinitepure": {
    "resources": [
@@ -2410,7 +2425,9 @@
      "maxPercent": 10
     }
    ],
-   "signatures": []
+   "signatures": [
+    4225
+   ]
   },
   "dolivine": {
    "resources": [
@@ -2668,7 +2685,10 @@
      "maxPercent": 100
     }
    ],
-   "signatures": []
+   "signatures": [
+    4000,
+    3000
+   ]
   },
   "feynmaline": {
    "resources": [
@@ -2856,7 +2876,9 @@
      "maxPercent": 100
     }
    ],
-   "signatures": []
+   "signatures": [
+    4000
+   ]
   },
   "flowstone": {
    "resources": [
@@ -3469,7 +3491,9 @@
      "maxPercent": 100
     }
    ],
-   "signatures": []
+   "signatures": [
+    3000
+   ]
   },
   "hephaestanite": {
    "resources": [
@@ -4344,7 +4368,9 @@
      "maxPercent": 100
     }
    ],
-   "signatures": []
+   "signatures": [
+    3000
+   ]
   },
   "laranite": {
    "resources": [
@@ -4512,7 +4538,9 @@
      "maxPercent": 78.3
     }
    ],
-   "signatures": []
+   "signatures": [
+    3825
+   ]
   },
   "lindinium": {
    "resources": [
@@ -4540,7 +4568,9 @@
      "maxPercent": 74.3
     }
    ],
-   "signatures": []
+   "signatures": [
+    3400
+   ]
   },
   "ouratite": {
    "resources": [
@@ -4588,7 +4618,9 @@
      "maxPercent": 83.18
     }
    ],
-   "signatures": []
+   "signatures": [
+    3370
+   ]
   },
   "quantainium": {
    "resources": [
@@ -4936,7 +4968,9 @@
      "maxPercent": 78.3
     }
    ],
-   "signatures": []
+   "signatures": [
+    4210
+   ]
   },
   "riccite": {
    "resources": [
@@ -5014,7 +5048,9 @@
      "maxPercent": 74.3
     }
    ],
-   "signatures": []
+   "signatures": [
+    3385
+   ]
   },
   "sadaryx": {
    "resources": [
@@ -5066,7 +5102,9 @@
      "maxPercent": 74.3
     }
    ],
-   "signatures": []
+   "signatures": [
+    3200
+   ]
   },
   "sileron": {
    "resources": [
@@ -5144,7 +5182,9 @@
      "maxPercent": 74.3
     }
    ],
-   "signatures": []
+   "signatures": [
+    3185
+   ]
   },
   "silicon": {
    "resources": [
@@ -5572,7 +5612,9 @@
      "maxPercent": 10
     }
    ],
-   "signatures": []
+   "signatures": [
+    3555
+   ]
   },
   "tin": {
    "resources": [
@@ -6130,7 +6172,9 @@
      "maxPercent": 74.3
     }
    ],
-   "signatures": []
+   "signatures": [
+    3855
+   ]
   },
   "torite": {
    "resources": [
@@ -6198,7 +6242,9 @@
      "maxPercent": 84.3
     }
    ],
-   "signatures": []
+   "signatures": [
+    3900
+   ]
   },
   "tungsten": {
    "resources": [
@@ -6316,7 +6362,9 @@
      "maxPercent": 10
     }
    ],
-   "signatures": []
+   "signatures": [
+    3870
+   ]
   },
   "vlklimpet": {
    "resources": [
@@ -6326,5 +6374,5 @@
    "signatures": []
   }
  },
- "signatureSource": "Valori di signature dei giacimenti (campo \"Signature\" delle pagine dei giacimenti) da starcitizen.tools e api.star-citizen.wiki, dati del gioco Alpha 4.8. Variano per giacimento: vanno confrontati con lo scanner in gioco."
+ "signatureSource": "Signature di riferimento per minerale (nave, o a piedi dove indicato 4000 · 3000) da starvein.app, verse-base.com, obsidiansquad.org, citizen-starter-guide.com e grimhex.net. Il valore cambia da giacimento a giacimento: confrontalo con lo scanner in gioco."
 }
