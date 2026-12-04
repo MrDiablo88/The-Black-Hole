@@ -1,19 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="The Black Hole">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="42%" r="72%">
-      <stop offset="0" stop-color="#2b1247"/>
+    <radialGradient id="bg" cx="50%" cy="36%" r="74%">
+      <stop offset="0" stop-color="#2d1450"/>
       <stop offset=".55" stop-color="#0e0a18"/>
       <stop offset="1" stop-color="#040307"/>
     </radialGradient>
     <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f1ecf8"/>
-      <stop offset=".46" stop-color="#8f88a6"/>
+      <stop offset="0" stop-color="#f4f0fa"/>
+      <stop offset=".46" stop-color="#959cb8"/>
       <stop offset=".54" stop-color="#3b3352"/>
       <stop offset="1" stop-color="#15101f"/>
     </linearGradient>
     <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4a3f63"/>
-      <stop offset="1" stop-color="#0a0812"/>
+      <stop offset="0" stop-color="#7a6a9a"/>
+      <stop offset=".5" stop-color="#3b3150"/>
+      <stop offset="1" stop-color="#110d1c"/>
     </linearGradient>
     <linearGradient id="disk" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#ffe1b8"/>
@@ -25,41 +26,64 @@
       <stop offset="0" stop-color="#ffb067"/>
       <stop offset="1" stop-color="#a84a0c"/>
     </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffb067" stop-opacity="1"/>
+      <stop offset="1" stop-color="#ff8a2b" stop-opacity="0"/>
+    </radialGradient>
     <clipPath id="tile"><rect x="8" y="8" width="496" height="496" rx="88"/></clipPath>
   </defs>
 
   <g clip-path="url(#tile)">
-    <!-- sfondo -->
     <rect width="512" height="512" fill="url(#bg)"/>
     <!-- tacche diagonali da guerra -->
-    <polygon points="0,0 150,0 0,150" fill="url(#slash)" opacity=".95"/>
-    <polygon points="512,512 362,512 512,362" fill="url(#slash)" opacity=".95"/>
+    <polygon points="0,0 150,0 0,150" fill="url(#slash)"/>
+    <polygon points="512,512 362,512 512,362" fill="url(#slash)"/>
 
     <!-- Idris-M stilizzata (sagoma originale, non il modello ufficiale) -->
     <g>
-      <path d="M22 372 L120 350 L220 348 L292 348 L392 350 L490 372 L446 388 L330 394 L180 394 L66 388 Z" fill="url(#hull)"/>
-      <path d="M232 348 L236 316 L282 316 L288 348 Z" fill="url(#hull)"/>
-      <rect x="150" y="340" width="54" height="12" rx="3" fill="url(#hull)"/>
-      <rect x="308" y="340" width="54" height="12" rx="3" fill="url(#hull)"/>
-      <path d="M22 372 L120 350 L220 348 L292 348 L392 350 L490 372" fill="none" stroke="#ff8a2b" stroke-width="2.5" opacity=".75"/>
-      <path d="M292 344 L380 332" stroke="#c9c2d9" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="30" cy="378" r="6" fill="#ffb067"/>
-      <circle cx="482" cy="378" r="6" fill="#ffb067"/>
+      <!-- scia dei motori -->
+      <circle cx="40" cy="330" r="34" fill="url(#glow)"/>
+      <circle cx="472" cy="330" r="34" fill="url(#glow)"/>
+      <!-- scafo -->
+      <path d="M26 318 L118 292 L300 286 L402 282 L500 300 L438 322 L330 336 L170 340 L70 336 Z" fill="url(#hull)"/>
+      <!-- plancia e torrette -->
+      <path d="M196 288 L210 240 L318 236 L336 286 Z" fill="url(#hull)"/>
+      <rect x="236" y="226" width="44" height="12" rx="2" fill="url(#hull)"/>
+      <rect x="290" y="232" width="22" height="8" rx="2" fill="url(#hull)"/>
+      <!-- ali di lancio -->
+      <path d="M96 300 L140 262 L240 262 L232 300 Z" fill="url(#hull)"/>
+      <path d="M300 300 L330 270 L392 270 L380 300 Z" fill="url(#hull)"/>
+      <!-- cannoni di prua -->
+      <rect x="430" y="300" width="58" height="5" rx="2" fill="#c9c2d9"/>
+      <rect x="410" y="312" width="40" height="4" rx="2" fill="#c9c2d9"/>
+      <!-- bordo luminoso arancio -->
+      <path d="M26 318 L118 292 L300 286 L402 282 L500 300" fill="none" stroke="#ff8a2b" stroke-width="3" opacity=".9"/>
+      <path d="M196 288 L210 240 L318 236 L336 286" fill="none" stroke="#ffb067" stroke-width="2" opacity=".7"/>
+      <!-- motori -->
+      <rect x="40" y="326" width="26" height="16" rx="3" fill="#0a0812"/>
+      <rect x="446" y="326" width="26" height="16" rx="3" fill="#0a0812"/>
+      <circle cx="40" cy="334" r="7" fill="#ffb067"/>
+      <circle cx="472" cy="334" r="7" fill="#ffb067"/>
     </g>
 
     <!-- anello di accrescimento: parte posteriore -->
-    <g transform="rotate(-16 256 210)">
-      <ellipse cx="256" cy="210" rx="192" ry="56" fill="none" stroke="url(#disk)" stroke-width="16" opacity=".5"/>
+    <g transform="rotate(-14 256 168)">
+      <ellipse cx="256" cy="168" rx="184" ry="52" fill="none" stroke="url(#disk)" stroke-width="15" opacity=".5"/>
     </g>
 
     <!-- buco nero -->
-    <circle cx="256" cy="210" r="92" fill="#000"/>
-    <circle cx="256" cy="210" r="95" fill="none" stroke="#ffb067" stroke-width="3" opacity=".85"/>
+    <circle cx="256" cy="168" r="80" fill="#000"/>
+    <circle cx="256" cy="168" r="83" fill="none" stroke="#ffb067" stroke-width="3" opacity=".85"/>
 
-    <!-- anello di accrescimento: parte anteriore, sopra il buco -->
-    <g transform="rotate(-16 256 210)">
-      <path d="M64 210 A192 56 0 0 0 448 210" fill="none" stroke="url(#disk)" stroke-width="16" stroke-linecap="round"/>
+    <!-- anello di accrescimento: parte anteriore -->
+    <g transform="rotate(-14 256 168)">
+      <path d="M72 168 A184 52 0 0 0 440 168" fill="none" stroke="url(#disk)" stroke-width="15" stroke-linecap="round"/>
     </g>
+
+    <!-- fascia con il nome -->
+    <rect x="0" y="420" width="512" height="92" fill="#07050c" opacity=".92"/>
+    <rect x="0" y="420" width="512" height="4" fill="#ff8a2b"/>
+    <text x="256" y="480" text-anchor="middle" font-family="Arial Black, Impact, 'Arial Narrow', sans-serif" font-weight="900" font-size="36" letter-spacing="0" fill="#f4f0fa" stroke="#1a0d00" stroke-width="2" paint-order="stroke">THE BLACK HOLE</text>
 
     <!-- cornice in acciaio -->
     <rect x="16" y="16" width="480" height="480" rx="84" fill="none" stroke="url(#steel)" stroke-width="12"/>
