@@ -211,6 +211,8 @@ tr:hover td{background:color-mix(in srgb,var(--card2) 60%,transparent)}
 @media (min-width:701px) and (max-width:1240px){.brand{display:none}}
 #evcd.soon{animation:evblink 1.2s ease-in-out infinite}
 #evcd.now{background:linear-gradient(180deg,#5fdc8a,#2ea55c);color:#06200f}
+.sigbox{margin:10px 0 4px;padding:9px 12px;border-radius:10px;border:1px solid var(--ln2);background:var(--card2)}.sigbox b{color:var(--ac)}
+.rsvp p{margin:6px 0;font-size:14px}.rsvp b{color:var(--tx)}.rsvp span{color:var(--mu)}
 .evpop{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:81;max-width:min(92vw,380px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:var(--card2);border:1px solid var(--ln2);border-left:4px solid var(--acc,#7ad);padding:12px 14px;border-radius:13px;box-shadow:var(--e2);animation:tin .2s ease}.evpop b{flex-basis:100%;font:700 13px/1.2 var(--fd)}.evpop span{flex:1;min-width:0;font-size:13px;color:var(--mu,inherit)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;max-width:min(92vw,520px);background:var(--panel),var(--card2);border:1px solid var(--ln2);padding:11px 16px;border-radius:13px;box-shadow:var(--e2);animation:tin .2s ease}.toast.err{border-color:var(--bad);color:var(--bad)}
 @keyframes tin{from{opacity:0;transform:translate(-50%,8px)}}
@@ -479,13 +481,14 @@ async function bpDetail(r){const body=modal(r[1],el('p',{className:'mu',textCont
  if((d.dismantle||[]).length)body.append(el('div',{className:'sec'},el('h3',{textContent:'Smontando recuperi'})),el('ul',{className:'rq'},...d.dismantle.map(x=>el('li',{textContent:x.name+' × '+(x.k==='resource'?x.q+' SCU':x.q)}))))}
 // ---- minerali
 const KM={ship:'Nave',hand:'A mano (FPS)',roc:'Veicolo ROC',vehicle:'Veicolo'};
-async function miView(bar,out){const OR=(await dget('mining.json')).ores,st=S.mi,rows=Object.entries(OR).map(([k,v])=>[k,cap(k),v.belts.length]).sort((a,b)=>a[1].localeCompare(b[1]));
+async function miView(bar,out){const OR=(await dget('mining.json')).ores,st=S.mi,rows=Object.entries(OR).map(([k,v])=>[k,cap(k),v.belts.length,(v.signatures||[]).join(' / ')]).sort((a,b)=>a[1].localeCompare(b[1]));
  const q=el('input',{type:'search',placeholder:'Cerca un minerale…','aria-label':'Cerca',value:st.q,style:'flex:1 1 240px'});
- const apply=()=>{const t=st.q.toLowerCase();pager(out,rows.filter(r=>!t||mt(r[1].toLowerCase(),t)),r=>card(r[1],r[2]?'Presente in '+r[2]+' punti di estrazione':'Nessun punto di estrazione noto',[],()=>oreInfo(r[0])),'minerali')};
+ const apply=()=>{const t=st.q.toLowerCase();pager(out,rows.filter(r=>!t||mt(r[1].toLowerCase(),t)),r=>card(r[1],(r[3]?'Signature '+r[3]+' · ':'')+(r[2]?'Presente in '+r[2]+' punti di estrazione':'Nessun punto di estrazione noto'),[],()=>oreInfo(r[0])),'minerali')};
  q.oninput=()=>{st.q=q.value.trim();apply()};bar.append(el('div',{className:'row'},q));apply()}
 async function oreInfo(name){const body=modal(cap(name),el('p',{className:'mu',textContent:'Carico…'}));let OR;try{OR=(await dget('mining.json')).ores}catch(e){return dfail(body,e)}
  const key=Object.keys(OR).find(k=>nk(k)===nk(name))||Object.keys(OR).find(k=>nk(k).startsWith(nk(name))||nk(name).startsWith(nk(k)));body.textContent='';if(!key)return body.append(el('p',{className:'mu',textContent:'Per questo materiale non risultano punti di estrazione nei dati del gioco.'}));
  const o=OR[key],by={};o.belts.forEach(b=>(by[b.system||'null']=by[b.system||'null']||[]).push(b));body.append(el('p',{className:'mu',textContent:'Dove si trova '+cap(key)+', dai dati del gioco. La “probabilità” si confronta solo tra luoghi dello stesso tipo di estrazione (nave, a mano…).'}));
+ if(o.signatures&&o.signatures.length)body.append(el('p',{className:'sigbox'},el('b',{textContent:'Signature osservate: '}),el('span',{textContent:o.signatures.join(' / ')})),el('p',{className:'mu',textContent:'Il valore cambia da giacimento a giacimento: confrontalo con lo scanner in gioco.'}));
  Object.entries(by).forEach(([sy,l])=>body.append(el('div',{className:'sec'},el('h3',{textContent:sy&&sy!=='null'?sy:'Altri luoghi'}),el('span',{textContent:plur(l.length,'luogo','luoghi')})),stk(el('table',{className:'kv wide'},el('tr',{},...['Luogo','Roccia','Tipo','Probabilità','% di materiale'].map(h=>el('th',{textContent:h}))),...l.map(b=>el('tr',{},el('td',{textContent:b.place||''}),el('td',{textContent:hum(String(b.rock||'').replace(/^MineableRock_/,''))}),el('td',{textContent:(KM[b.kind]||hum(b.kind))+(b.tier?' · '+b.tier:'')}),el('td',{textContent:b.spawnShare!=null?String(Math.round(b.spawnShare*1000)/1000):''}),el('td',{textContent:b.minPercent!=null?b.minPercent+'–'+b.maxPercent+'%':''})))))))}
 // ---------- traduzione in italiano (solo se richiesta) ----------
 const TRC=(()=>{try{return JSON.parse(localStorage.getItem('bh_tr')||'{}')}catch(e){return{}}})();
@@ -1144,7 +1147,9 @@ async function evT(){
       el('p',{className:'mu',textContent:(ev.kind==='mining'?'Mining':'Hauling')+' · '+when+(ev.location?' · '+ev.location:'')}),
       el('h3',{textContent:ev.title}),
       ev.description?el('p',{textContent:ev.description}):null,
-      el('p',{className:'mu',textContent:'Organizza: '+(nm.get(ev.created_by)||'—')+' · Sì '+cnt('yes')+' · Forse '+cnt('maybe')+' · No '+cnt('no')}),
+      el('p',{className:'mu',textContent:'Organizza: '+(nm.get(ev.created_by)||'—')}),
+      el('div',{className:'rsvp'},...Object.keys(opts).map(s=>{const ns=mine.filter(r=>r.status===s).map(r=>nm.get(r.member_id)||'Membro');
+        return el('p',{},el('b',{textContent:opts[s]+' ('+ns.length+')'}),el('span',{textContent:ns.length?' '+ns.join(', '):' nessuno'}))})),
       el('div',{},...btns));
   });
 
