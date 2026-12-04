@@ -80,6 +80,7 @@ async function run() {
     const page = await ctx.newPage();
     page.on('dialog', d => d.dismiss());
     page.on('pageerror', e => log.errors.push(label + ' pageerror: ' + e.message));
+    page.on('response', r => { if (r.status() >= 400 && r.url().startsWith(SITE.replace(/\/index\.html$/, ''))) log.errors.push(label + ' HTTP ' + r.status() + ' ' + r.url()); });
     page.on('console', m => { if (m.type() === 'error' && !/WebSocket|realtime|Failed to load resource|net::ERR/.test(m.text())) log.errors.push(label + ' console: ' + m.text().slice(0, 160)); });
     await page.goto(SITE.replace(/index\.html$/,'') + 'index.html#/home', { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(1800);
@@ -102,7 +103,9 @@ async function run() {
       await page.locator(sel, { hasText: t }).first().click().catch(() => {});
       await page.waitForTimeout(500);
       const n = await page.evaluate(() => document.querySelector('main') ? document.querySelector('main').innerText.trim().length : 0);
-      ok(label + ': scheda "' + t + '" mostra contenuto', n > 20, 'caratteri=' + n);
+      const txt = await page.evaluate(() => document.querySelector('main') ? document.querySelector('main').innerText : '');
+      const isErr = /Impossibile|non riesco|Errore|non è ancora|non raggiungibile/i.test(txt);
+      ok(label + ': scheda "' + t + '" mostra contenuto senza errori', n > 20 && !isErr, 'caratteri=' + n + (isErr ? ' ERRORE NEL TESTO' : ''));
       if (label === 'mobile390') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-${t.replace(/\W+/g, '_')}.png` });
     }
 
