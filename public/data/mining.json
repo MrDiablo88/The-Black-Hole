@@ -1927,7 +1927,9 @@
     "CarinitePure"
    ],
    "belts": [],
-   "signatures": []
+   "signatures": [
+    3000
+   ]
   },
   "copper": {
    "resources": [
@@ -4270,7 +4272,9 @@
     "Ore_Jaclium"
    ],
    "belts": [],
-   "signatures": []
+   "signatures": [
+    3000
+   ]
   },
   "janalite": {
    "resources": [
