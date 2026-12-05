@@ -577,7 +577,33 @@ const LINKS=[
  ['Mining e crafting',[['Regolith','https://regolith.rocks/','Sessioni di mining, raffinazione e ripartizione dei guadagni'],['Cornerstone','https://finder.cstone.space/','Componenti, armi e armature: dove comprarli']]],
  ['Informazioni',[['Star Citizen Wiki','https://starcitizen.tools/','L’enciclopedia della community'],['SC Unpacked','https://scunpacked.com/','Dati estratti dai file di gioco'],['Roberts Space Industries','https://robertsspaceindustries.com/','Sito ufficiale, store e account']]]];
 const host=u=>u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
-function utT(){show(linkBlock())}
+async function utT(){const k=[linkBlock()];if(me&&me.role==='admin')k.push(await backupBlock());show(...k)}
+async function backupBlock(){
+  const box=el('div',{className:'card',id:'bk'},el('h2',{textContent:'Backup e ripristino'}),el('p',{className:'mu',textContent:'Copie automatiche del magazzino ogni notte (02:45 UTC). Restano disponibili gli ultimi 7 giorni. Il ripristino sovrascrive il file attuale, ma prima ne salva una copia.'}));
+  const list=el('div',{},ldEl('Carico le copie…'));
+  box.append(list);
+  try{
+    const {data,error}=await sb.from('hangar_backup_log').select('id,name,created_at,size_bytes').order('created_at',{ascending:false}).limit(200);
+    if(error)throw error;
+    list.textContent='';
+    if(!data.length)list.append(el('p',{className:'mu',textContent:'Nessuna copia ancora: la prima arriva alla prossima notte.'}));
+    data.forEach(r=>list.append(el('div',{className:'it'},el('div',{},el('div',{textContent:r.name}),el('div',{className:'mu',textContent:new Date(r.created_at).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'})+(r.size_bytes?' · '+Math.max(1,Math.round(r.size_bytes/1024))+' kB':'')})),restoreBtn(r))));
+  }catch(e){list.textContent='';list.append(el('p',{className:'err',textContent:'Impossibile leggere le copie: '+e.message}))}
+  return box;
+}
+function restoreBtn(r){
+  const b=el('button',{type:'button',className:'btn ghost',textContent:'Ripristina'});let w=0;
+  b.onclick=async()=>{
+    if(!w){w=1;b.textContent='Conferma?';setTimeout(()=>{if(w&&b.isConnected){w=0;b.textContent='Ripristina'}},4000);return}
+    b.disabled=true;b.textContent='Ripristino…';
+    try{
+      const {data,error}=await sb.functions.invoke('restore-hangar',{body:{id:r.id}});
+      if(error||(data&&data.error))throw new Error(data&&data.error||'non riuscito');
+      toast('Ripristinato: '+r.name);
+    }catch(e){toast('Ripristino non riuscito: '+e.message,true);b.disabled=false;b.textContent='Ripristina';w=0}
+  };
+  return b;
+}
 function linkBlock(){const a=(n,u,d)=>el('a',{href:u,target:'_blank',rel:'noopener noreferrer'},el('b',{textContent:n}),el('span',{textContent:d}),el('small',{textContent:host(u)}));
  return el('div',{},el('h2',{textContent:'Siti utili della community'}),el('p',{className:'mu',textContent:'Gli strumenti che i giocatori usano di più. Sono siti fatti dai fan: si aprono in una nuova scheda.'}),
   el('a',{className:'lf',href:LOOT[1],target:'_blank',rel:'noopener noreferrer'},el('em',{textContent:'Novità'}),el('b',{textContent:LOOT[0]}),el('span',{textContent:LOOT[2]}),el('small',{textContent:'Apri '+host(LOOT[1])})),
