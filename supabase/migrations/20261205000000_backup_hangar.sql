@@ -29,3 +29,7 @@ as $$
 $$;
 revoke all on function public.hangar_objects() from public, anon, authenticated;
 grant execute on function public.hangar_objects() to service_role;
+
+-- La funzione di copia usa la chiave di servizio: serve accesso esplicito al registro.
+grant select, insert on public.hangar_backup_log to service_role;
+grant usage, select on sequence public.hangar_backup_log_id_seq to service_role;
