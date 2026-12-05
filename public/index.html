@@ -19,6 +19,21 @@
  --r:16px;--ff:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fd:"Chakra Petch",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2eff8;--bg2:#e9e4f2;--card:#fff;--card2:#f6f3fb;--ln:#dcd3ea;--ln2:#c8bcdc;--tx:#1a1426;--mu:#5f5476;--ac:#d9600a;--ac2:#f2892e;--act:#b34a00;--acd:#9a4307;--pu:#6e35d6;--cy:#0e7fb0;--ok:#12803f;--bad:#c42b3d;--glow:#d9600a33;--pglow:#6e35d626;--hi:rgba(255,255,255,.95);--lo:rgba(40,20,70,.1);--stars:0;--panel:linear-gradient(180deg,#fff,#faf8fd);--e1:inset 0 1px 0 var(--hi),0 1px 2px rgba(40,20,70,.08),0 10px 24px -14px rgba(40,20,70,.3);--e2:inset 0 1px 0 var(--hi),0 2px 4px rgba(40,20,70,.08),0 22px 40px -18px rgba(40,20,70,.38);--well:inset 0 2px 4px rgba(40,20,70,.09);--ext:0 1px 0 #d3c9e4,0 2px 0 #bfb2d6,0 3px 0 #ab9cc8,0 12px 22px rgba(40,20,70,.25);color-scheme:light}}
 :root[data-theme="light"]{--bg:#f2eff8;--bg2:#e9e4f2;--card:#fff;--card2:#f6f3fb;--ln:#dcd3ea;--ln2:#c8bcdc;--tx:#1a1426;--mu:#5f5476;--ac:#d9600a;--ac2:#f2892e;--act:#b34a00;--acd:#9a4307;--pu:#6e35d6;--cy:#0e7fb0;--ok:#12803f;--bad:#c42b3d;--glow:#d9600a33;--pglow:#6e35d626;--hi:rgba(255,255,255,.95);--lo:rgba(40,20,70,.1);--stars:0;--panel:linear-gradient(180deg,#fff,#faf8fd);--e1:inset 0 1px 0 var(--hi),0 1px 2px rgba(40,20,70,.08),0 10px 24px -14px rgba(40,20,70,.3);--e2:inset 0 1px 0 var(--hi),0 2px 4px rgba(40,20,70,.08),0 22px 40px -18px rgba(40,20,70,.38);--well:inset 0 2px 4px rgba(40,20,70,.09);--ext:0 1px 0 #d3c9e4,0 2px 0 #bfb2d6,0 3px 0 #ab9cc8,0 12px 22px rgba(40,20,70,.25);color-scheme:light}
+/* ===== qualità prevista (Craft Planner) ===== */
+.qb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;border:1px solid var(--ln2);background:var(--card2);font:600 13px/1.4 var(--fd);white-space:nowrap}
+.qb:hover,.qb:focus-visible{border-color:var(--ac);box-shadow:0 0 0 3px var(--glow)}
+.qb i{font-style:normal;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--ac);color:#000;font-size:11px}
+.qd{display:inline-block;width:8px;height:8px;border-radius:50%}
+.qpop{position:fixed;z-index:60;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--card);border:1px solid var(--ln2);border-radius:14px;box-shadow:var(--e2);padding:14px 16px;font-size:14px}
+.qpop h4{margin:0 0 2px;padding-right:24px;font:700 16px var(--fd)}
+.qpop table{width:100%;border-collapse:collapse;margin:10px 0}
+.qpop tr,.qpop td,.qpop th{background:none!important;box-shadow:none!important;border-radius:0!important;display:table-cell}.qpop tr{display:table-row}
+.qpop th{font-size:12px;text-align:left;color:var(--mu);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--ln)}
+.qpop td{padding:6px;border-bottom:1px solid var(--ln);vertical-align:top}
+.qpop .qbar{height:6px;border-radius:3px;background:var(--ln);overflow:hidden;margin-top:4px;width:70px}.qpop .qbar b{display:block;height:100%}
+.qpop .sl{font-size:12px;color:var(--mu)}.qpop .sl>div{display:flex;gap:8px;align-items:baseline}.qpop .sl>div>span{flex:none;white-space:nowrap;min-width:50px;font-size:13px}
+.qpop .stx{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:13px;margin:6px 0 8px}
+.qpop .x{all:unset;cursor:pointer;color:var(--mu);font-size:20px;line-height:1;position:absolute;top:10px;right:14px}
 /* ===== base ===== */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-color:var(--ln2) transparent}
@@ -335,6 +350,9 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 // Registro versioni. Ogni aggiornamento pubblicato va aggiunto in testa a questa lista.
 // Numerazione: 0.X.0 per le novità, 0.X.Y per le correzioni. Il numero beta cambia in 1.0 all'uscita dalla beta.
 const CHANGELOG=[
+ {v:'0.13.0',d:'05/12/2026',t:'Qualità prevista nel Craft Planner',g:[
+  ['Novità',['Craft Planner: nuova colonna “Qualità prevista” con tasto ⓘ e fascia di qualità ottenibile con i materiali del magazzino ORG.','Passando il mouse (o toccando su telefono) si apre una tabella: qualità prevista, quanti pezzi a quella qualità e qualità del materiale in ogni slot.','Sotto la tabella, le statistiche del pezzo migliore rispetto al valore base, calcolate dai modificatori del blueprint (da qualità 0 a 1000).']],
+  ['Dettagli tecnici',['Stima che usa prima i lotti migliori; più lotti nello stesso slot danno la media pesata sulle quantità. I lotti sotto la qualità minima dello slot sono esclusi.','I dati dei blueprint si caricano in background all’apertura del Craft Planner; ricette abbinate ai blueprint anche con nomi scritti in modo diverso (apostrofi, spazi).']]]},
  {v:'0.12.4',d:'05/12/2026',t:'Schema del database e backup dello storico utilizzi',g:[
   ['Manutenzione',['Aggiunto supabase/schema/schema-database.sql: schema completo del database (tabelle, vincoli, funzioni, RLS, bucket, job pg_cron) per ricostruirlo da zero su un progetto nuovo. Verificato su PostgreSQL 16.','Migrazione 20261205020000_backup_logs.sql: make_backup() include anche la tabella logs (storico utilizzi del magazzino), finora esclusa dallo snapshot giornaliero.']]]},
  {v:'0.12.3',d:'05/12/2026',t:'Codice della funzione IA nel repository',g:[
@@ -827,15 +845,53 @@ function logT(){const rows0=LG.slice().sort((a,b)=>a.created_at<b.created_at?1:-
   rows.slice(0,300).forEach(r=>T.append(el('tr',{},el('td',{className:'mu',style:'white-space:nowrap',textContent:new Date(r.created_at).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'})}),el('td',{textContent:hn(r.user_id)}),el('td',{textContent:r.name}),el('td',{className:'num',textContent:num(+r.qty)}),el('td',{textContent:r.note||'—'}))));
   box.append(stk(T));sum.textContent=plur(rows.length,'utilizzo','utilizzi')+(rows.length>300?' (mostrati i più recenti 300)':'')};
  ms.onchange=f.oninput=d;show(el('h2',{textContent:'Log utilizzi'}),el('p',{className:'mu',textContent:'Tutti i materiali usati dall’org e per cosa. Le voci non si possono modificare né cancellare.'}),el('div',{className:'row'},ms,f),sum,box);d()}
+// ---------- qualità prevista (Craft Planner) ----------
+// Stima: per ogni pezzo usa prima i lotti di qualità più alta del magazzino ORG; se uno slot mescola più lotti la qualità è la media pesata sulle quantità (come l'unione delle casse in gioco).
+// Le statistiche seguono il modificatore del blueprint: lineare dal valore a qualità 0 (q0) a quello a qualità 1000 (q1). Lotti sotto la qualità minima dello slot sono esclusi.
+const qCol=q=>q==null?'var(--mu)':q>=900?'var(--ok)':q>=700?'var(--cy)':q>=500?'var(--ac)':'var(--bad)',qKey=s=>nrm(s).replace(/[^a-z0-9]/g,'');
+let QBP=null,QBPp=null;
+function qLoad(){return QBPp||(QBPp=Promise.all([dget('blueprints-index.json'),dget('blueprints.json')]).then(([B,BD])=>{const m={};B.forEach(b=>{const t=BD[b[0]]&&(BD[b[0]].tiers||[])[0],k=qKey(b[1]);if(t&&t.req&&t.req.c&&!m[k])m[k]=t.req.c});return QBP=m}).catch(e=>{QBPp=null;throw e}))}
+// slot del blueprint allineati alla ricetta del Craft Planner (stesso ordine e stessi materiali), altrimenti null
+function qSlots(r){const c=QBP&&QBP[qKey(r[0])];if(!c||c.length!==r[6].length)return null;return c.every((x,i)=>x.c&&x.c.length===1&&qKey(x.c[0].name)===qKey(r[6][i][0]))?c:null}
+function qPools(){const p={};ST.forEach(r=>{if(!String(r.item_id).startsWith('m:'))return;const [m,l]=r.item_id.slice(2).split('|'),mq=/Q (\d+)/.exec(l||''),q=mq?+mq[1]:null,a=p[m]=p[m]||[],b=a.find(x=>x.q===q);if(b)b.left+= +r.qty;else a.push({q,left:+r.qty})});Object.values(p).forEach(a=>a.sort((x,y)=>(y.q??-1)-(x.q??-1)));return p}
+function qPlan(r,slots){const P=qPools(),out=[],sl=r[6],mn=sl.map((x,i)=>{const v=slots&&slots[i].c[0].min;return v>1?v:0}),ok=(b,i)=>!mn[i]||(b.q!=null&&b.q>=mn[i]);
+ for(let it=0;it<999;it++){const need={};sl.forEach(([m,n],i)=>{const k=m+'|'+mn[i];need[k]=(need[k]||0)+n});
+  if(Object.entries(need).some(([k,n])=>{const [m,v]=k.split('|');return (P[m]||[]).filter(b=>!+v||(b.q!=null&&b.q>=+v)).reduce((s,b)=>s+b.left,0)+1e-6<n}))break;
+  const sq=sl.map(([m,n],i)=>{let rem=n,w=0,wq=0,unk=false;for(const b of P[m]){if(rem<=1e-6)break;if(!ok(b,i))continue;const u=Math.min(b.left,rem);if(u<=1e-9)continue;b.left-=u;rem-=u;if(b.q==null)unk=true;else{w+=u;wq+=u*b.q}}return{m,q:unk||!w?null:Math.round(wq/w)}});
+  const q=sq.every(x=>x.q!=null)?Math.round(sq.reduce((s,x)=>s+x.q,0)/sq.length):null,k=q+'|'+sq.map(x=>x.q).join(','),g=out.find(x=>x.k===k);if(g)g.n++;else out.push({k,q,sq,n:1})}
+ return out}
+let qOpen=null;const qClose=()=>{if(qOpen){qOpen.remove();qOpen=null}};
+function qShow(btn,r,plan,cr){if(qOpen&&qOpen._b===btn)return;qClose();const slots=qSlots(r),pop=el('div',{className:'qpop',role:'dialog','aria-label':'Qualità prevista: '+r[0]});pop._b=btn;qOpen=pop;
+ const tot=plan.reduce((s,g)=>s+g.n,0),T=el('table'),sn=i=>(slots&&slots[i].g)||'Slot '+(i+1),nar=innerWidth<600,qq=q=>el('b',{textContent:q==null?'n.d.':'Q '+q,style:'color:'+qCol(q)});
+ T.append(el('tr',{},el('th',{textContent:'Qualità'}),el('th',{textContent:'Pezzi'}),...(nar?[el('th',{textContent:'Materiali per slot'})]:r[6].map((x,i)=>el('th',{textContent:sn(i)})))));
+ plan.forEach(g=>T.append(el('tr',{},el('td',{},qq(g.q),el('div',{className:'qbar'},el('b',{style:'width:'+((g.q||0)/10)+'%;background:'+qCol(g.q)}))),el('td',{className:'num',textContent:'× '+g.n}),
+  ...(nar?[el('td',{className:'sl'},...g.sq.map((x,i)=>el('div',{},el('span',{},qq(x.q)),sn(i)+' · '+x.m)))]:g.sq.map(x=>el('td',{className:'sl'},x.m+' ',qq(x.q)))))));
+ pop.append(el('button',{className:'x',type:'button','aria-label':'Chiudi',textContent:'×',onclick:qClose}),el('h4',{textContent:r[0]+' · '+[r[2],r[3]].filter(Boolean).join(' ')}),
+  el('div',{className:'mu',style:'font-size:13px',textContent:'Con il magazzino ORG di adesso: '+tot+(tot===1?' pezzo craftabile':' pezzi craftabili')+', dai lotti migliori ai peggiori.'+(tot<cr?' Altri '+(cr-tot)+' non si possono fare: i lotti rimasti sono sotto la qualità minima richiesta da uno slot.':'')}),T);
+ const best=plan[0],sx=el('div',{className:'stx'});
+ if(slots&&best)slots.forEach((s,i)=>(s.mods||[]).forEach(m=>{const q=best.sq[i].q;if(m.q0==null){sx.append(el('span',{textContent:m.name}),el('span',{className:'mu',textContent:'a scaglioni, valore non disponibile'}));return}if(q==null)return;
+  const v=m.q0+(m.q1-m.q0)*q/1000;sx.append(el('span',{},m.name+' ',el('span',{className:'mu',style:'font-size:12px',textContent:'(da '+Math.round(m.q0*100)+'% a '+Math.round(m.q1*100)+'%)'})),el('b',{style:'color:'+qCol(q),textContent:(v*100).toFixed(1).replace('.',',')+'%'}))}));
+ if(sx.children.length)pop.append(el('div',{className:'mu',style:'font-size:12px;font-weight:600',textContent:'Statistiche del pezzo migliore'+(best.q!=null?' (Q '+best.q+')':'')+' rispetto al valore base'}),sx);
+ else if(!slots)pop.append(el('div',{className:'mu',style:'font-size:12px',textContent:'Effetto sulle statistiche non disponibile per questo prodotto: la ricetta non corrisponde a un blueprint del database.'}));
+ pop.append(el('div',{className:'mu',style:'font-size:12px;margin-top:6px',textContent:'Stima: usa prima i lotti di qualità più alta e, se uno slot mescola più lotti, fa la media pesata sulle quantità. In gioco puoi scegliere tu quali lotti mettere in ogni slot.'}));
+ document.body.append(pop);const rc=btn.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight,x=Math.min(Math.max(12,rc.right-pw),innerWidth-pw-12);let y=rc.bottom+8;if(y+ph>innerHeight-12)y=Math.max(12,rc.top-ph-8);if(y+ph>innerHeight-12)y=12;pop.style.left=x+'px';pop.style.top=y+'px'}
+document.addEventListener('click',e=>{if(qOpen&&!qOpen.contains(e.target)&&!e.target.closest('.qb'))qClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qOpen){const b=qOpen._b;qClose();b&&b.focus()}});
+addEventListener('hashchange',qClose);addEventListener('scroll',()=>{if(qOpen&&!qOpen.matches(':hover'))qClose()},{passive:true});
+function qCell(r,cr){const td=el('td');if(!(cr>0)){td.append(el('span',{className:'mu',textContent:'—'}));return td}const plan=qPlan(r,qSlots(r));
+ if(!plan.length){td.append(el('span',{className:'mu',textContent:'sotto la qualità minima'}));return td}
+ const qs=plan.map(g=>g.q).filter(q=>q!=null),hi=qs.length?Math.max(...qs):null,lo=qs.length?Math.min(...qs):null;
+ const b=el('button',{className:'qb',type:'button',title:'Qualità prevista con i materiali del magazzino ORG','aria-haspopup':'dialog',onclick:e=>{e.stopPropagation();qShow(b,r,plan,cr)}},el('i',{textContent:'i','aria-hidden':'true'}),el('span',{className:'qd',style:'background:'+qCol(hi)}),hi==null?'n.d.':'Q '+hi+(lo!==hi?' – '+lo:''));
+ if(matchMedia('(hover:hover)').matches)b.onmouseenter=()=>qShow(b,r,plan,cr);td.append(b);return td}
 // ---------- craft planner ----------
 function UNIT(n,short){const s=CAT.s.find(x=>x.id==='m'),r=s&&s.i.find(x=>x[4]===n);const pz=r&&r[2]==='PZ';return short?(pz?'pz':'SCU'):(pz?'pezzi':'SCU')}
 function craftT(){const t={};ST.forEach(r=>{if(r.item_id.startsWith('m:')){const m=r.item_id.slice(2).split('|')[0];t[m]=num((t[m]||0)+ +r.qty)}});
  const tipi=[...new Set(CAT.c.map(r=>r[1]))],sel=el('select',{id:'c-t','aria-label':'Tipologia'},el('option',{value:'',textContent:'Tutte le tipologie'}),...tipi.map(x=>el('option',{textContent:x}))),f=el('input',{type:'search',id:'c-f',placeholder:'Cerca…','aria-label':'Cerca un prodotto'}),z=el('input',{type:'checkbox',id:'c-z'}),box=el('div',{className:'card sc'});
- const d=()=>{const s=nrm(f.value),T=el('table');let n=0;T.append(el('tr',{},...['Prodotto','Tipologia','Size · Grade','Classe','Priorità','Materiali (serve / ORG)','Craftabili'].map(x=>el('th',{textContent:x}))));
+ const d=()=>{const s=nrm(f.value),T=el('table');let n=0;T.append(el('tr',{},...['Prodotto','Tipologia','Size · Grade','Classe','Priorità','Materiali (serve / ORG)','Craftabili','Qualità prevista'].map(x=>el('th',{textContent:x}))));
   CAT.c.forEach(r=>{if((sel.value&&r[1]!==sel.value)||(s&&!nrm(r[0]).includes(s)))return;const need={};r[6].forEach(([m,n])=>need[m]=num((need[m]||0)+n));const ks=Object.keys(need),cr=ks.length?Math.min(...ks.map(k=>Math.floor((t[k]||0)/need[k]))):0;if(z.checked&&!(cr>0))return;n++;
    const mt=el('td');ks.forEach((k,j)=>mt.append(el('span',{className:(t[k]||0)>=need[k]?'ok':'bad',textContent:(j?' · ':'')+k+' '+need[k]+' '+UNIT(k,true)+' / '+(t[k]||0)})));
-   T.append(el('tr',{},el('td',{textContent:r[0]}),el('td',{textContent:r[1]}),el('td',{textContent:[r[2],r[3]].filter(Boolean).join(' · ')}),el('td',{textContent:r[4]}),el('td',{textContent:r[5]}),mt,el('td',{className:cr>0?'num':'',textContent:cr})))});box.textContent='';box.append(n?stk(T):el('p',{className:'mu',style:'margin:0',textContent:z.checked?'Con le scorte attuali del magazzino ORG non si può craftare nulla.':'Nessun prodotto trovato.'}))};
- sel.onchange=f.oninput=z.onchange=d;show(el('h2',{textContent:'Craft Planner'}),el('p',{className:'mu',textContent:'I fabbisogni sommano tutte le qualità del minerale nel magazzino dell’org.'}),el('div',{className:'row'},sel,f,el('label',{},z,' solo craftabili')),box);d()}
+   T.append(el('tr',{},el('td',{textContent:r[0]}),el('td',{textContent:r[1]}),el('td',{textContent:[r[2],r[3]].filter(Boolean).join(' · ')}),el('td',{textContent:r[4]}),el('td',{textContent:r[5]}),mt,el('td',{className:cr>0?'num':'',textContent:cr}),qCell(r,cr)))});box.textContent='';box.append(n?stk(T):el('p',{className:'mu',style:'margin:0',textContent:z.checked?'Con le scorte attuali del magazzino ORG non si può craftare nulla.':'Nessun prodotto trovato.'}))};
+ sel.onchange=f.oninput=z.onchange=d;if(!QBP)qLoad().then(()=>{if(box.isConnected)d()}).catch(()=>{});show(el('h2',{textContent:'Craft Planner'}),el('p',{className:'mu',textContent:'I fabbisogni sommano tutte le qualità del minerale nel magazzino dell’org. Passa il mouse o tocca il tasto ⓘ nella colonna Qualità prevista per vedere a che qualità verrebbe ogni pezzo.'}),el('div',{className:'row'},sel,f,el('label',{},z,' solo craftabili')),box);d()}
 // ---------- blueprint ----------
 function bpT(){const own={};BP.forEach(r=>(own[r.bp_id]=own[r.bp_id]||[]).push(r.user_id));const mineS=new Set(BP.filter(r=>r.user_id===me.id).map(r=>r.bp_id));
  const tipi=[...new Set(CAT.b.map(r=>r[2]))].sort(),sel=el('select',{id:'b-t','aria-label':'Tipologia'},el('option',{value:'',textContent:'Tutte le tipologie'}),...tipi.map(x=>el('option',{textContent:x}))),f=el('input',{type:'search',id:'b-f',placeholder:'Cerca…','aria-label':'Cerca un blueprint'}),z=el('input',{type:'checkbox',id:'b-z'}),box=el('div',{className:'card sc'});
