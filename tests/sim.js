@@ -90,7 +90,7 @@ async function run() {
     ok(label + ': nessuno scorrimento orizzontale', sw[0] <= sw[1] + 1, sw.join('/'));
     // 2) versione
     const ver = await page.textContent('#ver');
-    ok(label + ': versione BETA 0.8.0', /BETA/.test(ver) && /0\.8\.0/.test(ver) && !/ALPHA/.test(ver), ver.trim());
+    ok(label + ': versione BETA con numero e data', /BETA/.test(ver) && /Versione \d+\.\d+\.\d+ · \d{2}\/\d{2}\/\d{4}/.test(ver) && !/ALPHA/.test(ver), ver.trim());
     // 3) pulsante chat nella testata
     const inHeader = await page.evaluate(() => !!document.querySelector('#usr #chatfab'));
     ok(label + ': pulsante chat nella testata', inHeader);
