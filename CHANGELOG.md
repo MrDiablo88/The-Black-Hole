@@ -2,6 +2,14 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.12.3 — 05/12/2026
+
+Codice della funzione IA nel repository
+
+**Manutenzione**
+
+- Aggiunto `supabase/functions/ai/index.ts`: copia del codice della edge function `ai` (Event Horizon) già attiva su Supabase, versione 4. Nessuna modifica al comportamento.
+
 ## 0.12.2 — 05/12/2026
 
 Riorganizzazione della numerazione e patch note tecniche
