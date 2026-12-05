@@ -919,11 +919,14 @@ const aiOn=()=>!!(sb&&me&&!AI.off);
 // contatore delle richieste IA di ogni membro (il database lo azzera a mezzanotte UTC = 01:00 in Italia, 02:00 con l'ora legale)
 const AQ={used:null,limit:(()=>{try{return +localStorage.getItem('bhailim')||40}catch(e){return 40}})()};
 function aiQuotaSet(q){if(!q)return;AQ.used=+q.used||0;AQ.limit=+q.limit||AQ.limit;try{localStorage.setItem('bhailim',AQ.limit)}catch(e){}aiQuotaPaint()}
-async function aiQuotaLoad(){if(!aiOn())return;try{const{data,error}=await sb.from('ai_usage').select('calls,day').eq('user_id',me.id).order('day',{ascending:false}).limit(1);if(error)return;const r=data&&data[0];AQ.used=r&&r.day===new Date().toISOString().slice(0,10)?Math.min(+r.calls,AQ.limit):0;aiQuotaPaint()}catch(e){}}
+async function aiQuotaLoad(){if(!aiOn())return;try{const{data,error}=await sb.from('ai_usage').select('calls,day').eq('user_id',me.id).order('day',{ascending:false}).limit(1);if(error)return;const r=data&&data[0];AQ.day=new Date().toISOString().slice(0,10);AQ.used=r&&r.day===AQ.day?Math.min(+r.calls,AQ.limit):0;aiQuotaPaint()}catch(e){}}
 const aiLeft=()=>AQ.used==null?null:Math.max(0,AQ.limit-AQ.used);
+// Il conteggio si azzera a mezzanotte UTC (01:00 in Italia, 02:00 con l'ora legale).
+function resetIn(){const n=new Date(),t=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+1),s=Math.max(0,Math.floor((t-n.getTime())/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h>0?h+' h '+String(m).padStart(2,'0')+' min':m>0?m+' min':'meno di un minuto'}
+const aiOut=()=>'Hai finito le tue richieste IA di oggi: si rinnovano tra '+resetIn()+'. Ti ho passato all’assistente classico, che funziona anche senza IA.';
 function aiQuotaEl(){const e=el('span',{className:'pill aiqc',title:'Richieste IA che puoi ancora fare oggi. Una domanda all’assistente ne usa da 2 a 4; briefing, traduzione e bio ne usano 1. Si rinnovano ogni notte all’01:00 (alle 02:00 con l’ora legale).'});setTimeout(aiQuotaPaint,0);return e}
-function aiQuotaPaint(){const left=aiLeft();document.querySelectorAll('.aiqc').forEach(e=>{e.textContent=left==null?'Richieste IA di oggi: …':'🔋 '+left+' / '+AQ.limit+' richieste IA rimaste oggi';e.classList.toggle('low',left!=null&&left>0&&left<=Math.max(4,Math.round(AQ.limit*.15)));e.classList.toggle('out',left===0)})}
-function aiProbe(){aiQuotaLoad();const b=$('#as');if(b){const t=aiOn()?'Assistente IA (Event Horizon)':'Assistente del sito';b.title=t;b.setAttribute('aria-label',t)}}
+function aiQuotaPaint(){const left=aiLeft();document.querySelectorAll('.aiqc').forEach(e=>{e.textContent=left==null?'Richieste IA di oggi: …':left===0?'Richieste IA esaurite · rinnovo tra '+resetIn():'🔋 '+left+' / '+AQ.limit+' richieste IA · rinnovo tra '+resetIn();e.classList.toggle('low',left!=null&&left>0&&left<=Math.max(4,Math.round(AQ.limit*.15)));e.classList.toggle('out',left===0)})}
+function aiProbe(){aiQuotaLoad();if(!window._aiTick)window._aiTick=setInterval(()=>{if(AQ.day&&new Date().toISOString().slice(0,10)!==AQ.day)aiQuotaLoad();else aiQuotaPaint()},30000);const b=$('#as');if(b){const t=aiOn()?'Assistente IA (Event Horizon)':'Assistente del sito';b.title=t;b.setAttribute('aria-label',t)}}
 async function aiCall(payload){let res;
  try{res=await sb.functions.invoke(CFG.AI,{body:payload})}catch(e){throw Object.assign(new Error('Funzione IA non raggiungibile.'),{code:'net'})}
  const{data,error}=res;if(!error){if(data&&data.quota)aiQuotaSet(data.quota);return data}
@@ -1022,20 +1025,19 @@ function aiWelcome(ask){const sug=['Cosa mi serve per craftare un set di armatur
  return el('div',{},P('Ciao '+(me&&me.handle||'')+'! Sono ',el('b',{textContent:'Event Horizon'}),', l’assistente IA della org. Leggo il database del gioco e i dati della org (magazzino, blueprint, membri, log) e ti rispondo in italiano.'),P(el('span',{className:'mu',textContent:'Prova a chiedermi:'})),el('div',{className:'row'},...sug.map(s=>abtn(s,()=>ask(s)))))}
 // modalità scelta a mano (ia/classico); il passaggio automatico al classico non la cambia
 const asMode=m=>{AS.mode=m;try{localStorage.setItem('bhasmode',m)}catch(e){}};
-const AI_OUT='Hai finito le tue richieste IA di oggi (si rinnovano all’01:00, alle 02:00 con l’ora legale): ti ho passato all’assistente classico, che funziona anche senza IA.';
 function aiSwitchNote(e){const c=e&&e.code;
- if(c==='limit')return AI_OUT;
+ if(c==='limit')return aiOut();
  if(c==='quota')return'La quota IA gratuita di oggi è finita per tutta la org: ti ho passato all’assistente classico, che funziona anche senza IA. L’IA torna domani.';
  if(AI.off)return'L’IA non è disponibile ('+AI.off+'): ti ho passato all’assistente classico, che funziona anche senza IA.';
- return aiLeft()===0?AI_OUT:''}
+ return aiLeft()===0?aiOut():''}
 function openAs(pre){if(!aiOn())return openAsClassic(pre,CFG.AI&&AI.off?aiSwitchNote():'');if(AS.mode==='classic')return openAsClassic(pre);
  if(AI.orgOut===new Date().toISOString().slice(0,10))return openAsClassic(pre,aiSwitchNote({code:'quota'}));
  // a zero richieste rileggo il contatore (dopo la mezzanotte UTC si azzera), poi decido
- if(aiLeft()===0)return aiQuotaLoad().then(()=>aiLeft()===0?openAsClassic(pre,AI_OUT):openAs(pre));
+ if(aiLeft()===0)return aiQuotaLoad().then(()=>aiLeft()===0?openAsClassic(pre,aiOut()):openAs(pre));
  const body=modal('Event Horizon · assistente IA'),msgs=el('div',{className:'asm',role:'log','aria-live':'polite'}),inp=el('input',{type:'text',maxLength:1500,placeholder:'Chiedi qualcosa, es. cosa mi serve per craftare un set Palatino?','aria-label':'Scrivi all’assistente IA',enterKeyHint:'send',autocomplete:'off'}),send=el('button',{className:'btn',type:'submit',textContent:'Invia'}),form=el('form',{className:'asf'},inp,send);
  const bub=(u,...k)=>{const d=el('div',{className:'asb'+(u?' u':' ai')},...k);msgs.append(d);AI.nodes.push(d);d.scrollIntoView({block:'nearest'});return d};
  const reset=()=>{AI.msgs=[];AI.nodes=[];msgs.textContent='';bub(0,aiWelcome(ask));inp.focus()};
- const ask=async t=>{t=String(t).trim();if(!t||AI.busy)return;if(aiLeft()===0)return openAsClassic(t,AI_OUT);AI.busy=true;send.disabled=true;bub(1,t);const st=el('span',{textContent:'Ci penso…'}),w=bub(0,el('div',{className:'ais'},el('i'),st));
+ const ask=async t=>{t=String(t).trim();if(!t||AI.busy)return;if(aiLeft()===0)return openAsClassic(t,aiOut());AI.busy=true;send.disabled=true;bub(1,t);const st=el('span',{textContent:'Ci penso…'}),w=bub(0,el('div',{className:'ais'},el('i'),st));
   try{const r=await aiTurn(t,s=>{st.textContent=s.charAt(0).toUpperCase()+s.slice(1)+'…'});w.textContent='';w.append(md(r.text));
    const seen=new Set(),bt=el('div',{className:'row'});r.R.forEach(([l,f])=>{if(seen.has(l)||seen.size>=6)return;seen.add(l);bt.append(abtn(l,f))});if(seen.size)w.append(bt)}
   catch(e){w.textContent='';
