@@ -1,18 +1,353 @@
 # Changelog
 
-## Non ancora rilasciata
+Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
-- Eventi di mining e hauling (scheda Eventi in Home): creazione da parte di tutti i membri verificati e approvati, disponibilità (Parteciperò / Forse / Non posso).
-- Promemoria 24 ore e 1 ora prima via Discord (messaggio privato dal bot) ed email, attivabili nelle preferenze di ciascun membro. Invio ogni 15 minuti (funzione event-reminders).
+## 0.12.2 — 05/12/2026
 
-## 0.8.0 (beta) — 04/12/2026
-- Chat: pulsante nella testata, apre il pannello correttamente.
-- Logo originale senza animazioni, più grande.
-- Interfaccia più leggera: via campo stellato, animazioni del disco e sfocature.
-- Mobile: spazi compattati, pulsante chat nella testata, nessuno scorrimento orizzontale.
-- Installabile dal telefono come app (manifest web).
-- Database: rimossi 4 indici inutilizzati.
-- Versione con etichetta BETA; l'uscita dalla beta sarà la 1.0.
+Riorganizzazione della numerazione e patch note tecniche
 
-## 1.0 — pianificata
-- Uscita dalla beta, dopo la verifica completa di tutte le funzioni.
+**Documentazione**
+
+- Registro riscritto sull’intera cronologia del repository: 61 commit e 45 pull request dal 3 al 5 dicembre 2026.
+- Schema di versione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni, rifiniture e variazioni; 1.0 sarà l’uscita dalla beta.
+
+**Nota**
+
+- Le versioni da 0.1.0 a 0.12.1 sono assegnate a posteriori dalla cronologia git: durante lo sviluppo non erano numerate.
+
+## 0.12.1 — 05/12/2026
+
+Cronistoria storica
+
+**Documentazione**
+
+- Ricostruite le versioni iniziali dai commit del 3 e 4 dicembre.
+
+## 0.12.0 — 05/12/2026
+
+Registro versioni
+
+**Novità**
+
+- Footer della beta: versione, data e accesso al registro, apribile con mouse, tastiera e lettori di schermo (role="button").
+- Registro con tutte le versioni, data e modifiche raggruppate per tipo.
+
+**Infrastruttura**
+
+- tests/sim.js verifica il formato della versione (MAJOR.MINOR.PATCH · gg/mm/aaaa) invece di un valore fisso.
+
+## 0.11.3 — 05/12/2026
+
+Assistente IA: conto alla rovescia
+
+**Novità**
+
+- Contatore delle 40 richieste giornaliere con ore e minuti al rinnovo, aggiornato ogni 30 secondi.
+- Il messaggio di quota esaurita riporta lo stesso tempo residuo.
+
+**Note tecniche**
+
+- Il rinnovo avviene a mezzanotte UTC (01:00 in Italia d’inverno). Il giorno di quota è calcolato in UTC.
+
+## 0.11.2 — 05/12/2026
+
+Pulizia del layout su telefono
+
+**Mobile**
+
+- Scheda Manutenzione con sola icona nella barra inferiore; etichette intere sugli schermi piccoli.
+- Moduli evento e filtri a larghezza piena sotto 520 px; logo della home ridotto a 150 px.
+- Pulsante Ripristina sempre visibile: nome file ridotto al solo file (percorso nel title) e colonna flessibile.
+
+## 0.11.1 — 05/12/2026
+
+Manutenzione e misure uniformi
+
+**Novità**
+
+- Scheda Manutenzione dedicata, accanto a Utility, visibile solo agli admin, con pannello backup e ripristino e avviso d’uso per emergenze.
+
+**Miglioramenti**
+
+- Tessere delle liste con misura uniforme: 108×64 px su desktop, 84×52 px su telefono.
+- Miniature dei materiali portate alla stessa larghezza dei componenti (prima 64 px contro 108 px).
+
+## 0.11.0 — 05/12/2026
+
+Backup automatici e ripristino
+
+**Novità**
+
+- Backup notturno dei file del magazzino (bucket hangar): copia nel bucket privato backups di ogni file nuovo o modificato, chiave nome + etag.
+- Retention di 7 giorni: la copia notturna elimina le copie più vecchie e conserva sempre l’ultima copia di ogni file ancora presente.
+- Funzione restore-hangar (solo admin): ripristina un file da una copia, salvando prima la versione attuale.
+- Funzione restore_backup (solo admin): ripristino del database per sezioni (magazzino, blueprint, piani, foto, chat, eventi), con copia pre-ripristino; account e membri esclusi.
+- Doppia conferma: scelta delle sezioni, poi digitazione di RIPRISTINA.
+
+**Infrastruttura**
+
+- Tabella hangar_backup_log con RLS riservata agli admin e grant a service_role.
+
+## 0.10.0 — 05/12/2026
+
+Rifinitura grafica
+
+**Mobile**
+
+- Intestazione con logo e titolo ridimensionati; piè di pagina non più coperto dalla barra inferiore.
+- Quantità del magazzino sulla stessa riga del nome: classe .stkrow, layout a tre colonne sotto 520 px.
+
+**Miglioramenti**
+
+- Titoli di sezione con accento luminoso.
+- Home: hero e banner più compatti.
+- Indicatore di caricamento unico con role="status"; animazione più lenta con prefers-reduced-motion.
+- Tabelle: intestazioni con sfondo, etichette in maiuscoletto, padding uniforme, evidenziazione al passaggio del mouse.
+- Placeholder a scheletro (shimmer) per news, magazzino e schede; versione statica con prefers-reduced-motion.
+
+## 0.9.4 — 04/12/2026
+
+Signature solo nel Database
+
+**Miglioramenti**
+
+- Le signature dei minerali compaiono solo nella scheda Minerali del Database; rimosse da crafting, blueprint e assistente IA.
+
+## 0.9.3 — 04/12/2026
+
+Unità dei materiali
+
+**Correzioni**
+
+- Materiali usati come item nei blueprint espressi in pezzi (Dolivine, Hadanite, Sadaryx, Beradom, Aphorite, Glacosite, Janalite, Feynmaline, Carinite, Saldynium); risorse in SCU.
+- Craft Planner, blueprint e suggerimenti mostrano l’unità di ogni materiale. Quantità di gioco invariate.
+
+## 0.9.2 — 04/12/2026
+
+Revisione dei crafting dai blueprint
+
+**Correzioni**
+
+- Ingredienti di tipo item aggiunti (es. Feynmaline 170 per FR-86, Beradom 20 per Guardian, Sadaryx per laser e scraper, Dolivine per i fucili FPS).
+- Gradi e taglie allineati ai dati di gioco (Bolt B, Surveyor C, Obscura C; FullSpec-Go, Surveyor-Go, BroadSpec-Go in S0).
+- Nomi allineati ai blueprint. Classe e priorità curate a mano invariate.
+
+## 0.9.1 — 04/12/2026
+
+Materiali, radar e signature mancanti
+
+**Novità**
+
+- Materiali: Carinite (Pure), Jaclium, Valakkar (Juvenile, Adult, Apex; normali e irradiati), Kopion Horn, Yormandi Tongue ed Eye. Solo quantità, nessun livello di qualità.
+- Radar: 62 totali, 52 nuovi, dai dati di gioco.
+- Signature confermate da starcitizen.tools per Carinite (Pure) e Jaclium (3000).
+
+## 0.9.0 — 04/12/2026
+
+Database: presenze, signature e backup
+
+**Novità**
+
+- Eventi: nomi di chi ha risposto Parteciperò, Forse e Non posso, con conteggio, visibili a tutti i membri.
+- Signature di 33 minerali su 40, valori incrociati da più fonti; per 7 minerali nessuna fonte riporta un valore.
+- Backup giornaliero del database: tabella backups (lettura solo admin), funzione make_backup(label), job pg_cron alle 02:30 UTC, retention 30 giorni.
+
+## 0.8.2 — 04/12/2026
+
+Avviso eventi affidabile e tooltip del menu
+
+**Correzioni**
+
+- Controllo di riserva ogni 30 secondi: se il realtime non consegna un evento di un altro membro, la pagina lo rileva e mostra avviso e lampeggio.
+- Desktop: il contenuto della barra non supera 1240 px; il pulsante del tema resta su una riga.
+- Desktop: nome della scheda al passaggio del mouse o con Tab, senza spostare la barra.
+
+## 0.8.1 — 04/12/2026
+
+Barra di navigazione su una riga
+
+**Correzioni**
+
+- Desktop: barra su una riga; tra 701 e 1180 px le voci mostrano solo l’icona, con nome accessibile.
+- Regressione corretta: scorrimento orizzontale su desktop e campo IA fuori schermo; sotto 1600 px il nome del sito si nasconde.
+- Countdown al prossimo evento più grande, sotto la barra, visibile durante lo scorrimento.
+
+## 0.8.0 — 04/12/2026
+
+Eventi in evidenza e avvisi in tempo reale
+
+**Novità**
+
+- Canale Supabase Realtime sulla tabella events: avviso quando un membro crea un evento, con pulsante Apri e aggiornamento della lista.
+- Scheda Eventi come voce di primo livello dopo Home; lampeggia finché non viene aperta, con contatore.
+- Barra fissa con countdown al prossimo evento o IN CORSO, aggiornato in tempo reale e ogni minuto.
+
+## 0.7.4 — 04/12/2026
+
+Pulizia della configurazione
+
+**Correzioni**
+
+- config.js: il commento punta al codice versionato, non più a un file locale GUIDA.md.
+
+## 0.7.3 — 04/12/2026
+
+Promemoria eventi solo via Discord
+
+**Modifiche**
+
+- Rimosso il canale email (Resend) da promemoria e preferenze.
+- La funzione event-reminders invia solo messaggi privati Discord.
+
+**Infrastruttura**
+
+- Codice della funzione versionato in supabase/functions.
+
+## 0.7.2 — 04/12/2026
+
+Database riattivato
+
+**Correzioni**
+
+- Ripristinata la cartella data/ (443 file: oggetti, navi, componenti, blueprint, missioni, minerali) in public/data.
+- Rimossa la modalità manutenzione della scheda Database.
+
+## 0.7.1 — 04/12/2026
+
+Controllo automatico su ogni pull request
+
+**Infrastruttura**
+
+- Workflow GitHub: avvio del sito in locale ed esecuzione di tests/sim.js; il check sim fallisce se un test non passa.
+
+## 0.7.0 — 04/12/2026
+
+Eventi di mining e hauling
+
+**Novità**
+
+- Scheda Eventi in Home: creazione per i membri verificati e approvati.
+- Disponibilità per evento (Parteciperò / Forse / Non posso).
+- Preferenze di notifica Discord per ciascun membro.
+- Test di simulazione per creazione evento e RSVP.
+
+## 0.6.1 — 04/12/2026
+
+Database in manutenzione
+
+**Correzioni**
+
+- Quando i dati non sono disponibili, la scheda Database mostra un messaggio di manutenzione invece di dati mancanti.
+
+## 0.6.0 — 04/12/2026
+
+Mobile compatto, chat in testata e simulazione
+
+**Novità**
+
+- Chat: pulsante nella testata, non più fisso sopra i contenuti.
+- Suite di simulazione tests/sim.js con database finto (tests/fake-supabase.js), 49 controlli iniziali.
+- CHANGELOG.md nel repository.
+
+**Mobile**
+
+- Spazi compattati e nessuno scorrimento orizzontale; brand più piccolo sui telefoni stretti.
+
+**Infrastruttura**
+
+- La simulazione segnala 404 sui file statici e i messaggi di errore nelle schede.
+
+## 0.5.0 — 04/12/2026
+
+Installazione come app
+
+**Novità**
+
+- Manifest web: il sito si installa come app dal telefono.
+
+## 0.4.2 — 04/12/2026
+
+Logo originale
+
+**Correzioni**
+
+- Ripristinato logo.jpg originale; rimosso logo.svg.
+- Logo più grande e statico, senza animazione del disco.
+
+## 0.4.1 — 04/12/2026
+
+Logo: nave e scritta
+
+**Miglioramenti**
+
+- Nave più grande e scritta THE BLACK HOLE nel logo.
+
+## 0.4.0 — 04/12/2026
+
+Grafica beta
+
+**Novità**
+
+- Logo vettoriale senza animazioni: anello di accrescimento, buco nero, cornice in acciaio. Dimensione 50 px in testata e 260 px in home.
+
+**Miglioramenti**
+
+- Interfaccia più leggera: rimossi animazione del disco, campo stellato, backdrop-filter e ombre multiple del titolo.
+
+## 0.3.1 — 04/12/2026
+
+Pulsante chat riparato
+
+**Correzioni**
+
+- Rimosso il markup statico salvato dal browser: la chat veniva creata solo se il pulsante non esisteva, quindi restava senza gestori di eventi.
+
+## 0.3.0 — 04/12/2026
+
+Ripristino della versione live
+
+**Novità**
+
+- Assistente IA Event Horizon, chat, hangar, profilo, schede Database e Siti utili riportati nel repository, dove su main non erano presenti.
+- News lette prima dalla tabella news (aggiornata da sync-news), poi dall’API della community.
+
+**Infrastruttura**
+
+- CDN Supabase, font Google e logo.jpg al posto dei riferimenti locali; chiave IA in config.js. Il deploy da GitHub non perde più funzioni.
+
+## 0.2.1 — 04/12/2026
+
+Documentazione e blocco preview
+
+**Infrastruttura**
+
+- README con struttura del repository e procedura di pubblicazione.
+- wrangler.toml: blocco [previews], richiesto da Cloudflare per le pull request.
+
+## 0.2.0 — 04/12/2026
+
+Sito statico su Cloudflare Workers e News RSI
+
+**Novità**
+
+- Sezione News alimentata ogni giorno dai Comm-Link RSI: edge function sync-news, idempotente, con limite di 20 minuti; pg_cron alle 06:17 UTC.
+- File del sito in public/; il Worker pubblica solo public/, così codice Supabase e documentazione non sono esposti.
+- Deploy continuo: ogni merge su main viene pubblicato.
+
+## 0.1.1 — 04/12/2026
+
+Correzioni al database
+
+**Correzioni**
+
+- Rimossa la chiamata rpc(claim_import): la funzione non esiste nel database e il risultato veniva ignorato.
+- all(): ORDER BY sulle chiavi primarie, così la paginazione a blocchi da 1000 righe non salta né duplica dati.
+
+## 0.1.0 — 03/12/2026
+
+Primo caricamento
+
+**Novità**
+
+- Primi file del sito: index.html, config.js, catalog.json, logo.jpg.
+- Configurazione di Supabase (URL e chiave pubblicabile) in config.js.
