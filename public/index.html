@@ -335,27 +335,83 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 // Registro versioni. Ogni aggiornamento pubblicato va aggiunto in testa a questa lista.
 // Numerazione: 0.X.0 per le novità, 0.X.Y per le correzioni. Il numero beta cambia in 1.0 all'uscita dalla beta.
 const CHANGELOG=[
- {v:'0.9.0',d:'05/12/2026',t:'Backup, manutenzione e rifiniture',g:[
-  ['Novità',['Backup automatici ogni notte: database (02:30 UTC) e file del magazzino (02:45 UTC), con copie conservate per 7 giorni.','Scheda Manutenzione, solo per admin: ripristino dei file e dei dati del database, con doppia conferma.','Conto alla rovescia al rinnovo delle richieste dell’assistente IA.']],
-  ['Miglioramenti',['Home più compatta, indicatore di caricamento animato, tabelle e icone delle liste con misure uniformi.']],
-  ['Mobile',['Barra in basso con etichette leggibili, moduli e filtri a larghezza piena, quantità del magazzino sulla stessa riga.']],
-  ['Correzioni',['Scheda Manutenzione: il pulsante Ripristina resta sempre visibile su telefono.']]]},
- {v:'0.8.0',d:'04/12/2026',t:'Prima versione beta completa',g:[
-  ['Novità',['Database di gioco con blueprint e signature dei minerali.','Magazzino ORG e crafting, con unità in SCU o in pezzi.','Eventi di mining e hauling con avvisi e presenze.']]]},
- {v:'0.5.0',d:'04/12/2026',t:'Installabile sul telefono',g:[
-  ['Novità',['Il sito si può installare come app dal telefono (manifest web).']]]},
- {v:'0.4.1',d:'04/12/2026',t:'Correzioni al logo',g:[
-  ['Correzioni',['Nave più grande con la scritta THE BLACK HOLE, poi versione originale senza anello animato.']]]},
+ {v:'0.12.2',d:'05/12/2026',t:'Riorganizzazione della numerazione e patch note tecniche',g:[
+  ['Documentazione',['Registro riscritto sull’intera cronologia del repository: 61 commit e 45 pull request dal 3 al 5 dicembre 2026.','Schema di versione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni, rifiniture e variazioni; 1.0 sarà l’uscita dalla beta.']],
+  ['Nota',['Le versioni da 0.1.0 a 0.12.1 sono assegnate a posteriori dalla cronologia git: durante lo sviluppo non erano numerate.']]]},
+ {v:'0.12.1',d:'05/12/2026',t:'Cronistoria storica',g:[
+  ['Documentazione',['Ricostruite le versioni iniziali dai commit del 3 e 4 dicembre.']]]},
+ {v:'0.12.0',d:'05/12/2026',t:'Registro versioni',g:[
+  ['Novità',['Footer della beta: versione, data e accesso al registro, apribile con mouse, tastiera e lettori di schermo (role="button").','Registro con tutte le versioni, data e modifiche raggruppate per tipo.']],
+  ['Infrastruttura',['tests/sim.js verifica il formato della versione (MAJOR.MINOR.PATCH · gg/mm/aaaa) invece di un valore fisso.']]]},
+ {v:'0.11.3',d:'05/12/2026',t:'Assistente IA: conto alla rovescia',g:[
+  ['Novità',['Contatore delle 40 richieste giornaliere con ore e minuti al rinnovo, aggiornato ogni 30 secondi.','Il messaggio di quota esaurita riporta lo stesso tempo residuo.']],
+  ['Note tecniche',['Il rinnovo avviene a mezzanotte UTC (01:00 in Italia d’inverno). Il giorno di quota è calcolato in UTC.']]]},
+ {v:'0.11.2',d:'05/12/2026',t:'Pulizia del layout su telefono',g:[
+  ['Mobile',['Scheda Manutenzione con sola icona nella barra inferiore; etichette intere sugli schermi piccoli.','Moduli evento e filtri a larghezza piena sotto 520 px; logo della home ridotto a 150 px.','Pulsante Ripristina sempre visibile: nome file ridotto al solo file (percorso nel title) e colonna flessibile.']]]},
+ {v:'0.11.1',d:'05/12/2026',t:'Manutenzione e misure uniformi',g:[
+  ['Novità',['Scheda Manutenzione dedicata, accanto a Utility, visibile solo agli admin, con pannello backup e ripristino e avviso d’uso per emergenze.']],
+  ['Miglioramenti',['Tessere delle liste con misura uniforme: 108×64 px su desktop, 84×52 px su telefono.','Miniature dei materiali portate alla stessa larghezza dei componenti (prima 64 px contro 108 px).']]]},
+ {v:'0.11.0',d:'05/12/2026',t:'Backup automatici e ripristino',g:[
+  ['Novità',['Backup notturno dei file del magazzino (bucket hangar): copia nel bucket privato backups di ogni file nuovo o modificato, chiave nome + etag.','Retention di 7 giorni: la copia notturna elimina le copie più vecchie e conserva sempre l’ultima copia di ogni file ancora presente.','Funzione restore-hangar (solo admin): ripristina un file da una copia, salvando prima la versione attuale.','Funzione restore_backup (solo admin): ripristino del database per sezioni (magazzino, blueprint, piani, foto, chat, eventi), con copia pre-ripristino; account e membri esclusi.','Doppia conferma: scelta delle sezioni, poi digitazione di RIPRISTINA.']],
+  ['Infrastruttura',['Tabella hangar_backup_log con RLS riservata agli admin e grant a service_role.']]]},
+ {v:'0.10.0',d:'05/12/2026',t:'Rifinitura grafica',g:[
+  ['Mobile',['Intestazione con logo e titolo ridimensionati; piè di pagina non più coperto dalla barra inferiore.','Quantità del magazzino sulla stessa riga del nome: classe .stkrow, layout a tre colonne sotto 520 px.']],
+  ['Miglioramenti',['Titoli di sezione con accento luminoso.','Home: hero e banner più compatti.','Indicatore di caricamento unico con role="status"; animazione più lenta con prefers-reduced-motion.','Tabelle: intestazioni con sfondo, etichette in maiuscoletto, padding uniforme, evidenziazione al passaggio del mouse.','Placeholder a scheletro (shimmer) per news, magazzino e schede; versione statica con prefers-reduced-motion.']]]},
+ {v:'0.9.4',d:'04/12/2026',t:'Signature solo nel Database',g:[
+  ['Miglioramenti',['Le signature dei minerali compaiono solo nella scheda Minerali del Database; rimosse da crafting, blueprint e assistente IA.']]]},
+ {v:'0.9.3',d:'04/12/2026',t:'Unità dei materiali',g:[
+  ['Correzioni',['Materiali usati come item nei blueprint espressi in pezzi (Dolivine, Hadanite, Sadaryx, Beradom, Aphorite, Glacosite, Janalite, Feynmaline, Carinite, Saldynium); risorse in SCU.','Craft Planner, blueprint e suggerimenti mostrano l’unità di ogni materiale. Quantità di gioco invariate.']]]},
+ {v:'0.9.2',d:'04/12/2026',t:'Revisione dei crafting dai blueprint',g:[
+  ['Correzioni',['Ingredienti di tipo item aggiunti (es. Feynmaline 170 per FR-86, Beradom 20 per Guardian, Sadaryx per laser e scraper, Dolivine per i fucili FPS).','Gradi e taglie allineati ai dati di gioco (Bolt B, Surveyor C, Obscura C; FullSpec-Go, Surveyor-Go, BroadSpec-Go in S0).','Nomi allineati ai blueprint. Classe e priorità curate a mano invariate.']]]},
+ {v:'0.9.1',d:'04/12/2026',t:'Materiali, radar e signature mancanti',g:[
+  ['Novità',['Materiali: Carinite (Pure), Jaclium, Valakkar (Juvenile, Adult, Apex; normali e irradiati), Kopion Horn, Yormandi Tongue ed Eye. Solo quantità, nessun livello di qualità.','Radar: 62 totali, 52 nuovi, dai dati di gioco.','Signature confermate da starcitizen.tools per Carinite (Pure) e Jaclium (3000).']]]},
+ {v:'0.9.0',d:'04/12/2026',t:'Database: presenze, signature e backup',g:[
+  ['Novità',['Eventi: nomi di chi ha risposto Parteciperò, Forse e Non posso, con conteggio, visibili a tutti i membri.','Signature di 33 minerali su 40, valori incrociati da più fonti; per 7 minerali nessuna fonte riporta un valore.','Backup giornaliero del database: tabella backups (lettura solo admin), funzione make_backup(label), job pg_cron alle 02:30 UTC, retention 30 giorni.']]]},
+ {v:'0.8.2',d:'04/12/2026',t:'Avviso eventi affidabile e tooltip del menu',g:[
+  ['Correzioni',['Controllo di riserva ogni 30 secondi: se il realtime non consegna un evento di un altro membro, la pagina lo rileva e mostra avviso e lampeggio.','Desktop: il contenuto della barra non supera 1240 px; il pulsante del tema resta su una riga.','Desktop: nome della scheda al passaggio del mouse o con Tab, senza spostare la barra.']]]},
+ {v:'0.8.1',d:'04/12/2026',t:'Barra di navigazione su una riga',g:[
+  ['Correzioni',['Desktop: barra su una riga; tra 701 e 1180 px le voci mostrano solo l’icona, con nome accessibile.','Regressione corretta: scorrimento orizzontale su desktop e campo IA fuori schermo; sotto 1600 px il nome del sito si nasconde.','Countdown al prossimo evento più grande, sotto la barra, visibile durante lo scorrimento.']]]},
+ {v:'0.8.0',d:'04/12/2026',t:'Eventi in evidenza e avvisi in tempo reale',g:[
+  ['Novità',['Canale Supabase Realtime sulla tabella events: avviso quando un membro crea un evento, con pulsante Apri e aggiornamento della lista.','Scheda Eventi come voce di primo livello dopo Home; lampeggia finché non viene aperta, con contatore.','Barra fissa con countdown al prossimo evento o IN CORSO, aggiornato in tempo reale e ogni minuto.']]]},
+ {v:'0.7.4',d:'04/12/2026',t:'Pulizia della configurazione',g:[
+  ['Correzioni',['config.js: il commento punta al codice versionato, non più a un file locale GUIDA.md.']]]},
+ {v:'0.7.3',d:'04/12/2026',t:'Promemoria eventi solo via Discord',g:[
+  ['Modifiche',['Rimosso il canale email (Resend) da promemoria e preferenze.','La funzione event-reminders invia solo messaggi privati Discord.']],
+  ['Infrastruttura',['Codice della funzione versionato in supabase/functions.']]]},
+ {v:'0.7.2',d:'04/12/2026',t:'Database riattivato',g:[
+  ['Correzioni',['Ripristinata la cartella data/ (443 file: oggetti, navi, componenti, blueprint, missioni, minerali) in public/data.','Rimossa la modalità manutenzione della scheda Database.']]]},
+ {v:'0.7.1',d:'04/12/2026',t:'Controllo automatico su ogni pull request',g:[
+  ['Infrastruttura',['Workflow GitHub: avvio del sito in locale ed esecuzione di tests/sim.js; il check sim fallisce se un test non passa.']]]},
+ {v:'0.7.0',d:'04/12/2026',t:'Eventi di mining e hauling',g:[
+  ['Novità',['Scheda Eventi in Home: creazione per i membri verificati e approvati.','Disponibilità per evento (Parteciperò / Forse / Non posso).','Preferenze di notifica Discord per ciascun membro.','Test di simulazione per creazione evento e RSVP.']]]},
+ {v:'0.6.1',d:'04/12/2026',t:'Database in manutenzione',g:[
+  ['Correzioni',['Quando i dati non sono disponibili, la scheda Database mostra un messaggio di manutenzione invece di dati mancanti.']]]},
+ {v:'0.6.0',d:'04/12/2026',t:'Mobile compatto, chat in testata e simulazione',g:[
+  ['Novità',['Chat: pulsante nella testata, non più fisso sopra i contenuti.','Suite di simulazione tests/sim.js con database finto (tests/fake-supabase.js), 49 controlli iniziali.','CHANGELOG.md nel repository.']],
+  ['Mobile',['Spazi compattati e nessuno scorrimento orizzontale; brand più piccolo sui telefoni stretti.']],
+  ['Infrastruttura',['La simulazione segnala 404 sui file statici e i messaggi di errore nelle schede.']]]},
+ {v:'0.5.0',d:'04/12/2026',t:'Installazione come app',g:[
+  ['Novità',['Manifest web: il sito si installa come app dal telefono.']]]},
+ {v:'0.4.2',d:'04/12/2026',t:'Logo originale',g:[
+  ['Correzioni',['Ripristinato logo.jpg originale; rimosso logo.svg.','Logo più grande e statico, senza animazione del disco.']]]},
+ {v:'0.4.1',d:'04/12/2026',t:'Logo: nave e scritta',g:[
+  ['Miglioramenti',['Nave più grande e scritta THE BLACK HOLE nel logo.']]]},
  {v:'0.4.0',d:'04/12/2026',t:'Grafica beta',g:[
-  ['Novità',['Logo vettoriale e interfaccia più leggera.']]]},
+  ['Novità',['Logo vettoriale senza animazioni: anello di accrescimento, buco nero, cornice in acciaio. Dimensione 50 px in testata e 260 px in home.']],
+  ['Miglioramenti',['Interfaccia più leggera: rimossi animazione del disco, campo stellato, backdrop-filter e ombre multiple del titolo.']]]},
+ {v:'0.3.1',d:'04/12/2026',t:'Pulsante chat riparato',g:[
+  ['Correzioni',['Rimosso il markup statico salvato dal browser: la chat veniva creata solo se il pulsante non esisteva, quindi restava senza gestori di eventi.']]]},
  {v:'0.3.0',d:'04/12/2026',t:'Ripristino della versione live',g:[
-  ['Novità',['Assistente IA, chat, magazzino e news tornano insieme nella versione live.']],
-  ['Correzioni',['Il pulsante della chat funziona di nuovo: rimosso il markup salvato dal browser.']]]},
- {v:'0.2.0',d:'04/12/2026',t:'Sito statico su Cloudflare Workers',g:[
-  ['Novità',['Sezione News alimentata ogni giorno dal feed RSI (Comm-Link).','Sito pubblicato come file statici in public/, con deploy su Cloudflare Workers.']],
-  ['Correzioni',['Paginazione stabile e rimosso un riferimento a una funzione inesistente nel database.']]]},
- {v:'0.1.0',d:'03/12/2026',t:'Primo caricamento. Le versioni fino alla 0.5 sono ricostruite dalla cronologia delle modifiche.',g:[
-  ['Novità',['Primi file del sito e configurazione di base (config.js).']]]}
+  ['Novità',['Assistente IA Event Horizon, chat, hangar, profilo, schede Database e Siti utili riportati nel repository, dove su main non erano presenti.','News lette prima dalla tabella news (aggiornata da sync-news), poi dall’API della community.']],
+  ['Infrastruttura',['CDN Supabase, font Google e logo.jpg al posto dei riferimenti locali; chiave IA in config.js. Il deploy da GitHub non perde più funzioni.']]]},
+ {v:'0.2.1',d:'04/12/2026',t:'Documentazione e blocco preview',g:[
+  ['Infrastruttura',['README con struttura del repository e procedura di pubblicazione.','wrangler.toml: blocco [previews], richiesto da Cloudflare per le pull request.']]]},
+ {v:'0.2.0',d:'04/12/2026',t:'Sito statico su Cloudflare Workers e News RSI',g:[
+  ['Novità',['Sezione News alimentata ogni giorno dai Comm-Link RSI: edge function sync-news, idempotente, con limite di 20 minuti; pg_cron alle 06:17 UTC.','File del sito in public/; il Worker pubblica solo public/, così codice Supabase e documentazione non sono esposti.','Deploy continuo: ogni merge su main viene pubblicato.']]]},
+ {v:'0.1.1',d:'04/12/2026',t:'Correzioni al database',g:[
+  ['Correzioni',['Rimossa la chiamata rpc(claim_import): la funzione non esiste nel database e il risultato veniva ignorato.','all(): ORDER BY sulle chiavi primarie, così la paginazione a blocchi da 1000 righe non salta né duplica dati.']]]},
+ {v:'0.1.0',d:'03/12/2026',t:'Primo caricamento',g:[
+  ['Novità',['Primi file del sito: index.html, config.js, catalog.json, logo.jpg.','Configurazione di Supabase (URL e chiave pubblicabile) in config.js.']]]}
 ];
 const VER={stage:'BETA',rev:CHANGELOG[0].v,date:CHANGELOG[0].d};
 const CFG=window.CFG||{};
