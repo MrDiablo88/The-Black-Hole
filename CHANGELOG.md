@@ -2,6 +2,15 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.12.4 — 05/12/2026
+
+Schema del database e backup dello storico utilizzi
+
+**Manutenzione**
+
+- Aggiunto `supabase/schema/schema-database.sql`: schema completo del database (tabelle, vincoli, funzioni, RLS, bucket, job pg_cron) per ricostruirlo da zero su un progetto nuovo. Verificato su PostgreSQL 16.
+- Migrazione `20261205020000_backup_logs.sql`: `make_backup()` include anche la tabella `logs` (storico utilizzi del magazzino), finora esclusa dallo snapshot giornaliero.
+
 ## 0.12.3 — 05/12/2026
 
 Codice della funzione IA nel repository

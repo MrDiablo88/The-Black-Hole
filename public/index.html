@@ -335,6 +335,8 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 // Registro versioni. Ogni aggiornamento pubblicato va aggiunto in testa a questa lista.
 // Numerazione: 0.X.0 per le novità, 0.X.Y per le correzioni. Il numero beta cambia in 1.0 all'uscita dalla beta.
 const CHANGELOG=[
+ {v:'0.12.4',d:'05/12/2026',t:'Schema del database e backup dello storico utilizzi',g:[
+  ['Manutenzione',['Aggiunto supabase/schema/schema-database.sql: schema completo del database (tabelle, vincoli, funzioni, RLS, bucket, job pg_cron) per ricostruirlo da zero su un progetto nuovo. Verificato su PostgreSQL 16.','Migrazione 20261205020000_backup_logs.sql: make_backup() include anche la tabella logs (storico utilizzi del magazzino), finora esclusa dallo snapshot giornaliero.']]]},
  {v:'0.12.3',d:'05/12/2026',t:'Codice della funzione IA nel repository',g:[
   ['Manutenzione',['Aggiunto supabase/functions/ai/index.ts: copia del codice della edge function "ai" (Event Horizon) già attiva su Supabase, versione 4. Nessuna modifica al comportamento.']]]},
  {v:'0.12.2',d:'05/12/2026',t:'Riorganizzazione della numerazione e patch note tecniche',g:[
