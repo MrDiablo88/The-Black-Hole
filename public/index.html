@@ -24,7 +24,7 @@
 .qb:hover,.qb:focus-visible{border-color:var(--ac);box-shadow:0 0 0 3px var(--glow)}
 .qb i{font-style:normal;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--ac);color:#000;font-size:11px}
 .qd{display:inline-block;width:8px;height:8px;border-radius:50%}
-.qpop{position:fixed;z-index:60;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--card);border:1px solid var(--ln2);border-radius:14px;box-shadow:var(--e2);padding:14px 16px;font-size:14px}
+.qpop{position:fixed;z-index:60;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--card);border:1px solid var(--ln2);border-radius:14px;box-shadow:var(--e2);padding:14px 16px;font-size:14px}
 .qpop h4{margin:0 0 2px;padding-right:24px;font:700 16px var(--fd)}
 .qpop table{width:100%;border-collapse:collapse;margin:10px 0}
 .qpop tr,.qpop td,.qpop th{background:none!important;box-shadow:none!important;border-radius:0!important;display:table-cell}.qpop tr{display:table-row}
@@ -34,6 +34,8 @@
 .qpop .sl{font-size:12px;color:var(--mu)}.qpop .sl>div{display:flex;gap:8px;align-items:baseline}.qpop .sl>div>span{flex:none;white-space:nowrap;min-width:50px;font-size:13px}
 .qpop .stx{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:13px;margin:6px 0 8px}
 .qpop .x{all:unset;cursor:pointer;color:var(--mu);font-size:20px;line-height:1;position:absolute;top:10px;right:14px}
+.qpop .qcs{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}.qpop .qc{display:inline-block;padding:1px 7px;border:1px solid;border-radius:999px;font:600 12px/1.5 var(--fd);white-space:nowrap}
+.qpop .qst td{padding:5px 6px}
 /* ===== base ===== */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-color:var(--ln2) transparent}
@@ -350,6 +352,10 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 // Registro versioni. Ogni aggiornamento pubblicato va aggiunto in testa a questa lista.
 // Numerazione: 0.X.0 per le novità, 0.X.Y per le correzioni. Il numero beta cambia in 1.0 all'uscita dalla beta.
 const CHANGELOG=[
+ {v:'0.14.0',d:'05/12/2026',t:'Quanto migliora il pezzo craftato',g:[
+  ['Novità',['Qualità prevista: nuova colonna “Rispetto al pezzo base” con la variazione di ogni statistica per ogni fascia di qualità (per esempio +2 pip, Integrità +18%, Scudo +9%). Su telefono compare sotto i materiali.','Sotto la tabella, il pezzo migliore confrontato con il pezzo di serie: valore base, valore craftato e differenza (pip, HP, velocità e consumo quantum, scudo, raffreddamento).','Power plant: pip di energia in più o in meno secondo le fasce di qualità del Voltage Regulator e degli Stator Cores.']],
+  ['Correzioni',['Le statistiche sopra Q 500 restavano ferme al 100%: i dati dei blueprint del sito tenevano solo il tratto da Q 0 a Q 500. Ora il modificatore prosegue fino a Q 1000 (per esempio Integrità da ×0,8 a ×1,2).','Stessa correzione nelle ricette dei blueprint (“Influenza”) e nei dati passati all’assistente IA.']],
+  ['Dettagli tecnici',['Nuovo file public/data/craft-mods.json (83 prodotti): segmenti completi dei modificatori, fasce dei Power Pips e valori base da components.json. Si rigenera con scripts/build-craft-mods.py.','Fonte dei segmenti: file dei blueprint di StarCitizenWiki/scunpacked-data, verificati su quantum drive, power plant, scudi, cooler, radar, armi e armature.','Più slot sulla stessa statistica: moltiplicatori moltiplicati tra loro, pip sommati. tests/sim.js: 70 controlli.']]]},
  {v:'0.13.0',d:'05/12/2026',t:'Qualità prevista nel Craft Planner',g:[
   ['Novità',['Craft Planner: nuova colonna “Qualità prevista” con tasto ⓘ e fascia di qualità ottenibile con i materiali del magazzino ORG.','Passando il mouse (o toccando su telefono) si apre una tabella: qualità prevista, quanti pezzi a quella qualità e qualità del materiale in ogni slot.','Sotto la tabella, le statistiche del pezzo migliore rispetto al valore base, calcolate dai modificatori del blueprint (da qualità 0 a 1000).']],
   ['Dettagli tecnici',['Stima che usa prima i lotti migliori; più lotti nello stesso slot danno la media pesata sulle quantità. I lotti sotto la qualità minima dello slot sono esclusi.','I dati dei blueprint si caricano in background all’apertura del Craft Planner; ricette abbinate ai blueprint anche con nomi scritti in modo diverso (apostrofi, spazi).']]]},
@@ -610,7 +616,7 @@ async function bpView(bar,out){const B=await dget('blueprints-index.json'),st=S.
  const apply=()=>{const t=st.q.toLowerCase();pager(out,B.filter(r=>(!st.t||r[2]===st.t)&&(!st.m||r[5].includes(st.m))&&(!st.d||r[4])&&(!t||mt(r[1].toLowerCase(),t))),r=>card(r[1],[hum(r[2]),r[3]&&hum(r[3])].filter(Boolean).join(' · '),[r[4]?'Disponibile subito':'Da sbloccare',...r[5].slice(0,3),r[5].length>3?'+'+(r[5].length-3):''],()=>bpDetail(r)),'blueprint')};
  q.oninput=(()=>{let tm;return()=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=q.value.trim();apply()},250)}})();
  row.append(el('select',{'aria-label':'Tipo',onchange:e=>{st.t=e.target.value;apply()}},el('option',{value:'',textContent:'Tutti i tipi'}),...types.map(t=>el('option',{value:t,textContent:hum(t),selected:st.t===t}))),el('select',{'aria-label':'Materiale',onchange:e=>{st.m=e.target.value;apply()}},el('option',{value:'',textContent:'Qualsiasi materiale'}),...mats.map(t=>el('option',{value:t,textContent:'Usa '+t,selected:st.m===t}))),el('select',{'aria-label':'Disponibilità',onchange:e=>{st.d=e.target.value;apply()}},el('option',{value:'',textContent:'Tutti'}),el('option',{value:'1',textContent:'Solo disponibili subito',selected:!!st.d})));bar.append(row);apply()}
-const reqL=n=>{if(n.k)return el('li',{textContent:n.name+' × '+(n.k==='resource'?n.q+' SCU':n.q)+(n.min?'  (qualità minima '+n.min+')':'')});const li=el('li',{});if(n.g){li.append(el('b',{textContent:n.g+(n.n>1?' ×'+n.n:'')}));(n.mods||[]).forEach(m=>li.append(el('div',{className:'mu',textContent:'Influenza: '+m.name+(m.q0!=null?' ('+m.q0+' → '+m.q1+')':'')})))}const ul=el('ul',{});(n.c||[]).forEach(c=>ul.append(reqL(c)));li.append(ul);return li};
+const reqL=n=>{if(n.k)return el('li',{textContent:n.name+' × '+(n.k==='resource'?n.q+' SCU':n.q)+(n.min?'  (qualità minima '+n.min+')':'')});const li=el('li',{});if(n.g){li.append(el('b',{textContent:n.g+(n.n>1?' ×'+n.n:'')}));(n.mods||[]).forEach(m=>li.append(el('div',{className:'mu',textContent:'Influenza: '+m.name+(m.q0!=null?' ('+qRng(m)+')':'')})))}const ul=el('ul',{});(n.c||[]).forEach(c=>ul.append(reqL(c)));li.append(ul);return li};
 async function bpDetail(r){const body=modal(r[1],ldEl('Carico la ricetta…'));let d;try{d=(await dget('blueprints.json'))[r[0]]}catch(e){return dfail(body,e)}if(!d)return dfail(body,'blueprint non trovato');body.textContent='';
  const pools=(d.pools||[]).map(poolName);
  body.append(tags(hum(d.out&&d.out.type),d.out&&d.out.sub&&hum(d.out.sub),d.out&&d.out.grade&&'Grado '+d.out.grade),el('p',{textContent:d.default?'Disponibile fin dall’inizio.':'Si sblocca come ricompensa'+(pools.length?': '+pools.join(', '):'.')}));
@@ -848,9 +854,11 @@ function logT(){const rows0=LG.slice().sort((a,b)=>a.created_at<b.created_at?1:-
 // ---------- qualità prevista (Craft Planner) ----------
 // Stima: per ogni pezzo usa prima i lotti di qualità più alta del magazzino ORG; se uno slot mescola più lotti la qualità è la media pesata sulle quantità (come l'unione delle casse in gioco).
 // Le statistiche seguono il modificatore del blueprint: lineare dal valore a qualità 0 (q0) a quello a qualità 1000 (q1). Lotti sotto la qualità minima dello slot sono esclusi.
+// i dati dei blueprint conservano solo il tratto Q 0-500 quando il modificatore arriva a ×1 a Q 500: in gioco prosegue simmetrico fino a Q 1000
+const qRng=m=>m.q1===1&&m.q0!==1?'×'+m.q0+' a Q 0, ×1 a Q 500, ×'+Math.round((2-m.q0)*1e4)/1e4+' a Q 1000':'×'+m.q0+' a Q 0, ×'+m.q1+' a Q 1000';
 const qCol=q=>q==null?'var(--mu)':q>=900?'var(--ok)':q>=700?'var(--cy)':q>=500?'var(--ac)':'var(--bad)',qKey=s=>nrm(s).replace(/[^a-z0-9]/g,'');
-let QBP=null,QBPp=null;
-function qLoad(){return QBPp||(QBPp=Promise.all([dget('blueprints-index.json'),dget('blueprints.json')]).then(([B,BD])=>{const m={};B.forEach(b=>{const t=BD[b[0]]&&(BD[b[0]].tiers||[])[0],k=qKey(b[1]);if(t&&t.req&&t.req.c&&!m[k])m[k]=t.req.c});return QBP=m}).catch(e=>{QBPp=null;throw e}))}
+let QBP=null,QBPp=null,QM={};
+function qLoad(){return QBPp||(QBPp=Promise.all([dget('blueprints-index.json'),dget('blueprints.json'),dget('craft-mods.json').catch(()=>null)]).then(([B,BD,CM])=>{QM=CM&&CM.p||{};const m={};B.forEach(b=>{const t=BD[b[0]]&&(BD[b[0]].tiers||[])[0],k=qKey(b[1]);if(t&&t.req&&t.req.c&&!m[k])m[k]=t.req.c});return QBP=m}).catch(e=>{QBPp=null;throw e}))}
 // slot del blueprint allineati alla ricetta del Craft Planner (stesso ordine e stessi materiali), altrimenti null
 function qSlots(r){const c=QBP&&QBP[qKey(r[0])];if(!c||c.length!==r[6].length)return null;return c.every((x,i)=>x.c&&x.c.length===1&&qKey(x.c[0].name)===qKey(r[6][i][0]))?c:null}
 function qPools(){const p={};ST.forEach(r=>{if(!String(r.item_id).startsWith('m:'))return;const [m,l]=r.item_id.slice(2).split('|'),mq=/Q (\d+)/.exec(l||''),q=mq?+mq[1]:null,a=p[m]=p[m]||[],b=a.find(x=>x.q===q);if(b)b.left+= +r.qty;else a.push({q,left:+r.qty})});Object.values(p).forEach(a=>a.sort((x,y)=>(y.q??-1)-(x.q??-1)));return p}
@@ -860,20 +868,34 @@ function qPlan(r,slots){const P=qPools(),out=[],sl=r[6],mn=sl.map((x,i)=>{const 
   const sq=sl.map(([m,n],i)=>{let rem=n,w=0,wq=0,unk=false;for(const b of P[m]){if(rem<=1e-6)break;if(!ok(b,i))continue;const u=Math.min(b.left,rem);if(u<=1e-9)continue;b.left-=u;rem-=u;if(b.q==null)unk=true;else{w+=u;wq+=u*b.q}}return{m,q:unk||!w?null:Math.round(wq/w)}});
   const q=sq.every(x=>x.q!=null)?Math.round(sq.reduce((s,x)=>s+x.q,0)/sq.length):null,k=q+'|'+sq.map(x=>x.q).join(','),g=out.find(x=>x.k===k);if(g)g.n++;else out.push({k,q,sq,n:1})}
  return out}
+// statistiche del pezzo craftato: valore base del componente × modificatori a segmenti (lineari) + pip additivi, dai dati dei blueprint
+const QSL={health_maxhealth:['Integrità','HP',1,0,'Integrità'],itemresource_powergeneration:['Pip di energia','pip',1,0,'Pip'],quantum_speed:['Velocità quantum','Mm/s',1e-6,1,'Velocità QT'],quantum_fuelrequirement:['Consumo carburante quantum','',1000,2,'Consumo QT'],
+ shield_maxhealth:['Scudo massimo','HP',1,0,'Scudo'],itemresource_coolantgeneration:['Raffreddamento','',1,0,'Raffreddamento'],radar_minaimassistdistance:['Distanza minima assistenza mira','',1,0,'Assist. min'],radar_maxaimassistdistance:['Distanza massima assistenza mira','',1,0,'Assist. max'],
+ weapon_damage:['Danno','',1,0,'Danno'],weapon_firerate:['Cadenza di fuoco','',1,0,'Cadenza'],weapon_recoil_handling:['Gestione rinculo','',1,0,'Gestione rinculo'],weapon_recoil_kick:['Rinculo','',1,0,'Rinculo'],weapon_recoil_smoothness:['Fluidità rinculo','',1,0,'Fluidità rinculo'],
+ armor_damagemitigation:['Riduzione del danno','',1,0,'Riduzione danno'],armor_temperaturemax:['Temperatura massima sopportata','',1,0,'Temp. max'],armor_temperaturemin:['Temperatura minima sopportata','',1,0,'Temp. min']};
+// valore di un modificatore alla qualità q: segmento che contiene q, interpolato tra inizio e fine (i Power Pips sono fasce intere)
+function qSeg(sg,q){let s=sg.find(x=>q>=x[0]&&q<=x[1]);if(!s)s=sg.reduce((b,x)=>Math.min(Math.abs(q-x[0]),Math.abs(q-x[1]))<Math.min(Math.abs(q-b[0]),Math.abs(q-b[1]))?x:b);const t=s[1]>s[0]?(Math.min(Math.max(q,s[0]),s[1])-s[0])/(s[1]-s[0]):0;return s[2]+(s[3]-s[2])*t}
+// effetto sul pezzo: moltiplicatori degli slot che toccano la stessa statistica moltiplicati tra loro, pip sommati; b = valore base del componente se noto
+function qStats(qm,sq){if(!qm||sq.some(x=>x.q==null))return null;const o={},ord=[];qm.s.forEach((sl,i)=>sl.m.forEach(([k,t,sg])=>{const v=qSeg(sg,sq[i].q);if(!o[k]){o[k]={mul:1,add:0,pip:t==='add',hi:qSeg(sg,1000)>qSeg(sg,0)};ord.push(k)}const e=o[k];if(t==='add')e.add+=Math.round(v);else e.mul*=v}));
+ return ord.map(k=>{const e=o[k],b=qm.b[k];return{k,b,v:b!=null?b*e.mul+e.add:null,mul:e.mul,add:e.add,pip:e.pip,hi:e.hi}})}
+const qFmt=(k,v)=>{const d=QSL[k]||[k,'',1,2];return (v*d[2]).toLocaleString('it-IT',{maximumFractionDigits:d[3],minimumFractionDigits:d[3]})+(d[1]?' '+d[1]:'')};
+function qChip(x){const d=x.pip?x.add:x.mul-1,good=x.hi?d>0:d<0,c=Math.abs(d)<1e-9?'var(--mu)':good?'var(--ok)':'var(--bad)',L=(QSL[x.k]||[])[4]||x.k,pc=Math.round(d*100);
+ return el('span',{className:'qc',style:'color:'+c+';border-color:'+c,textContent:x.pip?(d>0?'+':'')+d+' pip':L+' '+(pc>0?'+':'')+pc+'%'})}
 let qOpen=null;const qClose=()=>{if(qOpen){qOpen.remove();qOpen=null}};
 function qShow(btn,r,plan,cr){if(qOpen&&qOpen._b===btn)return;qClose();const slots=qSlots(r),pop=el('div',{className:'qpop',role:'dialog','aria-label':'Qualità prevista: '+r[0]});pop._b=btn;qOpen=pop;
  const tot=plan.reduce((s,g)=>s+g.n,0),T=el('table'),sn=i=>(slots&&slots[i].g)||'Slot '+(i+1),nar=innerWidth<600,qq=q=>el('b',{textContent:q==null?'n.d.':'Q '+q,style:'color:'+qCol(q)});
- T.append(el('tr',{},el('th',{textContent:'Qualità'}),el('th',{textContent:'Pezzi'}),...(nar?[el('th',{textContent:'Materiali per slot'})]:r[6].map((x,i)=>el('th',{textContent:sn(i)})))));
+ const qm=QM[qKey(r[0])],qmOk=qm&&qm.s.length===r[6].length?qm:null;T.append(el('tr',{},el('th',{textContent:'Qualità'}),el('th',{textContent:'Pezzi'}),...(nar?[el('th',{textContent:'Materiali per slot'})]:r[6].map((x,i)=>el('th',{textContent:sn(i)}))),...(qmOk&&!nar?[el('th',{textContent:'Rispetto al pezzo base'})]:[])));
  plan.forEach(g=>T.append(el('tr',{},el('td',{},qq(g.q),el('div',{className:'qbar'},el('b',{style:'width:'+((g.q||0)/10)+'%;background:'+qCol(g.q)}))),el('td',{className:'num',textContent:'× '+g.n}),
-  ...(nar?[el('td',{className:'sl'},...g.sq.map((x,i)=>el('div',{},el('span',{},qq(x.q)),sn(i)+' · '+x.m)))]:g.sq.map(x=>el('td',{className:'sl'},x.m+' ',qq(x.q)))))));
+  ...(nar?[el('td',{className:'sl'},...g.sq.map((x,i)=>el('div',{},el('span',{},qq(x.q)),sn(i)+' · '+x.m)),...(qmOk?[el('div',{className:'qcs'},...(qStats(qmOk,g.sq)||[]).map(qChip))]:[]))]:g.sq.map(x=>el('td',{className:'sl'},x.m+' ',qq(x.q)))),...(qmOk&&!nar?[el('td',{},el('div',{className:'qcs'},...(qStats(qmOk,g.sq)||[]).map(qChip)))]:[]))));
  pop.append(el('button',{className:'x',type:'button','aria-label':'Chiudi',textContent:'×',onclick:qClose}),el('h4',{textContent:r[0]+' · '+[r[2],r[3]].filter(Boolean).join(' ')}),
   el('div',{className:'mu',style:'font-size:13px',textContent:'Con il magazzino ORG di adesso: '+tot+(tot===1?' pezzo craftabile':' pezzi craftabili')+', dai lotti migliori ai peggiori.'+(tot<cr?' Altri '+(cr-tot)+' non si possono fare: i lotti rimasti sono sotto la qualità minima richiesta da uno slot.':'')}),T);
- const best=plan[0],sx=el('div',{className:'stx'});
- if(slots&&best)slots.forEach((s,i)=>(s.mods||[]).forEach(m=>{const q=best.sq[i].q;if(m.q0==null){sx.append(el('span',{textContent:m.name}),el('span',{className:'mu',textContent:'a scaglioni, valore non disponibile'}));return}if(q==null)return;
-  const v=m.q0+(m.q1-m.q0)*q/1000;sx.append(el('span',{},m.name+' ',el('span',{className:'mu',style:'font-size:12px',textContent:'(da '+Math.round(m.q0*100)+'% a '+Math.round(m.q1*100)+'%)'})),el('b',{style:'color:'+qCol(q),textContent:(v*100).toFixed(1).replace('.',',')+'%'}))}));
- if(sx.children.length)pop.append(el('div',{className:'mu',style:'font-size:12px;font-weight:600',textContent:'Statistiche del pezzo migliore'+(best.q!=null?' (Q '+best.q+')':'')+' rispetto al valore base'}),sx);
- else if(!slots)pop.append(el('div',{className:'mu',style:'font-size:12px',textContent:'Effetto sulle statistiche non disponibile per questo prodotto: la ricetta non corrisponde a un blueprint del database.'}));
- pop.append(el('div',{className:'mu',style:'font-size:12px;margin-top:6px',textContent:'Stima: usa prima i lotti di qualità più alta e, se uno slot mescola più lotti, fa la media pesata sulle quantità. In gioco puoi scegliere tu quali lotti mettere in ogni slot.'}));
+ const best=plan[0],st0=best&&qStats(qmOk,best.sq),st=st0&&st0.filter(x=>x.b!=null);
+ if(st&&st.length){const S=el('table',{className:'qst'});S.append(el('tr',{},...['Statistica','Pezzo base','Craftato Q '+best.q,'Differenza'].map(h=>el('th',{textContent:h}))));
+  st.forEach(x=>{const d=x.v-x.b;S.append(el('tr',{},el('td',{textContent:(QSL[x.k]||[x.k])[0]}),el('td',{className:'num',textContent:qFmt(x.k,x.b)}),el('td',{className:'num'},el('b',{textContent:qFmt(x.k,x.v)})),el('td',{},qChip(x))))});
+  pop.append(el('div',{className:'mu',style:'font-size:12px;font-weight:600;margin-top:4px',textContent:'Il pezzo migliore rispetto a quello base (di serie)'}),S)}
+ if(st0&&st0.length>(st?st.length:0))pop.append(el('div',{className:'mu',style:'font-size:12px;margin-top:4px',textContent:'Per '+st0.filter(x=>x.b==null).map(x=>(QSL[x.k]||[x.k])[0].toLowerCase()).join(', ')+' il valore del pezzo base non è nel database: è indicata solo la variazione percentuale.'}));
+ else if(!qmOk)pop.append(el('div',{className:'mu',style:'font-size:12px',textContent:'Effetto sulle statistiche non ancora disponibile per questo prodotto.'}));
+ pop.append(el('div',{className:'mu',style:'font-size:12px;margin-top:6px',textContent:'Stima: usa prima i lotti di qualità più alta e, se uno slot mescola più lotti, fa la media pesata sulle quantità. Valori del pezzo base dal database del gioco; modificatori dai dati dei blueprint (sotto Q 500 il pezzo peggiora, sopra migliora). In gioco puoi scegliere tu quali lotti mettere in ogni slot.'}));
  document.body.append(pop);const rc=btn.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight,x=Math.min(Math.max(12,rc.right-pw),innerWidth-pw-12);let y=rc.bottom+8;if(y+ph>innerHeight-12)y=Math.max(12,rc.top-ph-8);if(y+ph>innerHeight-12)y=12;pop.style.left=x+'px';pop.style.top=y+'px'}
 document.addEventListener('click',e=>{if(qOpen&&!qOpen.contains(e.target)&&!e.target.closest('.qb'))qClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qOpen){const b=qOpen._b;qClose();b&&b.focus()}});
@@ -1104,7 +1126,7 @@ const memNames=()=>Object.values(M).filter(m=>m.approved).map(m=>m.handle);
 const bpOwners=()=>{const cid={};CAT.b.forEach(r=>cid[r[1].toLowerCase()]=r[0]);return r=>{const id=cid[r[1].toLowerCase()];return id?[...new Set(BP.filter(x=>x.bp_id===id).map(x=>x.user_id))].map(hn):[]}};
 // nomi interni dei premi (es. BP_MISSIONREWARD_BountyHuntersGuild_PAF_EliminateSpecific) resi leggibili
 const poolName=p=>{let s=String(p).replace(/^BP_(REWARDS?|MISSIONREWARDS?)_/i,'');const mis=/^BP_MISSIONREWARD/i.test(p);s=hum(s).replace(/\bPAF\b/g,'').replace(/\s+/g,' ').trim();return(mis?'Ricompensa delle missioni: ':'')+s};
-const reqT=n=>n.k?{nome:n.k==='resource'?n.name:hum(n.name),quantita:n.q,unita:n.k==='resource'?'SCU':'pezzi',qualita_minima:n.min||undefined}:{gruppo:n.g||undefined,quanti:n.n>1?n.n:undefined,influenza_statistiche:(n.mods||[]).map(m=>m.name+(m.q0!=null?' '+m.q0+'→'+m.q1:'')),elementi:(n.c||[]).map(reqT)};
+const reqT=n=>n.k?{nome:n.k==='resource'?n.name:hum(n.name),quantita:n.q,unita:n.k==='resource'?'SCU':'pezzi',qualita_minima:n.min||undefined}:{gruppo:n.g||undefined,quanti:n.n>1?n.n:undefined,influenza_statistiche:(n.mods||[]).map(m=>m.name+(m.q0!=null?' '+qRng(m):'')),elementi:(n.c||[]).map(reqT)};
 const oreTot=()=>{const t={};ST.forEach(r=>{if(String(r.item_id).startsWith('m:')){const m=r.item_id.slice(2).split('|')[0];t[m]=num((t[m]||0)+ +r.qty)}});return t};
 const AIT={
  async cerca_blueprint({query},R){const{B}=await asData(),ws=words(query||''),nt=r=>nrm(r[1]+' '+hum(r[2])+' '+hum(r[3]||'')).split(' ');

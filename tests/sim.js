@@ -142,7 +142,7 @@ async function run() {
     // 6b) craft planner: qualità prevista con lotti di qualità diverse
     await page.evaluate(async () => {
       const add = (lab, q, u) => window.__SIM.db.stock.push({ user_id: u, item_id: 'm:' + lab, name: lab.split('|')[0], cat: 'Materiali', qty: q, updated_at: '2026-12-01T00:00:00Z' });
-      add('Tungsten|Q 964 · S', 1.8, 'u-test'); add('Tungsten|Q 662 · D', 2, 'u-two'); add('Ouratite|Q 912 · A', 1, 'u-two');
+      add('Tungsten|Q 964 · S', 1.8, 'u-test'); add('Tungsten|Q 662 · D', 2, 'u-two'); add('Ouratite|Q 912 · A', 1, 'u-two'); add('Lindinium|Q 954 · S', 0.4, 'u-test'); add('Beryl|Q 955 · S', 0.2, 'u-two');
       await load(['stock']); await go('craft');
     });
     await page.waitForTimeout(1200);
@@ -152,7 +152,12 @@ async function run() {
     ok(label + ': craft planner mostra la qualità prevista', /Q 9\d\d/.test(qbTxt), qbTxt.trim());
     await qb.click().catch(() => {}); await page.waitForTimeout(300);
     const pop = await page.evaluate(() => { const p = document.querySelector('.qpop'); if (!p) return null; const r = p.getBoundingClientRect(); return { t: p.innerText, ok: r.left >= 0 && r.right <= innerWidth + 1 }; });
-    ok(label + ': tabella qualità con pezzi, slot e statistiche, dentro lo schermo', !!pop && pop.ok && /× 1/.test(pop.t) && /Integrity/.test(pop.t), pop ? pop.t.slice(0, 60).replace(/\s+/g, ' ') : 'nessuna tabella');
+    ok(label + ': tabella qualità con pezzi, slot e statistiche, dentro lo schermo', !!pop && pop.ok && /× 1/.test(pop.t) && /Integrità \+19%/.test(pop.t) && /474 HP/.test(pop.t), pop ? pop.t.slice(0, 60).replace(/\s+/g, ' ') : 'nessuna tabella');
+    await page.keyboard.press('Escape');
+    await page.locator('#c-f').fill('Fierell'); await page.waitForTimeout(300);
+    await page.locator('main .qb').first().click().catch(() => {}); await page.waitForTimeout(300);
+    const pip = await page.evaluate(() => { const p = document.querySelector('.qpop'); return p ? p.innerText : ''; });
+    ok(label + ': power plant mostra i pip in più (16 → 18)', /\+2 pip/.test(pip) && /18 pip/.test(pip), pip.slice(0, 80).replace(/\s+/g, ' '));
     await page.keyboard.press('Escape');
     await page.evaluate(async () => { window.__SIM.db.stock = window.__SIM.db.stock.filter(r => !String(r.item_id).startsWith('m:')); await load(['stock']); });
 
