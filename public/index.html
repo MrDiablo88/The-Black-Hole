@@ -352,6 +352,10 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 // Registro versioni. Ogni aggiornamento pubblicato va aggiunto in testa a questa lista.
 // Numerazione: 0.X.0 per le novità, 0.X.Y per le correzioni. Il numero beta cambia in 1.0 all'uscita dalla beta.
 const CHANGELOG=[
+ {v:'0.14.1',d:'05/12/2026',t:'Revisione dei dati della qualità prevista',g:[
+  ['Verifica',['Controllati sui file dei blueprint di scunpacked-data tutti gli 83 prodotti del Craft Planner: segmenti dei modificatori, fasce dei Power Pips e quantità delle ricette coincidono con i dati del sito.','JS-300: +0 pip è corretto con il magazzino attuale (Beryl migliore Q 677, Savrilium Q 636). Servono Beryl da Q 700 per +1 pip e da Q 900 per +2; Savrilium da Q 900 per un altro +1. Valori base confermati da starcitizen.tools (17 pip, 350 HP).']],
+  ['Correzioni',['Prodotti con più blueprint dello stesso nome (BroadSpec S2 e S3): ora si usa quello con materiali e quantità della ricetta; la ricetta del BroadSpec nel catalogo era già giusta.','Le fasce di qualità usano la media esatta dei lotti, senza arrotondare: una media di 699,6 non vale più come Q 700.']],
+  ['Dettagli tecnici',['qSlots e scripts/build-craft-mods.py scelgono il blueprint per materiali e quantità; qPlan conserva la qualità esatta (qx) usata da qStats.','tests/sim.js: nuovo controllo sulle fasce dei pip del JS-300 (73 controlli).']]]},
  {v:'0.14.0',d:'05/12/2026',t:'Quanto migliora il pezzo craftato',g:[
   ['Novità',['Qualità prevista: nuova colonna “Rispetto al pezzo base” con la variazione di ogni statistica per ogni fascia di qualità (per esempio +2 pip, Integrità +18%, Scudo +9%). Su telefono compare sotto i materiali.','Sotto la tabella, il pezzo migliore confrontato con il pezzo di serie: valore base, valore craftato e differenza (pip, HP, velocità e consumo quantum, scudo, raffreddamento).','Power plant: pip di energia in più o in meno secondo le fasce di qualità del Voltage Regulator e degli Stator Cores.']],
   ['Correzioni',['Le statistiche sopra Q 500 restavano ferme al 100%: i dati dei blueprint del sito tenevano solo il tratto da Q 0 a Q 500. Ora il modificatore prosegue fino a Q 1000 (per esempio Integrità da ×0,8 a ×1,2).','Stessa correzione nelle ricette dei blueprint (“Influenza”) e nei dati passati all’assistente IA.']],
@@ -858,14 +862,15 @@ function logT(){const rows0=LG.slice().sort((a,b)=>a.created_at<b.created_at?1:-
 const qRng=m=>m.q1===1&&m.q0!==1?'×'+m.q0+' a Q 0, ×1 a Q 500, ×'+Math.round((2-m.q0)*1e4)/1e4+' a Q 1000':'×'+m.q0+' a Q 0, ×'+m.q1+' a Q 1000';
 const qCol=q=>q==null?'var(--mu)':q>=900?'var(--ok)':q>=700?'var(--cy)':q>=500?'var(--ac)':'var(--bad)',qKey=s=>nrm(s).replace(/[^a-z0-9]/g,'');
 let QBP=null,QBPp=null,QM={};
-function qLoad(){return QBPp||(QBPp=Promise.all([dget('blueprints-index.json'),dget('blueprints.json'),dget('craft-mods.json').catch(()=>null)]).then(([B,BD,CM])=>{QM=CM&&CM.p||{};const m={};B.forEach(b=>{const t=BD[b[0]]&&(BD[b[0]].tiers||[])[0],k=qKey(b[1]);if(t&&t.req&&t.req.c&&!m[k])m[k]=t.req.c});return QBP=m}).catch(e=>{QBPp=null;throw e}))}
+function qLoad(){return QBPp||(QBPp=Promise.all([dget('blueprints-index.json'),dget('blueprints.json'),dget('craft-mods.json').catch(()=>null)]).then(([B,BD,CM])=>{QM=CM&&CM.p||{};const m={};B.forEach(b=>{const t=BD[b[0]]&&(BD[b[0]].tiers||[])[0],k=qKey(b[1]);if(t&&t.req&&t.req.c)(m[k]=m[k]||[]).push(t.req.c)});return QBP=m}).catch(e=>{QBPp=null;throw e}))}
 // slot del blueprint allineati alla ricetta del Craft Planner (stesso ordine e stessi materiali), altrimenti null
-function qSlots(r){const c=QBP&&QBP[qKey(r[0])];if(!c||c.length!==r[6].length)return null;return c.every((x,i)=>x.c&&x.c.length===1&&qKey(x.c[0].name)===qKey(r[6][i][0]))?c:null}
+// più blueprint con lo stesso nome (es. BroadSpec S2 e S3): vale quello con gli stessi materiali e, se possibile, le stesse quantità della ricetta
+function qSlots(r){const L=(QBP&&QBP[qKey(r[0])])||[],ok=c=>c.length===r[6].length&&c.every((x,i)=>x.c&&x.c.length===1&&qKey(x.c[0].name)===qKey(r[6][i][0])),c=L.find(c=>ok(c)&&c.every((x,i)=>Math.abs(x.c[0].q-r[6][i][1])<1e-6))||L.find(ok);return c||null}
 function qPools(){const p={};ST.forEach(r=>{if(!String(r.item_id).startsWith('m:'))return;const [m,l]=r.item_id.slice(2).split('|'),mq=/Q (\d+)/.exec(l||''),q=mq?+mq[1]:null,a=p[m]=p[m]||[],b=a.find(x=>x.q===q);if(b)b.left+= +r.qty;else a.push({q,left:+r.qty})});Object.values(p).forEach(a=>a.sort((x,y)=>(y.q??-1)-(x.q??-1)));return p}
 function qPlan(r,slots){const P=qPools(),out=[],sl=r[6],mn=sl.map((x,i)=>{const v=slots&&slots[i].c[0].min;return v>1?v:0}),ok=(b,i)=>!mn[i]||(b.q!=null&&b.q>=mn[i]);
  for(let it=0;it<999;it++){const need={};sl.forEach(([m,n],i)=>{const k=m+'|'+mn[i];need[k]=(need[k]||0)+n});
   if(Object.entries(need).some(([k,n])=>{const [m,v]=k.split('|');return (P[m]||[]).filter(b=>!+v||(b.q!=null&&b.q>=+v)).reduce((s,b)=>s+b.left,0)+1e-6<n}))break;
-  const sq=sl.map(([m,n],i)=>{let rem=n,w=0,wq=0,unk=false;for(const b of P[m]){if(rem<=1e-6)break;if(!ok(b,i))continue;const u=Math.min(b.left,rem);if(u<=1e-9)continue;b.left-=u;rem-=u;if(b.q==null)unk=true;else{w+=u;wq+=u*b.q}}return{m,q:unk||!w?null:Math.round(wq/w)}});
+  const sq=sl.map(([m,n],i)=>{let rem=n,w=0,wq=0,unk=false;for(const b of P[m]){if(rem<=1e-6)break;if(!ok(b,i))continue;const u=Math.min(b.left,rem);if(u<=1e-9)continue;b.left-=u;rem-=u;if(b.q==null)unk=true;else{w+=u;wq+=u*b.q}}return{m,q:unk||!w?null:Math.round(wq/w),qx:unk||!w?null:wq/w}});
   const q=sq.every(x=>x.q!=null)?Math.round(sq.reduce((s,x)=>s+x.q,0)/sq.length):null,k=q+'|'+sq.map(x=>x.q).join(','),g=out.find(x=>x.k===k);if(g)g.n++;else out.push({k,q,sq,n:1})}
  return out}
 // statistiche del pezzo craftato: valore base del componente × modificatori a segmenti (lineari) + pip additivi, dai dati dei blueprint
@@ -876,7 +881,7 @@ const QSL={health_maxhealth:['Integrità','HP',1,0,'Integrità'],itemresource_po
 // valore di un modificatore alla qualità q: segmento che contiene q, interpolato tra inizio e fine (i Power Pips sono fasce intere)
 function qSeg(sg,q){let s=sg.find(x=>q>=x[0]&&q<=x[1]);if(!s)s=sg.reduce((b,x)=>Math.min(Math.abs(q-x[0]),Math.abs(q-x[1]))<Math.min(Math.abs(q-b[0]),Math.abs(q-b[1]))?x:b);const t=s[1]>s[0]?(Math.min(Math.max(q,s[0]),s[1])-s[0])/(s[1]-s[0]):0;return s[2]+(s[3]-s[2])*t}
 // effetto sul pezzo: moltiplicatori degli slot che toccano la stessa statistica moltiplicati tra loro, pip sommati; b = valore base del componente se noto
-function qStats(qm,sq){if(!qm||sq.some(x=>x.q==null))return null;const o={},ord=[];qm.s.forEach((sl,i)=>sl.m.forEach(([k,t,sg])=>{const v=qSeg(sg,sq[i].q);if(!o[k]){o[k]={mul:1,add:0,pip:t==='add',hi:qSeg(sg,1000)>qSeg(sg,0)};ord.push(k)}const e=o[k];if(t==='add')e.add+=Math.round(v);else e.mul*=v}));
+function qStats(qm,sq){if(!qm||sq.some(x=>x.q==null))return null;const o={},ord=[];qm.s.forEach((sl,i)=>sl.m.forEach(([k,t,sg])=>{const v=qSeg(sg,sq[i].qx??sq[i].q);if(!o[k]){o[k]={mul:1,add:0,pip:t==='add',hi:qSeg(sg,1000)>qSeg(sg,0)};ord.push(k)}const e=o[k];if(t==='add')e.add+=Math.round(v);else e.mul*=v}));
  return ord.map(k=>{const e=o[k],b=qm.b[k];return{k,b,v:b!=null?b*e.mul+e.add:null,mul:e.mul,add:e.add,pip:e.pip,hi:e.hi}})}
 const qFmt=(k,v)=>{const d=QSL[k]||[k,'',1,2];return (v*d[2]).toLocaleString('it-IT',{maximumFractionDigits:d[3],minimumFractionDigits:d[3]})+(d[1]?' '+d[1]:'')};
 function qChip(x){const d=x.pip?x.add:x.mul-1,good=x.hi?d>0:d<0,c=Math.abs(d)<1e-9?'var(--mu)':good?'var(--ok)':'var(--bad)',L=(QSL[x.k]||[])[4]||x.k,pc=Math.round(d*100);

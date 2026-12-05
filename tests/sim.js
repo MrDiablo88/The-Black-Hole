@@ -160,6 +160,10 @@ async function run() {
     ok(label + ': power plant mostra i pip in più (16 → 18)', /\+2 pip/.test(pip) && /18 pip/.test(pip), pip.slice(0, 80).replace(/\s+/g, ' '));
     await page.keyboard.press('Escape');
     await page.evaluate(async () => { window.__SIM.db.stock = window.__SIM.db.stock.filter(r => !String(r.item_id).startsWith('m:')); await load(['stock']); });
+    // 6c) fasce dei Power Pips del JS-300 (dati di gioco): Voltage Regulator +1 da Q 700, +2 da Q 900; Stator Cores +1 da Q 900
+    const pipCase = await page.evaluate(async () => { await qLoad(); const m = QM.js300, f = (a, b, c) => { const x = qStats(m, [{ q: a }, { q: b }, { q: c }]).find(e => e.k === 'itemresource_powergeneration'); return x.v; };
+      return [f(874, 677, 636), f(874, 700, 636), f(874, 900, 899), f(874, 900, 900), f(200, 200, 200)].join(','); });
+    ok(label + ': pip del JS-300 secondo le fasce di qualità (17,18,19,20,14)', pipCase === '17,18,19,20,14', pipCase);
 
     // 7) chat: apre, invia, messaggio visibile
     const before = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'chat').length);
