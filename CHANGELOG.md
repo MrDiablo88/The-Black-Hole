@@ -2,6 +2,27 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.14.0 — 05/12/2026
+
+Quanto migliora il pezzo craftato
+
+**Novità**
+
+- Qualità prevista: nuova colonna “Rispetto al pezzo base” con la variazione di ogni statistica per ogni fascia di qualità (per esempio +2 pip, Integrità +18%, Scudo +9%). Su telefono compare sotto i materiali.
+- Sotto la tabella, il pezzo migliore confrontato con il pezzo di serie: valore base, valore craftato e differenza (pip, HP, velocità e consumo quantum, scudo, raffreddamento).
+- Power plant: pip di energia in più o in meno secondo le fasce di qualità del Voltage Regulator e degli Stator Cores.
+
+**Correzioni**
+
+- Le statistiche sopra Q 500 restavano ferme al 100%: i dati dei blueprint del sito tenevano solo il tratto da Q 0 a Q 500. Ora il modificatore prosegue fino a Q 1000 (per esempio Integrità da ×0,8 a ×1,2).
+- Stessa correzione nelle ricette dei blueprint (“Influenza”) e nei dati passati all’assistente IA.
+
+**Dettagli tecnici**
+
+- Nuovo file `public/data/craft-mods.json` (83 prodotti): segmenti completi dei modificatori, fasce dei Power Pips e valori base da `components.json`. Si rigenera con `scripts/build-craft-mods.py`.
+- Fonte dei segmenti: file dei blueprint di StarCitizenWiki/scunpacked-data, verificati su quantum drive, power plant, scudi, cooler, radar, armi e armature.
+- Più slot sulla stessa statistica: moltiplicatori moltiplicati tra loro, pip sommati. `tests/sim.js`: 70 controlli.
+
 ## 0.13.0 — 05/12/2026
 
 Qualità prevista nel Craft Planner
