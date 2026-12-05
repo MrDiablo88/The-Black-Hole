@@ -139,6 +139,23 @@ async function run() {
     if (await search.count()) { await search.fill('Stil'); await page.waitForTimeout(300);
       const txt = await page.textContent('main'); ok(label + ': ricerca magazzino trova Stileron', /Stileron/.test(txt)); await search.fill(''); }
 
+    // 6b) craft planner: qualità prevista con lotti di qualità diverse
+    await page.evaluate(async () => {
+      const add = (lab, q, u) => window.__SIM.db.stock.push({ user_id: u, item_id: 'm:' + lab, name: lab.split('|')[0], cat: 'Materiali', qty: q, updated_at: '2026-12-01T00:00:00Z' });
+      add('Tungsten|Q 964 · S', 1.8, 'u-test'); add('Tungsten|Q 662 · D', 2, 'u-two'); add('Ouratite|Q 912 · A', 1, 'u-two');
+      await load(['stock']); await go('craft');
+    });
+    await page.waitForTimeout(1200);
+    await page.locator('#c-f').fill('Bolt'); await page.waitForTimeout(300);
+    const qb = page.locator('main .qb').first();
+    const qbTxt = (await qb.count()) ? await qb.textContent() : '';
+    ok(label + ': craft planner mostra la qualità prevista', /Q 9\d\d/.test(qbTxt), qbTxt.trim());
+    await qb.click().catch(() => {}); await page.waitForTimeout(300);
+    const pop = await page.evaluate(() => { const p = document.querySelector('.qpop'); if (!p) return null; const r = p.getBoundingClientRect(); return { t: p.innerText, ok: r.left >= 0 && r.right <= innerWidth + 1 }; });
+    ok(label + ': tabella qualità con pezzi, slot e statistiche, dentro lo schermo', !!pop && pop.ok && /× 1/.test(pop.t) && /Integrity/.test(pop.t), pop ? pop.t.slice(0, 60).replace(/\s+/g, ' ') : 'nessuna tabella');
+    await page.keyboard.press('Escape');
+    await page.evaluate(async () => { window.__SIM.db.stock = window.__SIM.db.stock.filter(r => !String(r.item_id).startsWith('m:')); await load(['stock']); });
+
     // 7) chat: apre, invia, messaggio visibile
     const before = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'chat').length);
     await page.locator('#chatfab').click();

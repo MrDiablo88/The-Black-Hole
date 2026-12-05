@@ -2,6 +2,21 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.13.0 — 05/12/2026
+
+Qualità prevista nel Craft Planner
+
+**Novità**
+
+- Craft Planner: nuova colonna “Qualità prevista” con tasto ⓘ e fascia di qualità ottenibile con i materiali del magazzino ORG.
+- Passando il mouse (o toccando su telefono) si apre una tabella: qualità prevista, quanti pezzi a quella qualità e qualità del materiale in ogni slot.
+- Sotto la tabella, le statistiche del pezzo migliore rispetto al valore base, calcolate dai modificatori del blueprint (da qualità 0 a 1000).
+
+**Dettagli tecnici**
+
+- Stima che usa prima i lotti migliori; più lotti nello stesso slot danno la media pesata sulle quantità. I lotti sotto la qualità minima dello slot sono esclusi.
+- I dati dei blueprint si caricano in background all’apertura del Craft Planner; ricette abbinate ai blueprint anche con nomi scritti in modo diverso (apostrofi, spazi).
+
 ## 0.12.4 — 05/12/2026
 
 Schema del database e backup dello storico utilizzi
