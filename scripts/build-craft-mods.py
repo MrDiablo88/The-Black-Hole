@@ -6,7 +6,7 @@ Fonti
 - public/data/blueprints.json conserva solo il primo segmento dei modificatori lineari (Q 0-500).
   Nei file originali di StarCitizenWiki/scunpacked-data (blueprints/<chiave>.json) i modificatori
   che arrivano a 1,0 a Q 500 proseguono con un secondo segmento simmetrico (Q 501-1000, da 1,0 a 2-q0):
-  verificato su quantum drive, power plant, scudi, cooler e radar il 05/12/2026.
+  verificato il 05/12/2026 su tutti gli 83 prodotti (modificatori, fasce e quantità delle ricette).
 - I Power Pips (linear_integer_additive) non sono in blueprints.json: le fasce sono riportate qui
   sotto in PIPS, lette una per una dai file di scunpacked-data.
 - Valori base: public/data/components.json (hp e stats del componente con lo stesso nome).
@@ -41,7 +41,7 @@ bd = json.load(open(os.path.join(R, 'data', 'blueprints.json')))
 ci = json.load(open(os.path.join(R, 'data', 'components-index.json')))['items']
 cd = json.load(open(os.path.join(R, 'data', 'components.json')))
 bpk, cpk = {}, {}
-for b in bi: bpk.setdefault(key(b[1]), b[0])
+for b in bi: bpk.setdefault(key(b[1]), []).append(b[0])
 for c in ci: cpk.setdefault(key(c[1]), c[0])
 
 def segs(m):
@@ -52,8 +52,11 @@ def segs(m):
 
 out, miss = {}, []
 for r in cat:
-    k = key(r[0]); i = bpk.get(k)
-    if not i: miss.append(r[0]); continue
+    k = key(r[0]); ids = bpk.get(k)
+    if not ids: miss.append(r[0]); continue
+    # più blueprint con lo stesso nome (es. BroadSpec S2 e S3): vale quello con materiali e quantità della ricetta
+    same = lambda i: [[x['c'][0]['name'], x['c'][0]['q']] for x in bd[i]['tiers'][0]['req']['c'] if x.get('c')] == [list(x) for x in r[6]]
+    i = next((i for i in ids if same(i)), ids[0])
     slots = bd[i]['tiers'][0]['req']['c']; pip = PIPS.get(k); s = []
     for j, sl in enumerate(slots):
         ms = []

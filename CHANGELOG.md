@@ -2,6 +2,25 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.14.1 — 05/12/2026
+
+Revisione dei dati della qualità prevista
+
+**Verifica**
+
+- Controllati sui file dei blueprint di scunpacked-data tutti gli 83 prodotti del Craft Planner: segmenti dei modificatori, fasce dei Power Pips e quantità delle ricette coincidono con i dati del sito.
+- JS-300: +0 pip è corretto con il magazzino attuale (Beryl migliore Q 677, Savrilium Q 636). Servono Beryl da Q 700 per +1 pip e da Q 900 per +2; Savrilium da Q 900 per un altro +1. Valori base confermati da starcitizen.tools (17 pip, 350 HP).
+
+**Correzioni**
+
+- Prodotti con più blueprint dello stesso nome (BroadSpec S2 e S3): ora si usa quello con materiali e quantità della ricetta; la ricetta del BroadSpec nel catalogo era già giusta.
+- Le fasce di qualità usano la media esatta dei lotti, senza arrotondare: una media di 699,6 non vale più come Q 700.
+
+**Dettagli tecnici**
+
+- `qSlots` e `scripts/build-craft-mods.py` scelgono il blueprint per materiali e quantità; `qPlan` conserva la qualità esatta (`qx`) usata da `qStats`.
+- `tests/sim.js`: nuovo controllo sulle fasce dei pip del JS-300 (73 controlli).
+
 ## 0.14.0 — 05/12/2026
 
 Quanto migliora il pezzo craftato
