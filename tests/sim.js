@@ -92,8 +92,19 @@ async function run() {
     const ver = await page.textContent('#ver');
     ok(label + ': versione BETA con numero e data', /BETA/.test(ver) && /Versione \d+\.\d+\.\d+ · \d{2}\/\d{2}\/\d{4}/.test(ver) && !/ALPHA/.test(ver), ver.trim());
     // 3) pulsante chat nella testata
-    const inHeader = await page.evaluate(() => !!document.querySelector('#usr #chatfab'));
-    ok(label + ': pulsante chat nella testata', inHeader);
+    const inHeader = await page.evaluate(m => m ? !!document.querySelector('#tabbar .tbchat') && !!document.querySelector('#usr #chatfab') : !!document.querySelector('#usr #chatfab'), mobile);
+    ok(label + ': pulsante chat ' + (mobile ? 'nella barra in basso' : 'nella testata'), inHeader);
+    if (mobile) {
+      // 3b) barra in basso: Magazzino, Craft, Eventi, Chat, Altro; il menu Altro porta alle altre sezioni
+      const tb = await page.$$eval('#tabbar button', bs => bs.map(b => b.textContent.trim()).join(','));
+      ok(label + ': barra in basso con 4 voci principali e Altro', /^Magazzino,Craft,Eventi,Chat\d*,(Altro|Home)\d*$/.test(tb), tb);
+      await page.locator('#tabbar .tbmore').click(); await page.waitForTimeout(200);
+      const menu = await page.evaluate(() => { const m = document.querySelector('#tbm'); return m && !m.hidden ? m.innerText : ''; });
+      await page.locator('#tbm button', { hasText: 'Membri' }).click().catch(() => {}); await page.waitForTimeout(500);
+      const onMem = await page.evaluate(() => location.hash === '#/mem' && document.querySelector('#tbm').hidden && /Membri/.test(document.querySelector('#tabbar .tbmore').textContent));
+      ok(label + ': menu Altro con Home, Membri, Database e Utility e apertura di Membri', /Home/.test(menu) && /Database/.test(menu) && /Utility/.test(menu) && onMem, menu.replace(/\s+/g, ' ').slice(0, 60));
+      await page.goto(SITE.replace(/index\.html$/,'') + 'index.html#/home', { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(1200);
+    }
     await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-home.png`, fullPage: false });
 
     // 4) schede: ogni scheda si apre senza errori
@@ -158,7 +169,30 @@ async function run() {
     await page.locator('main .qb').first().click().catch(() => {}); await page.waitForTimeout(300);
     const pip = await page.evaluate(() => { const p = document.querySelector('.qpop'); return p ? p.innerText : ''; });
     ok(label + ': power plant mostra i pip in più (16 → 18)', /\+2 pip/.test(pip) && /18 pip/.test(pip), pip.slice(0, 80).replace(/\s+/g, ' '));
+    const meter = await page.evaluate(() => { const p = document.querySelector('.qpop'); return p ? [p.querySelectorAll('.qm').length, p.querySelectorAll('.qmb i').length, (p.querySelector('.qm small') || {}).textContent] : null; });
+    ok(label + ': barre della qualità con le soglie 500/700/900 per pezzo e per slot', !!meter && meter[0] >= 4 && meter[1] === meter[0] * 3 && /mancano \d+ a Q \d00|fascia più alta/.test(meter[2]), JSON.stringify(meter));
     await page.keyboard.press('Escape');
+    // 6d) ordini di gruppo: pubblica un ordine, lotti consigliati tra i membri, richiesta di prestito in chat
+    await page.evaluate(() => go('ord')); await page.waitForTimeout(800);
+    const bi = await page.evaluate(() => CAT.c.findIndex(r => r[0] === 'Bolt'));
+    await page.selectOption('#o-p', String(bi)); await page.fill('#o-n', '1');
+    await page.locator('main form button[type=submit]').click(); await page.waitForTimeout(600);
+    const ord = await page.evaluate(() => { const c = document.querySelector('main .ord'); return c ? c.innerText : ''; });
+    const insO = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'craft_orders').length);
+    ok(label + ': ordine di gruppo pubblicato con lotti consigliati e qualità', insO >= 1 && /Bolt/.test(ord) && /Altro · Q 912/.test(ord) && /Tu · Q 964/.test(ord) && /Q 9\d\d/.test(ord), ord.slice(0, 80).replace(/\s+/g, ' '));
+    const chB = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'chat').length);
+    await page.locator('main .ord button', { hasText: 'Chiedi in chat' }).first().click().catch(() => {}); await page.waitForTimeout(500);
+    const ask = await page.evaluate(() => { const c = window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'chat'); return c.length ? c[c.length - 1].values.body : ''; });
+    const chA = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'chat').length);
+    ok(label + ': richiesta di prestito inviata in chat al membro giusto', chA === chB + 1 && /^@Altro/.test(ask) && /Ouratite Q 912/.test(ask), ask.slice(0, 90));
+    if (label === 'mobile390' || label === 'desktop') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-ordini.png`, fullPage: true });
+    // 6e) avviso salto di pip: con un lotto migliore il Fierell Cascade sale di fascia
+    const pipN = await page.evaluate(async () => { localStorage.setItem('bhpip_' + me.id, JSON.stringify({})); localStorage.removeItem('bhpipn_' + me.id);
+      await pipCheck(); const base = JSON.parse(localStorage.getItem('bhpip_' + me.id)); const k = Object.keys(base).find(x => /Fierell/.test(x)); if (!k) return 'nessun power plant craftabile';
+      base[k] -= 1; localStorage.setItem('bhpip_' + me.id, JSON.stringify(base)); await go('home'); await new Promise(r => setTimeout(r, 900));
+      const c = document.querySelector('.pipn'); return c ? c.innerText : 'nessun avviso'; });
+    ok(label + ': avviso quando un nuovo lotto fa salire di fascia i pip', /Fierell/.test(pipN) && /\(\+1\)/.test(pipN), pipN.slice(0, 80).replace(/\s+/g, ' '));
+    if (label === 'mobile390' || label === 'desktop') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-pip.png` });
     await page.evaluate(async () => { window.__SIM.db.stock = window.__SIM.db.stock.filter(r => !String(r.item_id).startsWith('m:')); await load(['stock']); });
     // 6c) fasce dei Power Pips del JS-300 (dati di gioco): Voltage Regulator +1 da Q 700, +2 da Q 900; Stator Cores +1 da Q 900
     const pipCase = await page.evaluate(async () => { await qLoad(); const m = QM.js300, f = (a, b, c) => { const x = qStats(m, [{ q: a }, { q: b }, { q: c }]).find(e => e.k === 'itemresource_powergeneration'); return x.v; };
@@ -167,7 +201,7 @@ async function run() {
 
     // 7) chat: apre, invia, messaggio visibile
     const before = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'chat').length);
-    await page.locator('#chatfab').click();
+    await page.locator(mobile ? '#tabbar .tbchat' : '#chatfab').click();
     await page.waitForTimeout(400);
     const open = await page.evaluate(() => { const p = document.querySelector('#chatp'); return !!p && !p.hidden && p.getBoundingClientRect().height > 100; });
     ok(label + ': chat si apre', open);

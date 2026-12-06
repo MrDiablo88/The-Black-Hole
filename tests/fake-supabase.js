@@ -57,6 +57,8 @@
       eq(k, v) { st.filters.push(eqf(k, v)); return b; },
       gte(k, v) { st.filters.push(r => String(r[k]) >= String(v)); return b; },
       lte(k, v) { st.filters.push(r => String(r[k]) <= String(v)); return b; },
+      gt(k, v) { st.filters.push(r => String(r[k]) > String(v)); return b; },
+      lt(k, v) { st.filters.push(r => String(r[k]) < String(v)); return b; },
       in(k, arr) { st.filters.push(r => (arr || []).map(String).includes(String(r[k]))); return b; },
       order(k, o) { st.orders.push({ k, asc: !(o && o.ascending === false) }); return b; },
       limit(n) { st.limit = n; return b; },

@@ -2,6 +2,27 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.15.0 — 06/12/2026
+
+Ordini di gruppo, avviso dei pip, soglie di qualità e barra in basso su telefono
+
+**Novità**
+
+- Ordini di gruppo (Craft → Ordini di gruppo): pubblichi cosa vuoi craftare e il sito sceglie tra i magazzini di tutti i membri i lotti di qualità più alta, mostra la qualità prevista e prepara le richieste di prestito da mandare in chat con un tocco.
+- Avviso salto di pip: quando un nuovo lotto nel magazzino ORG porta un power plant in una fascia di pip superiore compare un avviso (e un riquadro in Home), anche subito dopo aver aggiunto il lotto nel tuo magazzino.
+- Qualità prevista: sotto ogni qualità, per pezzo e per slot, una barra con le soglie Q 500, 700 e 900 e quanto manca alla fascia successiva.
+- Telefono: barra in basso con Magazzino, Craft, Eventi, Chat e il menu Altro per Home, Membri, Database e Utility; la chat si apre sopra la barra. Il logo riporta alla Home.
+- Jaclium: aggiunte le qualità da scegliere nel magazzino (Tier F, E, D, C, B, A, S e Perfect), come per gli altri minerali.
+
+**Correzioni**
+
+- Catalogo: tolta una voce «COMPONENTI NAVE» finita per errore tra le qualità del Sadaryx (nessun magazzino la usava).
+
+**Dettagli tecnici**
+
+- Nuova tabella craft_orders con RLS (lettura ai membri approvati, scrittura all’autore, chiusura ed eliminazione anche agli admin); inclusa nel backup giornaliero e nel ripristino (sezione ordini, saltata per le copie precedenti).
+- tests/sim.js: controlli per barra in basso e menu Altro, barre delle soglie, ordini di gruppo con richiesta in chat e avviso dei pip.
+
 ## 0.14.1 — 05/12/2026
 
 Revisione dei dati della qualità prevista
