@@ -97,18 +97,18 @@ async function run() {
     if (mobile) {
       // 3b) barra in basso: Magazzino, Craft, Eventi, Chat, Altro; il menu Altro porta alle altre sezioni
       const tb = await page.$$eval('#tabbar button', bs => bs.map(b => b.textContent.trim()).join(','));
-      ok(label + ': barra in basso con 4 voci principali e Altro', /^Magazzino,Craft,Eventi,Chat\d*,(Altro|Home)\d*$/.test(tb), tb);
+      ok(label + ': barra in basso con 4 voci principali e Altro', /^Magazzino,Craft,Eventi,Chat\d*,Altro\d*$/.test(tb), tb);
       await page.locator('#tabbar .tbmore').click(); await page.waitForTimeout(200);
       const menu = await page.evaluate(() => { const m = document.querySelector('#tbm'); return m && !m.hidden ? m.innerText : ''; });
       await page.locator('#tbm button', { hasText: 'Membri' }).click().catch(() => {}); await page.waitForTimeout(500);
-      const onMem = await page.evaluate(() => location.hash === '#/mem' && document.querySelector('#tbm').hidden && /Membri/.test(document.querySelector('#tabbar .tbmore').textContent));
+      const onMem = await page.evaluate(() => location.hash === '#/mem' && document.querySelector('#tbm').hidden && document.querySelector('#tabbar .tbmore').classList.contains('on'));
       ok(label + ': menu Altro con Home, Membri, Database e Utility e apertura di Membri', /Home/.test(menu) && /Database/.test(menu) && /Utility/.test(menu) && onMem, menu.replace(/\s+/g, ' ').slice(0, 60));
       await page.goto(SITE.replace(/index\.html$/,'') + 'index.html#/home', { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(1200);
     }
     await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-home.png`, fullPage: false });
 
     // 4) schede: ogni scheda si apre senza errori
-    const tabLabels = mobile ? await page.$$eval('#tabbar button', bs => bs.map(b => b.textContent.trim())) : await page.$$eval('#nav button', bs => bs.map(b => b.textContent.trim()));
+    const tabLabels = mobile ? await page.$$eval('#tabbar button', bs => bs.map(b => (b.querySelector('span') || b).textContent.trim())) : await page.$$eval('#nav button', bs => bs.map(b => b.textContent.trim()));
     for (const t of tabLabels) {
       const sel = (mobile ? '#tabbar button' : '#nav button');
       await page.locator(sel, { hasText: t }).first().click().catch(() => {});
@@ -120,6 +120,8 @@ async function run() {
       if (label === 'mobile390') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-${t.replace(/\W+/g, '_')}.png` });
     }
 
+    // la chat aperta dal giro delle schede si chiude prima dei controlli successivi
+    await page.evaluate(() => { if (CH.open) chatToggle(false); tbMenu(false); });
     // 5) news: cards dal database
     await page.goto(SITE.replace(/index\.html$/,'') + 'index.html#/news', { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(900);
