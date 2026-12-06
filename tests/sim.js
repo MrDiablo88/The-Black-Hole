@@ -134,6 +134,8 @@ async function run() {
     const evBefore = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'events').length);
     await page.locator('main input[type=text]').first().fill('Test mining sim');
     await page.locator('main input[type=datetime-local]').first().fill('2026-12-20T20:00');
+    // su telefono la barra in basso è fissa: il pulsante va portato al centro dello schermo prima del clic
+    await page.locator('main button', { hasText: /Crea evento/ }).first().evaluate(b => b.scrollIntoView({ block: 'center' }));
     await page.locator('main button', { hasText: /Crea evento/ }).first().click();
     await page.waitForTimeout(500);
     const evAfter = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'events').length);

@@ -1559,7 +1559,7 @@ const grp=k=>G.find(g=>g[3].includes(k))||null,lastIn={};
 function navClear(){const cf=$('#chatfab'),tm=$('#tbm');if(tm)tm.remove();['#nav','#tabbar','#usr'].forEach(i=>{$(i).textContent=''});if(cf&&$('#usr'))$('#usr').prepend(cf);const u=$('#sub');u.textContent='';u.hidden=true}
 const TB_MAIN=['wh','cr','ev'];
 function tbMenu(v){const m=$('#tbm'),b=$('#tabbar .tbmore');if(!m)return;const o=v===undefined?m.hidden:v;m.hidden=!o;if(b)b.setAttribute('aria-expanded',String(o));if(o){const f=m.querySelector('button');f&&f.focus()}}
-document.addEventListener('click',()=>tbMenu(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#tbm')&&!$('#tbm').hidden){tbMenu(false);const b=$('#tabbar .tbmore');b&&b.focus()}});
+document.addEventListener('click',()=>tbMenu(false));addEventListener('hashchange',()=>tbMenu(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#tbm')&&!$('#tbm').hidden){tbMenu(false);const b=$('#tabbar .tbmore');b&&b.focus()}});
 const pendN=()=>me&&me.role==='admin'?Object.values(M).filter(m=>!m.approved).length:0;
 function nav(){const ab=$('#as');if(ab)ab.hidden=!me;if(!me)return navClear();const pend=pendN(),g=grp(tab),n=$('#nav'),tb=$('#tabbar'),sb2=$('#sub'),u=$('#usr');navClear();
  const vis=G.filter(x=>x[0]!=='mt'||(me&&me.role==='admin')),tbB={};
