@@ -2,6 +2,23 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.16.0 — 07/12/2026
+
+Ricerca globale, copertura blueprint e ordini su Discord
+
+**Novità**
+
+- Ricerca globale: icona a lente in alto (o Ctrl+K, Cmd+K su Mac) per saltare a sezioni, materiali, ricette del Craft Planner, blueprint e membri, con frecce e Invio; in più la ricerca dello stesso testo in ogni sezione del Database di gioco.
+- Blueprint → Copertura dell’org: quanti blueprint ha l’org in totale e per tipologia, quanti ne ha ogni membro e quali prodotti del Craft Planner nessuno può craftare (un tocco li cerca nell’elenco).
+- Ordini di gruppo: ogni ordine mostra chi può craftarlo (chi ha segnato il blueprint) e, con la spunta «Annuncia su Discord», viene annunciato nel canale dell’org alla pubblicazione e al completamento (serve che l’admin attivi il webhook).
+- Telefono: anche le tabelle dell’assistente (materiali e tabelle nelle risposte) diventano schede impilate, senza scorrimento orizzontale.
+
+**Dettagli tecnici**
+
+- Nuova edge function order-discord (verify_jwt attivo, codice in supabase/functions/order-discord): legge l’ordine con il token dell’utente (RLS), costruisce il testo lato server e lo manda al webhook del segreto DISCORD_ORDERS_WEBHOOK; «new» solo dall’autore entro 10 minuti, «done» solo se l’ordine è chiuso; allowed_mentions vuoto. Senza segreto risponde {sent:false} e il sito non mostra errori.
+- public/index.html: gsIndex/gsOpen/gsBtn (ricerca globale), bpCover (copertura), bpCid/bpOwnersOfName, ordDiscord; stk() applicato alle tabelle del markdown e dei materiali dell’assistente; nuovi selettori .gso, .gsr, .gsb, .bpc, .cvb.
+- tests/sim.js: 100 controlli (annuncio Discord, chi può craftare, copertura blueprint senza overflow, ricerca globale con apertura del Craft Planner filtrato).
+
 ## 0.15.0 — 06/12/2026
 
 Ordini di gruppo, avviso dei pip, soglie di qualità e barra in basso su telefono
