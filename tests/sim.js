@@ -190,6 +190,23 @@ async function run() {
     const chA = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'chat').length);
     ok(label + ': richiesta di prestito inviata in chat al membro giusto', chA === chB + 1 && /^@Altro/.test(ask) && /Ouratite Q 912/.test(ask), ask.slice(0, 90));
     if (label === 'mobile390' || label === 'desktop') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-ordini.png`, fullPage: true });
+    // 6d2) 0.16.0: annuncio Discord dell'ordine, chi può craftare, copertura blueprint, ricerca globale
+    const dsc = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'invoke' && x.table === 'order-discord' && x.values && x.values.event === 'new').length);
+    ok(label + ': ordine annunciato su Discord tramite la funzione order-discord', dsc >= 1, 'chiamate: ' + dsc);
+    const canC = await page.evaluate(() => { const c = document.querySelector('main .ord .bpo'); return c ? c.innerText : ''; });
+    ok(label + ': l\u2019ordine indica chi possiede il blueprint', /Può craftarlo|Nessun membro ha ancora/.test(canC), canC.slice(0, 60));
+    await page.evaluate(() => go('bp')); await page.waitForTimeout(700);
+    const cov = await page.evaluate(() => { const c = document.querySelector('main .bpc'); return c ? { t: c.innerText.slice(0, 120).replace(/\s+/g, ' '), bars: c.querySelectorAll('.cvb').length, w: document.documentElement.scrollWidth <= window.innerWidth + 1 } : null; });
+    ok(label + ': copertura blueprint dell\u2019org con barre e senza overflow', !!cov && /Copertura dell.org: \d+ blueprint su \d+/.test(cov.t) && cov.bars >= 3 && cov.w, cov ? cov.t : 'assente');
+    if (label === 'mobile390' || label === 'desktop') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-copertura.png` });
+    await page.keyboard.press('Control+k'); await page.waitForTimeout(300);
+    await page.fill('#gsi', 'Bolt'); await page.waitForTimeout(300);
+    const gs = await page.evaluate(() => { const o = document.querySelector('.gso'); const r = [...document.querySelectorAll('.gso .gsr')].find(b => /^Bolt/.test(b.innerText)); return o ? { t: o.innerText.slice(0, 80).replace(/\s+/g, ' '), has: !!r, db: /in Oggetti/.test(o.innerText) } : null; });
+    ok(label + ': ricerca globale (Ctrl+K) trova ricette e propone il Database', !!gs && gs.has && gs.db && /ricette del craft planner/i.test(gs.t), gs ? gs.t : 'assente');
+    if (label === 'mobile390' || label === 'desktop') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-ricerca.png` });
+    await page.locator('.gso .gsr', { hasText: /^Bolt/ }).first().click().catch(() => {}); await page.waitForTimeout(700);
+    const gsGo = await page.evaluate(() => ({ tab: typeof tab !== 'undefined' ? tab : '', f: (document.querySelector('#c-f') || {}).value, closed: !document.querySelector('#gsi') }));
+    ok(label + ': il risultato della ricerca apre il Craft Planner già filtrato', gsGo.tab === 'craft' && gsGo.f === 'Bolt' && gsGo.closed, JSON.stringify(gsGo));
     // 6e) avviso salto di pip: con un lotto migliore il Fierell Cascade sale di fascia
     const pipN = await page.evaluate(async () => { localStorage.setItem('bhpip_' + me.id, JSON.stringify({})); localStorage.removeItem('bhpipn_' + me.id);
       await pipCheck(); const base = JSON.parse(localStorage.getItem('bhpip_' + me.id)); const k = Object.keys(base).find(x => /Fierell/.test(x)); if (!k) return 'nessun power plant craftabile';
