@@ -9,7 +9,7 @@ Fonti
   verificato il 05/12/2026 su tutti gli 83 prodotti (modificatori, fasce e quantità delle ricette).
 - I Power Pips (linear_integer_additive) non sono in blueprints.json: le fasce sono riportate qui
   sotto in PIPS, lette una per una dai file di scunpacked-data.
-- Valori base: public/data/components.json (hp e stats del componente con lo stesso nome).
+- Valori base: public/data/components.json (hp e stats del componente con lo stesso nome); consumo quantum da FUEL.
 Uso: python3 scripts/build-craft-mods.py
 """
 import json, re, os
@@ -22,6 +22,17 @@ C = [[0, 249, -3, -3], [250, 349, -2, -2], [350, 499, -1, -1], [500, 699, 0, 0],
 PIPS = {'js300': (A, B), 'js400': (A, A), 'fulgur': (A, A), 'js500': (C, A), 'quadracellmx': (C, A), 'lotus': (A, A),
         'fierellcascade': (B, B), 'bolide': (A, B), 'gammamax': (A, B), 'ionburst': (B, B), 'ionsurge': (A, B),
         'ionsurgepro': (A, A), 'newdawn': (A, A)}
+# consumo quantum a precisione piena: components.json lo arrotonda a 4 decimali (Colossus 0,0055 invece di 0,005488).
+# Valori uguali in scunpacked-data 4.10.3 LIVE (ship-items.json) e sc-gamedata-dumps 5.0.204 PTU, letti l'08/12/2026.
+FUEL = {'bolt': 0.01962, 'ts2': 0.14168, 'siren': 0.02058, 'spectre': 0.01862, 'spicule': 0.02071, 'balandin': 0.13524,
+        'colossus': 0.005488, 'huracan': 0.006104, 'agni': 0.036064}
+# scudi: il database è la 5.0 PTU, ma in LIVE (scunpacked-data 4.10.3 e sc-gamedata-dumps 4.10.201.48085) lo scudo base è diverso.
+# nome -> (valore del database, valore LIVE); il sito lo dice sotto la tabella. Da togliere quando la 5.0 diventa LIVE.
+SHIELD_LIVE = {'fr86': (126720, 105600), 'guardian': (2527, 2160), 'obscura': (7181, 7480), 'barbican': (86400, 72000),
+               'forcewall': (3707, 3168), 'palisade': (2527, 2160), 'fullblock': (126720, 105600), '5sarhada': (3510, 3000),
+               '5machimalli': (9600, 10000), '6makozane': (9600, 10000), '7malorica': (9600, 10000), '5caakura': (120000, 100000),
+               '6cabila': (120000, 100000), '7canargun': (120000, 100000), '6saarbiter': (3510, 3000), '7saconcord': (3510, 3000)}
+LIVE_VER = '4.10.3'
 # nome del modificatore nel blueprint -> chiave di gioco
 MK = {'Integrity': 'health_maxhealth', 'Quantum Speed': 'quantum_speed', 'Quantum Fuel Burn': 'quantum_fuelrequirement',
       'Max. Shield Strength': 'shield_maxhealth', 'Coolant Rating': 'itemresource_coolantgeneration',
@@ -72,9 +83,13 @@ for r in cat:
     e = {'s': s, 'b': {}}
     d = cd.get(cpk.get(k))
     if d:
-        for g in {x[0] for sl in s for x in sl['m']}:
+        for g in dict.fromkeys(x[0] for sl in s for x in sl['m']):  # ordine stabile: stesso file a ogni rigenerazione
             v = BASE.get(g, lambda d: None)(d)
+            # il valore preciso vale solo finché coincide, arrotondato, con quello del database: se il gioco cambia torna il database
+            if g == 'quantum_fuelrequirement' and v is not None and k in FUEL and abs(FUEL[k] - v) <= 5e-5 + 1e-12: v = FUEL[k]
             if v is not None: e['b'][g] = v
+    sh = SHIELD_LIVE.get(k)
+    if sh and e['b'].get('shield_maxhealth') == sh[0]: e['live'] = {'v': LIVE_VER, 'shield_maxhealth': sh[1]}
     out[k] = e
 json.dump({'v': 1, 'fonte': 'StarCitizenWiki/scunpacked-data (blueprints) e components.json', 'p': out},
           open(os.path.join(R, 'data', 'craft-mods.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
