@@ -2,6 +2,20 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.17.1 — 08/12/2026
+
+Pagina iniziale più leggera e riservata
+
+**Correzioni**
+
+- Il file della pagina non contiene più una vecchia copia della home con nome, foto profilo e numeri dell’org, leggibile anche senza accedere.
+- All’apertura compare «Caricamento…» al posto dei dati vecchi.
+
+**Dettagli tecnici**
+
+- public/index.html: header, nav#tabbar e main#app tornano contenitori vuoti, riempiti da nav() e show(); button#as parte nascosto.
+- tests/sim.js: controllo che il file servito non contenga nomi, foto o numeri dell’org.
+
 ## 0.17.0 — 08/12/2026
 
 Lotti prenotati, spedizioni di mining e telefono più comodo
