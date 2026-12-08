@@ -2,6 +2,24 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.16.1 — 08/12/2026
+
+Database di gioco più robusto e Qualità prevista più precisa
+
+**Correzioni**
+
+- Database di gioco: cambiando sezione mentre un elenco sta ancora caricando non compaiono più filtri doppi o risultati della sezione sbagliata.
+- Ricerca globale → Database: azzera anche i filtri «Navi o veicoli di terra» e «Solo disponibili subito», che potevano nascondere i risultati.
+- Qualità prevista: consumo di carburante quantum dei 9 motori con il valore preciso del gioco (per esempio Colossus 5,49 invece di 5,50).
+- Qualità prevista degli scudi: sotto la tabella è indicato anche il valore del gioco LIVE 4.10.3, diverso da quello della versione di prova 5.0 usata dal database.
+
+**Dettagli tecnici**
+
+- public/index.html: dbT() crea contenitori nuovi a ogni cambio sezione; openDb() azzera anche S.sh.k e S.bp.d; rimosso ctl(), mai chiamato; nuova qLive() e selettore .qlv nel riquadro della qualità prevista.
+- scripts/build-craft-mods.py: tabelle FUEL (consumo quantum a precisione piena) e SHIELD_LIVE (16 scudi), ordine delle chiavi stabile a ogni rigenerazione; craft-mods.json rigenerato.
+- Fonti: StarCitizenWiki/scunpacked-data 4.10.3-LIVE.13165946, voidput/sc-gamedata-dumps 4.10.201.48085 (LIVE) e 5.0.204.2578 (PTU). Ricette e modificatori degli 83 prodotti invariati.
+- tests/sim.js: 112 controlli (cambio sezione durante il caricamento, filtri della ricerca globale, consumo quantum, nota sugli scudi).
+
 ## 0.16.0 — 07/12/2026
 
 Ricerca globale, copertura blueprint e ordini su Discord
