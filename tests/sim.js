@@ -333,6 +333,11 @@ async function run() {
     await ctx.close();
   }
 
+  // 8b) il file pubblico non deve contenere una copia della pagina già compilata (nomi, foto, numeri dell'org)
+  const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+  const stat = html.slice(html.indexOf('</head><body>'), html.indexOf('<footer>'));
+  ok('file pubblico: intestazione e contenuto vuoti, senza dati di membri', /<main id="app"><p class="mu">Caricamento…<\/p><\/main>/.test(stat) && !/data:image|class="un"|class="stat"/.test(stat) && stat.length < 3000, 'caratteri=' + stat.length);
+
   // 9) utente non loggato: schermata di accesso
   const anon = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
   await anon.addInitScript(() => { window.__SIM_ANON = true; });
