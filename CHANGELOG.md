@@ -2,6 +2,33 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.17.0 — 08/12/2026
+
+Lotti prenotati, spedizioni di mining e telefono più comodo
+
+**Novità**
+
+- Ordini di gruppo: «Prenota i miei lotti per questo ordine». Per 7 giorni quel materiale non è contato dalla Qualità prevista e dagli altri ordini; puoi annullare quando vuoi.
+- Ordini di gruppo: se manca materiale, «Organizza spedizione di mining» prepara l’evento con quantità, qualità da raggiungere e luoghi.
+- Eventi di mining già iniziati: pulsante «Carica il bottino».
+
+**Su telefono**
+
+- Database di gioco: ricerca in alto, categorie su una riga, pulsante «Filtri» e filtri attivi da togliere con un tocco.
+- Eventi: si vedono subito quelli in programma, il modulo si apre da «Nuovo evento».
+- Craft Planner: pezzi craftabili e qualità prevista in testa a ogni scheda.
+
+**Correzioni**
+
+- Promemoria degli eventi: il controllo automatico non scade più dopo pochi secondi.
+
+**Dettagli tecnici**
+
+- Nuova tabella craft_reservations con RLS (migrazione 20261208010000): ognuno prenota solo i propri lotti; li libera chi li ha prenotati, l’autore dell’ordine o un admin. Dati temporanei, fuori dal backup giornaliero. L’assistente IA continua a contare il magazzino fisico.
+- Cron event-reminders-15m: timeout pg_net di 30 s (migrazione 20261208000000).
+- public/index.html: stockFree()/resLoad() usati da Craft Planner, Qualità prevista e ordini; l’avviso dei pip continua a contare tutto il magazzino; dbMobile(), tripPlan()/tripOpen().
+- tests/sim.js: controlli per le cinque novità su telefono e computer.
+
 ## 0.16.1 — 08/12/2026
 
 Database di gioco più robusto e Qualità prevista più precisa

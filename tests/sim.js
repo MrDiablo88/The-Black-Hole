@@ -134,6 +134,14 @@ async function run() {
     const evTxt = await page.textContent('main');
     ok(label + ': scheda Eventi mostra il titolo', /Eventi di mining e hauling/.test(evTxt));
     const evBefore = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'events').length);
+    if (mobile) {
+      const hid = await page.evaluate(() => { const f = document.querySelector('#evf'), b = document.querySelector('main .evnew'); return !!f && !!b && getComputedStyle(f).display === 'none' && getComputedStyle(b).display !== 'none'; });
+      ok(label + ': su telefono il modulo evento è chiuso dietro il pulsante «Nuovo evento»', hid);
+      await page.locator('main .evnew').click(); await page.waitForTimeout(200);
+    } else {
+      const vis = await page.evaluate(() => getComputedStyle(document.querySelector('#evf')).display !== 'none' && getComputedStyle(document.querySelector('main .evnew')).display === 'none');
+      ok(label + ': su computer il modulo evento resta aperto senza pulsante', vis);
+    }
     await page.locator('main input[type=text]').first().fill('Test mining sim');
     await page.locator('main input[type=datetime-local]').first().fill('2026-12-20T20:00');
     // su telefono la barra in basso è fissa: il pulsante va portato al centro dello schermo prima del clic
@@ -240,6 +248,58 @@ async function run() {
     // 6i) scudi: il valore base del database (5.0 PTU) è accompagnato da quello LIVE; gli altri prodotti non hanno la nota
     const live = await page.evaluate(async () => { await qLoad(); const f = k => qLive(QM[k], qStats(QM[k], QM[k].s.map(() => ({ q: 500 }))).filter(x => x.b != null)); return [f('fr86'), f('bolt')]; });
     ok(label + ': nota sul valore LIVE dello scudo FR-86 (105.600 HP)', /LIVE 4\.10\.3/.test(live[0]) && /105\.600 HP/.test(live[0]) && live[1] === '', live[0].slice(0, 90));
+
+    // 6g) 0.17.0: testa delle schede del Craft Planner su telefono
+    await page.evaluate(async () => { const add = (lab, q, u) => window.__SIM.db.stock.push({ user_id: u, item_id: 'm:' + lab, name: lab.split('|')[0], cat: 'Materiali', qty: q, updated_at: '2026-12-01T00:00:00Z' });
+      add('Tungsten|Q 964 · S', 1.8, 'u-test'); add('Tungsten|Q 662 · D', 2, 'u-two'); add('Ouratite|Q 912 · A', 1, 'u-two'); await load(['stock']); await go('craft'); });
+    await page.waitForTimeout(900); await page.locator('#c-f').fill('Bolt'); await page.waitForTimeout(300);
+    const head = await page.evaluate(() => { const tr = document.querySelectorAll('main table.cpl tr')[1]; if (!tr) return null; const t = i => tr.children[i].getBoundingClientRect().top; return { name: t(0), cr: t(6), q: t(7), cls: t(3), w: document.documentElement.scrollWidth <= innerWidth + 1 }; });
+    ok(label + (mobile ? ': Craft Planner, craftabili e qualità accanto al nome' : ': Craft Planner, tabella invariata su computer'), !!head && head.w && (mobile ? Math.abs(head.cr - head.name) < 24 && head.q < head.cls : Math.abs(head.cr - head.name) < 4), JSON.stringify(head));
+    if (label !== 'mobile360') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-craft.png` });
+    // 6h) lotti prenotati: il mio lotto prenotato non conta per Qualità prevista e altri ordini, poi si libera
+    await page.evaluate(async () => { window.__SIM.db.craft_orders = []; window.__SIM.db.craft_reservations = []; RSV = []; OR = null; await go('ord'); });
+    await page.waitForTimeout(800);
+    const bolt = await page.evaluate(() => CAT.c.findIndex(r => r[0] === 'Bolt'));
+    for (let i = 0; i < 2; i++) { await page.selectOption('#o-p', String(bolt)); await page.fill('#o-n', '1'); await page.locator('main form button[type=submit]').click(); await page.waitForTimeout(600); }
+    const qBefore = await page.evaluate(() => (qPools().Tungsten || []).filter(x => x.q === 964).reduce((a, x) => a + x.left, 0));
+    await page.locator('main .ord .rsvb').first().evaluate(b => b.click()); await page.waitForTimeout(700);
+    const rs = await page.evaluate(() => ({ rows: (window.__SIM.db.craft_reservations || []).map(r => [r.user_id, r.item_id, r.qty]), first: document.querySelectorAll('main .ord')[0].innerText, second: document.querySelectorAll('main .ord')[1].innerText,
+      q: (qPools().Tungsten || []).filter(x => x.q === 964).reduce((a, x) => a + x.left, 0), full: ST.filter(r => r.item_id === 'm:Tungsten|Q 964 · S').reduce((a, r) => a + +r.qty, 0) }));
+    ok(label + ': prenotazione dei propri lotti, visibile sull\u2019ordine con la scadenza', rs.rows.length >= 1 && rs.rows.every(r => r[0] === 'u-test') && /prenotato/.test(rs.first) && /Lotti prenotati per questo ordine/.test(rs.first) && /fino al/.test(rs.first), JSON.stringify(rs.rows));
+    const used = rs.rows.filter(r => r[1] === 'm:Tungsten|Q 964 · S').reduce((a, r) => a + r[2], 0);
+    ok(label + ': il lotto prenotato non è contato dagli altri ordini né dalla Qualità prevista, il magazzino resta intero', used > 0 && Math.abs(qBefore - rs.q - used) < 1e-6 && rs.full === 1.8, [qBefore, rs.q, used, rs.full].join(' / '));
+    if (label !== 'mobile360') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-prenotati.png`, fullPage: true });
+    await page.locator('main .ord button', { hasText: 'Annulla prenotazione' }).first().evaluate(b => b.click()); await page.waitForTimeout(700);
+    const freed = await page.evaluate(() => [(window.__SIM.db.craft_reservations || []).length, (qPools().Tungsten || []).filter(x => x.q === 964).reduce((a, x) => a + x.left, 0)]);
+    ok(label + ': annullando la prenotazione il lotto torna disponibile', freed[0] === 0 && Math.abs(freed[1] - qBefore) < 1e-6, freed.join(' / '));
+    const expd = await page.evaluate(async () => { window.__SIM.db.craft_reservations = [{ id: 1, order_id: window.__SIM.db.craft_orders[0].id, user_id: 'u-test', item_id: 'm:Tungsten|Q 964 · S', qty: 1, expires_at: '2020-01-01T00:00:00Z' }]; await resLoad(); const n = RSV.length; window.__SIM.db.craft_reservations = []; RSV = []; return n; });
+    ok(label + ': le prenotazioni scadute non contano', expd === 0, String(expd));
+    // 6i) spedizione di mining dai materiali mancanti
+    await page.selectOption('#o-p', String(bolt)); await page.fill('#o-n', '50'); await page.locator('main form button[type=submit]').click(); await page.waitForTimeout(700);
+    await page.locator('main .ord button', { hasText: 'Organizza spedizione di mining' }).first().evaluate(b => b.click()); await page.waitForTimeout(900);
+    const trip = await page.evaluate(() => ({ t: (document.querySelector('#tr-t') || {}).value, l: (document.querySelector('#tr-l') || {}).value, n: (document.querySelector('#tr-n') || {}).value }));
+    ok(label + ': spedizione precompilata con materiali, quantità, qualità e luoghi', /Mining per «Bolt × 50»/.test(trip.t || '') && /mancano [\d.,]+ SCU/.test(trip.n || '') && /Dove: /.test(trip.n || '') && (trip.l || '').length > 3, (trip.l || '') + ' | ' + (trip.n || '').slice(0, 160).replace(/\n/g, ' '));
+    if (label !== 'mobile360') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-spedizione.png` });
+    await page.fill('#tr-d', '2026-12-22T21:00'); await page.locator('#tr-n').evaluate(n => n.form.requestSubmit()); await page.waitForTimeout(900);
+    const evi = await page.evaluate(() => { const e = window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'events').pop(); return { k: e && e.values.kind, t: e && e.values.title, tab }; });
+    ok(label + ': la spedizione crea un evento Mining e apre Eventi', evi.k === 'mining' && /Mining per/.test(evi.t) && evi.tab === 'ev', JSON.stringify(evi));
+    // 6j) database su telefono: ricerca in alto, pulsante Filtri e filtri attivi come pillole removibili
+    await page.evaluate(async () => { S.k = 'it'; await go('db'); }); await page.waitForTimeout(1500);
+    const dbm = await page.evaluate(() => { const bar = document.querySelector('main .dbbar'); if (!bar) return null; const s = bar.querySelector('input[type=search]'), sel = bar.querySelector('.row>select'), bt = bar.querySelector('.fbt'), ch = bar.querySelector(':scope>.chips');
+      return { search: s.getBoundingClientRect().top, chips: ch ? ch.getBoundingClientRect().top : null, chH: ch ? ch.getBoundingClientRect().height : 0, sel: sel ? getComputedStyle(sel).display : '', bt: bt ? getComputedStyle(bt).display : '', w: document.documentElement.scrollWidth <= innerWidth + 1 }; });
+    ok(label + (mobile ? ': database, ricerca in alto, categorie su una riga e tendine dietro «Filtri»' : ': database invariato su computer'), !!dbm && dbm.w && (mobile ? dbm.sel === 'none' && dbm.bt !== 'none' && (dbm.chips == null || (dbm.search < dbm.chips && dbm.chH < 56)) : dbm.sel !== 'none' && dbm.bt === 'none'), JSON.stringify(dbm));
+    if (mobile) {
+      await page.locator('main .fbt').click(); await page.waitForTimeout(200);
+      const picked = await page.evaluate(() => { const s = document.querySelector('main .dbbar .row>select'); s.selectedIndex = 1; s.dispatchEvent(new Event('change', { bubbles: true })); return s.options[1].textContent; });
+      await page.waitForTimeout(400);
+      const pill = await page.evaluate(() => [[...document.querySelectorAll('main .fpl .chip')].map(x => x.textContent).join('|'), document.querySelector('main .fbt').textContent]);
+      ok(label + ': il filtro scelto diventa una pillola removibile', pill[0] === picked + ' ×' && pill[1] === 'Filtri (1)', pill.join(' / '));
+      if (label === 'mobile390') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-database.png` });
+      await page.locator('main .fpl .chip').click(); await page.waitForTimeout(400);
+      const gone = await page.evaluate(() => [document.querySelectorAll('main .fpl .chip').length, document.querySelector('main .dbbar .row>select').selectedIndex]);
+      ok(label + ': toccando la pillola il filtro si toglie', gone[0] === 0 && gone[1] === 0, gone.join(' / '));
+    }
+    await page.evaluate(async () => { window.__SIM.db.stock = window.__SIM.db.stock.filter(r => !String(r.item_id).startsWith('m:')); window.__SIM.db.craft_orders = []; OR = null; await load(['stock']); });
 
     // 7) chat: apre, invia, messaggio visibile
     const before = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'chat').length);
