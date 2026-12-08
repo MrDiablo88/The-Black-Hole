@@ -220,6 +220,27 @@ async function run() {
       return [f(874, 677, 636), f(874, 700, 636), f(874, 900, 899), f(874, 900, 900), f(200, 200, 200)].join(','); });
     ok(label + ': pip del JS-300 secondo le fasce di qualità (17,18,19,20,14)', pipCase === '17,18,19,20,14', pipCase);
 
+    // 6f) database di gioco: cambiare sezione mentre un elenco sta ancora caricando non deve mescolare filtri e risultati
+    await page.route(/data\/ships-index\.json/, async r => { await new Promise(s => setTimeout(s, 900)); await r.continue(); });
+    await page.evaluate(async () => { delete DBD['ships-index.json']; S.k = 'it'; await go('db'); }); await page.waitForTimeout(700);
+    await page.evaluate(() => { const b = t => [...document.querySelectorAll('main .chips button')].find(x => x.textContent === t); b('Navi e veicoli').click(); b('Componenti nave').click(); });
+    await page.waitForTimeout(1800);
+    const race = await page.evaluate(() => ({ inputs: document.querySelectorAll('main input[type=search]').length, count: (document.querySelector('main .dbg').previousElementSibling || {}).textContent }));
+    ok(label + ': database, cambio sezione durante il caricamento senza filtri doppi', race.inputs === 1 && /componenti$/.test(race.count), JSON.stringify(race));
+    await page.unroute(/data\/ships-index\.json/);
+    // 6g) database: la ricerca globale azzera anche i filtri «tipo di veicolo» e «solo disponibili»
+    const reset = await page.evaluate(async () => { S.sh.k = 'ground'; S.bp.d = '1'; openDb('sh', 'Aurora'); await new Promise(r => setTimeout(r, 700));
+      const n = document.querySelectorAll('main .dbc').length; openDb('bp', ''); await new Promise(r => setTimeout(r, 700)); return { navi: n, k: S.sh.k, d: S.bp.d }; });
+    ok(label + ': database, la ricerca globale non eredita filtri nascosti', reset.navi > 0 && reset.k === '' && reset.d === '', JSON.stringify(reset));
+
+    // 6h) consumo quantum a precisione piena nei valori base (dati di gioco), non arrotondato a 4 decimali
+    const fuel = await page.evaluate(async () => { await qLoad(); return [QM.colossus.b.quantum_fuelrequirement, QM.bolt.b.quantum_fuelrequirement, qFmt('quantum_fuelrequirement', QM.colossus.b.quantum_fuelrequirement)].join(' '); });
+    ok(label + ': consumo quantum preciso (Colossus 0,005488 e Bolt 0,01962)', fuel === '0.005488 0.01962 5,49', fuel);
+
+    // 6i) scudi: il valore base del database (5.0 PTU) è accompagnato da quello LIVE; gli altri prodotti non hanno la nota
+    const live = await page.evaluate(async () => { await qLoad(); const f = k => qLive(QM[k], qStats(QM[k], QM[k].s.map(() => ({ q: 500 }))).filter(x => x.b != null)); return [f('fr86'), f('bolt')]; });
+    ok(label + ': nota sul valore LIVE dello scudo FR-86 (105.600 HP)', /LIVE 4\.10\.3/.test(live[0]) && /105\.600 HP/.test(live[0]) && live[1] === '', live[0].slice(0, 90));
+
     // 7) chat: apre, invia, messaggio visibile
     const before = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'chat').length);
     await page.locator(mobile ? '#tabbar .tbchat' : '#chatfab').click();
