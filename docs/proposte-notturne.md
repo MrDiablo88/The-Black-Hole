@@ -45,4 +45,4 @@ Rotazione delle aree rilette a fondo (una per notte).
 
 | Data | Nota | Stato |
 |---|---|---|
-| 09/12/2026 | Qualità selezionabili nel magazzino diverse dai dati di gioco LIVE 4.10.3: Quartz E 552 (gioco 522, in uso), Janalite D 623 (gioco 632, in uso) e A 929 (gioco 926), Gold F 359 (gioco 264), Corundum F 318 (gioco 309), Jaclium F-S 322/549/663/745/871/916/964 (gioco 284/576/607/781/864/941/955). Non modificate: i nomi dei lotti già salvati cambierebbero. | in attesa |
+| 09/12/2026 | Qualità selezionabili nel magazzino diverse dai dati di gioco LIVE 4.10.3: Quartz E 552 (gioco 522, in uso), Janalite D 623 (gioco 632, in uso) e A 929 (gioco 926), Gold F 359 (gioco 264), Corundum F 318 (gioco 309), Jaclium F-S 322/549/663/745/871/916/964 (gioco 284/576/607/781/864/941/955). Non modificate: i nomi dei lotti già salvati cambierebbero. | approvata: restano i valori attuali; da rivedere alla pubblicazione della 5.0 live, se necessario (decisione del 09/12/2026) |
