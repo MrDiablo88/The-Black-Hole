@@ -390,6 +390,9 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 // Registro versioni. Ogni aggiornamento pubblicato va aggiunto in testa a questa lista.
 // Numerazione: 0.X.0 per le novità, 0.X.Y per le correzioni. Il numero beta cambia in 1.0 all'uscita dalla beta.
 const CHANGELOG=[
+ {v:'0.17.2',d:'09/12/2026',t:'Conteggio dei pezzi craftabili e ordini di gruppo più solidi',g:[
+  ['Correzioni',['Craft Planner: con scorte esattamente sufficienti per più pezzi (per esempio 0,42 SCU con 0,14 a pezzo) la colonna «Craftabili» poteva indicarne uno in meno. Stessa correzione per l’assistente.','Ordini di gruppo: se pubblichi, chiudi o elimini un ordine e cambi subito scheda, la pagina non torna più da sola sugli ordini.','Ordini di gruppo: «Segna come fatto» e «Riapri» non partono due volte con un doppio tocco; se «Chiedi in chat» non riesce, il pulsante torna utilizzabile.']],
+  ['Dettagli tecnici',['public/index.html: nuove recNeed()/craftN() usate da craftT() e dai due assistenti; qCell() riceve il magazzino libero calcolato una volta per tabella; ordCard() calcola il piano una sola volta; nuova ordRe().','Verifica 09/12/2026: ricette, modificatori e valori base degli 83 prodotti coincidono con scunpacked-data 4.10.3-LIVE.13165946 (16 scudi con la nota LIVE già presente). Dati di gioco invariati: la 5.0 è ancora in prova.','tests/sim.js: controlli su pezzi craftabili esatti, cambio scheda durante il salvataggio di un ordine e doppio tocco.']]]},
  {v:'0.17.1',d:'08/12/2026',t:'Pagina iniziale più leggera e riservata',g:[
   ['Correzioni',['Il file della pagina non contiene più una vecchia copia della home con nome, foto profilo e numeri dell’org, leggibile anche senza accedere.','All’apertura compare «Caricamento…» al posto dei dati vecchi.']]]},
  {v:'0.17.0',d:'08/12/2026',t:'Lotti prenotati, spedizioni di mining e telefono più comodo',g:[
@@ -986,19 +989,22 @@ function qShow(btn,r,plan,cr){if(qOpen&&qOpen._b===btn)return;qClose();const slo
 document.addEventListener('click',e=>{if(qOpen&&!qOpen.contains(e.target)&&!e.target.closest('.qb'))qClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qOpen){const b=qOpen._b;qClose();b&&b.focus()}});
 addEventListener('hashchange',qClose);addEventListener('scroll',()=>{if(qOpen&&!qOpen.matches(':hover'))qClose()},{passive:true});
-function qCell(r,cr){const td=el('td');if(!(cr>0)){td.append(el('span',{className:'mu',textContent:'—'}));return td}const plan=qPlan(r,qSlots(r));
+function qCell(r,cr,rows){const td=el('td');if(!(cr>0)){td.append(el('span',{className:'mu',textContent:'—'}));return td}const plan=qPlan(r,qSlots(r),rows);
  if(!plan.length){td.append(el('span',{className:'mu',textContent:'sotto la qualità minima'}));return td}
  const qs=plan.map(g=>g.q).filter(q=>q!=null),hi=qs.length?Math.max(...qs):null,lo=qs.length?Math.min(...qs):null;
  const b=el('button',{className:'qb',type:'button',title:'Qualità prevista con i materiali del magazzino ORG','aria-haspopup':'dialog',onclick:e=>{e.stopPropagation();qShow(b,r,plan,cr)}},el('i',{textContent:'i','aria-hidden':'true'}),el('span',{className:'qd',style:'background:'+qCol(hi)}),hi==null?'n.d.':'Q '+hi+(lo!==hi?' – '+lo:''));
  if(matchMedia('(hover:hover)').matches)b.onmouseenter=()=>qShow(b,r,plan,cr);td.append(b);return td}
 // ---------- craft planner ----------
+// materiali per pezzo (gli slot con lo stesso minerale si sommano) e pezzi craftabili con le scorte t.
+// La tolleranza serve perché in virgola mobile 0,42 / 0,14 fa 2,9999999999999996: senza, 3 pezzi diventano 2.
+const recNeed=r=>{const o={};r[6].forEach(([m,n])=>o[m]=num((o[m]||0)+n));return o},craftN=(need,t)=>{const ks=Object.keys(need);return ks.length?Math.min(...ks.map(k=>Math.floor((t[k]||0)/need[k]+1e-6))):0};
 function UNIT(n,short){const s=CAT.s.find(x=>x.id==='m'),r=s&&s.i.find(x=>x[4]===n);const pz=r&&r[2]==='PZ';return short?(pz?'pz':'SCU'):(pz?'pezzi':'SCU')}
 function craftT(){const t={};stockFree().forEach(r=>{if(String(r.item_id).startsWith('m:')){const m=r.item_id.slice(2).split('|')[0];t[m]=num((t[m]||0)+ +r.qty)}});
  const tipi=[...new Set(CAT.c.map(r=>r[1]))],sel=el('select',{id:'c-t','aria-label':'Tipologia'},el('option',{value:'',textContent:'Tutte le tipologie'}),...tipi.map(x=>el('option',{textContent:x}))),f=el('input',{type:'search',id:'c-f',placeholder:'Cerca…','aria-label':'Cerca un prodotto'}),z=el('input',{type:'checkbox',id:'c-z'}),box=el('div',{className:'card sc'});
- const d=()=>{const s=nrm(f.value),T=el('table');let n=0;T.append(el('tr',{},...['Prodotto','Tipologia','Size · Grade','Classe','Priorità','Materiali (serve / ORG)','Craftabili','Qualità prevista'].map(x=>el('th',{textContent:x}))));
-  CAT.c.forEach(r=>{if((sel.value&&r[1]!==sel.value)||(s&&!nrm(r[0]).includes(s)))return;const need={};r[6].forEach(([m,n])=>need[m]=num((need[m]||0)+n));const ks=Object.keys(need),cr=ks.length?Math.min(...ks.map(k=>Math.floor((t[k]||0)/need[k]))):0;if(z.checked&&!(cr>0))return;n++;
+ const d=()=>{const s=nrm(f.value),T=el('table'),rows=stockFree();let n=0;T.append(el('tr',{},...['Prodotto','Tipologia','Size · Grade','Classe','Priorità','Materiali (serve / ORG)','Craftabili','Qualità prevista'].map(x=>el('th',{textContent:x}))));
+  CAT.c.forEach(r=>{if((sel.value&&r[1]!==sel.value)||(s&&!nrm(r[0]).includes(s)))return;const need=recNeed(r),ks=Object.keys(need),cr=craftN(need,t);if(z.checked&&!(cr>0))return;n++;
    const mt=el('td');ks.forEach((k,j)=>mt.append(el('span',{className:(t[k]||0)>=need[k]?'ok':'bad',textContent:(j?' · ':'')+k+' '+need[k]+' '+UNIT(k,true)+' / '+(t[k]||0)})));
-   T.append(el('tr',{},el('td',{textContent:r[0]}),el('td',{textContent:r[1]}),el('td',{textContent:[r[2],r[3]].filter(Boolean).join(' · ')}),el('td',{textContent:r[4]}),el('td',{textContent:r[5]}),mt,el('td',{className:cr>0?'num':'',textContent:cr}),qCell(r,cr)))});box.textContent='';if(n)T.classList.add('cpl');box.append(n?stk(T):el('p',{className:'mu',style:'margin:0',textContent:z.checked?'Con le scorte attuali del magazzino ORG non si può craftare nulla.':'Nessun prodotto trovato.'}))};
+   T.append(el('tr',{},el('td',{textContent:r[0]}),el('td',{textContent:r[1]}),el('td',{textContent:[r[2],r[3]].filter(Boolean).join(' · ')}),el('td',{textContent:r[4]}),el('td',{textContent:r[5]}),mt,el('td',{className:cr>0?'num':'',textContent:cr}),qCell(r,cr,rows)))});box.textContent='';if(n)T.classList.add('cpl');box.append(n?stk(T):el('p',{className:'mu',style:'margin:0',textContent:z.checked?'Con le scorte attuali del magazzino ORG non si può craftare nulla.':'Nessun prodotto trovato.'}))};
  sel.onchange=f.oninput=z.onchange=d;if(!QBP)qLoad().then(()=>{if(box.isConnected)d()}).catch(()=>{});pipCheck();show(el('h2',{textContent:'Craft Planner'}),el('p',{className:'mu',textContent:'I fabbisogni sommano tutte le qualità del minerale nel magazzino dell’org. Passa il mouse o tocca il tasto ⓘ nella colonna Qualità prevista per vedere a che qualità verrebbe ogni pezzo.'+(RSV.length?' I lotti prenotati per gli ordini di gruppo non sono contati.':'')}),el('div',{className:'row'},sel,f,el('label',{},z,' solo craftabili')),box);d()}
 // ---------- avviso salto di pip ----------
 // Pip massimi che ogni power plant raggiunge con i lotti del magazzino ORG. Il confronto con l'ultimo controllo
@@ -1020,6 +1026,8 @@ function pipPaint(){const box=$('#pipc');if(!box)return;box.textContent='';const
 // Un membro pubblica cosa vuole craftare; il sito sceglie tra i lotti di tutti i membri quelli di qualità più alta
 // (a parità, i propri) e prepara le richieste di prestito da mandare in chat. Ogni ordine è calcolato da solo.
 let OR=null;
+// ridisegna solo se la scheda è ancora aperta: la risposta del database può arrivare dopo che l'utente è andato altrove
+const ordRe=()=>{if(tab==='ord')ordT()};
 const ordRec=o=>CAT.c.find(r=>r[0]===o.product&&[r[2],r[3]].filter(Boolean).join(' · ')===(o.spec||''))||CAT.c.find(r=>r[0]===o.product)||null;
 const ordQty=(v,m)=>num(v).toLocaleString('it-IT')+' '+UNIT(m,true);
 // i lotti prenotati per questo ordine vengono usati per primi; quelli prenotati per altri ordini non ci sono
@@ -1034,14 +1042,14 @@ function ordPlan(r,n,own,oid){const slots=qSlots(r),P=ordPools(own,oid);
 async function ordDiscord(id,event){try{const r=await sb.functions.invoke('order-discord',{body:{order_id:id,event}});if(r&&r.data&&r.data.sent)toast(event==='new'?'Ordine annunciato anche su Discord':'Completamento annunciato su Discord')}catch(e){}}
 const bpCid=()=>{const c={};CAT.b.forEach(r=>c[nrm(r[1])]=r[0]);return c},bpOwnersOfName=n=>{const id=bpCid()[nrm(n)];return id?[...new Set(BP.filter(x=>x.bp_id===id).map(x=>x.user_id))]:[]};
 async function ordLoad(){await load(['stock']).catch(()=>{});const r=await sb.from('craft_orders').select('*').order('created_at',{ascending:false});if(r.error)throw r.error;OR=r.data||[];return OR}
-async function ordAsk(o,r,u,picks){const body='@'+hn(u)+', per l’ordine di craft «'+r[0]+' × '+o.qty+'» mi presteresti '+picks.map(x=>ordQty(x.use,x.m)+' di '+x.m+(x.q!=null?' Q '+x.q:'')).join(', ')+'? Grazie! (dagli Ordini di gruppo)';
- const res=await sb.from('chat').insert({user_id:me.id,body:body.slice(0,500)}).select().single();if(fail(res))return;if(CH.msgs){CH.msgs.push(res.data);CH.sig='';chatPaint()}toast('Richiesta inviata in chat a '+hn(u))}
-function ordCard(o){const r=ordRec(o),mine=o.user_id===me.id,boss=mine||me.role==='admin',c=el('div',{className:'card ord'});
+async function ordAsk(o,r,u,picks,btn){const body='@'+hn(u)+', per l’ordine di craft «'+r[0]+' × '+o.qty+'» mi presteresti '+picks.map(x=>ordQty(x.use,x.m)+' di '+x.m+(x.q!=null?' Q '+x.q:'')).join(', ')+'? Grazie! (dagli Ordini di gruppo)';
+ const res=await sb.from('chat').insert({user_id:me.id,body:body.slice(0,500)}).select().single();if(fail(res)){btn.disabled=false;return}if(CH.msgs){CH.msgs.push(res.data);CH.sig='';chatPaint()}toast('Richiesta inviata in chat a '+hn(u))}
+function ordCard(o){const r=ordRec(o),mine=o.user_id===me.id,boss=mine||me.role==='admin',c=el('div',{className:'card ord'}),pl=r&&o.status!=='done'?ordPlan(r,o.qty,o.user_id,o.id):null;
  c.append(el('div',{className:'oh'},av(o.user_id,'sm'),el('div',{},el('h3',{textContent:o.product+(o.spec?' · '+o.spec:'')+' × '+o.qty}),el('div',{className:'mu',textContent:(mine?'Il tuo ordine':'Ordine di '+hn(o.user_id))+' · '+new Date(o.created_at||Date.now()).toLocaleDateString('it-IT',{day:'numeric',month:'long'})+(o.status==='done'?' · completato':'')}))));
  if(o.note)c.append(el('p',{style:'margin:4px 0',textContent:o.note}));
  if(r){const ow=bpOwnersOfName(r[0]);c.append(el('p',{className:'mu bpo',style:'font-size:13px;margin:4px 0',textContent:ow.length?'Può craftarlo (blueprint posseduto): '+ow.map(hn).join(', '):'Nessun membro ha ancora segnato questo blueprint.'}))}
  if(!r){c.append(el('p',{className:'mu',textContent:'Questo prodotto non è più nel catalogo.'}))}
- else if(o.status!=='done'){const pl=ordPlan(r,o.qty,o.user_id,o.id),T=el('table');
+ else if(pl){const T=el('table');
   T.append(el('tr',{},...['Slot','Serve','Lotti consigliati','Qualità dello slot'].map(h=>el('th',{textContent:h}))));
   pl.forEach(x=>T.append(el('tr',{},el('td',{},el('b',{textContent:x.g}),el('div',{className:'mu',style:'font-size:13px',textContent:x.m+(x.mn?' · min Q '+x.mn:'')})),el('td',{className:'num',textContent:ordQty(x.need,x.m)}),
    el('td',{},el('div',{className:'lt'},...x.picks.map(p=>el('span',{className:p.u===me.id?'me':'',textContent:(p.u===me.id?'Tu':hn(p.u))+' · '+(p.q!=null?'Q '+p.q:'Q n.d.')+' · '+ordQty(p.use,x.m)+(p.res?' · prenotato':'')}))),x.miss?el('div',{className:'bad',style:'font-size:13px;margin-top:3px',textContent:'Mancano '+ordQty(x.miss,x.m)+(x.mn?' sopra Q '+x.mn:'')+' in tutti i magazzini'}):null),
@@ -1051,12 +1059,12 @@ function ordCard(o){const r=ordRec(o),mine=o.user_id===me.id,boss=mine||me.role=
   const by={};pl.forEach(x=>x.picks.forEach(p=>{if(p.u===o.user_id)return;const L=by[p.u]=by[p.u]||[],e=L.find(y=>y.m===x.m&&y.lab===p.lab);if(e)e.use=num(e.use+p.use);else L.push(Object.assign({m:x.m},p))}));const us=Object.keys(by);
   if(us.length){c.append(el('div',{className:'mu',style:'font-size:12px;font-weight:600;margin-top:8px',textContent:mine?'Da chiedere in prestito':'Prestiti per questo ordine'}));
    us.forEach(u=>c.append(el('div',{className:'ln'},el('div',{},el('b',{textContent:u===me.id?'Tu':hn(u)}),': '+by[u].map(p=>ordQty(p.use,p.m)+' di '+p.m+(p.q!=null?' Q '+p.q:'')).join(', ')),
-    mine?el('button',{className:'btn ghost',type:'button',textContent:'Chiedi in chat',onclick:e=>{e.currentTarget.disabled=true;ordAsk(o,r,u,by[u])}}):null)))}
+    mine?el('button',{className:'btn ghost',type:'button',textContent:'Chiedi in chat',onclick:e=>{e.currentTarget.disabled=true;ordAsk(o,r,u,by[u],e.currentTarget)}}):null)))}
   else if(full)c.append(el('p',{className:'mu',style:'font-size:13px;margin:6px 0 0',textContent:(mine?'Bastano i tuoi lotti':'Bastano i lotti di '+hn(o.user_id))+': nessun prestito da chiedere.'}))}
- if(r&&o.status!=='done'){const pl=ordPlan(r,o.qty,o.user_id,o.id),res=resBox(o,pl);if(res)c.append(res);
+ if(pl){const res=resBox(o,pl);if(res)c.append(res);
   if(pl.some(x=>x.miss))c.append(el('div',{className:'row',style:'margin-top:8px'},el('button',{className:'btn ghost',type:'button',textContent:'Organizza spedizione di mining',onclick:()=>tripOpen(o,r,pl)})))}
- if(boss){let w=0;const del=el('button',{className:'btn ghost',type:'button',textContent:'Elimina',onclick:async()=>{if(!w){w=1;del.textContent='Eliminare?';setTimeout(()=>{w=0;del.textContent='Elimina'},3000);return}if(fail(await sb.from('craft_orders').delete().eq('id',o.id)))return;OR=OR.filter(x=>x.id!==o.id);RSV=RSV.filter(x=>x.order_id!==o.id);ordT()}});
-  c.append(el('div',{className:'row',style:'margin-top:8px'},o.status==='done'?el('button',{className:'btn ghost',type:'button',textContent:'Riapri',onclick:async()=>{if(fail(await sb.from('craft_orders').update({status:'open'}).eq('id',o.id)))return;o.status='open';await resLoad();ordT()}}):el('button',{className:'btn',type:'button',textContent:'Segna come fatto',onclick:async()=>{if(fail(await sb.from('craft_orders').update({status:'done'}).eq('id',o.id)))return;o.status='done';await resLoad();ordDiscord(o.id,'done');ordT()}}),del))}
+ if(boss){let w=0;const del=el('button',{className:'btn ghost',type:'button',textContent:'Elimina',onclick:async()=>{if(!w){w=1;del.textContent='Eliminare?';setTimeout(()=>{w=0;del.textContent='Elimina'},3000);return}if(fail(await sb.from('craft_orders').delete().eq('id',o.id)))return;OR=OR&&OR.filter(x=>x.id!==o.id);RSV=RSV.filter(x=>x.order_id!==o.id);ordRe()}});
+  c.append(el('div',{className:'row',style:'margin-top:8px'},o.status==='done'?el('button',{className:'btn ghost',type:'button',textContent:'Riapri',onclick:async e=>{const b=e.currentTarget;b.disabled=true;if(fail(await sb.from('craft_orders').update({status:'open'}).eq('id',o.id))){b.disabled=false;return}o.status='open';await resLoad();ordRe()}}):el('button',{className:'btn',type:'button',textContent:'Segna come fatto',onclick:async e=>{const b=e.currentTarget;b.disabled=true;if(fail(await sb.from('craft_orders').update({status:'done'}).eq('id',o.id))){b.disabled=false;return}o.status='done';await resLoad();ordDiscord(o.id,'done');ordRe()}}),del))}
  return c}
 async function ordT(){const head=[el('h2',{textContent:'Ordini di gruppo'}),el('p',{className:'mu',textContent:'Pubblica cosa vuoi craftare: il sito sceglie tra i magazzini di tutti i membri i lotti di qualità più alta e ti prepara le richieste di prestito da mandare in chat.'})];
  if(!OR){show(...head,skelEl(2));try{await Promise.all([ordLoad(),qLoad()])}catch(e){if(tab!=='ord')return;return show(...head,el('div',{className:'card',textContent:/relation|schema cache|craft_orders/i.test(e.message||'')?'Gli ordini di gruppo non sono ancora attivi nel database.':'Ordini non raggiungibili: '+e.message}))}if(tab!=='ord')return}
@@ -1064,7 +1072,7 @@ async function ordT(){const head=[el('h2',{textContent:'Ordini di gruppo'}),el('
  [...new Set(CAT.c.map(r=>r[1]))].forEach(t=>sel.append(el('optgroup',{label:t},...CAT.c.map((r,i)=>[r,i]).filter(([r])=>r[1]===t).map(([r,i])=>el('option',{value:i,textContent:r[0]+' · '+[r[2],r[3]].filter(Boolean).join(' ')})))));
  const qn=el('input',{type:'number',id:'o-n',min:1,max:50,step:1,value:1,'aria-label':'Pezzi',style:'max-width:110px'}),note=el('input',{type:'text',id:'o-note',maxLength:200,placeholder:'Nota (facoltativa)','aria-label':'Nota'}),ok=el('button',{className:'btn',type:'submit',textContent:'Pubblica ordine'}),dc=el('input',{type:'checkbox',id:'o-dc',checked:true});
  const form=el('form',{className:'card',onsubmit:async e=>{e.preventDefault();const r=CAT.c[+sel.value],n=Math.round(+qn.value);if(!sel.value||!r)return sel.focus();if(!(n>=1&&n<=50))return qn.focus();ok.disabled=true;
-  const x=await sb.from('craft_orders').insert({user_id:me.id,product:r[0],spec:[r[2],r[3]].filter(Boolean).join(' · '),qty:n,note:note.value.trim()}).select().single();ok.disabled=false;if(fail(x))return;OR.unshift(x.data);toast('Ordine pubblicato: '+r[0]+' × '+n);if(dc.checked)ordDiscord(x.data.id,'new');ordT()}},
+  const x=await sb.from('craft_orders').insert({user_id:me.id,product:r[0],spec:[r[2],r[3]].filter(Boolean).join(' · '),qty:n,note:note.value.trim()}).select().single();ok.disabled=false;if(fail(x))return;if(OR)OR.unshift(x.data);toast('Ordine pubblicato: '+r[0]+' × '+n);if(dc.checked)ordDiscord(x.data.id,'new');ordRe()}},
   el('div',{className:'row'},sel,qn,note,el('label',{title:'Manda un avviso nel canale Discord dell’org (se l’admin l’ha attivato)'},dc,' Annuncia su Discord'),ok));
  const open=OR.filter(o=>o.status!=='done'),done=OR.filter(o=>o.status==='done');
  show(...head,form,...(open.length?open.map(ordCard):[el('p',{className:'mu',textContent:'Nessun ordine aperto. Pubblicane uno qui sopra.'})]),
@@ -1073,9 +1081,9 @@ async function ordT(){const head=[el('h2',{textContent:'Ordini di gruppo'}),el('
 async function resTake(o,pl,btn){btn.disabled=true;const by={};pl.forEach(x=>x.picks.forEach(p=>{if(p.u===me.id)by[p.iid]=num((by[p.iid]||0)+p.use)}));
  const rows=Object.entries(by).map(([item_id,qty])=>({order_id:o.id,user_id:me.id,item_id,qty,expires_at:new Date(Date.now()+7*864e5).toISOString()}));
  if(!rows.length||fail(await sb.from('craft_reservations').upsert(rows,{onConflict:'order_id,user_id,item_id'}))){btn.disabled=false;return}
- await resLoad();toast('Lotti prenotati per 7 giorni');if(tab==='ord')ordT()}
+ await resLoad();toast('Lotti prenotati per 7 giorni');ordRe()}
 async function resFreeUp(o,u,btn){btn.disabled=true;if(fail(await sb.from('craft_reservations').delete().eq('order_id',o.id).eq('user_id',u))){btn.disabled=false;return}
- await resLoad();toast('Prenotazione annullata');if(tab==='ord')ordT()}
+ await resLoad();toast('Prenotazione annullata');ordRe()}
 function resBox(o,pl){const mine=RSV.filter(x=>x.order_id===o.id),us=[...new Set(mine.map(x=>x.user_id))],canTake=pl.some(x=>x.picks.some(p=>p.u===me.id&&!p.res));
  if(!us.length&&!canTake)return null;const box=el('div',{className:'rsv'});
  if(us.length)box.append(el('div',{className:'mu',style:'font-size:12px;font-weight:600;margin-top:8px',textContent:'Lotti prenotati per questo ordine'}));
@@ -1265,7 +1273,7 @@ async function asAnswer(q){const n=nrm(q),has=r=>r.test(n);
  if(!n||(n.split(' ').length<5&&/^(ciao|salve|buongiorno|buonasera|hey|aiuto|help|che cosa sai fare|cosa sai fare)/.test(n)))return asHelp();
  const D=await asData(),{B,BD,O}=D;
  if(has(/(cosa|che cosa|quali|che).*(posso|possiamo).*(craftare|costruire|fare)|craftabil|con il magazzino|con quello che (ho|abbiamo)/)){await load(['stock']).catch(()=>{});const t={};ST.forEach(r=>{if(String(r.item_id).startsWith('m:')){const m=r.item_id.slice(2).split('|')[0];t[m]=num((t[m]||0)+ +r.qty)}});
-  const ok=[];CAT.c.forEach(r=>{const need={};r[6].forEach(([m,k])=>need[m]=num((need[m]||0)+k));const ks=Object.keys(need);if(!ks.length)return;const cr=Math.min(...ks.map(k=>Math.floor((t[k]||0)/need[k])));if(cr>0)ok.push([r[0],r[1],cr])});
+  const ok=[];CAT.c.forEach(r=>{const need=recNeed(r),ks=Object.keys(need);if(!ks.length)return;const cr=craftN(need,t);if(cr>0)ok.push([r[0],r[1],cr])});
   const b=el('div',{},P(ok.length?'Con il magazzino ORG di adesso puoi craftare '+ok.length+' prodotti dal Craft Planner. Ecco i primi:':'Con il magazzino ORG di adesso non risulta nulla craftabile dal Craft Planner.'));if(ok.length)b.append(el('ul',{},...ok.slice(0,15).map(x=>el('li',{textContent:x[0]+' ('+x[1]+') — fino a '+x[2]+' pezzi'}))));b.append(el('div',{className:'row'},abtn('Apri il Craft Planner',()=>{closeModal();go('craft')},false)));return b}
  const iWhere=has(/(dove|in che modo|come).*(trov|min|estra|spawn|cerc)|dove si (trova|mina)/),iWho=has(/chi (ha|possiede|puo|può|craft)|posseduto/),iMis=has(/mission|contratt|quest|bounty/);
  let T=asTok(n);const oreT=T.filter(w=>oreKey(O,w)),rest=T.filter(w=>!oreKey(O,w));
@@ -1369,8 +1377,8 @@ const AIT={
   if(!ws.length&&!uid){const c={};l.forEach(x=>c[x.categoria]=(c[x.categoria]||0)+1);return{articoli_diversi:l.length,per_categoria:c,piu_abbondanti:l.sort((a,b)=>b.totale-a.totale).slice(0,30)}}
   return{trovati:l.length,articoli:l.sort((a,b)=>a.articolo.localeCompare(b.articolo)).slice(0,80)}},
  async cosa_craftare({tipologia}){await load(['stock'],15000).catch(()=>{});const t=oreTot(),ok=[],quasi=[];
-  CAT.c.forEach(r=>{if(tipologia&&!nrm(r[1]).includes(nrm(tipologia)))return;const need={};r[6].forEach(([m,k])=>need[m]=num((need[m]||0)+k));const ks=Object.keys(need);if(!ks.length)return;
-   const cr=Math.min(...ks.map(k=>Math.floor((t[k]||0)/need[k]))),b={prodotto:r[0],tipologia:r[1],taglia_grado:[r[2],r[3]].filter(Boolean).join(' · ')||undefined,minerali_per_pezzo_scu:need};
+  CAT.c.forEach(r=>{if(tipologia&&!nrm(r[1]).includes(nrm(tipologia)))return;const need=recNeed(r),ks=Object.keys(need);if(!ks.length)return;
+   const cr=craftN(need,t),b={prodotto:r[0],tipologia:r[1],taglia_grado:[r[2],r[3]].filter(Boolean).join(' · ')||undefined,minerali_per_pezzo_scu:need};
    if(cr>0)ok.push({...b,pezzi_possibili:cr});else{const miss=ks.filter(k=>(t[k]||0)<need[k]);if(miss.length===1)quasi.push({...b,manca:miss[0]+' ('+num(need[miss[0]]-(t[miss[0]]||0))+' '+UNIT(miss[0],true)+')'})}});
   return{scorte_minerali_org_scu:t,totale_craftabili:ok.length,craftabili_ora:ok.sort((a,b)=>b.pezzi_possibili-a.pezzi_possibili).slice(0,40),manca_un_solo_minerale:quasi.slice(0,15)}},
  async cerca_database({categoria,query,ordina},R){const ws=words(query||'');

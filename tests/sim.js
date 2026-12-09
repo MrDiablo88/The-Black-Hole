@@ -301,6 +301,20 @@ async function run() {
     }
     await page.evaluate(async () => { window.__SIM.db.stock = window.__SIM.db.stock.filter(r => !String(r.item_id).startsWith('m:')); window.__SIM.db.craft_orders = []; OR = null; await load(['stock']); });
 
+    // 6k) 0.17.2: pezzi craftabili esatti anche quando la divisione in virgola mobile resta appena sotto
+    const exact = await page.evaluate(async () => { window.__SIM.db.stock = window.__SIM.db.stock.filter(r => !String(r.item_id).startsWith('m:'));
+      [['Stileron', 1.05], ['Beryl', 0.42], ['Savrilium', 0.72]].forEach(([m, q]) => window.__SIM.db.stock.push({ user_id: 'u-test', item_id: 'm:' + m + '|Q 1000 · Perfect', name: m, cat: 'Materiali', qty: q, updated_at: '2026-12-01T00:00:00Z' }));
+      await load(['stock']); await go('craft'); const f = document.querySelector('#c-f'); f.value = 'JS-300'; f.dispatchEvent(new Event('input'));
+      const tr = document.querySelectorAll('main table.cpl tr')[1]; return [tr && tr.children[0].textContent, tr && tr.children[6].textContent, craftN({ a: 0.1 }, { a: 0.3 }), craftN({ a: 0.14 }, { a: 0.419 })]; });
+    ok(label + ': con scorte esatte per 3 pezzi il Craft Planner ne indica 3', exact[0] === 'JS-300' && exact[1] === '3' && exact[2] === 3 && exact[3] === 2, exact.join(' / '));
+    // 6l) 0.17.2: la risposta del database non riporta sugli ordini chi ha cambiato scheda; doppio tocco su «Segna come fatto»
+    await page.evaluate(async () => { window.__SIM.db.craft_orders = [{ id: 'o-race', user_id: 'u-test', product: 'JS-300', spec: 'S1 · A', qty: 1, note: '', status: 'open', created_at: '2026-12-09T00:00:00Z' }]; OR = null; await go('ord'); });
+    await page.waitForTimeout(700);
+    const ordRace = await page.evaluate(async () => { const n = () => window.__SIM.log.filter(x => x.op === 'update' && x.table === 'craft_orders').length, a = n(), b = [...document.querySelectorAll('main .ord button')].find(x => x.textContent === 'Segna come fatto');
+      if (!b) return null; b.click(); b.click(); const moved = go('craft'); await moved; await new Promise(r => setTimeout(r, 700)); return [n() - a, tab, !!document.querySelector('main #c-f'), !!document.querySelector('main .ord')]; });
+    ok(label + ': un solo salvataggio col doppio tocco e la scheda aperta resta quella scelta', !!ordRace && ordRace[0] === 1 && ordRace[1] === 'craft' && ordRace[2] && !ordRace[3], JSON.stringify(ordRace));
+    await page.evaluate(async () => { window.__SIM.db.stock = window.__SIM.db.stock.filter(r => !String(r.item_id).startsWith('m:')); window.__SIM.db.craft_orders = []; OR = null; await load(['stock']); });
+
     // 7) chat: apre, invia, messaggio visibile
     const before = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'chat').length);
     await page.locator(mobile ? '#tabbar .tbchat' : '#chatfab').click();

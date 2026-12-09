@@ -2,6 +2,22 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.17.2 — 09/12/2026
+
+Conteggio dei pezzi craftabili e ordini di gruppo più solidi
+
+**Correzioni**
+
+- Craft Planner: con scorte esattamente sufficienti per più pezzi (per esempio 0,42 SCU con 0,14 a pezzo) la colonna «Craftabili» poteva indicarne uno in meno. Stessa correzione per l’assistente.
+- Ordini di gruppo: se pubblichi, chiudi o elimini un ordine e cambi subito scheda, la pagina non torna più da sola sugli ordini.
+- Ordini di gruppo: «Segna come fatto» e «Riapri» non partono due volte con un doppio tocco; se «Chiedi in chat» non riesce, il pulsante torna utilizzabile.
+
+**Dettagli tecnici**
+
+- public/index.html: nuove recNeed()/craftN() usate da craftT() e dai due assistenti; qCell() riceve il magazzino libero calcolato una volta per tabella; ordCard() calcola il piano una sola volta; nuova ordRe().
+- Verifica 09/12/2026: ricette, modificatori e valori base degli 83 prodotti coincidono con scunpacked-data 4.10.3-LIVE.13165946 (16 scudi con la nota LIVE già presente). Dati di gioco invariati: la 5.0 è ancora in prova.
+- tests/sim.js: controlli su pezzi craftabili esatti, cambio scheda durante il salvataggio di un ordine e doppio tocco.
+
 ## 0.17.1 — 08/12/2026
 
 Pagina iniziale più leggera e riservata
