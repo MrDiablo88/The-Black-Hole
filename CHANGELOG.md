@@ -2,6 +2,20 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.18.1 — 09/12/2026
+
+«The Black Hole» sempre intero in alto e scritte arancio
+
+**Correzioni**
+
+- In alto a sinistra su telefono torna «The Black Hole» completo, su una sola riga: il testo si adatta alla larghezza dello schermo e sui telefoni stretti icone e spazi sono un po’ più piccoli.
+- Le scritte «non disponibile» (per esempio i materiali che mancano nel Craft Planner) tornano arancio invece del rosso spento.
+
+**Dettagli tecnici**
+
+- public/index.html: .brand con font-size clamp() per i breakpoint 430, 400 e 340 px, .brand .tt non più nascosto; .bad usa var(--ac). Il rosso resta per errori ed eliminazioni.
+- tests/sim.js: controllo su una riga, nessun taglio e colore arancio.
+
 ## 0.18.0 — 09/12/2026
 
 Stima contro gioco, obiettivi di craft e rifiniture di Craft Planner e telefono

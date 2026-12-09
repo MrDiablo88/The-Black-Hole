@@ -321,6 +321,9 @@ async function run() {
     await page.waitForTimeout(900);
     const tb = await page.evaluate(() => { const b = document.querySelector('#tabbar button.on'), t = document.querySelector('#tabbar'); return b && getComputedStyle(t).display !== 'none' ? { w: b.getBoundingClientRect().width, bg: getComputedStyle(t).backgroundColor, vw: innerWidth } : null; });
     if (tb) ok(label + ': barra in basso con scheda attiva larga almeno 56 px e sfondo pieno', tb.w >= 55.5 && !/\/|rgba/.test(tb.bg), JSON.stringify(tb));
+    const brandT = await page.evaluate(() => { const b = document.querySelector('.brand'), tt = b.querySelector('.tt'), c = getComputedStyle(b), bad = document.createElement('span'); bad.className = 'bad'; document.body.append(bad); const col = getComputedStyle(bad).color; bad.remove(); const ac = getComputedStyle(document.documentElement).getPropertyValue('--ac').trim();
+      return b.offsetParent ? { visible: getComputedStyle(tt).display !== 'none', one: b.getBoundingClientRect().height < parseFloat(c.fontSize) * 1.7, fit: b.scrollWidth <= b.clientWidth + 1, col, ac } : null; });
+    if (brandT) ok(label + ': in alto «The Black Hole» completo, su una riga e senza tagli; scritte «mancante» in arancio', brandT.visible && brandT.one && brandT.fit && /255, 138, 43/.test(brandT.col), JSON.stringify(brandT));
     if (!mobile) {
       await page.evaluate(() => window.scrollTo(0, 700)); await page.waitForTimeout(250);
       const stky = await page.evaluate(() => { const th = document.querySelector('main table.cpl th'); return { top: th.getBoundingClientRect().top, hh: document.querySelector('header').offsetHeight, vw: innerWidth, sy: scrollY }; });
