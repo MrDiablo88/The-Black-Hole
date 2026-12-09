@@ -324,6 +324,8 @@ async function run() {
     const brandT = await page.evaluate(() => { const b = document.querySelector('.brand'), tt = b.querySelector('.tt'), c = getComputedStyle(b), bad = document.createElement('span'); bad.className = 'bad'; document.body.append(bad); const col = getComputedStyle(bad).color; bad.remove(); const ac = getComputedStyle(document.documentElement).getPropertyValue('--ac').trim();
       return b.offsetParent ? { visible: getComputedStyle(tt).display !== 'none', one: b.getBoundingClientRect().height < parseFloat(c.fontSize) * 1.7, fit: b.scrollWidth <= b.clientWidth + 1, col, ac } : null; });
     const badAc = await page.evaluate(() => { const r = getComputedStyle(document.documentElement); return [r.getPropertyValue('--bad').trim(), r.getPropertyValue('--ac').trim()]; });
+    const darkMq = await page.evaluate(() => [...document.styleSheets].some(sh => { try { return [...sh.cssRules].some(r => r.media && /prefers-color-scheme:\s*dark/.test(r.media.mediaText)); } catch (e) { return false; } }));
+    ok(label + ': regola prefers-color-scheme:dark per i browser con modalità scura forzata', darkMq);
     ok(label + ': colori di ieri: rosso per errori ed esauriti, arancio come colore principale', ['#ff6b7a', '#c42b3d'].includes(badAc[0]) && ['#ff8a2b', '#d9600a'].includes(badAc[1]), badAc.join(' / '));
     if (brandT) ok(label + ': in alto «The Black Hole» completo, su una riga e senza tagli; scritte «mancante» in rosso', brandT.visible && brandT.one && brandT.fit && /255, 107, 122|196, 43, 61/.test(brandT.col), JSON.stringify(brandT));
     if (!mobile) {
