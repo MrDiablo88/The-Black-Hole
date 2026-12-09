@@ -2,6 +2,19 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.18.5 — 09/12/2026
+
+Colori giusti anche con la modalità scura di Samsung Internet
+
+**Correzioni**
+
+- Su telefoni Samsung con la modalità scura del browser attiva, pulsanti e numeri arancio diventavano rosso scuro: il browser ricalcolava i colori del sito come se non avesse un tema scuro. Ora il sito dichiara il suo tema scuro e i colori restano quelli normali.
+
+**Dettagli tecnici**
+
+- public/index.html: aggiunta una regola @media (prefers-color-scheme:dark) con i colori principali del tema scuro; con «Prefer Media Query Over Force Dark» Samsung Internet usa questi invece della scurezza forzata.
+- tests/sim.js: controllo che la regola esista.
+
 ## 0.18.4 — 09/12/2026
 
 Tornano i colori di ieri
