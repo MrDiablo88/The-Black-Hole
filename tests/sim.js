@@ -325,6 +325,8 @@ async function run() {
       return b.offsetParent ? { visible: getComputedStyle(tt).display !== 'none', one: b.getBoundingClientRect().height < parseFloat(c.fontSize) * 1.7, fit: b.scrollWidth <= b.clientWidth + 1, col, ac } : null; });
     const badAc = await page.evaluate(() => { const r = getComputedStyle(document.documentElement); return [r.getPropertyValue('--bad').trim(), r.getPropertyValue('--ac').trim()]; });
     const darkMq = await page.evaluate(() => [...document.styleSheets].some(sh => { try { return [...sh.cssRules].some(r => r.media && /prefers-color-scheme:\s*dark/.test(r.media.mediaText)); } catch (e) { return false; } }));
+    const csMeta = await page.evaluate(() => { const m = document.querySelector('meta[name="color-scheme"]'), a = m.content; document.querySelector('#th').click(); const b = m.content, cs = getComputedStyle(document.documentElement).colorScheme; document.querySelector('#th').click(); return [a, b, cs, m.content]; });
+    ok(label + ': meta color-scheme «only» che segue il tema (niente scurezza forzata)', csMeta[0] === 'only dark' && csMeta[1] === 'only light' && /only/.test(csMeta[2]) && csMeta[3] === 'only dark', csMeta.join(' / '));
     ok(label + ': regola prefers-color-scheme:dark per i browser con modalità scura forzata', darkMq);
     ok(label + ': colori di ieri: rosso per errori ed esauriti, arancio come colore principale', ['#ff6b7a', '#c42b3d'].includes(badAc[0]) && ['#ff8a2b', '#d9600a'].includes(badAc[1]), badAc.join(' / '));
     if (brandT) ok(label + ': in alto «The Black Hole» completo, su una riga e senza tagli; scritte «mancante» in rosso', brandT.visible && brandT.one && brandT.fit && /255, 107, 122|196, 43, 61/.test(brandT.col), JSON.stringify(brandT));
