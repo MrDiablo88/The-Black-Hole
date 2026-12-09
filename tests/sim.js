@@ -306,7 +306,7 @@ async function run() {
       [['Stileron', 1.05], ['Beryl', 0.42], ['Savrilium', 0.72]].forEach(([m, q]) => window.__SIM.db.stock.push({ user_id: 'u-test', item_id: 'm:' + m + '|Q 1000 · Perfect', name: m, cat: 'Materiali', qty: q, updated_at: '2026-12-01T00:00:00Z' }));
       await load(['stock']); await go('craft'); const f = document.querySelector('#c-f'); f.value = 'JS-300'; f.dispatchEvent(new Event('input'));
       const tr = document.querySelectorAll('main table.cpl tr')[1]; return [tr && tr.children[0].textContent, tr && tr.children[6].textContent, craftN({ a: 0.1 }, { a: 0.3 }), craftN({ a: 0.14 }, { a: 0.419 })]; });
-    ok(label + ': con scorte esatte per 3 pezzi il Craft Planner ne indica 3', exact[0] === 'JS-300' && exact[1] === '3' && exact[2] === 3 && exact[3] === 2, exact.join(' / '));
+    ok(label + ': con scorte esatte per 3 pezzi il Craft Planner ne indica 3', /JS-300/.test(exact[0]) && exact[1] === '3' && exact[2] === 3 && exact[3] === 2, exact.join(' / '));
     // 6l) 0.17.2: la risposta del database non riporta sugli ordini chi ha cambiato scheda; doppio tocco su «Segna come fatto»
     await page.evaluate(async () => { window.__SIM.db.craft_orders = [{ id: 'o-race', user_id: 'u-test', product: 'JS-300', spec: 'S1 · A', qty: 1, note: '', status: 'open', created_at: '2026-12-09T00:00:00Z' }]; OR = null; await go('ord'); });
     await page.waitForTimeout(700);
@@ -314,6 +314,34 @@ async function run() {
       if (!b) return null; b.click(); b.click(); const moved = go('craft'); await moved; await new Promise(r => setTimeout(r, 700)); return [n() - a, tab, !!document.querySelector('main #c-f'), !!document.querySelector('main .ord')]; });
     ok(label + ': un solo salvataggio col doppio tocco e la scheda aperta resta quella scelta', !!ordRace && ordRace[0] === 1 && ordRace[1] === 'craft' && ordRace[2] && !ordRace[3], JSON.stringify(ordRace));
     await page.evaluate(async () => { window.__SIM.db.stock = window.__SIM.db.stock.filter(r => !String(r.item_id).startsWith('m:')); window.__SIM.db.craft_orders = []; OR = null; await load(['stock']); });
+
+    // 6m) 0.18.0: barra in basso, intestazioni fisse, obiettivi di craft e confronto con il gioco
+    await page.evaluate(async () => { const add = (lab, q, u) => window.__SIM.db.stock.push({ user_id: u, item_id: 'm:' + lab, name: lab.split('|')[0], cat: 'Materiali', qty: q, updated_at: '2026-12-01T00:00:00Z' });
+      add('Tungsten|Q 964 · S', 1.8, 'u-test'); add('Tungsten|Q 662 · D', 2, 'u-two'); add('Ouratite|Q 912 · A', 1, 'u-two'); window.__SIM.db.craft_goals = []; window.__SIM.db.craft_observations = []; await load(['stock']); await go('craft'); });
+    await page.waitForTimeout(900);
+    const tb = await page.evaluate(() => { const b = document.querySelector('#tabbar button.on'), t = document.querySelector('#tabbar'); return b && getComputedStyle(t).display !== 'none' ? { w: b.getBoundingClientRect().width, bg: getComputedStyle(t).backgroundColor, vw: innerWidth } : null; });
+    if (tb) ok(label + ': barra in basso con scheda attiva larga almeno 56 px e sfondo pieno', tb.w >= 55.5 && !/\/|rgba/.test(tb.bg), JSON.stringify(tb));
+    if (!mobile) {
+      await page.evaluate(() => window.scrollTo(0, 700)); await page.waitForTimeout(250);
+      const stky = await page.evaluate(() => { const th = document.querySelector('main table.cpl th'); return { top: th.getBoundingClientRect().top, hh: document.querySelector('header').offsetHeight, vw: innerWidth, sy: scrollY }; });
+      ok(label + ': intestazioni del Craft Planner fisse durante lo scorrimento', stky.vw < 1100 || (stky.sy > 300 && stky.top >= 0 && stky.top <= stky.hh + 4), JSON.stringify(stky));
+      await page.evaluate(() => window.scrollTo(0, 0));
+    }
+    await page.locator('#c-f').fill('Bolt'); await page.waitForTimeout(300);
+    await page.locator('main table.cpl .gst').first().evaluate(b => b.click()); await page.waitForTimeout(500);
+    const star = await page.evaluate(() => ({ n: (window.__SIM.db.craft_goals || []).length, on: !!document.querySelector('main table.cpl .gst.on'), p: (window.__SIM.db.craft_goals || [])[0] && window.__SIM.db.craft_goals[0].product }));
+    ok(label + ': la stella mette il prodotto tra gli obiettivi', star.n === 1 && star.on && star.p === 'Bolt', JSON.stringify(star));
+    await page.evaluate(async () => { await go('ord'); }); await page.waitForTimeout(900);
+    const gl = await page.evaluate(() => { const c = document.querySelector('main .gl'); return c ? c.innerText : ''; });
+    ok(label + ': Ordini di gruppo mostra l\u2019obiettivo, chi può craftarlo e i minerali da cercare', /Obiettivi di craft/.test(gl) && /Bolt/.test(gl) && /Minerali da cercare/.test(gl) && /craftabili ora: [1-9]/.test(gl) && /tutti gli obiettivi/.test(gl), gl.slice(0, 90).replace(/\s+/g, ' '));
+    await page.evaluate(async () => { await go('craft'); }); await page.waitForTimeout(800); await page.locator('#c-f').fill('Bolt'); await page.waitForTimeout(300);
+    await page.locator('main .qb').first().evaluate(b => b.click()); await page.waitForTimeout(500);
+    await page.locator('.qpop .qob button').first().evaluate(b => b.click()); await page.waitForTimeout(700);
+    await page.fill('#ob-q', '950'); await page.fill('#ob-t', 'Integrità 470'); await page.locator('#ob-q').evaluate(n => n.form.requestSubmit()); await page.waitForTimeout(900);
+    const obs = await page.evaluate(() => { const l = window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'craft_observations').pop(), m = document.querySelector('.dmb'); return { v: l && l.values, t: m ? m.innerText : '' }; });
+    ok(label + ': «Com\u2019è venuto in gioco?» salva il confronto con la stima e lo mostra', !!obs.v && obs.v.obs_q === 950 && obs.v.product === 'Bolt' && obs.v.est_q > 800 && /gioco Q 950/.test(obs.t) && /Integrità 470/.test(obs.t), JSON.stringify(obs.v) + ' | ' + obs.t.slice(0, 40).replace(/\s+/g, ' '));
+    await page.evaluate(() => closeModal());
+    await page.evaluate(async () => { window.__SIM.db.craft_goals = []; window.__SIM.db.craft_observations = []; window.__SIM.db.stock = window.__SIM.db.stock.filter(r => !String(r.item_id).startsWith('m:')); await load(['stock']); });
 
     // 7) chat: apre, invia, messaggio visibile
     const before = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'chat').length);
