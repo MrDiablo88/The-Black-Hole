@@ -2,6 +2,27 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.18.0 — 09/12/2026
+
+Stima contro gioco, obiettivi di craft e rifiniture di Craft Planner e telefono
+
+**Novità**
+
+- Qualità prevista → «Com’è venuto in gioco?»: dopo un craft scrivi qualità, pip e altri valori visti nel gioco; il sito li salva con la stima, i lotti e la versione e mostra lo scarto medio dell’org per quel prodotto.
+- Craft Planner: una stella ★ accanto a ogni prodotto lo mette tra gli obiettivi dell’org. In Ordini di gruppo compare «Obiettivi di craft dell’org» con chi può craftarli e i minerali da cercare, in ordine di quanti obiettivi sbloccano.
+- Craft Planner su computer: le intestazioni della tabella restano visibili mentre si scorre.
+
+**Su telefono**
+
+- Barra in basso: la scheda attiva ha sempre un riquadro largo almeno 56 px e lo sfondo è pieno, senza il testo della pagina dietro le etichette.
+
+**Dettagli tecnici**
+
+- Migrazione 20261209000000_stima_obiettivi.sql: tabelle craft_observations e craft_goals con RLS (leggono i membri approvati, scrive chi ha inserito, elimina anche un admin). Finché la migrazione non è applicata le due funzioni restano nascoste.
+- public/index.html: obLoad()/obOpen()/obSum(), glLoad()/glStar()/glCard(), orgTot(); CSS .gst, .gl, .obl, .qob; table.cpl th sticky da 1100 px (.card.sc.cplw senza overflow); #tabbar sfondo var(--bg) e min-width 56 px sotto 430 px.
+- Le tabelle nuove non sono nel backup giornaliero (dati di servizio).
+- tests/sim.js: controlli su barra, intestazioni fisse, stella e obiettivi, confronto con il gioco.
+
 ## 0.17.2 — 09/12/2026
 
 Conteggio dei pezzi craftabili e ordini di gruppo più solidi
