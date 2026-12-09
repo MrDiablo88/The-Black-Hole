@@ -31,7 +31,6 @@
 .qpop th{font-size:12px;text-align:left;color:var(--mu);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--ln)}
 .qpop td{padding:6px;border-bottom:1px solid var(--ln);vertical-align:top}
 .qpop .sl{font-size:12px;color:var(--mu)}.qpop .sl>div{display:flex;gap:8px;align-items:baseline}.qpop .sl>div>span{flex:none;white-space:nowrap;min-width:50px;font-size:13px}
-.qpop .stx{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:13px;margin:6px 0 8px}
 .qpop .x{all:unset;cursor:pointer;color:var(--mu);font-size:20px;line-height:1;position:absolute;top:10px;right:14px}
 .qpop .qcs{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}.qpop .qc{display:inline-block;padding:1px 7px;border:1px solid;border-radius:999px;font:600 12px/1.5 var(--fd);white-space:nowrap}
 .qpop .qst td{padding:5px 6px}
@@ -396,9 +395,12 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 // Registro versioni. Ogni aggiornamento pubblicato va aggiunto in testa a questa lista.
 // Numerazione: 0.X.0 per le novità, 0.X.Y per le correzioni. Il numero beta cambia in 1.0 all'uscita dalla beta.
 const CHANGELOG=[
- {v:'0.18.3',d:'09/12/2026',t:'Tornano i colori di ieri',g:[
+ {v:'0.18.4',d:'09/12/2026',t:'Tornano i colori di ieri',g:[
   ['Correzioni',['Scritte e pulsanti tornano ai colori che il sito aveva fino all’8 dicembre: rosso per errori, eliminazioni, «Esci», badge dei messaggi, esauriti, materiali mancanti e qualità sotto Q 500; l’arancio resta il colore principale del sito.']],
   ['Dettagli tecnici',['public/index.html: --bad torna #ff6b7a (tema scuro) e #c42b3d (tema chiaro), .bad torna a var(--bad); annullata la parte di colore di 0.18.1 e 0.18.2.','tests/sim.js: tolti i due controlli che imponevano l’arancio, aggiunto un controllo sui colori di ieri.']]]},
+ {v:'0.18.3',d:'09/12/2026',t:'Revisione e pulizia del codice',g:[
+  ['Manutenzione',['Revisione completa del codice: tolte variabili e una regola di stile mai usate. Aspetto e funzioni del sito restano identici.','Aggiornate le istruzioni del repository e della simulazione; eliminati da GitHub i branch già chiusi.']],
+  ['Dettagli tecnici',['public/index.html: rimossi iWho (assistente), BD (destrutturazione di asData), d (tabella statistiche), cnt (eventi) e la regola CSS .qpop .stx.','README.md e tests/README.md aggiornati; nuovo .gitignore per tests/screenshots/ e tests/measure-tmp.js.']]]},
  {v:'0.18.2',d:'09/12/2026',t:'Arancio al posto del rosso spento',g:[
   ['Correzioni',['Dove restava il rosso spento ora c’è lo stesso arancio del resto del sito: qualità sotto Q 500, scarti negativi nei modificatori, errori, pulsanti di eliminazione, «Esci», badge dei messaggi e avvisi di esaurito.']],
   ['Dettagli tecnici',['public/index.html: --bad uguale a --ac (#ff8a2b nel tema scuro, #d9600a nel tema chiaro).','tests/sim.js: controllo che --bad e --ac coincidano.']]]},
@@ -998,7 +1000,7 @@ function qShow(btn,r,plan,cr){if(qOpen&&qOpen._b===btn)return;qClose();const slo
   el('div',{className:'mu',style:'font-size:13px',textContent:'Con il magazzino ORG di adesso: '+tot+(tot===1?' pezzo craftabile':' pezzi craftabili')+', dai lotti migliori ai peggiori.'+(tot<cr?' Altri '+(cr-tot)+' non si possono fare: i lotti rimasti sono sotto la qualità minima richiesta da uno slot.':'')}),T);
  const best=plan[0],st0=best&&qStats(qmOk,best.sq),st=st0&&st0.filter(x=>x.b!=null);
  if(st&&st.length){const S=el('table',{className:'qst'});S.append(el('tr',{},...(nar?['Statistica','Base','Q '+best.q,'Diff.']:['Statistica','Pezzo base','Craftato Q '+best.q,'Differenza']).map(h=>el('th',{textContent:h}))));
-  st.forEach(x=>{const d=x.v-x.b;S.append(el('tr',{},el('td',{textContent:(QSL[x.k]||[x.k])[0]}),el('td',{className:'num',textContent:qFmt(x.k,x.b)}),el('td',{className:'num'},el('b',{textContent:qFmt(x.k,x.v)})),el('td',{},qChip(x,nar))))});
+  st.forEach(x=>{S.append(el('tr',{},el('td',{textContent:(QSL[x.k]||[x.k])[0]}),el('td',{className:'num',textContent:qFmt(x.k,x.b)}),el('td',{className:'num'},el('b',{textContent:qFmt(x.k,x.v)})),el('td',{},qChip(x,nar))))});
   pop.append(el('div',{className:'mu',style:'font-size:12px;font-weight:600;margin-top:4px',textContent:'Il pezzo migliore rispetto a quello base (di serie)'}),S)}
  const lv=st&&qLive(qmOk,st);if(lv)pop.append(el('div',{className:'mu qlv',style:'font-size:12px;margin-top:4px',textContent:lv}));
  if(st0&&st0.length>(st?st.length:0))pop.append(el('div',{className:'mu',style:'font-size:12px;margin-top:4px',textContent:'Per '+st0.filter(x=>x.b==null).map(x=>(QSL[x.k]||[x.k])[0].toLowerCase()).join(', ')+' il valore del pezzo base non è nel database: è indicata solo la variazione percentuale.'}));
@@ -1328,11 +1330,11 @@ async function asRecipe(rows,label,D,more){const {BD,O}=D;await load(['members',
  if(more)box.append(more);return box}
 async function asAnswer(q){const n=nrm(q),has=r=>r.test(n);
  if(!n||(n.split(' ').length<5&&/^(ciao|salve|buongiorno|buonasera|hey|aiuto|help|che cosa sai fare|cosa sai fare)/.test(n)))return asHelp();
- const D=await asData(),{B,BD,O}=D;
+ const D=await asData(),{B,O}=D;
  if(has(/(cosa|che cosa|quali|che).*(posso|possiamo).*(craftare|costruire|fare)|craftabil|con il magazzino|con quello che (ho|abbiamo)/)){await load(['stock']).catch(()=>{});const t={};ST.forEach(r=>{if(String(r.item_id).startsWith('m:')){const m=r.item_id.slice(2).split('|')[0];t[m]=num((t[m]||0)+ +r.qty)}});
   const ok=[];CAT.c.forEach(r=>{const need=recNeed(r),ks=Object.keys(need);if(!ks.length)return;const cr=craftN(need,t);if(cr>0)ok.push([r[0],r[1],cr])});
   const b=el('div',{},P(ok.length?'Con il magazzino ORG di adesso puoi craftare '+ok.length+' prodotti dal Craft Planner. Ecco i primi:':'Con il magazzino ORG di adesso non risulta nulla craftabile dal Craft Planner.'));if(ok.length)b.append(el('ul',{},...ok.slice(0,15).map(x=>el('li',{textContent:x[0]+' ('+x[1]+') — fino a '+x[2]+' pezzi'}))));b.append(el('div',{className:'row'},abtn('Apri il Craft Planner',()=>{closeModal();go('craft')},false)));return b}
- const iWhere=has(/(dove|in che modo|come).*(trov|min|estra|spawn|cerc)|dove si (trova|mina)/),iWho=has(/chi (ha|possiede|puo|può|craft)|posseduto/),iMis=has(/mission|contratt|quest|bounty/);
+ const iWhere=has(/(dove|in che modo|come).*(trov|min|estra|spawn|cerc)|dove si (trova|mina)/),iMis=has(/mission|contratt|quest|bounty/);
  let T=asTok(n);const oreT=T.filter(w=>oreKey(O,w)),rest=T.filter(w=>!oreKey(O,w));
  if(!T.length)return asHelp(true);
  // dove trovo un minerale
@@ -1697,7 +1699,6 @@ async function evT(){
 
   const cards=list.map(ev=>{
     const mine=(rs||[]).filter(r=>r.event_id===ev.id);
-    const cnt=s=>mine.filter(r=>r.status===s).length;
     const my=mine.find(r=>r.member_id===me.id)?.status||'';
     const when=new Date(ev.starts_at).toLocaleString('it-IT',{dateStyle:'full',timeStyle:'short'});
     const opts={yes:'Parteciperò',maybe:'Forse',no:'Non posso'};
