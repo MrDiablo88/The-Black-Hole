@@ -96,7 +96,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px
 main{max-width:1120px;margin:0 auto;padding:22px 0 90px;overflow-x:clip}
 .card{position:relative;background:var(--panel),var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--e1)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.row>input[type=search]{flex:1 1 180px}
-.mu{color:var(--mu);font-size:14px}.err{color:var(--bad)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.mu{color:var(--mu);font-size:14px}.err{color:var(--bad)}.ok{color:var(--ok)}.bad{color:var(--ac)}
 .hint{font-size:13px;color:var(--mu);margin:4px 0 0}
 .num{font-weight:700;font-size:18px;color:var(--act)}
 .center{max-width:460px;margin:30px auto;text-align:center}
@@ -332,7 +332,6 @@ footer p{margin:0;flex:1 1 320px}
  footer{padding:14px 0 16px}
  #usr{gap:6px}
 }
-@media (max-width:380px){.brand{font-size:12px;letter-spacing:.02em}}
 /* ===== rifinitura visiva (polish beta → 1.0) ===== */
 main h2{position:relative;padding-left:14px}
 main h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:4px;border-radius:4px;background:linear-gradient(180deg,var(--ac2),var(--pu));box-shadow:0 0 12px var(--glow)}
@@ -341,11 +340,13 @@ main h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width
  footer{margin-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:430px){
- .brand .tt{display:none}
  #tabbar button{font-size:10px;letter-spacing:-.25px;padding:6px 0 5px}
  #tabbar svg{width:18px;height:18px}
- .lg{width:40px;height:40px}header{gap:8px}.brand{font-size:14px;letter-spacing:.05em}
+ .lg{width:40px;height:40px}header{gap:8px}.brand{font-size:clamp(9px,calc((100vw - 280px)/9.4),14px);letter-spacing:.05em}
 }
+/* telefoni stretti: icone e spazi più piccoli, così «The Black Hole» sta sempre su una riga */
+@media (max-width:400px){.lg{width:34px;height:34px}header{gap:6px}.ic{width:34px;height:34px}#usr .ub{padding:2px}.brand{font-size:clamp(9px,calc((100vw - 254px)/9.4),14px)}}
+@media (max-width:340px){.lg{width:28px;height:28px}header{gap:4px}.ic{width:30px;height:30px}.brand{font-size:clamp(8px,calc((100vw - 232px)/9.4),14px)}}
 .ld{display:flex;align-items:center;gap:10px;color:var(--mu);font-size:14px;padding:12px 2px}.ld i{width:16px;height:16px;flex:none;border-radius:50%;border:2px solid var(--ln2);border-top-color:var(--ac2);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.ld i{animation-duration:2.4s}}
 th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;padding:11px 12px}td{padding:11px 12px}tr:last-child td{border-bottom:0}tbody tr,table tr+tr{transition:background .15s}table tr:hover td{background:var(--hi)}th:first-child,td:first-child{padding-left:14px}th:last-child,td:last-child{padding-right:14px}
 .sk{display:flex;flex-direction:column;gap:12px}.skr{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--ln);border-radius:16px;background:var(--card)}.skc,.skl{display:block;background:linear-gradient(90deg,var(--card2) 25%,var(--ln2) 50%,var(--card2) 75%);background-size:200% 100%;animation:shim 1.4s ease-in-out infinite}.skc{width:44px;height:44px;border-radius:12px;flex:none}.sku{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}.skl{height:12px;width:60%;border-radius:6px}.skl.s{width:38%}@keyframes shim{from{background-position:200% 0}to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){.skc,.skl{animation:none}}
@@ -395,6 +396,9 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 // Registro versioni. Ogni aggiornamento pubblicato va aggiunto in testa a questa lista.
 // Numerazione: 0.X.0 per le novità, 0.X.Y per le correzioni. Il numero beta cambia in 1.0 all'uscita dalla beta.
 const CHANGELOG=[
+ {v:'0.18.1',d:'09/12/2026',t:'«The Black Hole» sempre intero in alto e scritte arancio',g:[
+  ['Correzioni',['In alto a sinistra su telefono torna «The Black Hole» completo, su una sola riga: il testo si adatta alla larghezza dello schermo e sui telefoni stretti icone e spazi sono un po’ più piccoli.','Le scritte «non disponibile» (per esempio i materiali che mancano nel Craft Planner) tornano arancio invece del rosso spento.']],
+  ['Dettagli tecnici',['public/index.html: .brand con font-size clamp() per i breakpoint 430, 400 e 340 px, .brand .tt non più nascosto; .bad usa var(--ac). Il rosso resta per errori ed eliminazioni.','tests/sim.js: controllo su una riga, nessun taglio e colore arancio.']]]},
  {v:'0.18.0',d:'09/12/2026',t:'Stima contro gioco, obiettivi di craft e rifiniture di Craft Planner e telefono',g:[
   ['Novità',['Qualità prevista → «Com’è venuto in gioco?»: dopo un craft scrivi qualità, pip e altri valori visti nel gioco; il sito li salva con la stima, i lotti e la versione e mostra lo scarto medio dell’org per quel prodotto.','Craft Planner: una stella ★ accanto a ogni prodotto lo mette tra gli obiettivi dell’org. In Ordini di gruppo compare «Obiettivi di craft dell’org» con chi può craftarli e i minerali da cercare, in ordine di quanti obiettivi sbloccano.','Craft Planner su computer: le intestazioni della tabella restano visibili mentre si scorre.'],],
   ['Su telefono',['Barra in basso: la scheda attiva ha sempre un riquadro largo almeno 56 px e lo sfondo è pieno, senza il testo della pagina dietro le etichette.']],
