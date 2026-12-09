@@ -2,6 +2,19 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.18.3 — 09/12/2026
+
+Tornano i colori di ieri
+
+**Correzioni**
+
+- Scritte e pulsanti tornano ai colori che il sito aveva fino all’8 dicembre: rosso per errori, eliminazioni, «Esci», badge dei messaggi, esauriti, materiali mancanti e qualità sotto Q 500; l’arancio resta il colore principale del sito.
+
+**Dettagli tecnici**
+
+- public/index.html: --bad torna #ff6b7a (tema scuro) e #c42b3d (tema chiaro), .bad torna a var(--bad); annullata la parte di colore di 0.18.1 e 0.18.2.
+- tests/sim.js: tolti i due controlli che imponevano l’arancio, aggiunto un controllo sui colori di ieri.
+
 ## 0.18.2 — 09/12/2026
 
 Arancio al posto del rosso spento
