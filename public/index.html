@@ -2,10 +2,10 @@
 <html lang="it" data-theme="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Home · The Black Hole</title>
 <meta name="description" content="Il sito della org di Star Citizen The Black Hole: magazzino condiviso, craft planner, blueprint, database del gioco e assistente IA.">
-<meta name="robots" content="noindex"><meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex"><meta name="color-scheme" content="only dark">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07060d"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2eff8">
 <link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Black Hole">
-<script>try{var t=localStorage.getItem("bhtheme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem("bhtheme");if(t)document.documentElement.dataset.theme=t;var d=t?t==="dark":!matchMedia("(prefers-color-scheme: light)").matches;document.querySelector('meta[name="color-scheme"]').content=d?"only dark":"only light"}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="all" onload="this.media='all'">
 <style>
@@ -16,11 +16,11 @@
  --e2:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--lo),0 2px 4px rgba(0,0,0,.4),0 26px 50px -18px rgba(0,0,0,.9);
  --well:inset 0 2px 5px rgba(0,0,0,.45);
  --ext:0 1px 0 #d8cfea,0 2px 0 #b3a7cc,0 3px 0 #8d80a9,0 4px 0 #675b84,0 5px 0 #463b60,0 16px 30px rgba(0,0,0,.75);
- --r:16px;--ff:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fd:"Chakra Petch",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+ --r:16px;--ff:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fd:"Chakra Petch",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:only dark}
 /* Samsung Internet e altri browser con «modalità scura forzata»: una regola prefers-color-scheme:dark dice al browser che il sito ha già un tema scuro, così non ne ricalcola i colori */
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07060d;--tx:#f1ecf8;--mu:#a69cba;--ac:#ff8a2b;--ac2:#ffb067;--act:#ffb067;--acd:#a84a0c;--bad:#ff6b7a;color-scheme:dark}}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2eff8;--bg2:#e9e4f2;--card:#fff;--card2:#f6f3fb;--ln:#dcd3ea;--ln2:#c8bcdc;--tx:#1a1426;--mu:#5f5476;--ac:#d9600a;--ac2:#f2892e;--act:#b34a00;--acd:#9a4307;--pu:#6e35d6;--cy:#0e7fb0;--ok:#12803f;--bad:#c42b3d;--glow:#d9600a33;--pglow:#6e35d626;--hi:rgba(255,255,255,.95);--lo:rgba(40,20,70,.1);--stars:0;--panel:linear-gradient(180deg,#fff,#faf8fd);--e1:inset 0 1px 0 var(--hi),0 1px 2px rgba(40,20,70,.08),0 10px 24px -14px rgba(40,20,70,.3);--e2:inset 0 1px 0 var(--hi),0 2px 4px rgba(40,20,70,.08),0 22px 40px -18px rgba(40,20,70,.38);--well:inset 0 2px 4px rgba(40,20,70,.09);--ext:0 1px 0 #d3c9e4,0 2px 0 #bfb2d6,0 3px 0 #ab9cc8,0 12px 22px rgba(40,20,70,.25);color-scheme:light}}
-:root[data-theme="light"]{--bg:#f2eff8;--bg2:#e9e4f2;--card:#fff;--card2:#f6f3fb;--ln:#dcd3ea;--ln2:#c8bcdc;--tx:#1a1426;--mu:#5f5476;--ac:#d9600a;--ac2:#f2892e;--act:#b34a00;--acd:#9a4307;--pu:#6e35d6;--cy:#0e7fb0;--ok:#12803f;--bad:#c42b3d;--glow:#d9600a33;--pglow:#6e35d626;--hi:rgba(255,255,255,.95);--lo:rgba(40,20,70,.1);--stars:0;--panel:linear-gradient(180deg,#fff,#faf8fd);--e1:inset 0 1px 0 var(--hi),0 1px 2px rgba(40,20,70,.08),0 10px 24px -14px rgba(40,20,70,.3);--e2:inset 0 1px 0 var(--hi),0 2px 4px rgba(40,20,70,.08),0 22px 40px -18px rgba(40,20,70,.38);--well:inset 0 2px 4px rgba(40,20,70,.09);--ext:0 1px 0 #d3c9e4,0 2px 0 #bfb2d6,0 3px 0 #ab9cc8,0 12px 22px rgba(40,20,70,.25);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07060d;--tx:#f1ecf8;--mu:#a69cba;--ac:#ff8a2b;--ac2:#ffb067;--act:#ffb067;--acd:#a84a0c;--bad:#ff6b7a;color-scheme:only dark}}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2eff8;--bg2:#e9e4f2;--card:#fff;--card2:#f6f3fb;--ln:#dcd3ea;--ln2:#c8bcdc;--tx:#1a1426;--mu:#5f5476;--ac:#d9600a;--ac2:#f2892e;--act:#b34a00;--acd:#9a4307;--pu:#6e35d6;--cy:#0e7fb0;--ok:#12803f;--bad:#c42b3d;--glow:#d9600a33;--pglow:#6e35d626;--hi:rgba(255,255,255,.95);--lo:rgba(40,20,70,.1);--stars:0;--panel:linear-gradient(180deg,#fff,#faf8fd);--e1:inset 0 1px 0 var(--hi),0 1px 2px rgba(40,20,70,.08),0 10px 24px -14px rgba(40,20,70,.3);--e2:inset 0 1px 0 var(--hi),0 2px 4px rgba(40,20,70,.08),0 22px 40px -18px rgba(40,20,70,.38);--well:inset 0 2px 4px rgba(40,20,70,.09);--ext:0 1px 0 #d3c9e4,0 2px 0 #bfb2d6,0 3px 0 #ab9cc8,0 12px 22px rgba(40,20,70,.25);color-scheme:only light}}
+:root[data-theme="light"]{--bg:#f2eff8;--bg2:#e9e4f2;--card:#fff;--card2:#f6f3fb;--ln:#dcd3ea;--ln2:#c8bcdc;--tx:#1a1426;--mu:#5f5476;--ac:#d9600a;--ac2:#f2892e;--act:#b34a00;--acd:#9a4307;--pu:#6e35d6;--cy:#0e7fb0;--ok:#12803f;--bad:#c42b3d;--glow:#d9600a33;--pglow:#6e35d626;--hi:rgba(255,255,255,.95);--lo:rgba(40,20,70,.1);--stars:0;--panel:linear-gradient(180deg,#fff,#faf8fd);--e1:inset 0 1px 0 var(--hi),0 1px 2px rgba(40,20,70,.08),0 10px 24px -14px rgba(40,20,70,.3);--e2:inset 0 1px 0 var(--hi),0 2px 4px rgba(40,20,70,.08),0 22px 40px -18px rgba(40,20,70,.38);--well:inset 0 2px 4px rgba(40,20,70,.09);--ext:0 1px 0 #d3c9e4,0 2px 0 #bfb2d6,0 3px 0 #ab9cc8,0 12px 22px rgba(40,20,70,.25);color-scheme:only light}
 /* ===== qualità prevista (Craft Planner) ===== */
 .qb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;border:1px solid var(--ln2);background:var(--card2);font:600 13px/1.4 var(--fd);white-space:nowrap}
 .qb:hover,.qb:focus-visible{border-color:var(--ac);box-shadow:0 0 0 3px var(--glow)}
@@ -397,6 +397,9 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 // Registro versioni. Ogni aggiornamento pubblicato va aggiunto in testa a questa lista.
 // Numerazione: 0.X.0 per le novità, 0.X.Y per le correzioni. Il numero beta cambia in 1.0 all'uscita dalla beta.
 const CHANGELOG=[
+ {v:'0.18.6',d:'09/12/2026',t:'Samsung Internet: niente più colori scuriti',g:[
+  ['Correzioni',['Su Samsung Internet con la modalità scura attiva, pulsanti e bolle arancio non vengono più scuriti in marrone: il sito chiede al browser di non ricalcolare i suoi colori, sia nel tema scuro sia in quello chiaro.']],
+  ['Dettagli tecnici',['public/index.html: color-scheme con la parola chiave only (only dark / only light) nel CSS e nella meta color-scheme, che ora segue il tema scelto.','tests/sim.js: controllo della meta color-scheme in entrambi i temi.']]]},
  {v:'0.18.5',d:'09/12/2026',t:'Colori giusti anche con la modalità scura di Samsung Internet',g:[
   ['Correzioni',['Su telefoni Samsung con la modalità scura del browser attiva, pulsanti e numeri arancio diventavano rosso scuro: il browser ricalcolava i colori del sito come se non avesse un tema scuro. Ora il sito dichiara il suo tema scuro e i colori restano quelli normali.']],
   ['Dettagli tecnici',['public/index.html: aggiunta una regola @media (prefers-color-scheme:dark) con i colori principali del tema scuro; con «Prefer Media Query Over Force Dark» Samsung Internet usa questi invece della scurezza forzata.','tests/sim.js: controllo che la regola esista.']]]},
@@ -1537,7 +1540,7 @@ function openAsClassic(pre,note){const body=modal('Assistente del sito'),msgs=el
  body.append(el('div',{className:'aih'},el('span',{className:'pill',textContent:'Assistente classico · senza IA'}),aiOn()?aiQuotaEl():null,el('span',{className:'mu',textContent:'Risponde con regole fisse leggendo i dati del sito: sempre disponibile e senza limiti, ma capisce meno le domande libere.'}),back),msgs,form);
  form.onsubmit=e=>{e.preventDefault();const t=inp.value;inp.value='';ask(t)};setTimeout(()=>{inp.focus();if(pre)ask(pre)},50)}
 $('#as').onclick=()=>openAs();
-function paintTheme(){const b=$('#th'),d=isDark();b.innerHTML=d?SUN:MOON;const t=d?'Passa al tema chiaro':'Passa al tema scuro';b.title=t;b.setAttribute('aria-label',t)}
+function paintTheme(){const b=$('#th'),d=isDark(),cs=document.querySelector('meta[name="color-scheme"]');if(cs)cs.content=d?'only dark':'only light';b.innerHTML=d?SUN:MOON;const t=d?'Passa al tema chiaro':'Passa al tema scuro';b.title=t;b.setAttribute('aria-label',t)}
 $('#th').onclick=()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('bhtheme',n)}catch(e){}paintTheme()};
 try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',paintTheme)}catch(e){}paintTheme();
 // ---------- chat a comparsa ----------
