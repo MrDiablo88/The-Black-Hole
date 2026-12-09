@@ -2,6 +2,20 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.18.3 — 09/12/2026
+
+Revisione e pulizia del codice
+
+**Manutenzione**
+
+- Revisione completa del codice: tolte variabili e una regola di stile mai usate. Aspetto e funzioni del sito restano identici.
+- Aggiornate le istruzioni del repository e della simulazione; eliminati da GitHub i branch già chiusi.
+
+**Dettagli tecnici**
+
+- public/index.html: rimossi iWho (assistente), BD (destrutturazione di asData), d (tabella statistiche), cnt (eventi) e la regola CSS .qpop .stx.
+- README.md e tests/README.md aggiornati; nuovo .gitignore per tests/screenshots/ e tests/measure-tmp.js.
+
 ## 0.18.2 — 09/12/2026
 
 Arancio al posto del rosso spento
