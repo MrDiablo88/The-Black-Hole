@@ -323,6 +323,8 @@ async function run() {
     if (tb) ok(label + ': barra in basso con scheda attiva larga almeno 56 px e sfondo pieno', tb.w >= 55.5 && !/\/|rgba/.test(tb.bg), JSON.stringify(tb));
     const brandT = await page.evaluate(() => { const b = document.querySelector('.brand'), tt = b.querySelector('.tt'), c = getComputedStyle(b), bad = document.createElement('span'); bad.className = 'bad'; document.body.append(bad); const col = getComputedStyle(bad).color; bad.remove(); const ac = getComputedStyle(document.documentElement).getPropertyValue('--ac').trim();
       return b.offsetParent ? { visible: getComputedStyle(tt).display !== 'none', one: b.getBoundingClientRect().height < parseFloat(c.fontSize) * 1.7, fit: b.scrollWidth <= b.clientWidth + 1, col, ac } : null; });
+    const badC = await page.evaluate(() => { const d = document.createElement('span'); d.className = 'err'; document.body.append(d); const m = getComputedStyle(d).color.match(/\d+/g).map(Number); d.remove(); return m; });
+    ok(label + ': il colore «errore/basso» è arancio (non rosso o rosa)', badC[0] > 150 && badC[1] / badC[0] > 0.22 && badC[1] / badC[0] < 0.6 && badC[2] < badC[1], badC.join(','));
     if (brandT) ok(label + ': in alto «The Black Hole» completo, su una riga e senza tagli; scritte «mancante» in arancio', brandT.visible && brandT.one && brandT.fit && /255, 138, 43/.test(brandT.col), JSON.stringify(brandT));
     if (!mobile) {
       await page.evaluate(() => window.scrollTo(0, 700)); await page.waitForTimeout(250);

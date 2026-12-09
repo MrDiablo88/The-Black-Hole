@@ -2,6 +2,19 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.18.2 — 09/12/2026
+
+Arancio al posto del rosso spento
+
+**Correzioni**
+
+- Il rosso spento è sostituito ovunque da un arancio acceso, un po’ più scuro di quello delle scritte normali: qualità sotto Q 500, scarti negativi nei modificatori, errori, pulsanti di eliminazione, «Esci», badge dei messaggi e avvisi di esaurito.
+
+**Dettagli tecnici**
+
+- public/index.html: --bad passa da #ff6b7a a #ff6a1a (tema scuro) e da #c42b3d a #c2410c (tema chiaro).
+- tests/sim.js: controllo che --bad sia di tonalità arancio.
+
 ## 0.18.1 — 09/12/2026
 
 «The Black Hole» sempre intero in alto e scritte arancio
