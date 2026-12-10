@@ -2,6 +2,18 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.19.1 — 10/12/2026
+
+Equipaggio degli eventi attivo
+
+**Eventi**
+
+- Chi risponde «Parteciperò» può ora scegliere nave e ruolo: la scheda mostra i ruoli coperti e quelli che mancano.
+
+**Dettagli tecnici**
+
+- Migrazione 20261210000000_equipaggio_eventi.sql applicata al database.
+
 ## 0.19.0 — 10/12/2026
 
 Eventi con equipaggio e calendario, set di armatura
