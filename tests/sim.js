@@ -154,6 +154,19 @@ async function run() {
     await page.waitForTimeout(300);
     const rsvpOps = await page.evaluate(() => window.__SIM.log.filter(x => x.table === 'event_rsvp').length);
     ok(label + ': RSVP invia upsert su event_rsvp', rsvpOps >= 1, 'ops=' + rsvpOps);
+    // un aggiornamento della scheda non cancella la bozza, non invade un'altra scheda; il conto alla rovescia è un pulsante
+    const evr = await page.evaluate(async () => {
+      const i = document.querySelector('#evf input[type=text]'); i.value = 'Bozza';
+      await evT();
+      const kept = document.querySelector('#evf input[type=text]').value;
+      const before = document.querySelector('main').textContent, was = tab;
+      tab = 'org'; await evT(); tab = was;
+      const b = document.querySelector('#evcd');
+      return { kept, same: document.querySelector('main').textContent === before, role: b && b.getAttribute('role'), ti: b && b.tabIndex, live: b && b.getAttribute('aria-live') };
+    });
+    ok(label + ': aggiornare Eventi conserva il testo che si sta scrivendo', evr.kept === 'Bozza', JSON.stringify(evr));
+    ok(label + ': Eventi non ridisegna se si è su un’altra scheda', evr.same);
+    ok(label + ': conto alla rovescia raggiungibile da tastiera e senza annunci ogni secondo', evr.role === 'button' && evr.ti === 0 && !evr.live, JSON.stringify(evr));
 
     // 6) magazzino: ricerca
     await page.locator(mobile ? '#tabbar button' : '#nav button', { hasText: /Magazzino/ }).first().click().catch(() => {});
