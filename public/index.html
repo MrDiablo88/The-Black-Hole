@@ -397,6 +397,9 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 // Registro versioni. Ogni aggiornamento pubblicato va aggiunto in testa a questa lista.
 // Numerazione: 0.X.0 per le novità, 0.X.Y per le correzioni. Il numero beta cambia in 1.0 all'uscita dalla beta.
 const CHANGELOG=[
+ {v:'0.18.7',d:'10/12/2026',t:'Eventi più solidi',g:[
+  ['Correzioni',['Nella scheda Eventi, un aggiornamento (una risposta o un nuovo evento di un altro membro) non cancella più quello che si sta scrivendo nel modulo «Nuovo evento».','Se si cambia scheda mentre gli eventi si stanno caricando, la pagina scelta resta quella.','Conto alla rovescia utilizzabile anche da tastiera e non più riletto ogni secondo dai lettori di schermo.']],
+  ['Dettagli tecnici',['public/index.html: nuova evForm() e modulo conservato in EV.form; evT() ignora le risposte superate (EV.seq) o arrivate fuori scheda, carica risposte, nomi e preferenze in parallelo e segnala l’errore di lettura.','Avviso eventi: evSince() usa l’ora del server per il controllo di riserva, evPoll() avanza sempre il punto di partenza, evNext() non nasconde il conto alla rovescia per un errore di rete, un solo listener resize (evHH), #evcd con role=button e tabindex.','tests/sim.js: tre controlli nuovi sulla scheda Eventi.']]]},
  {v:'0.18.6',d:'09/12/2026',t:'Samsung Internet: niente più colori scuriti',g:[
   ['Correzioni',['Su Samsung Internet con la modalità scura attiva, pulsanti e bolle arancio non vengono più scuriti in marrone: il sito chiede al browser di non ricalcolare i suoi colori, sia nel tema scuro sia in quello chiaro.']],
   ['Dettagli tecnici',['public/index.html: color-scheme con la parola chiave only (only dark / only light) nel CSS e nella meta color-scheme, che ora segue il tema scelto.','tests/sim.js: controllo della meta color-scheme in entrambi i temi.']]]},
@@ -1574,18 +1577,22 @@ function chatToggle(v){CH.open=v===undefined?!CH.open:v;const p=$('#chatp'),f=$(
  if(CH.open){CH.sig='';chatPaint();const l=$('#chatl');l.scrollTop=l.scrollHeight;if(!matchMedia('(pointer:coarse)').matches)$('#chati').focus();chatLoad()}else chatBadge()}
 async function chatSend(){const i=$('#chati'),v=i.value.trim();if(!v||CH.busy)return;CH.busy=true;const r=await sb.from('chat').insert({user_id:me.id,body:v}).select().single();CH.busy=false;if(fail(r))return;i.value='';CH.msgs.push(r.data);CH.sig='';chatPaint();const l=$('#chatl');l.scrollTop=l.scrollHeight}
 // ---------- avviso nuovi eventi (tempo reale, come la chat) ----------
-const EV={sub:null,n:0,next:null,bar:null,tick:null,poll:null,ids:new Set(),since:null};
+const EV={sub:null,n:0,next:null,bar:null,tick:null,poll:null,ids:new Set(),since:null,gen:0,seq:0,form:null};
 // Controllo di riserva: se il tempo reale non consegna un evento, lo cerca la pagina ogni 30 secondi.
 async function evPoll(){if(!me||!EV.since)return;const r=await sb.from('events').select('id,kind,title,starts_at,created_by,created_at').gt('created_at',EV.since).order('created_at',{ascending:true}).limit(20);
- if(r.error||!r.data)return;r.data.forEach(ev=>{if(EV.ids.has(ev.id))return;EV.ids.add(ev.id);if(ev.created_at>EV.since)EV.since=ev.created_at;evNew(ev)})}
-function evDestroy(){if(EV.sub){try{sb.removeChannel(EV.sub)}catch(e){}}clearInterval(EV.tick);clearInterval(EV.poll);if(EV.bar)EV.bar.remove();EV.sub=null;EV.bar=null;EV.next=null;EV.n=0;EV.ids=new Set();EV.since=null;document.querySelectorAll('.evpop').forEach(x=>x.remove())}
-function evInit(){if(EV.sub||!me)return;EV.since=new Date().toISOString();
+ if(r.error||!r.data)return;r.data.forEach(ev=>{if(ev.created_at>EV.since)EV.since=ev.created_at;if(EV.ids.has(ev.id))return;EV.ids.add(ev.id);evNew(ev)})}
+function evDestroy(){if(EV.sub){try{sb.removeChannel(EV.sub)}catch(e){}}clearInterval(EV.tick);clearInterval(EV.poll);if(EV.bar)EV.bar.remove();EV.sub=null;EV.bar=null;EV.next=null;EV.n=0;EV.ids=new Set();EV.since=null;EV.gen++;EV.form=null;document.querySelectorAll('.evpop').forEach(x=>x.remove())}
+// altezza dell'intestazione, per tenere il conto alla rovescia appena sotto (funzione unica: il listener non si duplica a ogni accesso)
+const evHH=()=>{const h=$('header');document.documentElement.style.setProperty('--hh',(h?h.offsetHeight:64)+'px')};
+// punto di partenza per il controllo di riserva: l'ora del server dell'ultimo evento, così l'orologio del dispositivo non conta
+function evSince(){const g=EV.gen;sb.from('events').select('created_at').order('created_at',{ascending:false}).limit(1).then(r=>{if(g===EV.gen)EV.since=(!r.error&&r.data&&r.data[0]&&r.data[0].created_at)||new Date().toISOString()})}
+function evInit(){if(EV.sub||!me)return;evSince();
  try{EV.sub=sb.channel('events-room').on('postgres_changes',{event:'*',schema:'public',table:'events'},p=>{if(p.eventType==='INSERT'&&p.new&&!EV.ids.has(p.new.id)){EV.ids.add(p.new.id);evNew(p.new)}evNext()}).subscribe()}catch(e){}
- if(!EV.bar){EV.bar=el('div',{id:'evcd',role:'status','aria-live':'polite',title:'Apri la scheda Eventi',hidden:true,onclick:()=>go('ev')});const h=$('header');if(h)h.after(EV.bar);else document.body.prepend(EV.bar);
-  const hh=()=>document.documentElement.style.setProperty('--hh',(h?h.offsetHeight:64)+'px');hh();window.addEventListener('resize',hh)}
+ if(!EV.bar){EV.bar=el('div',{id:'evcd',role:'button',tabIndex:0,title:'Apri la scheda Eventi',hidden:true,onclick:()=>go('ev'),onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go('ev')}}});const h=$('header');if(h)h.after(EV.bar);else document.body.prepend(EV.bar);
+  evHH();window.addEventListener('resize',evHH)}
  evNext();EV.tick=setInterval(evPaint,1000);EV.poll=setInterval(()=>{evNext();evPoll()},30000)}
 async function evNext(){if(!me)return;const r=await sb.from('events').select('id,kind,title,starts_at').gte('starts_at',new Date(Date.now()-2*36e5).toISOString()).order('starts_at',{ascending:true}).limit(1);
- EV.next=(!r.error&&r.data&&r.data[0])||null;evPaint()}
+ if(r.error)return;EV.next=(r.data&&r.data[0])||null;evPaint()}
 function evPaint(){const b=EV.bar;if(!b)return;const ev=EV.next;if(!ev){b.hidden=true;return}
  b.hidden=false;const lbl=ev.kind==='mining'?'Mining':'Hauling',t=new Date(ev.starts_at).getTime()-Date.now();
  if(t<=0){b.className='now';b.textContent='● IN CORSO · '+lbl+': '+ev.title;return}
@@ -1675,19 +1682,8 @@ async function newsFill(box,n){box.textContent='';box.append(skelEl(3));
  try{const l=(await newsGet()).slice(0,n);box.textContent='';l.forEach(x=>box.append(newsCard(x)))}catch(e){box.textContent='';box.append(el('div',{className:'card',style:'grid-column:1/-1'},el('p',{style:'margin:0 0 10px',textContent:'Non riesco a caricare le news dall’API in questo momento.'}),el('a',{className:'btn',href:'https://robertsspaceindustries.com/comm-link',target:'_blank',rel:'noopener noreferrer',textContent:'Apri il Comm-Link ufficiale'})))}}
 function socialGrid(){return el('div',{className:'sg'},...SOCIAL.map(([n,u,d,ic,h])=>{const i=el('i',{textContent:ic,'aria-hidden':'true'});i.style.setProperty('--h',h);return el('a',{className:'sl',href:u,target:'_blank',rel:'noopener noreferrer'},i,el('div',{},el('b',{textContent:n}),el('span',{textContent:d})))}))}
 function newsT(){const box=el('div',{className:'ng'});show(el('h2',{textContent:'News di Star Citizen'}),el('p',{className:'mu',textContent:'Gli ultimi articoli del Comm-Link ufficiale di Roberts Space Industries. Si aprono sul sito del gioco.'}),box,el('h2',{textContent:'Canali ufficiali e link utili'}),socialGrid());newsFill(box,12)}
-async function evT(){
-  if(EV.n){EV.n=0;nav()}
-  const isAdmin=me.role==='admin';
-  const since=new Date(Date.now()-864e5).toISOString();
-  const {data:evs}=await sb.from('events').select('id,kind,title,location,description,starts_at,created_by').gte('starts_at',since).order('starts_at',{ascending:true}).limit(60);
-  const list=evs||[];
-  const ids=list.map(e=>e.id);
-  const {data:rs}=ids.length?await sb.from('event_rsvp').select('event_id,member_id,status').in('event_id',ids):{data:[]};
-  const creators=[...new Set(list.map(e=>e.created_by))];
-  const {data:cm}=creators.length?await sb.from('members').select('id,handle').in('id',creators):{data:[]};
-  const nm=new Map((cm||[]).map(m=>[m.id,m.handle]));
-  const {data:mm}=await sb.from('members').select('notify_discord,notify_email').eq('id',me.id).maybeSingle();
-
+// modulo «Nuovo evento»: resta lo stesso nodo finché la scheda è aperta, così un aggiornamento non cancella quello che si sta scrivendo
+function evForm(){
   const kindS=el('select',{},el('option',{value:'mining',textContent:'Mining'}),el('option',{value:'hauling',textContent:'Hauling'}));
   const ti=el('input',{type:'text',maxLength:120,placeholder:'Titolo, es. Mining Aaron Halo'});
   const dt=el('input',{type:'datetime-local'});
@@ -1699,11 +1695,31 @@ async function evT(){
     const r=await sb.from('events').insert({kind:kindS.value,title:ti.value.trim(),location:lo.value.trim()||null,description:de.value.trim()||null,starts_at:new Date(dt.value).toISOString()});
     cr.disabled=false;
     if(fail(r))return;
-    toast('Evento creato');evT();
+    toast('Evento creato');EV.form=null;if(tab==='ev')evT();
   }});
   const form=el('div',{className:'card frm evf',id:'evf'},el('h3',{textContent:'Nuovo evento'}),kindS,ti,dt,lo,de,cr);
   // su telefono il modulo si apre da un pulsante, così gli eventi in programma si vedono subito
   const nw=el('button',{type:'button',className:'btn evnew','aria-expanded':'false','aria-controls':'evf',textContent:'Nuovo evento',onclick:()=>{const on=form.classList.toggle('open');nw.setAttribute('aria-expanded',String(on));nw.textContent=on?'Chiudi':'Nuovo evento';if(on)ti.focus()}});
+
+  return {form,nw};
+}
+async function evT(){
+  if(EV.n){EV.n=0;nav()}
+  const seq=++EV.seq,isAdmin=me.role==='admin';
+  const since=new Date(Date.now()-864e5).toISOString();
+  const q=await sb.from('events').select('id,kind,title,location,description,starts_at,created_by').gte('starts_at',since).order('starts_at',{ascending:true}).limit(60);
+  const list=q.data||[];
+  const ids=list.map(e=>e.id),creators=[...new Set(list.map(e=>e.created_by))];
+  const [{data:rs},{data:cm},{data:mm}]=await Promise.all([
+    ids.length?sb.from('event_rsvp').select('event_id,member_id,status').in('event_id',ids):{data:[]},
+    creators.length?sb.from('members').select('id,handle').in('id',creators):{data:[]},
+    sb.from('members').select('notify_discord,notify_email').eq('id',me?.id).maybeSingle()]);
+  // se nel frattempo si è cambiata scheda o è partito un aggiornamento più recente, non ridisegnare
+  if(!me||tab!=='ev'||seq!==EV.seq)return;
+  fail(q);
+  const nm=new Map((cm||[]).map(m=>[m.id,m.handle]));
+  const box=EV.form&&EV.form.form.isConnected?EV.form:(EV.form=evForm()),{form,nw}=box,
+    act=form.contains(document.activeElement)||document.activeElement===nw?document.activeElement:null;
 
   const cards=list.map(ev=>{
     const mine=(rs||[]).filter(r=>r.event_id===ev.id);
@@ -1745,6 +1761,7 @@ async function evT(){
     el('h2',{textContent:'In programma'}),
     ...(cards.length?cards:[el('p',{className:'mu',textContent:'Nessun evento in programma.'})]),
     notify);
+  if(act)act.focus({preventScroll:true});
 }
 const T={home:['Home',homeT],news:['News',newsT],ev:['Eventi',evT],org:['Magazzino ORG',orgT],use:['Da usare',useT],log:['Log',logT],craft:['Craft Planner',craftT],bp:['Blueprint',bpT],ord:['Ordini di gruppo',()=>{OR=null;return ordT()}],mem:['Membri',memT],gal:['Hangar',galT],ut:['Siti utili',utT],mt:['Manutenzione',mtT],db:['Database',dbT],mp:['Profilo',mpT],ms:['Il mio magazzino',msT]};
 const ICO=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';

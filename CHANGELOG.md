@@ -2,6 +2,22 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.18.7 — 10/12/2026
+
+Eventi più solidi
+
+**Correzioni**
+
+- Nella scheda Eventi, un aggiornamento (una risposta o un nuovo evento di un altro membro) non cancella più quello che si sta scrivendo nel modulo «Nuovo evento».
+- Se si cambia scheda mentre gli eventi si stanno caricando, la pagina scelta resta quella.
+- Conto alla rovescia utilizzabile anche da tastiera e non più riletto ogni secondo dai lettori di schermo.
+
+**Dettagli tecnici**
+
+- public/index.html: nuova evForm() e modulo conservato in EV.form; evT() ignora le risposte superate (EV.seq) o arrivate fuori scheda, carica risposte, nomi e preferenze in parallelo e segnala l’errore di lettura.
+- Avviso eventi: evSince() usa l’ora del server per il controllo di riserva, evPoll() avanza sempre il punto di partenza, evNext() non nasconde il conto alla rovescia per un errore di rete, un solo listener resize (evHH), #evcd con role=button e tabindex.
+- tests/sim.js: tre controlli nuovi sulla scheda Eventi.
+
 ## 0.18.6 — 09/12/2026
 
 Samsung Internet: niente più colori scuriti
