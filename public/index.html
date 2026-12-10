@@ -250,7 +250,14 @@ tr:hover td{background:color-mix(in srgb,var(--card2) 60%,transparent)}
 #evcd.soon{animation:evblink 1.2s ease-in-out infinite}
 #evcd.now{background:linear-gradient(180deg,#5fdc8a,#2ea55c);color:#06200f}
 .sigbox{margin:10px 0 4px;padding:9px 12px;border-radius:10px;border:1px solid var(--ln2);background:var(--card2)}.sigbox b{color:var(--ac)}
-.rsvp p{margin:6px 0;font-size:14px}.rsvp b{color:var(--tx)}.rsvp span{color:var(--mu)}
+.evh{display:flex;gap:12px;align-items:flex-start}.evh>div:last-child{min-width:0;overflow-wrap:anywhere}.evh h3{margin:0 0 4px}.evh p{margin:2px 0}
+.evd{flex:none;width:64px;text-align:center;padding:7px 4px;border:1px solid var(--ln2);border-radius:12px;background:var(--card2)}.evd b{display:block;font:800 26px/1 var(--fd)}.evd span{display:block;font:700 12px/1.3 var(--fd);text-transform:uppercase;letter-spacing:.06em}.evd i{display:block;margin-top:3px;font-style:normal;font-size:11px;line-height:1.2;color:var(--ac)}
+.evb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.crp{margin-top:8px}a.btn{text-decoration:none}
+.rsvp{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rsvc{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:5px 12px;border:1px solid var(--ln);border-radius:999px;background:var(--bg2);color:var(--tx);font:600 13px var(--ff);cursor:pointer}.rsvc.me{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.avs{display:inline-flex;align-items:center}.avs .av+.av{margin-left:-8px}.avs .av{border:2px solid var(--card2)}.avs .mu{margin-left:4px;font-size:12px}.rsn{flex-basis:100%;margin:0;overflow-wrap:anywhere}
+.crew{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.rl{font-size:12.5px;padding:3px 9px;border:1px dashed var(--ln2);border-radius:999px;color:var(--mu);overflow-wrap:anywhere}.rl.on{border-style:solid;color:var(--tx)}
+.empty{text-align:center;padding:24px 16px}.empty svg{width:38px;height:38px;fill:none;stroke:var(--ac);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.empty b{display:block;margin-top:6px}.empty p{margin:6px auto 12px;max-width:420px}.empty.in{padding:8px 0}
+.setp label{display:inline-flex;align-items:center;gap:4px;min-height:38px}
 .evpop{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:81;max-width:min(92vw,380px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:var(--card2);border:1px solid var(--ln2);border-left:4px solid var(--acc,#7ad);padding:12px 14px;border-radius:13px;box-shadow:var(--e2);animation:tin .2s ease}.evpop b{flex-basis:100%;font:700 13px/1.2 var(--fd)}.evpop span{flex:1;min-width:0;font-size:13px;color:var(--mu,inherit)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;max-width:min(92vw,520px);background:var(--panel),var(--card2);border:1px solid var(--ln2);padding:11px 16px;border-radius:13px;box-shadow:var(--e2);animation:tin .2s ease}.toast.err{border-color:var(--bad);color:var(--bad)}
 @keyframes tin{from{opacity:0;transform:translate(-50%,8px)}}
@@ -397,6 +404,11 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 // Registro versioni. Ogni aggiornamento pubblicato va aggiunto in testa a questa lista.
 // Numerazione: 0.X.0 per le novità, 0.X.Y per le correzioni. Il numero beta cambia in 1.0 all'uscita dalla beta.
 const CHANGELOG=[
+ {v:'0.19.0',d:'10/12/2026',t:'Eventi con equipaggio e calendario, set di armatura',g:[
+  ['Eventi',['Ogni evento mostra la data in un riquadro (giorno, mese e «tra quanti giorni»).','Risposte in tre contatori con le foto dei membri: un tocco mostra i nomi.','Nave e ruolo di chi partecipa, con i ruoli coperti e mancanti: compaiono quando il database è aggiornato.','Pulsanti «Aggiungi al calendario» (file .ics) e «Google Calendar».']],
+  ['Craft',['Nuova pagina «Set armatura»: materiali per un set completo, cosa c’è nel magazzino ORG, cosa manca e chi ha i blueprint.']],
+  ['Altro',['Quando Eventi, Ordini di gruppo e Obiettivi sono vuoti, un riquadro propone il primo passo.','Nelle risposte agli eventi ora compaiono sempre i nomi dei membri (prima alcuni risultavano «Membro»).']],
+  ['Dettagli tecnici',['Migrazione 20261210000000_equipaggio_eventi.sql: colonne facoltative ship e role in event_rsvp (da applicare dall’editor SQL di Supabase).','public/index.html: evDate, rsvpBox, crewPick, crewLine, icsText, emptyBox, armBuild e setT; scheda «set» nel gruppo Craft.']]]},
  {v:'0.18.7',d:'10/12/2026',t:'Eventi più solidi',g:[
   ['Correzioni',['Nella scheda Eventi, un aggiornamento (una risposta o un nuovo evento di un altro membro) non cancella più quello che si sta scrivendo nel modulo «Nuovo evento».','Se si cambia scheda mentre gli eventi si stanno caricando, la pagina scelta resta quella.','Conto alla rovescia utilizzabile anche da tastiera e non più riletto ogni secondo dai lettori di schermo.']],
   ['Dettagli tecnici',['public/index.html: nuova evForm() e modulo conservato in EV.form; evT() ignora le risposte superate (EV.seq) o arrivate fuori scheda, carica risposte, nomi e preferenze in parallelo e segnala l’errore di lettura.','Avviso eventi: evSince() usa l’ora del server per il controllo di riserva, evPoll() avanza sempre il punto di partenza, evNext() non nasconde il conto alla rovescia per un errore di rete, un solo listener resize (evHH), #evcd con role=button e tabindex.','tests/sim.js: tre controlli nuovi sulla scheda Eventi.']]]},
@@ -1057,7 +1069,7 @@ function glStar(r,redraw){const on=!!glMine(r),b=el('button',{className:'gst'+(o
 function glCard(){if(GL===null)return null;const by={};GL.forEach(g=>{const k=g.product+'|'+(g.spec||'');(by[k]=by[k]||{product:g.product,spec:g.spec||'',u:[]}).u.push(g.user_id)});
  const L=Object.values(by).map(x=>({...x,r:ordRec(x)})).filter(x=>x.r).sort((a,b)=>b.u.length-a.u.length),c=el('div',{className:'card gl'});
  c.append(el('h3',{textContent:'Obiettivi di craft dell’org'}),el('p',{className:'mu',style:'margin:2px 0 6px',textContent:'Metti una stella ★ alle ricette che vorresti dal Craft Planner: qui si sommano i materiali che mancano a tutta l’org.'}));
- if(!L.length)return c.append(el('p',{className:'mu',style:'margin:0',textContent:'Nessun obiettivo ancora.'})),c;
+ if(!L.length){const e=emptyBox('cr','Nessun obiettivo ancora.','Scegli le ricette che vorresti: il sito dirà quali minerali cercare.','Scegli una ricetta',()=>go('craft'));e.className='empty in';return c.append(e),c}
  const t=orgTot(),need={},cnt={};L.forEach(x=>Object.entries(recNeed(x.r)).forEach(([m,q])=>{need[m]=num((need[m]||0)+q);cnt[m]=(cnt[m]||0)+1}));
  const miss=Object.keys(need).map(m=>({m,need:need[m],have:num(t[m]||0),miss:num(Math.max(0,need[m]-(t[m]||0))),n:cnt[m]})).filter(x=>x.miss>0).sort((a,b)=>b.n-a.n||b.miss-a.miss);
  c.append(el('ul',{},...L.map(x=>{const ow=bpOwnersOfName(x.r[0]);return el('li',{},el('b',{textContent:x.product+(x.spec?' · '+x.spec:'')}),' · ★ '+x.u.length+' ('+[...new Set(x.u)].map(hn).join(', ')+') · '+(ow.length?'può craftarlo: '+ow.map(hn).join(', '):'nessun blueprint posseduto')+' · craftabili ora: '+craftN(recNeed(x.r),t))})),
@@ -1145,7 +1157,7 @@ async function ordT(){const head=[el('h2',{textContent:'Ordini di gruppo'}),el('
   const x=await sb.from('craft_orders').insert({user_id:me.id,product:r[0],spec:[r[2],r[3]].filter(Boolean).join(' · '),qty:n,note:note.value.trim()}).select().single();ok.disabled=false;if(fail(x))return;if(OR)OR.unshift(x.data);toast('Ordine pubblicato: '+r[0]+' × '+n);if(dc.checked)ordDiscord(x.data.id,'new');ordRe()}},
   el('div',{className:'row'},sel,qn,note,el('label',{title:'Manda un avviso nel canale Discord dell’org (se l’admin l’ha attivato)'},dc,' Annuncia su Discord'),ok));
  const open=OR.filter(o=>o.status!=='done'),done=OR.filter(o=>o.status==='done');
- show(...head,glCard(),form,...(open.length?open.map(ordCard):[el('p',{className:'mu',textContent:'Nessun ordine aperto. Pubblicane uno qui sopra.'})]),
+ show(...head,glCard(),form,...(open.length?open.map(ordCard):[emptyBox('cr','Nessun ordine aperto.','Pubblica cosa vuoi craftare e il sito cerca i lotti migliori tra i magazzini di tutti.','Pubblica il primo ordine',()=>{form.scrollIntoView({block:'center'});sel.focus({preventScroll:true})})]),
   done.length?el('details',{style:'margin-top:10px'},el('summary',{textContent:'Ordini completati ('+done.length+')'}),...done.map(ordCard)):null)}
 // prenotazioni di un ordine: ognuno prenota solo i propri lotti; le libera lui, l'autore dell'ordine o un admin
 async function resTake(o,pl,btn){btn.disabled=true;const by={};pl.forEach(x=>x.picks.forEach(p=>{if(p.u===me.id)by[p.iid]=num((by[p.iid]||0)+p.use)}));
@@ -1204,6 +1216,36 @@ function bpT(){const own={};BP.forEach(r=>(own[r.bp_id]=own[r.bp_id]||[]).push(r
    T.append(el('tr',{},el('td',{textContent:r[1]}),el('td',{textContent:r[2]}),el('td',{textContent:r[3]}),el('td',{},cb),ow))}
   box.textContent='';box.append(n?stk(T):el('p',{className:'mu',style:'margin:0',textContent:'Nessun blueprint trovato.'}));if(n>300)box.append(el('p',{className:'mu',textContent:'Mostrati i primi 300: usa la ricerca o i filtri.'}))};
  sel.onchange=f.oninput=z.onchange=d;show(el('h2',{textContent:'Blueprint'}),el('p',{className:'mu',textContent:'Spunta “Mio” sui blueprint che possiedi.'}),bpCover(),el('div',{className:'row'},sel,f,el('label',{},z,' solo non posseduti')),box);d()}
+// ---------- set di armatura ----------
+// Il costo in materiali di un set completo, dai blueprint del gioco, confrontato con il magazzino ORG.
+const ARMP={Char_Armor_Helmet:'Casco',Char_Armor_Torso:'Torso',Char_Armor_Arms:'Braccia',Char_Armor_Legs:'Gambe',Char_Armor_Backpack:'Zaino'};
+let ARM=null;// lo zaino c'è solo per alcuni set: parte deselezionato
+const armSel={k:'',n:1,off:{Zaino:true}};
+function armBuild(BD){const fam={},W=/\s(Core|Chestplate|Torso|Arms|Legs|Helmet|Backpack)(?=\s|$)/;
+ Object.values(BD).forEach(b=>{const p=b.out&&ARMP[b.out.type],n=p&&b.out.name,t=n&&(b.tiers||[])[0];if(!t||!W.test(n))return;const f=n.replace(W,'');(fam[f]=fam[f]||{})[p]={name:n,c:t.req.c.filter(c=>c.c&&c.c[0]).map(c=>[c.c[0].name,c.c[0].q])}});
+ // le varianti di colore con le stesse ricette diventano una voce sola
+ const L=[];Object.keys(fam).sort((a,b)=>Object.keys(fam[b]).length-Object.keys(fam[a]).length||a.length-b.length||a.localeCompare(b)).forEach(f=>{const P=fam[f],w=f.split(' ')[0],
+  g=L.find(g=>g.w===w&&Object.keys(P).every(p=>g.p[p]&&String(g.p[p].c)===String(P[p].c)));
+  if(g)g.v.push(f);else if(Object.keys(P).length>1)L.push({k:f,w,p:P,v:[]})});
+ // il nome della voce è il più corto tra le varianti (di solito quello base)
+ L.forEach(g=>{const all=[g.k,...g.v].sort((a,b)=>a.length-b.length||a.localeCompare(b));g.k=all[0];g.v=all.slice(1);g.p=Object.assign({},g.p,fam[g.k])});
+ return L.sort((a,b)=>a.k.localeCompare(b.k))}
+async function setT(){const head=[el('h2',{textContent:'Set di armatura'}),el('p',{className:'mu',textContent:'Quanto serve per un set completo, dai blueprint del gioco, e cosa manca nel magazzino ORG.'})];
+ if(!ARM){show(...head,skelEl(2));try{ARM=armBuild(await dget('blueprints.json'))}catch(e){if(tab!=='set')return;return show(...head,el('div',{className:'card',textContent:'Non riesco a leggere i blueprint: '+e.message}))}if(tab!=='set')return}
+ const q=el('input',{type:'search',id:'set-q',placeholder:'Cerca un set (es. Morozov)','aria-label':'Cerca un set di armatura'}),sel=el('select',{id:'set-s','aria-label':'Set di armatura'}),
+  n=el('input',{type:'number',id:'set-n',min:1,max:20,step:1,value:armSel.n,'aria-label':'Quanti set',style:'max-width:100px'}),out=el('div',{id:'set-out'});
+ const fill=()=>{const s=nrm(q.value);sel.textContent='';sel.append(el('option',{value:'',textContent:'Scegli il set…'}),...ARM.filter(g=>g.k===armSel.k||!s||[g.k,...g.v].some(x=>nrm(x).includes(s))).map(g=>el('option',{value:g.k,textContent:g.k+(g.v.length?' (+'+g.v.length+(g.v.length===1?' variante)':' varianti)'):'')})));sel.value=armSel.k};
+ const draw=()=>{out.textContent='';const g=ARM.find(x=>x.k===armSel.k);if(!g)return;
+  const parts=Object.values(ARMP).filter(p=>g.p[p]),on=parts.filter(p=>!armSel.off[p]),one={};on.forEach(p=>g.p[p].c.forEach(([m,v])=>one[m]=num((one[m]||0)+v)));
+  const t=orgTot(),need={};Object.keys(one).forEach(m=>need[m]=num(one[m]*armSel.n));
+  const card=el('div',{className:'card'},el('h3',{textContent:g.k}),el('div',{className:'row setp'},...parts.map(p=>el('label',{},el('input',{type:'checkbox',checked:!armSel.off[p],onchange:e=>{armSel.off[p]=!e.target.checked;draw()}}),' '+p))));
+  if(!on.length){card.append(el('p',{className:'mu',textContent:'Scegli almeno un pezzo.'}));out.append(card);return}
+  const T=el('table');T.append(el('tr',{},...['Materiale','Serve','In magazzino','Manca'].map(x=>el('th',{textContent:x}))));
+  Object.keys(need).sort().forEach(m=>{const have=num(t[m]||0),miss=num(Math.max(0,need[m]-have));T.append(el('tr',{},el('td',{},el('b',{textContent:m})),el('td',{className:'num',textContent:ordQty(need[m],m)}),el('td',{className:'num',textContent:ordQty(have,m)}),el('td',{className:'num '+(miss?'bad':'ok'),textContent:miss?ordQty(miss,m):'niente'})))});
+  const cr=craftN(one,t);card.append(stk(T),el('p',{className:cr>=armSel.n?'ok':'mu',textContent:'Con il magazzino di adesso si possono fare '+cr+' set'+(parts.some(p=>p!=='Zaino'&&armSel.off[p])?' con i pezzi scelti':' completi')+'.'}),
+   el('div',{className:'mu',style:'font-size:12px;font-weight:600',textContent:'Chi ha il blueprint'}),el('ul',{},...on.map(p=>{const ow=bpOwnersOfName(g.p[p].name);return el('li',{textContent:p+' ('+g.p[p].name+'): '+(ow.length?ow.map(hn).join(', '):'nessuno')})})));out.append(card)};
+ q.oninput=fill;sel.onchange=()=>{armSel.k=sel.value;armSel.off={Zaino:true};draw()};n.oninput=()=>{const v=Math.round(+n.value);if(v>=1&&v<=20){armSel.n=v;draw()}};
+ fill();draw();show(...head,el('div',{className:'card'},el('div',{className:'row'},q,sel,n)),out)}
 // ---------- ricerca globale (Ctrl+K) ----------
 function gsIndex(){const L=[],add=(g,t,sub,f)=>L.push({g,t,sub,n:nrm(t+' '+(sub||'')),f});
  Object.entries(T).forEach(([k,v])=>{if(k==='mt'&&me.role!=='admin')return;add('Sezioni',v[0],'',()=>go(k))});
@@ -1682,6 +1724,34 @@ async function newsFill(box,n){box.textContent='';box.append(skelEl(3));
  try{const l=(await newsGet()).slice(0,n);box.textContent='';l.forEach(x=>box.append(newsCard(x)))}catch(e){box.textContent='';box.append(el('div',{className:'card',style:'grid-column:1/-1'},el('p',{style:'margin:0 0 10px',textContent:'Non riesco a caricare le news dall’API in questo momento.'}),el('a',{className:'btn',href:'https://robertsspaceindustries.com/comm-link',target:'_blank',rel:'noopener noreferrer',textContent:'Apri il Comm-Link ufficiale'})))}}
 function socialGrid(){return el('div',{className:'sg'},...SOCIAL.map(([n,u,d,ic,h])=>{const i=el('i',{textContent:ic,'aria-hidden':'true'});i.style.setProperty('--h',h);return el('a',{className:'sl',href:u,target:'_blank',rel:'noopener noreferrer'},i,el('div',{},el('b',{textContent:n}),el('span',{textContent:d})))}))}
 function newsT(){const box=el('div',{className:'ng'});show(el('h2',{textContent:'News di Star Citizen'}),el('p',{className:'mu',textContent:'Gli ultimi articoli del Comm-Link ufficiale di Roberts Space Industries. Si aprono sul sito del gioco.'}),box,el('h2',{textContent:'Canali ufficiali e link utili'}),socialGrid());newsFill(box,12)}
+// ---------- stati vuoti ----------
+// icona della sezione, una riga di spiegazione e il pulsante per il primo passo
+function emptyBox(sec,title,text,btn,fn){const d=el('div',{className:'card empty'}),i=el('span',{'aria-hidden':'true'});i.innerHTML=G.find(g=>g[0]===sec)[2];
+ d.append(i,el('b',{textContent:title}),el('p',{className:'mu',textContent:text}));if(btn)d.append(el('button',{type:'button',className:'btn',textContent:btn,onclick:fn}));return d}
+// ---------- eventi: data, calendario ed equipaggio ----------
+const ROLES=['Mining','Scorta','Trasporto','Raffineria'],EVROLES={mining:ROLES,hauling:['Trasporto','Scorta']},evKind=k=>k==='mining'?'Mining':'Hauling';
+function evRel(iso){const a=new Date(iso),n=new Date(),day=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()),g=Math.round((day(a)-day(n))/864e5);return a<=n?'iniziato':g===0?'oggi':g===1?'domani':'tra '+g+' giorni'}
+function evDate(iso){const d=new Date(iso),f=o=>d.toLocaleDateString('it-IT',o).replace('.','');
+ return el('div',{className:'evd',role:'img','aria-label':d.toLocaleDateString('it-IT',{dateStyle:'full'})+', '+evRel(iso)},el('b',{textContent:String(d.getDate())}),el('span',{textContent:f({month:'short'})}),el('i',{textContent:evRel(iso)}))}
+// file .ics (RFC 5545): orari in UTC, testo con i caratteri speciali protetti e righe spezzate a 75 byte; durata indicativa di 2 ore
+const icsT=d=>new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),icsEsc=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/[,;]/g,'\\$&');
+function icsFold(l){const te=new TextEncoder(),out=[];let cur='',n=0;for(const ch of l){const b=te.encode(ch).length;if(n+b>73){out.push(cur);cur='';n=0}cur+=ch;n+=b}out.push(cur);return out.join('\r\n ')}
+const evCal=ev=>({title:evKind(ev.kind)+': '+ev.title,start:new Date(ev.starts_at),end:new Date(new Date(ev.starts_at).getTime()+72e5),where:ev.location||'',text:[ev.description,'Dettagli e presenze: '+location.origin+location.pathname+'#/ev'].filter(Boolean).join('\n')});
+function icsText(ev){const c=evCal(ev);return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Black Hole//Eventi//IT','BEGIN:VEVENT','UID:'+ev.id+'@the-black-hole','DTSTAMP:'+icsT(Date.now()),'DTSTART:'+icsT(c.start),'DTEND:'+icsT(c.end),'SUMMARY:'+icsEsc(c.title),c.where?'LOCATION:'+icsEsc(c.where):null,'DESCRIPTION:'+icsEsc(c.text),'END:VEVENT','END:VCALENDAR'].filter(Boolean).map(icsFold).join('\r\n')+'\r\n'}
+function icsSave(ev){const u=URL.createObjectURL(new Blob([icsText(ev)],{type:'text/calendar;charset=utf-8'})),a=el('a',{href:u,download:'evento-'+(nrm(ev.title).replace(/ /g,'-').slice(0,40)||'org')+'.ics'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+const gcalUrl=ev=>{const c=evCal(ev);return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:c.title,dates:icsT(c.start)+'/'+icsT(c.end),location:c.where,details:c.text})};
+// chi viene, con che nave e in che ruolo: i ruoli senza nessuno sono segnati come mancanti
+function crewLine(ev,yes){const box=el('div',{className:'crew'},el('span',{className:'mu',textContent:'Equipaggio'}));
+ [...new Set([...(EVROLES[ev.kind]||ROLES),...yes.map(r=>r.role).filter(Boolean)])].forEach(role=>{const who=yes.filter(r=>r.role===role).map(r=>hn(r.member_id)+(r.ship?' ('+r.ship+')':''));
+  box.append(el('span',{className:'rl'+(who.length?' on':''),textContent:role+': '+(who.join(', ')||'manca')}))});
+ const no=yes.filter(r=>!r.role);if(no.length)box.append(el('span',{className:'rl',textContent:'Senza ruolo: '+no.map(r=>hn(r.member_id)+(r.ship?' ('+r.ship+')':'')).join(', ')}));return box}
+function crewPick(ev,row){const fleet=[...new Set([...((M[me.id]&&M[me.id].fleet)||[]),row.ship].filter(Boolean))];
+ const mk=(k,label,first,list)=>{const s=el('select',{id:'crew-'+k+'-'+ev.id,'aria-label':label+' per '+ev.title,onchange:async()=>{s.disabled=true;const r=await sb.from('event_rsvp').update({[k]:s.value||null}).eq('event_id',ev.id).eq('member_id',me.id);s.disabled=false;if(!fail(r))evT()}},el('option',{value:'',textContent:first}),...list.map(v=>el('option',{value:v,textContent:v})));s.value=row[k]||'';return s};
+ return el('div',{className:'row crp'},mk('ship','La tua nave',fleet.length?'La tua nave…':'Nessuna nave nel profilo',fleet),mk('role','Il tuo ruolo','Il tuo ruolo…',EVROLES[ev.kind]||ROLES))}
+// risposte compatte: tre contatori con le foto; un tocco mostra i nomi
+function rsvpBox(ev,mine,my,opts){const bs=[],ls=[];Object.keys(opts).forEach(s=>{const U=mine.filter(r=>r.status===s),names=U.map(r=>hn(r.member_id)).join(', ')||'nessuno',id='rs-'+s+'-'+ev.id,list=el('p',{className:'rsn mu',id,hidden:true,textContent:opts[s]+': '+names});
+  const b=el('button',{type:'button',className:'rsvc'+(my===s?' me':''),'aria-expanded':'false','aria-controls':id,title:names,onclick:()=>{const o=list.hidden;list.hidden=!o;b.setAttribute('aria-expanded',String(o))}},el('b',{textContent:opts[s]+' ('+U.length+')'}),U.length?el('span',{className:'avs','aria-hidden':'true'},...U.slice(0,4).map(r=>av(r.member_id,'sm')),U.length>4?el('span',{className:'mu',textContent:'+'+(U.length-4)}):null):null);bs.push(b);ls.push(list)});
+ return el('div',{className:'rsvp'},...bs,...ls)}
 // modulo «Nuovo evento»: resta lo stesso nodo finché la scheda è aperta, così un aggiornamento non cancella quello che si sta scrivendo
 function evForm(){
   const kindS=el('select',{},el('option',{value:'mining',textContent:'Mining'}),el('option',{value:'hauling',textContent:'Hauling'}));
@@ -1709,41 +1779,47 @@ async function evT(){
   const since=new Date(Date.now()-864e5).toISOString();
   const q=await sb.from('events').select('id,kind,title,location,description,starts_at,created_by').gte('starts_at',since).order('starts_at',{ascending:true}).limit(60);
   const list=q.data||[];
-  const ids=list.map(e=>e.id),creators=[...new Set(list.map(e=>e.created_by))];
-  const [{data:rs},{data:cm},{data:mm}]=await Promise.all([
-    ids.length?sb.from('event_rsvp').select('event_id,member_id,status').in('event_id',ids):{data:[]},
-    creators.length?sb.from('members').select('id,handle').in('id',creators):{data:[]},
+  const ids=list.map(e=>e.id);
+  const [{data:rs},{data:mm}]=await Promise.all([
+    ids.length?sb.from('event_rsvp').select('*').in('event_id',ids):{data:[]},
     sb.from('members').select('notify_discord,notify_email').eq('id',me?.id).maybeSingle()]);
   // se nel frattempo si è cambiata scheda o è partito un aggiornamento più recente, non ridisegnare
   if(!me||tab!=='ev'||seq!==EV.seq)return;
   fail(q);
-  const nm=new Map((cm||[]).map(m=>[m.id,m.handle]));
+  // la scelta di nave e ruolo c'è solo se il database ha già le colonne
+  const crewOn=!rs||!rs.length||'role' in rs[0];
   const box=EV.form&&EV.form.form.isConnected?EV.form:(EV.form=evForm()),{form,nw}=box,
-    act=form.contains(document.activeElement)||document.activeElement===nw?document.activeElement:null;
+    act=form.contains(document.activeElement)||document.activeElement===nw?document.activeElement:null,
+    actId=/^crew-/.test(document.activeElement?.id||'')?document.activeElement.id:'';
 
+  const opts={yes:'Parteciperò',maybe:'Forse',no:'Non posso'};
   const cards=list.map(ev=>{
     const mine=(rs||[]).filter(r=>r.event_id===ev.id);
-    const my=mine.find(r=>r.member_id===me.id)?.status||'';
-    const when=new Date(ev.starts_at).toLocaleString('it-IT',{dateStyle:'full',timeStyle:'short'});
-    const opts={yes:'Parteciperò',maybe:'Forse',no:'Non posso'};
-    const btns=Object.keys(opts).map(s=>el('button',{type:'button',className:my===s?'btn':'btn ghost',textContent:opts[s],onclick:async()=>{
+    const row=mine.find(r=>r.member_id===me.id),my=row?.status||'',yes=mine.filter(r=>r.status==='yes');
+    const btns=Object.keys(opts).map(s=>el('button',{type:'button',className:(my===s?'btn':'btn ghost')+' evans','aria-pressed':String(my===s),textContent:opts[s],onclick:async()=>{
       if(fail(await sb.from('event_rsvp').upsert({event_id:ev.id,member_id:me.id,status:s},{onConflict:'event_id,member_id'})))return;
       evT();
     }}));
-    if(ev.kind==='mining'&&new Date(ev.starts_at)<=new Date())btns.push(el('button',{type:'button',className:'btn ghost',textContent:'Carica il bottino',onclick:()=>go('ms')}));
-    if(isAdmin||ev.created_by===me.id)btns.push(el('button',{type:'button',className:'btn ghost',textContent:'Elimina',onclick:async()=>{
+    const more=[el('button',{type:'button',className:'btn ghost evics',textContent:'Aggiungi al calendario',title:'Scarica il file .ics (durata indicativa 2 ore)',onclick:()=>icsSave(ev)}),
+      el('a',{className:'btn ghost evgc',href:gcalUrl(ev),target:'_blank',rel:'noopener',textContent:'Google Calendar'})];
+    if(ev.kind==='mining'&&new Date(ev.starts_at)<=new Date())more.push(el('button',{type:'button',className:'btn ghost',textContent:'Carica il bottino',onclick:()=>go('ms')}));
+    if(isAdmin||ev.created_by===me.id)more.push(el('button',{type:'button',className:'btn ghost',textContent:'Elimina',onclick:async()=>{
       if(!confirm('Eliminare questo evento?'))return;
       if(fail(await sb.from('events').delete().eq('id',ev.id)))return;
       evT();
     }}));
-    return el('div',{className:'card'},
-      el('p',{className:'mu',textContent:(ev.kind==='mining'?'Mining':'Hauling')+' · '+when+(ev.location?' · '+ev.location:'')}),
-      el('h3',{textContent:ev.title}),
+    const time=new Date(ev.starts_at).toLocaleString('it-IT',{weekday:'long',hour:'2-digit',minute:'2-digit'});
+    return el('div',{className:'card evc'},
+      el('div',{className:'evh'},evDate(ev.starts_at),el('div',{},
+        el('h3',{textContent:ev.title}),
+        el('p',{className:'mu',textContent:evKind(ev.kind)+' · '+time+(ev.location?' · '+ev.location:'')}),
+        el('p',{className:'mu',textContent:'Organizza: '+hn(ev.created_by)}))),
       ev.description?el('p',{textContent:ev.description,style:'white-space:pre-line'}):null,
-      el('p',{className:'mu',textContent:'Organizza: '+(nm.get(ev.created_by)||'—')}),
-      el('div',{className:'rsvp'},...Object.keys(opts).map(s=>{const ns=mine.filter(r=>r.status===s).map(r=>nm.get(r.member_id)||'Membro');
-        return el('p',{},el('b',{textContent:opts[s]+' ('+ns.length+')'}),el('span',{textContent:ns.length?' '+ns.join(', '):' nessuno'}))})),
-      el('div',{},...btns));
+      el('div',{className:'evb'},...btns),
+      crewOn&&row&&my==='yes'?crewPick(ev,row):null,
+      rsvpBox(ev,mine,my,opts),
+      crewOn&&yes.length?crewLine(ev,yes):null,
+      el('div',{className:'evb evx'},...more));
   });
 
   const dC=el('input',{type:'checkbox',checked:!!mm?.notify_discord});
@@ -1759,16 +1835,17 @@ async function evT(){
     el('p',{className:'mu',textContent:'Ogni membro verificato e approvato può creare un evento e dare la propria disponibilità.'}),
     nw,form,
     el('h2',{textContent:'In programma'}),
-    ...(cards.length?cards:[el('p',{className:'mu',textContent:'Nessun evento in programma.'})]),
+    ...(cards.length?cards:[emptyBox('ev','Nessun evento in programma.','Organizza la prossima uscita di mining o hauling: data, luogo e chi viene.','Crea il primo evento',()=>{if(!form.classList.contains('open')&&getComputedStyle(nw).display!=='none')nw.click();form.scrollIntoView({block:'center'});form.querySelector('input').focus({preventScroll:true})})]),
     notify);
   if(act)act.focus({preventScroll:true});
+  else if(actId)document.getElementById(actId)?.focus({preventScroll:true});
 }
-const T={home:['Home',homeT],news:['News',newsT],ev:['Eventi',evT],org:['Magazzino ORG',orgT],use:['Da usare',useT],log:['Log',logT],craft:['Craft Planner',craftT],bp:['Blueprint',bpT],ord:['Ordini di gruppo',()=>{OR=null;return ordT()}],mem:['Membri',memT],gal:['Hangar',galT],ut:['Siti utili',utT],mt:['Manutenzione',mtT],db:['Database',dbT],mp:['Profilo',mpT],ms:['Il mio magazzino',msT]};
+const T={home:['Home',homeT],news:['News',newsT],ev:['Eventi',evT],org:['Magazzino ORG',orgT],use:['Da usare',useT],log:['Log',logT],craft:['Craft Planner',craftT],bp:['Blueprint',bpT],ord:['Ordini di gruppo',()=>{OR=null;return ordT()}],set:['Set armatura',setT],mem:['Membri',memT],gal:['Hangar',galT],ut:['Siti utili',utT],mt:['Manutenzione',mtT],db:['Database',dbT],mp:['Profilo',mpT],ms:['Il mio magazzino',msT]};
 const ICO=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
 const G=[['home','Home',ICO('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>'),['home','news'],'Novità e riepilogo della org','Home'],
  ['ev','Eventi',ICO('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),['ev'],'Eventi di mining e hauling con promemoria Discord','Eventi'],
  ['wh','Magazzino',ICO('<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'),['org','use','log'],'Scorte della org, cosa stai usando e il registro','Magazzino'],
- ['cr','Craft',ICO('<path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/>'),['craft','ord','bp'],'Cosa possiamo costruire, ordini di gruppo e chi ha i blueprint','Craft'],
+ ['cr','Craft',ICO('<path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/>'),['craft','ord','bp','set'],'Cosa possiamo costruire, ordini di gruppo e chi ha i blueprint','Craft'],
  ['co','Membri',ICO('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.5 3.5 6"/>'),['mem','gal'],'I membri, i loro profili e gli hangar','Membri'],
  ['db','Database',ICO('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'),['db'],'Tutti i dati del gioco: oggetti, navi, componenti, blueprint, missioni e minerali','Database'],
  ['ut','Utility',ICO('<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>'),['ut'],'Siti utili della community','Utility'],
