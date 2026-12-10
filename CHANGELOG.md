@@ -2,6 +2,31 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.19.0 — 10/12/2026
+
+Eventi con equipaggio e calendario, set di armatura
+
+**Eventi**
+
+- Ogni evento mostra la data in un riquadro (giorno, mese e «tra quanti giorni»).
+- Risposte in tre contatori con le foto dei membri: un tocco mostra i nomi.
+- Chi partecipa può scegliere nave e ruolo: la scheda mostra i ruoli coperti e quelli che mancano.
+- Pulsanti «Aggiungi al calendario» (file .ics) e «Google Calendar».
+
+**Craft**
+
+- Nuova pagina «Set armatura»: materiali per un set completo, cosa c’è nel magazzino ORG, cosa manca e chi ha i blueprint.
+
+**Altro**
+
+- Quando Eventi, Ordini di gruppo e Obiettivi sono vuoti, un riquadro propone il primo passo.
+- Nelle risposte agli eventi ora compaiono sempre i nomi dei membri (prima alcuni risultavano «Membro»).
+
+**Dettagli tecnici**
+
+- Migrazione 20261210000000_equipaggio_eventi.sql: colonne facoltative ship e role in event_rsvp.
+- public/index.html: evDate, rsvpBox, crewPick, crewLine, icsText, emptyBox, armBuild e setT; scheda «set» nel gruppo Craft.
+
 ## 0.18.7 — 10/12/2026
 
 Eventi più solidi

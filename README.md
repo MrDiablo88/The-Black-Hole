@@ -1,6 +1,6 @@
 # The Black Hole · sito della org
 
-Sito privato della org Star Citizen "The Black Hole": magazzino condiviso, database di gioco, blueprint e Craft Planner, ordini di gruppo, eventi con presenze, chat, assistente IA Event Horizon, log e news RSI.
+Sito privato della org Star Citizen "The Black Hole": magazzino condiviso, database di gioco, blueprint e Craft Planner, set di armatura, ordini di gruppo, eventi con presenze, equipaggio e calendario, chat, assistente IA Event Horizon, log e news RSI.
 
 ## Come è organizzato
 

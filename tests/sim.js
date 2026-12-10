@@ -154,6 +154,37 @@ async function run() {
     await page.waitForTimeout(300);
     const rsvpOps = await page.evaluate(() => window.__SIM.log.filter(x => x.table === 'event_rsvp').length);
     ok(label + ': RSVP invia upsert su event_rsvp', rsvpOps >= 1, 'ops=' + rsvpOps);
+    // data in evidenza, risposte compatte, equipaggio e calendario
+    await page.evaluate(async () => { M[me.id].fleet = ['Prospector']; window.__SIM.db.event_rsvp.forEach(r => { r.ship = null; r.role = null; }); await evT(); });
+    const card = page.locator('main .evc', { hasText: 'Test mining sim' });
+    ok(label + ': scheda evento con riquadro data e tre contatori', await card.locator('.evd b').textContent() === '20' && await card.locator('.rsvc').count() === 3);
+    await card.locator('.rsvc').first().click();
+    ok(label + ': un tocco sul contatore mostra i nomi', await card.locator('.rsn:not([hidden])').count() === 1);
+    await card.locator('select[id^=crew-ship]').selectOption('Prospector'); await page.waitForTimeout(400);
+    await card.locator('select[id^=crew-role]').selectOption('Mining'); await page.waitForTimeout(400);
+    const crew = await card.locator('.crew').textContent();
+    ok(label + ': equipaggio con ruolo coperto e ruoli mancanti', /Mining: [^:]+\(Prospector\)/.test(crew) && /Scorta: manca/.test(crew), crew);
+    const [dl] = await Promise.all([page.waitForEvent('download'), card.locator('.evics').click()]);
+    const ics = require('fs').readFileSync(await dl.path(), 'utf8');
+    ok(label + ': «Aggiungi al calendario» scarica un .ics valido', /BEGIN:VEVENT\r\n/.test(ics) && /SUMMARY:Mining: Test mining sim\r\n/.test(ics) && /DTSTART:20261220T\d{6}Z/.test(ics) && ics.split('\r\n').every(l => Buffer.byteLength(l) <= 75), dl.suggestedFilename());
+    const esc = await page.evaluate(() => icsText({ id: 'x', kind: 'hauling', title: 'A, B; C\\D', starts_at: '2026-12-20T19:00:00Z', description: 'riga1\nriga2' }));
+    ok(label + ': il file calendario protegge virgole, punti e virgola e a capo', esc.includes('SUMMARY:Hauling: A\\, B\\; C\\\\D') && esc.replace(/\r\n /g, '').includes('riga1\\nriga2'));
+    ok(label + ': link a Google Calendar con le date', /calendar\.google\.com.*dates=20261220T/.test(await card.locator('a.evgc').getAttribute('href')));
+    await page.screenshot({ path: __dirname + '/screenshots/' + label + '-eventi.png', fullPage: true });
+    // set di armatura e stati vuoti
+    await page.evaluate(() => go('set')); await page.waitForTimeout(1200);
+    await page.selectOption('#set-s', 'Palatino');
+    const set = await page.evaluate(() => ({ t: document.querySelector('#set-out').textContent, n: ARM.length, x: document.documentElement.scrollWidth - innerWidth }));
+    ok(label + ': set Palatino somma i materiali dei quattro pezzi', /Laranite/.test(set.t) && /0,24/.test(set.t) && /Savrilium/.test(set.t) && set.n > 30, JSON.stringify(set).slice(0, 300));
+    ok(label + ': Set armatura senza scorrimento orizzontale', set.x <= 1, 'x=' + set.x);
+    await page.screenshot({ path: __dirname + '/screenshots/' + label + '-set.png', fullPage: true });
+    const vuoti = await page.evaluate(async () => { const keep = window.__SIM.db.events, goals = window.__SIM.db.craft_goals; window.__SIM.db.events = []; await go('ev'); await new Promise(r => setTimeout(r, 500));
+      const e = document.querySelector('main .empty button'); const out = { ev: e && e.textContent }; e && e.click(); out.focus = document.activeElement && document.activeElement.closest('#evf') != null;
+      window.__SIM.db.craft_orders = []; window.__SIM.db.craft_goals = []; OR = null; await go('ord'); await new Promise(r => setTimeout(r, 700)); out.ord = [...document.querySelectorAll('main .empty button')].map(b => b.textContent);
+      window.__SIM.db.events = keep; if (goals) window.__SIM.db.craft_goals = goals; return out; });
+    ok(label + ': stati vuoti con il primo passo in Eventi, Ordini e Obiettivi', vuoti.ev === 'Crea il primo evento' && vuoti.focus && vuoti.ord.length === 2, JSON.stringify(vuoti));
+    await page.screenshot({ path: __dirname + '/screenshots/' + label + '-vuoti.png', fullPage: true });
+    await page.goto(SITE.replace(/index\.html$/,'') + 'index.html#/ev', { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(700);
     // un aggiornamento della scheda non cancella la bozza, non invade un'altra scheda; il conto alla rovescia è un pulsante
     const evr = await page.evaluate(async () => {
       const i = document.querySelector('#evf input[type=text]'); i.value = 'Bozza';

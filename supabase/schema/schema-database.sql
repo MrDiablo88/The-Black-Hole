@@ -44,7 +44,9 @@ create table if not exists public.event_notices (
 create table if not exists public.event_rsvp (
   event_id uuid not null,
   member_id uuid not null,
-  status text default 'yes'::text not null
+  status text default 'yes'::text not null,
+  ship text,
+  role text
 );
 create table if not exists public.events (
   id uuid default gen_random_uuid() not null,
@@ -141,6 +143,8 @@ alter table public.chat add constraint chat_pkey PRIMARY KEY (id);
 alter table public.event_notices add constraint event_notices_channel_check CHECK ((channel = ANY (ARRAY['discord'::text, 'email'::text])));
 alter table public.event_notices add constraint event_notices_kind_check CHECK ((kind = ANY (ARRAY['reminder24h'::text, 'reminder1h'::text])));
 alter table public.event_notices add constraint event_notices_pkey PRIMARY KEY (event_id, member_id, channel, kind);
+alter table public.event_rsvp add constraint event_rsvp_ship_check CHECK ((char_length(ship) <= 80));
+alter table public.event_rsvp add constraint event_rsvp_role_check CHECK ((role = ANY (ARRAY['Mining'::text, 'Scorta'::text, 'Trasporto'::text, 'Raffineria'::text])));
 alter table public.event_rsvp add constraint event_rsvp_status_check CHECK ((status = ANY (ARRAY['yes'::text, 'no'::text, 'maybe'::text])));
 alter table public.event_rsvp add constraint event_rsvp_pkey PRIMARY KEY (event_id, member_id);
 alter table public.events add constraint events_kind_check CHECK ((kind = ANY (ARRAY['mining'::text, 'hauling'::text])));
