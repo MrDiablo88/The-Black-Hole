@@ -10,7 +10,7 @@ Eventi con equipaggio e calendario, set di armatura
 
 - Ogni evento mostra la data in un riquadro (giorno, mese e «tra quanti giorni»).
 - Risposte in tre contatori con le foto dei membri: un tocco mostra i nomi.
-- Chi partecipa può scegliere nave e ruolo: la scheda mostra i ruoli coperti e quelli che mancano.
+- Nave e ruolo di chi partecipa, con i ruoli coperti e mancanti: compaiono quando il database è aggiornato.
 - Pulsanti «Aggiungi al calendario» (file .ics) e «Google Calendar».
 
 **Craft**
@@ -24,7 +24,7 @@ Eventi con equipaggio e calendario, set di armatura
 
 **Dettagli tecnici**
 
-- Migrazione 20261210000000_equipaggio_eventi.sql: colonne facoltative ship e role in event_rsvp.
+- Migrazione 20261210000000_equipaggio_eventi.sql: colonne facoltative ship e role in event_rsvp (da applicare dall’editor SQL di Supabase).
 - public/index.html: evDate, rsvpBox, crewPick, crewLine, icsText, emptyBox, armBuild e setT; scheda «set» nel gruppo Craft.
 
 ## 0.18.7 — 10/12/2026

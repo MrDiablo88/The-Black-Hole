@@ -171,6 +171,9 @@ async function run() {
     ok(label + ': il file calendario protegge virgole, punti e virgola e a capo', esc.includes('SUMMARY:Hauling: A\\, B\\; C\\\\D') && esc.replace(/\r\n /g, '').includes('riga1\\nriga2'));
     ok(label + ': link a Google Calendar con le date', /calendar\.google\.com.*dates=20261220T/.test(await card.locator('a.evgc').getAttribute('href')));
     await page.screenshot({ path: __dirname + '/screenshots/' + label + '-eventi.png', fullPage: true });
+    // database senza le colonne nuove: niente scelta di nave e ruolo, il resto funziona
+    const senza = await page.evaluate(async () => { window.__SIM.db.event_rsvp.forEach(r => { delete r.ship; delete r.role; }); await evT(); return { sel: document.querySelectorAll('main select[id^=crew-]').length, crew: document.querySelectorAll('main .crew').length, cont: document.querySelectorAll('main .rsvc').length }; });
+    ok(label + ': senza le colonne dell’equipaggio la scheda Eventi resta completa e senza scelte di nave e ruolo', senza.sel === 0 && senza.crew === 0 && senza.cont >= 3, JSON.stringify(senza));
     // set di armatura e stati vuoti
     await page.evaluate(() => go('set')); await page.waitForTimeout(1200);
     await page.selectOption('#set-s', 'Palatino');
