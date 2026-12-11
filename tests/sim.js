@@ -442,6 +442,52 @@ async function run() {
       else ok(label + ': campo domanda IA presente', false);
       await page.keyboard.press('Escape'); await page.waitForTimeout(200);
     }
+    // 8c) 0.20.0: elimina dal magazzino, prestiti, divisione del bottino, telefono
+    const delRes = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, K = CAT.s.find(x => x.id === 'm').i.filter(i => i[4] === 'Hephaestanite')[3][0], qty = () => (db.stock.find(r => r.user_id === 'u-test' && r.item_id === K) || {}).qty || 0;
+      document.querySelectorAll('.dm').forEach(() => closeModal()); db.stock.push({ user_id: 'u-test', item_id: K, name: 'Hephaestanite · di prova', cat: 'Materiali', qty: 3 }); delete LT.stock; await go('org'); await w(500);
+      const btn = () => [...document.querySelectorAll('main .it')].find(x => x.textContent.includes('Hephaestanite'))?.querySelector('.del');
+      const out = { has: !!btn(), altrui: ![...document.querySelectorAll('main .it')].find(x => /Altro: /.test(x.textContent) && !/Tester: /.test(x.textContent))?.querySelector('.del') };
+      btn().click(); await w(300); out.deleted = qty(); document.querySelector('.toast button').click(); await w(300); out.back = qty();
+      await go('ms'); await w(500); const sel = document.querySelector('#m-sec'); sel.value = 'm'; sel.onchange(); document.querySelector('#m-f').value = 'Hephaestanite'; document.querySelector('#m-f').oninput();
+      const line = document.querySelector('details .it'); line.querySelector('.qc select, select').value = K; line.querySelector('input').value = '2'; line.querySelector('.btn').click(); await w(900); out.added = qty(); const tb = document.querySelector('.toast button'); if (!tb) return { ...out, toast: (document.querySelector('.toast') || {}).textContent, line: line.textContent.slice(0, 200) };
+      tb.click(); await w(400); out.undoAdd = qty();
+      [...document.querySelectorAll('main .card > .it')].find(x => x.textContent.includes('Hephaestanite')).querySelector('.del').click(); await w(400); out.gone = qty(); out.jump = document.querySelector('.jump')?.textContent || '';
+      document.querySelector('.toast button').click(); await w(400); out.back2 = qty(); return out; });
+    ok(label + ': cestino nel Magazzino ORG solo sulle proprie voci, con Annulla', delRes.has && delRes.altrui && delRes.deleted === 0 && delRes.back === 3, JSON.stringify(delRes));
+    ok(label + ': Il mio magazzino, annulla dell’aggiunta e cestino con ripristino', delRes.added === 5 && delRes.undoAdd === 3 && delRes.gone === 0 && delRes.back2 === 3, JSON.stringify(delRes));
+    const loan = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, K = CAT.s.find(x => x.id === 'm').i.filter(i => i[4] === 'Hephaestanite')[3][0];
+      db.loans = []; delete LT.stock; await go('pres'); await w(600); const f = id => document.querySelector(id); f('#p-it').value = K; f('#p-to').value = 'u-two'; f('#p-q').value = '9'; f('main form').requestSubmit(); await w(300);
+      const out = { troppo: db.loans.length }; f('#p-q').value = '2'; f('main form').requestSubmit(); await w(700); out.n = db.loans.length; out.libero = (stockFree().find(r => r.user_id === 'u-test' && r.item_id === K) || {}).qty; out.txt = document.querySelector('main').innerText.includes('a Altro');
+      const use = [...document.querySelectorAll('main .it button')].find(b => b.textContent === 'Usato'); use.click(); out.chiede = use.textContent; use.click(); await w(700);
+      out.resta = (db.stock.find(r => r.user_id === 'u-test' && r.item_id === K) || {}).qty; out.stato = db.loans[0].status; out.x = document.documentElement.scrollWidth - innerWidth; return out; });
+    ok(label + ': prestito segnato, impegnato, poi «Usato» lo toglie dal magazzino', loan.troppo === 0 && loan.n === 1 && loan.libero === 1 && loan.txt && /Togliere/.test(loan.chiede) && loan.resta === 1 && loan.stato === 'used' && loan.x <= 1, JSON.stringify(loan));
+    if (label !== 'mobile360') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-prestiti.png`, fullPage: true });
+    const haul = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, K = CAT.s.find(x => x.id === 'm').i.filter(i => i[4] === 'Taranite')[3][0];
+      db.hauls = []; db.haul_shares = []; db.events = [{ id: 'ev-h', kind: 'mining', title: 'Uscita di prova', starts_at: new Date(Date.now() - 36e5).toISOString(), created_by: 'u-test' }]; db.event_rsvp = [{ event_id: 'ev-h', member_id: 'u-test', status: 'yes', role: null }, { event_id: 'ev-h', member_id: 'u-two', status: 'yes', role: null }];
+      await go('ev'); await w(700); [...document.querySelectorAll('main .evc button')].find(b => b.textContent === 'Dividi il bottino').click(); await w(300);
+      const ms = document.querySelector('.hl select'); ms.value = 'Taranite'; ms.onchange({ target: ms }); const q = document.querySelectorAll('.hl select')[1]; q.value = K; q.onchange({ target: q });
+      const n = document.querySelector('.hl input'); n.value = '10.01'; n.oninput({ target: n });
+      const out = { quote: [...document.querySelectorAll('#h-quote input')].map(i => +i.value), x: document.documentElement.scrollWidth - innerWidth }; document.querySelector('#h-ok').scrollIntoView(); return out; });
+    if (label !== 'mobile360') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-bottino.png` });
+    const haul2 = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, K = CAT.s.find(x => x.id === 'm').i.filter(i => i[4] === 'Taranite')[3][0]; document.querySelector('#h-ok').click(); await w(900);
+      return { stock: db.stock.filter(r => r.item_id === K).map(r => r.qty).sort(), storico: /Storico bottini/.test(document.querySelector('main').textContent) && /bottino diviso/.test(document.querySelector('main').textContent), modal: !!document.querySelector('#dm') }; });
+    ok(label + ': bottino diviso in parti uguali, aggiunto ai magazzini e salvato nello storico', haul.quote.join(',') === '5.01,5' && haul.x <= 1 && haul2.stock.join(',') === '5,5.01' && haul2.storico && !haul2.modal, JSON.stringify([haul, haul2]));
+    if (label !== 'mobile360') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-storico.png`, fullPage: true });
+    await page.evaluate(async () => { await go('set'); }); await page.waitForTimeout(900); await page.selectOption('#set-s', 'Palatino');
+    const arm = await page.evaluate(() => { const v = s => { const e = document.querySelector(s); return !!e && getComputedStyle(e).display !== 'none'; }; return { list: v('.armm'), table: v('.armt'), rows: document.querySelectorAll('.am').length, x: document.documentElement.scrollWidth - innerWidth }; });
+    ok(label + (mobile ? ': Set armatura, una riga per materiale con la barra' : ': Set armatura, tabella su computer'), arm.rows > 2 && arm.x <= 1 && arm.list === mobile && arm.table !== mobile, JSON.stringify(arm));
+    if (label === 'mobile390') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-set-righe.png` });
+    const senzaDb = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)); window.__SIM.missing = ['loans', 'hauls', 'haul_shares']; delete LT.stock;
+      await go('pres'); await w(600); const out = { pres: /non è ancora attivo/.test(document.querySelector('main').textContent) }; await go('ev'); await w(700);
+      const t = [...document.querySelectorAll('main .evc button')].map(b => b.textContent); out.ev = t.includes('Carica il bottino') && !t.includes('Dividi il bottino') && !/Storico bottini/.test(document.querySelector('main').textContent);
+      await go('org'); await w(500); out.org = !!document.querySelector('main .it .del'); window.__SIM.missing = []; delete LT.stock; return out; });
+    ok(label + ': senza le tabelle nuove il sito resta completo, prestiti e bottino spenti', senzaDb.pres && senzaDb.ev && senzaDb.org, JSON.stringify(senzaDb));
+    if (mobile) {
+      await page.evaluate(async () => { await go('home'); window.scrollTo(0, 0); }); await page.waitForTimeout(900);
+      const hm = await page.evaluate(() => ({ btn: Math.max(...[...document.querySelectorAll('.hero .row .btn')].map(b => b.getBoundingClientRect().bottom)), bar: document.querySelector('#tabbar').getBoundingClientRect().top }));
+      ok(label + ': Home, i due pulsanti del magazzino visibili senza scorrere', hm.btn <= hm.bar, JSON.stringify(hm));
+      await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-home-compatta.png` });
+    }
     await ctx.close();
   }
 

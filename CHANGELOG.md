@@ -2,6 +2,41 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.20.0 — 11/12/2026
+
+Cestino, prestiti, divisione del bottino
+
+**Magazzino**
+
+- Cestino per eliminare un materiale: in «Il mio magazzino», nel Magazzino ORG (solo sulle proprie voci) e nel proprio profilo. Subito dopo si può premere «Annulla».
+- Dopo «Aggiungi» c’è «Annulla», che toglie solo l’aggiunta appena fatta.
+- In cima a «Il mio magazzino» un pulsante porta alla lista di quello che si possiede.
+
+**Prestiti**
+
+- Nuova pagina «Prestiti» (nel gruppo Magazzino): si segna cosa si è dato e a chi. «Usato» lo toglie dal magazzino di chi l’ha prestato, «Restituito» chiude il prestito.
+- Negli ordini di gruppo il pulsante «L’ho consegnato» registra il prestito; il materiale impegnato non viene contato per gli altri ordini.
+
+**Bottino**
+
+- Dall’evento Mining, «Dividi il bottino»: si scelgono presenti, minerali, qualità e SCU, il sito propone parti uguali modificabili e le aggiunge ai magazzini. Può farlo chi organizza o partecipa.
+- In fondo alla scheda Eventi lo storico dei bottini, con la possibilità di annullare una divisione sbagliata.
+
+**Telefono**
+
+- Home più compatta: i due pulsanti del magazzino si vedono senza scorrere.
+- Set armatura: una riga per materiale con barra e quantità mancante.
+
+**Da sapere**
+
+- Prestiti e divisione del bottino si accendono quando il database è aggiornato (migrazione ancora da applicare).
+
+**Dettagli tecnici**
+
+- Migrazione 20261211000000_prestiti_e_bottino.sql: tabelle loans, hauls, haul_shares; funzioni loan_close, haul_add, haul_undo; il backup giornaliero include le nuove tabelle (il ripristino da Manutenzione non le gestisce ancora).
+- public/index.html: stockSet/stockDel/delBtn, toast con pulsante, presT, haulOpen/haulHistory, stockFree considera i prestiti aperti.
+- tests/sim.js: nuovi controlli su cestino, prestiti, bottino e vista telefono.
+
 ## 0.19.2 — 11/12/2026
 
 Dove si trovano Aluminum, Stileron e Ghiaccio

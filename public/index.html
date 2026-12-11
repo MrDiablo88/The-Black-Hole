@@ -121,6 +121,18 @@ textarea{width:100%;max-width:520px;resize:vertical}
 .btn.ghost:active{box-shadow:inset 0 1px 0 var(--hi)}
 .btn:disabled{opacity:.55;cursor:default;transform:none;filter:grayscale(.3)}
 .x{background:none;border:0;color:var(--bad);font-size:18px;cursor:pointer;padding:8px;border-radius:8px}.x:hover{background:color-mix(in srgb,var(--bad) 14%,transparent)}.x.sm{font-size:12px;padding:0 4px;margin-left:auto}
+.del{flex:none;width:40px;height:40px;display:inline-grid;place-items:center;border-radius:50%;border:1px solid color-mix(in srgb,var(--bad) 40%,transparent);background:color-mix(in srgb,var(--bad) 8%,transparent);color:var(--bad);cursor:pointer;padding:0;transition:background .15s,transform .1s}.del:hover{background:color-mix(in srgb,var(--bad) 22%,transparent)}.del:active{transform:scale(.92)}.del svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stkend{display:flex;align-items:center;gap:10px;justify-self:end}.stkend .num{white-space:nowrap}
+.toast{width:max-content}.toast.act{display:flex;align-items:center;gap:14px}.toast.act button{flex:none;font:700 14px var(--fd);color:var(--ac);background:none;border:1px solid var(--ln2);border-radius:9px;padding:7px 12px;cursor:pointer}
+.card>.ln{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--ln)}.card>.ln:last-child{border-bottom:0}
+.jump{margin:0 0 12px}.sec{scroll-margin-top:80px}
+.armm{display:none}.am{padding:10px 0;border-bottom:1px solid var(--ln)}.am:last-child{border-bottom:0}.amh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.am .mu{font-size:13px}.amx{font:700 14px var(--fd);white-space:nowrap}.amx.bad{padding:2px 9px;border:1px solid color-mix(in srgb,var(--bad) 45%,transparent);border-radius:999px;background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.amb{height:7px;border-radius:4px;background:var(--card2);overflow:hidden;margin:6px 0 4px}.amb i{display:block;height:100%;background:var(--ac)}.amb.full i{background:var(--ok)}
+@media (max-width:700px){.armt{display:none}.armm{display:block}}
+.hh{font-size:12px;font-weight:600;margin:14px 0 6px}.hcrew label{cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.hl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,.8fr) auto;gap:6px;align-items:center;margin-bottom:8px}.hl>*{min-width:0;width:100%}.hl .del{width:40px}.hl>span{width:0}
+.hq{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0}.hq input{width:110px}
+@media (max-width:520px){.hl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hl .del{justify-self:end}}
 .lv{background:none;border:0;padding:0;cursor:pointer;font:600 12.5px var(--ff);color:var(--ac);text-decoration:none}.lv:hover{text-decoration:underline}
 .pill{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;border:1px solid var(--ln2);color:var(--mu);background:color-mix(in srgb,var(--card2) 60%,transparent)}
 .pill.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 60%,transparent)}.pill.warn{color:var(--ac);border-color:color-mix(in srgb,var(--ac) 60%,transparent)}
@@ -368,6 +380,11 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 @media (max-width:700px){#usr #chatfab{display:none}#chatp{bottom:var(--tbh,64px);height:min(78dvh,calc(100dvh - 72px - var(--tbh,64px)));padding-bottom:0}}
 .frm{display:flex;flex-direction:column;gap:10px}.frm>input,.frm>select,.frm>textarea{width:100%;box-sizing:border-box}.frm>button{align-self:flex-start}@media (max-width:520px){.fl{grid-template-columns:minmax(0,1fr)}.fl select,.fl input{width:100%;box-sizing:border-box}}
 @media (max-width:520px){.disc{width:min(150px,44vw);margin:8px 0 10px}}
+@media (max-width:700px){
+ .bn.big{height:96px}.bn.big+.hero{margin-top:-56px;gap:8px;padding-top:0}
+ .hero .disc{width:92px;margin:2px 0 4px}.hero h1{font-size:26px;margin:0}.hero .lead{font-size:14px}
+ .hero .stats{order:1;gap:8px;margin-top:4px}.hero .stats~*{order:2}.hero .stat{padding:8px 12px}.hero .stat b{font-size:22px}
+}
 @media (max-width:520px){.row>select,.row>input{flex:1 1 100%}}
 .mtwrap .it{grid-template-columns:minmax(0,1fr) auto;gap:10px}.mtwrap .it>div:first-child{min-width:0;overflow-wrap:anywhere}.mtwrap .it .btn{white-space:nowrap}
 .rel{padding:12px 0;border-top:1px solid var(--ln)}.rel:first-of-type{border-top:0}.relg{margin-top:8px}.relg ul{margin:4px 0 0;padding-left:18px}.relg li{margin:3px 0;font-size:14px;line-height:1.45}
@@ -404,6 +421,13 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 // Registro versioni. Ogni aggiornamento pubblicato va aggiunto in testa a questa lista.
 // Numerazione: 0.X.0 per le novità, 0.X.Y per le correzioni. Il numero beta cambia in 1.0 all'uscita dalla beta.
 const CHANGELOG=[
+ {v:'0.20.0',d:'11/12/2026',t:'Cestino, prestiti, divisione del bottino',g:[
+  ['Magazzino',['Cestino per eliminare un materiale: in «Il mio magazzino», nel Magazzino ORG (solo sulle proprie voci) e nel proprio profilo. Subito dopo si può premere «Annulla».','Dopo «Aggiungi» c’è «Annulla», che toglie solo l’aggiunta appena fatta.','In cima a «Il mio magazzino» un pulsante porta alla lista di quello che si possiede.']],
+  ['Prestiti',['Nuova pagina «Prestiti» (nel gruppo Magazzino): si segna cosa si è dato e a chi. «Usato» lo toglie dal magazzino di chi l’ha prestato, «Restituito» chiude il prestito.','Negli ordini di gruppo il pulsante «L’ho consegnato» registra il prestito; il materiale impegnato non viene contato per gli altri ordini.']],
+  ['Bottino',['Dall’evento Mining, «Dividi il bottino»: si scelgono presenti, minerali, qualità e SCU, il sito propone parti uguali modificabili e le aggiunge ai magazzini. Può farlo chi organizza o partecipa.','In fondo alla scheda Eventi lo storico dei bottini, con la possibilità di annullare una divisione sbagliata.']],
+  ['Telefono',['Home più compatta: i due pulsanti del magazzino si vedono senza scorrere.','Set armatura: una riga per materiale con barra e quantità mancante.']],
+  ['Da sapere',['Prestiti e divisione del bottino si accendono quando il database è aggiornato (migrazione ancora da applicare).']],
+  ['Dettagli tecnici',['Migrazione 20261211000000_prestiti_e_bottino.sql: tabelle loans, hauls, haul_shares; funzioni loan_close, haul_add, haul_undo; il backup giornaliero include le nuove tabelle (il ripristino da Manutenzione non le gestisce ancora).','public/index.html: stockSet/stockDel/delBtn, toast con pulsante, presT, haulOpen/haulHistory, stockFree considera i prestiti aperti.','tests/sim.js: nuovi controlli su cestino, prestiti, bottino e vista telefono.']]]},
  {v:'0.19.2',d:'11/12/2026',t:'Dove si trovano Aluminum, Stileron e Ghiaccio',g:[
   ['Correzioni',['Per Aluminum, Stileron e Pressurized Ice il sito ora indica dove estrarli: prima diceva che non risultavano punti di estrazione (22 ricette su 83 ne usano almeno uno).','Chat: il proprio messaggio non compare più due volte, quello che si scrive durante un invio non si cancella e il conto dei messaggi da leggere non si azzera per errore.','Navi 600i e 890 Jump: la corazza di serie ha il nome giusto (prima «350r Ship Armor»).']],
   ['Dettagli tecnici',['public/data/mining.json: chiavi aluminium → aluminum e sileron → stileron, come le risorse di gioco (Ore_Aluminum, Ore_Stileron). public/index.html: oreKey() rimanda Pressurized Ice a ice (si ottiene raffinando Raw Ice) e oreInfo() usa la stessa ricerca.','Chat: chatLoad() ignora le risposte superate (CH.seq) e rilegge i membri solo per autori mai visti (CH.miss); nuove chatSet() e chatAdd(); chatSend() svuota il campo solo se non è cambiato; chatBadge() non salva 0; chiudendo la chat il focus torna al pulsante.','go() chiude il riquadro della qualità prevista: pushState non genera hashchange e il riquadro poteva restare sopra la scheda nuova.','Nomi delle corazze ARMR_ORIG_600i e ARMR_ORIG_890J in items-index.json e in cinque file ships/, dalla correzione di scunpacked-data del 10/12 (4.10.3 LIVE).','Fonti: voidput/sc-gamedata-dumps 5.0.204.35660 (PTU). Ricette e modificatori degli 83 prodotti invariati. tests/sim.js: nove controlli in più su chat e mining.']]]},
@@ -565,7 +589,7 @@ $('#ver').append(' · Registro versioni');$('#ver').setAttribute('role','button'
 // le tabelle diventano schede impilate sul telefono: ogni cella riceve il nome della sua colonna
 const stk=T=>{T.classList.add('st');const h=[...T.rows[0].cells].map(c=>c.textContent);[...T.rows].slice(1).forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''));return T};
 const plur=(n,one,many)=>n+' '+(n===1?one:many);
-const toast=(t,err)=>{document.querySelectorAll('.toast').forEach(x=>x.remove());const d=el('div',{className:'toast'+(err?' err':''),textContent:t,role:err?'alert':'status'});document.body.append(d);setTimeout(()=>d.remove(),err?6000:4000)};
+const toast=(t,err,act)=>{document.querySelectorAll('.toast').forEach(x=>x.remove());const d=el('div',{className:'toast'+(err?' err':'')+(act?' act':''),role:err?'alert':'status'},el('span',{textContent:t}));if(act)d.append(el('button',{type:'button',textContent:act[0],onclick:()=>{d.remove();act[1]()}}));document.body.append(d);setTimeout(()=>d.remove(),act?8000:err?6000:4000)};
 const fail=r=>{if(r&&r.error){toast(r.error.message||'Errore',1);return true}return false};
 // ---------- icone e immagini ----------
 const hue=s=>[...s].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360,nm=id=>id.slice(id.indexOf(':')+1).split('|')[0].replace(/#+$/,'');
@@ -638,16 +662,37 @@ const KEYS={members:['id'],stock:['user_id','item_id'],bp:['user_id','bp_id'],pl
 async function all(t){const out=[];for(let f=0;;f+=1000){let q=sb.from(t).select('*');for(const k of KEYS[t]||[])q=q.order(k);const{data,error}=await q.range(f,f+999);if(error)throw error;out.push(...data);if(data.length<1000)break}return out}
 // maxAge (ms): salta le tabelle lette da poco. Senza maxAge rilegge sempre (dopo una modifica).
 const LT={};
-async function load(which,maxAge){let w=which||['members','stock','bp','plans','logs','photos'];if(maxAge)w=w.filter(t=>!(Date.now()-(LT[t]||0)<maxAge));if(!w.length)return;const now=Date.now();const r=await Promise.all(w.map(t=>all(t).catch(e=>{if(t==='photos')return[];throw e})));if(w.includes('stock'))await resLoad();w.forEach((t,i)=>{if(t==='members'){M={};r[i].forEach(m=>M[m.id]=m)}else if(t==='stock')ST=r[i];else if(t==='bp')BP=r[i];else if(t==='plans')PL=r[i];else if(t==='photos')PT=r[i];else LG=r[i];LT[t]=now})}
+async function load(which,maxAge){let w=which||['members','stock','bp','plans','logs','photos'];if(maxAge)w=w.filter(t=>!(Date.now()-(LT[t]||0)<maxAge));if(!w.length)return;const now=Date.now();const r=await Promise.all(w.map(t=>all(t).catch(e=>{if(t==='photos')return[];throw e})));if(w.includes('stock'))await Promise.all([resLoad(),loanLoad()]);w.forEach((t,i)=>{if(t==='members'){M={};r[i].forEach(m=>M[m.id]=m)}else if(t==='stock')ST=r[i];else if(t==='bp')BP=r[i];else if(t==='plans')PL=r[i];else if(t==='photos')PT=r[i];else LG=r[i];LT[t]=now})}
 const myStock=()=>ST.filter(r=>r.user_id===me.id);
+// scrive una voce del mio magazzino (q=0 la elimina). In coda: «elimina» e «annulla» arrivano al database nell'ordine dei clic
+let SQ=Promise.resolve(),stockRedraw=()=>{};
+const stockSet=(k,n,c,q)=>SQ=SQ.catch(()=>{}).then(async()=>{const x=q>0?await sb.from('stock').upsert({user_id:me.id,item_id:k,name:n,cat:c,qty:q,updated_at:new Date().toISOString()},{onConflict:'user_id,item_id'}):await sb.from('stock').delete().eq('user_id',me.id).eq('item_id',k);delete LT.stock;if(fail(x))return false;
+ const i=ST.findIndex(y=>y.user_id===me.id&&y.item_id===k);if(q>0){if(i>=0)ST[i].qty=q;else ST.push({user_id:me.id,item_id:k,name:n,cat:c,qty:q})}else if(i>=0)ST.splice(i,1);
+ if(k.startsWith('m:'))pipCheck(true);return true});
+// elimina una voce, con «Annulla» per ripristinarla
+async function stockDel(k,n,c,q){if(!await stockSet(k,n,c,0))return;stockRedraw();toast('Eliminato: '+n+' ×'+num(q),0,['Annulla',async()=>{if(await stockSet(k,n,c,q)){stockRedraw();toast('Ripristinato: '+n)}}])}
+const TRASH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
+const delBtn=(label,fn)=>{const b=el('button',{type:'button',className:'del',title:label,'aria-label':label,onclick:fn});b.innerHTML=TRASH;return b};
+// pulsante «elimina» di una mia voce nelle liste in sola lettura (Magazzino ORG, il mio profilo)
+const myDel=k=>{const r=ST.find(y=>y.user_id===me.id&&y.item_id===k);return r?delBtn('Elimina dal mio magazzino: '+r.name+' ×'+num(+r.qty),()=>stockDel(k,r.name,r.cat,+r.qty)):null};
 // ---------- lotti prenotati per gli ordini di gruppo ----------
 // RSV = prenotazioni attive (non scadute, di un ordine ancora aperto). Se la tabella non risponde il sito conta tutto.
 let RSV=[];
 async function resLoad(){try{const a=await sb.from('craft_reservations').select('*');if(a.error||!(a.data||[]).length){RSV=[];return}
  const o=await sb.from('craft_orders').select('id,status');if(o.error){RSV=[];return}const open=new Set((o.data||[]).filter(x=>x.status!=='done').map(x=>x.id));
  RSV=a.data.filter(r=>open.has(r.order_id)&&new Date(r.expires_at).getTime()>Date.now())}catch(e){RSV=[]}}
+// registro prestiti: LOK è falso se il database non ha ancora la tabella (il sito allora la ignora)
+let LN=[],LOK=false;
+async function loanLoad(){try{const a=await sb.from('loans').select('*').order('created_at',{ascending:false}).limit(300);LOK=!a.error;LN=a.error?[]:a.data||[]}catch(e){LOK=false;LN=[]}}
+const loanOpen=()=>LN.filter(l=>l.status==='open');
+const loanOut=(u,k)=>loanOpen().filter(l=>l.lender_id===u&&l.item_id===k);
+const loanSum=L=>num(L.reduce((a,l)=>a+ +l.qty,0));
+// «2 a Altro, 1 a Nome»: a chi è andato il materiale di u
+const loanTxt=(u,k)=>loanOut(u,k).map(l=>num(+l.qty)+' a '+hn(l.borrower_id)).join(', ');
 // magazzino senza i lotti prenotati; except = ordine le cui prenotazioni restano disponibili (è lui che le ha chieste)
 function stockFree(except){const used={};RSV.forEach(r=>{if(r.order_id===except)return;const k=r.user_id+'|'+r.item_id;used[k]=(used[k]||0)+ +r.qty});
+ // quello che è già stato prestato è impegnato (tranne per l'ordine per cui è stato dato)
+ loanOpen().forEach(l=>{if(except&&l.order_id===except)return;const k=l.lender_id+'|'+l.item_id;used[k]=(used[k]||0)+ +l.qty});
  return ST.map(r=>{const u=used[r.user_id+'|'+r.item_id];return u?{...r,qty:num(Math.max(0,+r.qty-u))}:r}).filter(r=>+r.qty>0)}
 // ---------- accesso ----------
 const DS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>';
@@ -921,23 +966,26 @@ function linkBlock(){const a=(n,u,d)=>el('a',{href:u,target:'_blank',rel:'noopen
 function msT(){const SEC=CAT.s,sel=el('select',{id:'m-sec','aria-label':'Categoria'}),f=el('input',{type:'search',id:'m-f',placeholder:'Cerca nel catalogo…','aria-label':'Cerca nel catalogo'}),res=el('div'),own=el('div',{className:'card'}),tm={};
  SEC.forEach(s=>sel.append(el('option',{value:s.id,textContent:s.t})));
  const mine={};myStock().forEach(r=>mine[r.item_id]={n:r.name,c:r.cat,q:+r.qty});
- // salva dopo mezzo secondo dall'ultima modifica; poi le altre pagine rileggono il magazzino
- const save=(k)=>{clearTimeout(tm[k]);tm[k]=setTimeout(async()=>{const r=mine[k];let x;if(r&&r.q>0){x=await sb.from('stock').upsert({user_id:me.id,item_id:k,name:r.n,cat:r.c,qty:r.q,updated_at:new Date().toISOString()},{onConflict:'user_id,item_id'})}else x=await sb.from('stock').delete().eq('user_id',me.id).eq('item_id',k);delete LT.stock;if(fail(x))return;
-  // copia locale aggiornata subito: serve all'avviso dei pip quando il lotto aggiunto fa salire di fascia un power plant
-  if(k.startsWith('m:')){const i=ST.findIndex(y=>y.user_id===me.id&&y.item_id===k);if(r&&r.q>0){if(i>=0)ST[i].qty=r.q;else ST.push({user_id:me.id,item_id:k,name:r.n,cat:r.c,qty:r.q})}else if(i>=0)ST.splice(i,1);pipCheck(true)}},500)};
+ // salva dopo mezzo secondo dall'ultima modifica
+ const save=k=>{clearTimeout(tm[k]);tm[k]=setTimeout(()=>{const r=mine[k];if(r)stockSet(k,r.n,r.c,r.q>0?r.q:0)},500)};
+ const del=(k,r)=>{clearTimeout(tm[k]);const q=r.q>0?r.q:(+(ST.find(y=>y.user_id===me.id&&y.item_id===k)||{}).qty||0);delete mine[k];drawOwn();stockDel(k,r.n,r.c,q)};
+ const jump=el('button',{type:'button',className:'btn ghost jump',onclick:()=>hh.scrollIntoView({behavior:'smooth',block:'start'})}),hh=el('div',{className:'sec'},el('h3',{textContent:'Nel mio hangar'}),el('span',{textContent:'tocca il cestino per eliminare'}));
  const drawOwn=()=>{own.textContent='';Object.entries(mine).filter(([,r])=>r.q>0).sort((a,b)=>a[1].c.localeCompare(b[1].c)||a[1].n.localeCompare(b[1].n)).forEach(([k,r])=>{
    const inp=el('input',{type:'number',min:0,step:'any',value:r.q,'aria-label':'Quantità '+r.n,oninput:e=>{r.q=parseFloat(e.target.value)||0;save(k)},onchange:()=>{if(!(r.q>0)){delete mine[k];drawOwn()}}});
-   let w=0;const x=el('button',{className:'x',title:'Elimina dal magazzino',textContent:'✕',onclick:()=>{if(!w){w=1;x.textContent='Elimina?';x.style.fontSize='13px';x.style.fontWeight='700';setTimeout(()=>{if(w){w=0;x.textContent='✕';x.style.fontSize='';x.style.fontWeight=''}},3000);return}r.q=0;save(k);delete mine[k];drawOwn()}});
-   own.append(el('div',{className:'it'},pic(k,nm(k)),el('div',{},r.n,el('div',{className:'mu',textContent:r.c})),el('div',{className:'qc'},inp,x)))});
-  if(!own.children.length)own.textContent='Non hai ancora aggiunto nulla: usa “Aggiungi” qui sopra.';flush()};
- const add=(sec,i,v)=>{if(!(v>0))return toast('Inserisci una quantità maggiore di zero.',1);const c=mine[i[0]],n=i[4]?i[4]+' · '+i[1]:i[1];if(c)c.q=num(c.q+v);else mine[i[0]]={n,c:sec.t,q:v};save(i[0]);drawOwn();toast('Aggiunto: '+n+' ×'+num(v))};
+   own.append(el('div',{className:'it'},pic(k,nm(k)),el('div',{},r.n,el('div',{className:'mu',textContent:r.c+(loanTxt(me.id,k)?' · in prestito: '+loanTxt(me.id,k):'')})),el('div',{className:'qc'},inp,delBtn('Elimina dal magazzino: '+r.n,()=>del(k,r)))))});
+  const n=own.children.length;jump.hidden=!n;jump.textContent='Quello che hai: '+plur(n,'voce','voci')+' — modifica o elimina ↓';
+  if(!n)own.textContent='Non hai ancora aggiunto nulla: usa “Aggiungi” qui sopra.';flush()};
+ stockRedraw=()=>{for(const k in mine)delete mine[k];myStock().forEach(r=>mine[r.item_id]={n:r.name,c:r.cat,q:+r.qty});drawOwn()};
+ const add=(sec,i,v)=>{if(!(v>0))return toast('Inserisci una quantità maggiore di zero.',1);const c=mine[i[0]],n=i[4]?i[4]+' · '+i[1]:i[1];const prima=c?c.q:0;if(c)c.q=num(c.q+v);else mine[i[0]]={n,c:sec.t,q:v};save(i[0]);drawOwn();
+  // «Annulla» toglie solo l'aggiunta appena fatta: torna la quantità di prima
+  toast('Aggiunto: '+n+' ×'+num(v),0,['Annulla',async()=>{clearTimeout(tm[i[0]]);if(await stockSet(i[0],n,sec.t,prima)){stockRedraw();toast('Aggiunta annullata: '+n)}}])};
  const drawRes=()=>{res.textContent='';const sec=SEC.find(x=>x.id===sel.value),t=nrm(f.value);
   const line=(k,title,sub,extra,get)=>{const q=el('input',{type:'number',min:0,step:'any',value:1,'aria-label':'Quantità da aggiungere'});res.append(el('div',{className:'it'},pic(sec.id,k),el('div',{},title,sub?el('div',{className:'mu',textContent:sub}):null,extra),el('div',{className:'qc'},q,el('button',{className:'btn',textContent:'Aggiungi',onclick:()=>add(sec,get(),parseFloat(q.value))}))))};
   if(sec.id==='m')[...new Set(sec.i.map(i=>i[4]))].filter(m=>!t||nrm(m).includes(t)).slice(0,40).forEach(m=>{const qs=sec.i.filter(i=>i[4]===m),qsel=el('select',{},...qs.map(i=>el('option',{value:i[0],textContent:i[1]})));line(m,m,'Scegli la qualità:',el('div',{},qsel,' ',el('button',{className:'lv',type:'button',textContent:'Dove si trova ↗',onclick:()=>oreInfo(m)})),()=>qs.find(i=>i[0]===qsel.value))});
   else sec.i.filter(i=>!t||nrm(i[1]).includes(t)).slice(0,40).forEach(i=>line(i[1],i[1],i[3],null,()=>i));
   if(!res.children.length)res.textContent='Nessun risultato.';flush()};
  sel.onchange=f.oninput=drawRes;
- show(el('h2',{textContent:'Il mio magazzino'}),el('p',{className:'mu',textContent:'Quello che aggiungi qui compare nel Magazzino ORG e lo vedono tutti i membri. Solo tu puoi modificarlo.'}),el('details',{open:true,className:'card'},el('summary',{textContent:'Aggiungi componenti e materiali'}),el('div',{className:'row',style:'margin-top:10px'},sel,f),res),el('div',{className:'sec'},el('h3',{textContent:'Nel mio hangar'})),own);drawRes();drawOwn()}
+ show(el('h2',{textContent:'Il mio magazzino'}),el('p',{className:'mu',textContent:'Quello che aggiungi qui compare nel Magazzino ORG e lo vedono tutti i membri. Solo tu puoi modificarlo.'}),jump,el('details',{open:true,className:'card'},el('summary',{textContent:'Aggiungi componenti e materiali'}),el('div',{className:'row',style:'margin-top:10px'},sel,f),res),hh,own);drawRes();drawOwn()}
 function mpT(){show(profileCard(),photoCard())}
 // ---------- magazzino org (sola lettura) ----------
 const plN=()=>{const t={};PL.forEach(p=>t[p.item_id]=num((t[p.item_id]||0)+ +p.qty));return t};
@@ -949,10 +997,37 @@ function orgT(){const sel=el('select',{id:'o-cat','aria-label':'Categoria'},el('
    const q=v=>'"'+String(v).replace(/"/g,'""')+'"',rows=[['Articolo','Categoria','Totale','Da usare','Chi lo possiede']].concat(cur.map(x=>[x.n,x.c,String(num(x.t)).replace('.',','),pl[x.k]?String(pl[x.k]).replace('.',','):'',x.w.join(' · ')]));
    const a=el('a',{href:URL.createObjectURL(new Blob(['﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'})),download:'magazzino-org-'+new Date().toISOString().slice(0,10)+'.csv'});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}});
  const d=()=>{OF.s=sel.value;OF.f=f.value;orgM=ms.value;box.textContent='';const s=nrm(f.value),g={};
-  ST.filter(r=>(!sel.value||r.cat===sel.value)&&(!ms.value||r.user_id===ms.value)).forEach(r=>{const x=g[r.item_id]=g[r.item_id]||{k:r.item_id,n:r.name,c:r.cat,t:0,w:[]};x.t+=+r.qty;x.w.push(hn(r.user_id)+': '+num(+r.qty))});
-  cur=Object.values(g).filter(x=>!s||nrm(x.n+' '+x.c).includes(s)).sort((p,q)=>p.n.localeCompare(q.n));cur.forEach(x=>box.append(el('div',{className:'it stkrow'},pic(x.k,nm(x.k)),el('div',{},x.n,el('div',{className:'mu',textContent:x.c+' · '+x.w.join(' · ')+(pl[x.k]?' · da usare: '+num(pl[x.k]):'')})),el('b',{className:'num',textContent:num(x.t)}))));
+  ST.filter(r=>(!sel.value||r.cat===sel.value)&&(!ms.value||r.user_id===ms.value)).forEach(r=>{const x=g[r.item_id]=g[r.item_id]||{k:r.item_id,n:r.name,c:r.cat,t:0,w:[]};x.t+=+r.qty;const pr=loanTxt(r.user_id,r.item_id);x.w.push(hn(r.user_id)+': '+num(+r.qty)+(pr?' (in prestito '+pr+')':''))});
+  cur=Object.values(g).filter(x=>!s||nrm(x.n+' '+x.c).includes(s)).sort((p,q)=>p.n.localeCompare(q.n));cur.forEach(x=>box.append(el('div',{className:'it stkrow'},pic(x.k,nm(x.k)),el('div',{},x.n,el('div',{className:'mu',textContent:x.c+' · '+x.w.join(' · ')+(pl[x.k]?' · da usare: '+num(pl[x.k]):'')})),el('div',{className:'stkend'},el('b',{className:'num',textContent:num(x.t)}),myDel(x.k)))));
   if(!box.children.length)box.textContent=ST.length?'Nessun articolo con questi filtri.':'Il magazzino ORG è vuoto: ogni membro aggiunge le proprie scorte da “Il mio magazzino”.';flush()};
- sel.onchange=ms.onchange=f.oninput=d;show(el('h2',{textContent:'Magazzino ORG'}),el('p',{className:'mu',textContent:'Solo lettura: ognuno modifica il proprio magazzino dalla sua pagina.'}),el('div',{className:'row'},sel,ms,f,exp),box);d()}
+ sel.onchange=ms.onchange=f.oninput=d;stockRedraw=d;show(el('h2',{textContent:'Magazzino ORG'}),el('p',{className:'mu',textContent:'Il cestino elimina solo la tua parte; quella degli altri la gestisce ciascuno. Per cambiare le quantità o aggiungere, apri «Il mio magazzino».'}),el('div',{className:'row'},el('button',{className:'btn',type:'button',textContent:'Il mio magazzino',onclick:()=>go('ms')})),el('div',{className:'row'},sel,ms,f,exp),box);d()}
+// ---------- prestiti ----------
+// Chi dà materiale lo segna qui: resta nel suo magazzino ma risulta impegnato. «Usato» lo scala, «Restituito» chiude e basta.
+// pulsante che chiede un secondo tocco prima di fare qualcosa che cambia le quantità
+function twoTap(label,ask,cls,fn){let w=0,t;const b=el('button',{type:'button',className:cls,textContent:label,onclick:async()=>{if(!w){w=1;b.textContent=ask;t=setTimeout(()=>{w=0;b.textContent=label},4000);return}clearTimeout(t);b.disabled=true;await fn();b.disabled=false;w=0;b.textContent=label}});return b}
+const loanErr=e=>toast(e&&e.message||'Errore',1);
+async function loanAdd(rows){const r=await sb.from('loans').insert(rows.map(x=>({lender_id:me.id,status:'open',note:'',order_id:null,...x})));if(fail(r))return false;await loanLoad();return true}
+async function loanClose(l,out){const r=await sb.rpc('loan_close',{p_id:l.id,p_outcome:out});if(r.error)loanErr(r.error);else toast(out==='used'?'Segnato come usato: tolto dal magazzino':'Segnato come restituito');delete LT.stock;await load(['stock','logs']);stockRedraw()}
+async function loanCancel(l){if(fail(await sb.from('loans').delete().eq('id',l.id)))return;await loanLoad();stockRedraw();toast('Prestito annullato')}
+const loanWhen=d=>new Date(d||Date.now()).toLocaleDateString('it-IT',{day:'numeric',month:'long'});
+async function presT(){const head=[el('h2',{textContent:'Prestiti'}),el('p',{className:'mu',textContent:'Quando dai del materiale a un altro membro, segnalo qui. Resta nel tuo magazzino ma risulta impegnato, finché uno dei due preme «Usato» (viene tolto) o «Restituito».'})];
+ if(!LT.stock)show(...head,skelEl(2));await load(['stock'],20000);if(tab!=='pres')return;
+ if(!LOK)return show(...head,el('div',{className:'card',textContent:'Il registro prestiti non è ancora attivo nel database.'}));
+ const free=r=>num(Math.max(0,+r.qty-loanSum(loanOut(me.id,r.item_id)))),mine=myStock().filter(r=>free(r)>0).sort((a,b)=>a.name.localeCompare(b.name));
+ const it=el('select',{id:'p-it','aria-label':'Materiale da prestare'},el('option',{value:'',textContent:mine.length?'Cosa hai dato…':'Il tuo magazzino è vuoto'}),...mine.map(r=>el('option',{value:r.item_id,textContent:r.name+' (liberi '+free(r)+')'}))),
+  to=el('select',{id:'p-to','aria-label':'A chi'},el('option',{value:'',textContent:'A chi…'}),...Object.values(M).filter(m=>m.approved&&m.id!==me.id).sort((a,b)=>a.handle.localeCompare(b.handle)).map(m=>el('option',{value:m.id,textContent:m.handle}))),
+  q=el('input',{type:'number',id:'p-q',min:0,step:'any',placeholder:'Quantità','aria-label':'Quantità prestata'}),note=el('input',{type:'text',id:'p-n',maxLength:80,placeholder:'Nota (facoltativa)','aria-label':'Nota'}),ok=el('button',{className:'btn',type:'submit',textContent:'Segna prestito'});
+ const form=el('form',{className:'card',onsubmit:async e=>{e.preventDefault();const r=mine.find(x=>x.item_id===it.value),v=parseFloat(q.value);if(!r)return toast('Scegli cosa hai dato.',1);if(!to.value)return toast('Scegli a chi.',1);if(!(v>0))return toast('Inserisci una quantità maggiore di zero.',1);if(v>free(r)+1e-9)return toast('Ne hai liberi solo '+free(r)+'.',1);
+   ok.disabled=true;const done=await loanAdd([{borrower_id:to.value,item_id:r.item_id,name:r.name,cat:r.cat,qty:v,note:note.value.trim()}]);ok.disabled=false;if(done){toast('Prestito segnato: '+r.name+' ×'+num(v)+' a '+hn(to.value));presT()}}},el('div',{className:'row'},it,to,q,note,ok));
+ const row=(l,who,acts)=>el('div',{className:'it'},pic(l.item_id,nm(l.item_id)),el('div',{},l.name+'  ×'+num(+l.qty),el('div',{className:'mu',textContent:who+' · '+loanWhen(l.created_at)+(l.note?' · '+l.note:'')})),el('div',{className:'qc'},...acts));
+ const acts=l=>[el('button',{type:'button',className:'btn ghost',textContent:'Restituito',onclick:()=>loanClose(l,'returned')}),twoTap('Usato','Togliere dal magazzino?','btn ghost',()=>loanClose(l,'used'))];
+ const open=loanOpen(),given=open.filter(l=>l.lender_id===me.id),got=open.filter(l=>l.borrower_id===me.id),others=open.filter(l=>l.lender_id!==me.id&&l.borrower_id!==me.id),closed=LN.filter(l=>l.status!=='open').slice(0,20);
+ const sec=(t,L,empty,mk)=>[el('div',{className:'sec'},el('h3',{textContent:t}),el('span',{textContent:String(L.length)})),el('div',{className:'card'},...(L.length?L.map(mk):[el('span',{className:'mu',textContent:empty})]))];
+ stockRedraw=()=>{if(tab==='pres')presT()};
+ show(...head,form,...sec('Ho dato',given,'Non hai prestiti aperti.',l=>row(l,'a '+hn(l.borrower_id),[...acts(l),delBtn('Annulla prestito segnato per errore: '+l.name,()=>loanCancel(l))])),
+  ...sec('Ho ricevuto (devo restituire)',got,'Non devi restituire nulla.',l=>row(l,'da '+hn(l.lender_id),acts(l))),
+  ...sec('Tra gli altri membri',others,'Nessun prestito aperto.',l=>row(l,hn(l.lender_id)+' → '+hn(l.borrower_id),[])),
+  closed.length?el('details',{style:'margin-top:10px'},el('summary',{textContent:'Chiusi di recente ('+closed.length+')'}),el('div',{className:'card'},...closed.map(l=>row(l,hn(l.lender_id)+' → '+hn(l.borrower_id)+' · '+(l.status==='used'?'usato':'restituito'),[])))):null)}
 // ---------- da usare ----------
 function useT(){const mine=myStock().filter(r=>r.qty>0).sort((a,b)=>a.name.localeCompare(b.name)),sm={};mine.forEach(r=>sm[r.item_id]=r);let cur=null;
  const q=el('input',{type:'number',min:0,step:'any',value:1,id:'u-qty'}),note=el('input',{type:'text',id:'u-note',placeholder:'Es. craft Quantum Drive',maxLength:80}),pick=el('div',{className:'pk'}),go1=el('button',{className:'btn',type:'button',textContent:'Aggiungi alla lista'}),form=el('div',{className:'fl'});
@@ -1146,8 +1221,12 @@ function ordCard(o){const r=ordRec(o),mine=o.user_id===me.id,boss=mine||me.role=
   c.append(el('div',{className:'oq'},el('span',{className:'mu',textContent:full?'Qualità prevista (media sull’ordine)':'Materiali insufficienti per tutto l’ordine'}),full?el('b',{style:'color:'+qCol(q),textContent:q==null?'n.d.':'Q '+q}):null,full?qMeter(q):null,st?el('div',{className:'qcs'},...st.map(x=>qChip(x))):null));
   const by={};pl.forEach(x=>x.picks.forEach(p=>{if(p.u===o.user_id)return;const L=by[p.u]=by[p.u]||[],e=L.find(y=>y.m===x.m&&y.lab===p.lab);if(e)e.use=num(e.use+p.use);else L.push(Object.assign({m:x.m},p))}));const us=Object.keys(by);
   if(us.length){c.append(el('div',{className:'mu',style:'font-size:12px;font-weight:600;margin-top:8px',textContent:mine?'Da chiedere in prestito':'Prestiti per questo ordine'}));
-   us.forEach(u=>c.append(el('div',{className:'ln'},el('div',{},el('b',{textContent:u===me.id?'Tu':hn(u)}),': '+by[u].map(p=>ordQty(p.use,p.m)+' di '+p.m+(p.q!=null?' Q '+p.q:'')).join(', ')),
-    mine?el('button',{className:'btn ghost',type:'button',textContent:'Chiedi in chat',onclick:e=>{e.currentTarget.disabled=true;ordAsk(o,r,u,by[u],e.currentTarget)}}):null)))}
+   us.forEach(u=>{const dati=loanOpen().filter(l=>l.order_id===o.id&&l.lender_id===u),manca=by[u].filter(p=>!dati.some(l=>l.item_id===p.iid));
+    c.append(el('div',{className:'ln'},el('div',{},el('b',{textContent:u===me.id?'Tu':hn(u)}),': '+by[u].map(p=>ordQty(p.use,p.m)+' di '+p.m+(p.q!=null?' Q '+p.q:'')).join(', ')),
+    !manca.length?el('span',{className:'ok',textContent:'✓ consegnato'}):u===me.id&&LOK?el('button',{className:'btn ghost lent',type:'button',textContent:'L’ho consegnato',title:'Lo segna nel registro prestiti',onclick:async e=>{const b=e.currentTarget;b.disabled=true;
+      const rows=manca.map(p=>{const x=ST.find(y=>y.user_id===me.id&&y.item_id===p.iid);return{borrower_id:o.user_id,order_id:o.id,item_id:p.iid,name:x?x.name:p.m,cat:x?x.cat:'Materiali',qty:p.use,note:('Ordine: '+r[0]).slice(0,200)}});
+      if(await loanAdd(rows)){toast('Segnato nel registro prestiti');ordRe()}else b.disabled=false}}):
+    mine?el('button',{className:'btn ghost',type:'button',textContent:'Chiedi in chat',onclick:e=>{e.currentTarget.disabled=true;ordAsk(o,r,u,by[u],e.currentTarget)}}):null))})}
   else if(full)c.append(el('p',{className:'mu',style:'font-size:13px;margin:6px 0 0',textContent:(mine?'Bastano i tuoi lotti':'Bastano i lotti di '+hn(o.user_id))+': nessun prestito da chiedere.'}))}
  if(pl){const res=resBox(o,pl);if(res)c.append(res);
   if(pl.some(x=>x.miss))c.append(el('div',{className:'row',style:'margin-top:8px'},el('button',{className:'btn ghost',type:'button',textContent:'Organizza spedizione di mining',onclick:()=>tripOpen(o,r,pl)})))}
@@ -1194,7 +1273,7 @@ function tripPlan(r,pl,O){const by={},lines=[],places=[],spot=b=>b.place+(b.syst
  return{lines,place:places.join(', ').slice(0,200)}}
 async function tripOpen(o,r,pl){const body=modal('Spedizione di mining',ldEl('Preparo la lista…'));let O;try{O=(await dget('mining.json')).ores}catch(e){return dfail(body,e)}
  const t=tripPlan(r,pl,O),ti=el('input',{type:'text',id:'tr-t',maxLength:120,'aria-label':'Titolo',value:('Mining per «'+r[0]+' × '+o.qty+'»').slice(0,120)}),dt=el('input',{type:'datetime-local',id:'tr-d','aria-label':'Data e ora'}),lo=el('input',{type:'text',id:'tr-l',maxLength:200,'aria-label':'Luogo',value:t.place,placeholder:'Luogo'}),
-  de=el('textarea',{id:'tr-n',maxLength:2000,rows:9,'aria-label':'Dettagli',value:('Materiali che mancano per l’ordine:\n'+t.lines.join('\n')+'\nA fine uscita ognuno carica il bottino in «Il mio magazzino»: l’ordine si aggiorna da solo.').slice(0,2000)}),
+  de=el('textarea',{id:'tr-n',maxLength:2000,rows:9,'aria-label':'Dettagli',value:('Materiali che mancano per l’ordine:\n'+t.lines.join('\n')+'\nA fine uscita aprite questo evento e premete «Dividi il bottino»: l’ordine si aggiorna da solo.').slice(0,2000)}),
   ok=el('button',{className:'btn',type:'submit',textContent:'Crea evento Mining'});
  body.textContent='';body.append(el('form',{className:'frm',onsubmit:async e=>{e.preventDefault();if(!ti.value.trim()||!dt.value)return toast('Titolo e data sono obbligatori',true);ok.disabled=true;
   const x=await sb.from('events').insert({kind:'mining',title:ti.value.trim(),location:lo.value.trim()||null,description:de.value.trim()||null,starts_at:new Date(dt.value).toISOString()});ok.disabled=false;if(fail(x))return;closeModal();toast('Evento creato');go('ev')}},ti,dt,lo,de,ok));dt.focus()}
@@ -1248,7 +1327,11 @@ async function setT(){const head=[el('h2',{textContent:'Set di armatura'}),el('p
   if(!on.length){card.append(el('p',{className:'mu',textContent:'Scegli almeno un pezzo.'}));out.append(card);return}
   const T=el('table');T.append(el('tr',{},...['Materiale','Serve','In magazzino','Manca'].map(x=>el('th',{textContent:x}))));
   Object.keys(need).sort().forEach(m=>{const have=num(t[m]||0),miss=num(Math.max(0,need[m]-have));T.append(el('tr',{},el('td',{},el('b',{textContent:m})),el('td',{className:'num',textContent:ordQty(need[m],m)}),el('td',{className:'num',textContent:ordQty(have,m)}),el('td',{className:'num '+(miss?'bad':'ok'),textContent:miss?ordQty(miss,m):'niente'})))});
-  const cr=craftN(one,t);card.append(stk(T),el('p',{className:cr>=armSel.n?'ok':'mu',textContent:'Con il magazzino di adesso si possono fare '+cr+' set'+(parts.some(p=>p!=='Zaino'&&armSel.off[p])?' con i pezzi scelti':' completi')+'.'}),
+  T.className='armt';
+  const list=el('div',{className:'armm'},...Object.keys(need).sort().map(m=>{const have=num(t[m]||0),miss=num(Math.max(0,need[m]-have)),pc=Math.min(100,Math.round(have/need[m]*100));
+   return el('div',{className:'am'},el('div',{className:'amh'},el('b',{textContent:m}),el('span',{className:'amx '+(miss?'bad':'ok'),textContent:miss?'mancano '+ordQty(miss,m):'✓ c’è'})),
+    el('div',{className:'amb'+(miss?'':' full'),role:'img','aria-label':pc+'% di quello che serve'},el('i',{style:'width:'+pc+'%'})),el('div',{className:'mu',textContent:'in magazzino '+ordQty(have,m)+' · serve '+ordQty(need[m],m)}))}));
+  const cr=craftN(one,t);card.append(T,list,el('p',{className:cr>=armSel.n?'ok':'mu',textContent:'Con il magazzino di adesso si possono fare '+cr+' set'+(parts.some(p=>p!=='Zaino'&&armSel.off[p])?' con i pezzi scelti':' completi')+'.'}),
    el('div',{className:'mu',style:'font-size:12px;font-weight:600',textContent:'Chi ha il blueprint'}),el('ul',{},...on.map(p=>{const ow=bpOwnersOfName(g.p[p].name);return el('li',{textContent:p+' ('+g.p[p].name+'): '+(ow.length?ow.map(hn).join(', '):'nessuno')})})));out.append(card)};
  q.oninput=fill;sel.onchange=()=>{armSel.k=sel.value;armSel.off={Zaino:true};draw()};n.oninput=()=>{const v=Math.round(+n.value);if(v>=1&&v<=20){armSel.n=v;draw()}};
  fill();draw();show(...head,el('div',{className:'card'},el('div',{className:'row'},q,sel,n)),out)}
@@ -1309,7 +1392,7 @@ function memberV(id){const m=M[id];if(!m){viewM='';return memT()}
  const draw=()=>{body.textContent='';const t=nrm(f.value);
   if(msub==='st'){const rows=sts.filter(r=>!t||nrm(r.name+' '+r.cat).includes(t)).sort((a,b)=>a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name));
    if(!rows.length)body.append(note(sts.length?'Nessun risultato.':m.handle+' non ha ancora aggiunto nulla al magazzino.'));
-   else{const box=el('div',{className:'card'});let last='';rows.forEach(r=>{if(r.cat!==last){last=r.cat;box.append(el('div',{className:'gh',textContent:r.cat}))}box.append(el('div',{className:'it stkrow'},pic(r.item_id,nm(r.item_id)),el('div',{textContent:r.name}),el('b',{className:'num',textContent:num(+r.qty)})))});body.append(box)}}
+   else{const box=el('div',{className:'card'});let last='';rows.forEach(r=>{if(r.cat!==last){last=r.cat;box.append(el('div',{className:'gh',textContent:r.cat}))}box.append(el('div',{className:'it stkrow'},pic(r.item_id,nm(r.item_id)),el('div',{textContent:r.name}),el('div',{className:'stkend'},el('b',{className:'num',textContent:num(+r.qty)}),id===me.id?myDel(r.item_id):null)))});body.append(box)}}
   else if(msub==='bp'){const rows=bps.map(r=>bm.get(r.bp_id)||[r.bp_id,r.bp_id,'—','']).filter(r=>!t||nrm(r[1]+' '+r[2]).includes(t)).sort((a,b)=>String(a[2]).localeCompare(String(b[2]))||a[1].localeCompare(b[1]));
    if(!rows.length)body.append(note(bps.length?'Nessun risultato.':m.handle+' non ha ancora segnato blueprint.'));
    else{body.append(tbl(['Blueprint','Tipologia','Size'],rows.slice(0,400).map(r=>[el('td',{textContent:r[1]}),el('td',{textContent:r[2]}),el('td',{textContent:r[3]||'—'})])));if(rows.length>400)body.append(el('p',{className:'mu',textContent:'Mostrati i primi 400 su '+rows.length+': usa la ricerca.'}))}}
@@ -1320,6 +1403,7 @@ function memberV(id){const m=M[id];if(!m){viewM='';return memT()}
   flush()};
  const paint=()=>{seg.textContent='';[['st','Magazzino',sts.length],['bp','Blueprint',bps.length],['ph','Foto hangar',phs.length],['lg','Utilizzi',lgs.length]].forEach(([k,l,n])=>seg.append(el('button',{type:'button',className:'chip'+(msub===k?' on':''),'aria-pressed':String(msub===k),textContent:l+' ('+n+')',onclick:()=>{msub=k;f.value='';paint();draw()}})))};
  f.oninput=draw;paint();
+ stockRedraw=()=>{if(tab==='mem'&&viewM===id)memberV(id)};
  const sp=specList(m),head=el('div',{className:'card'},el('div',{className:'mh2'},av(id,'xl'),el('div',{},el('h2',{textContent:m.handle}),el('span',{className:'pill '+(m.role==='admin'?'warn':'ok'),textContent:m.role==='admin'?'admin':'membro'}),m.bio?el('p',{className:'bio',textContent:m.bio}):null,
   sp.length?el('div',{className:'chips'},...sp.map(x=>el('span',{className:'chip on',textContent:x}))):null,m.ship?shipLine(m.ship):null)));
  show(el('div',{className:'row'},el('button',{className:'btn ghost',type:'button',textContent:'← Tutti i membri',onclick:()=>{viewM='';memT();window.scrollTo(0,0)}})),head,
@@ -1768,6 +1852,49 @@ function crewPick(ev,row){const fleet=[...new Set([...((M[me.id]&&M[me.id].fleet
 function rsvpBox(ev,mine,my,opts){const bs=[],ls=[];Object.keys(opts).forEach(s=>{const U=mine.filter(r=>r.status===s),names=U.map(r=>hn(r.member_id)).join(', ')||'nessuno',id='rs-'+s+'-'+ev.id,list=el('p',{className:'rsn mu',id,hidden:true,textContent:opts[s]+': '+names});
   const b=el('button',{type:'button',className:'rsvc'+(my===s?' me':''),'aria-expanded':'false','aria-controls':id,title:names,onclick:()=>{const o=list.hidden;list.hidden=!o;b.setAttribute('aria-expanded',String(o))}},el('b',{textContent:opts[s]+' ('+U.length+')'}),U.length?el('span',{className:'avs','aria-hidden':'true'},...U.slice(0,4).map(r=>av(r.member_id,'sm')),U.length>4?el('span',{className:'mu',textContent:'+'+(U.length-4)}):null):null);bs.push(b);ls.push(list)});
  return el('div',{className:'rsvp'},...bs,...ls)}
+// ---------- divisione del bottino ----------
+const scu=v=>num(v).toLocaleString('it-IT')+' SCU';
+// parti uguali al centesimo di SCU: i centesimi che avanzano vanno ai primi
+const splitEq=(v,n)=>{const tot=Math.round(v*100),base=Math.floor(tot/n);return Array.from({length:n},(_,i)=>(base+(i<tot-base*n?1:0))/100)};
+function haulOpen(ev,yes){const sec=CAT.s.find(x=>x.id==='m'),mats=[...new Set(sec.i.map(i=>i[4]))].sort((a,b)=>a.localeCompare(b));
+ const all=Object.values(M).filter(m=>m.approved).sort((a,b)=>(yes.includes(b.id)-yes.includes(a.id))||a.handle.localeCompare(b.handle));
+ const crew=new Set(yes.filter(id=>M[id]&&M[id].approved));if(!crew.size)crew.add(me.id);
+ const rows=[{m:'',id:'',v:0,ov:{}}],who=el('div',{className:'row hcrew'}),loot=el('div'),quote=el('div',{id:'h-quote'});
+ const body=modal('Dividi il bottino',el('p',{className:'mu',textContent:ev.title+' · inserisci cosa avete estratto: il sito propone parti uguali, che puoi correggere. Confermando, le quote entrano nei magazzini.'}));
+ const sel=()=>all.filter(m=>crew.has(m.id)),reset=()=>rows.forEach(r=>r.ov={});
+ // quota di un membro per una riga: quella scritta a mano, altrimenti la parte uguale
+ const part=(r,i)=>{const id=sel()[i].id;return id in r.ov?r.ov[id]:splitEq(r.v,sel().length)[i]};
+ const drawQuote=()=>{quote.textContent='';const m=sel();rows.forEach(r=>{if(!r.id||!(r.v>0)||!m.length)return;const sum=el('span'),upd=()=>{const t=num(m.reduce((a,_,i)=>a+part(r,i),0));sum.textContent='Assegnati '+scu(t)+' di '+scu(r.v);sum.className=Math.abs(t-r.v)<0.005?'ok':'bad'};
+   quote.append(el('div',{className:'gh',textContent:r.m+' · '+r.id.split('|')[1]}),...m.map((x,i)=>el('label',{className:'hq'},el('span',{textContent:x.handle}),el('input',{type:'number',min:0,step:'any',value:part(r,i),'aria-label':'Quota di '+x.handle+' · '+r.m,oninput:e=>{r.ov[x.id]=Math.max(0,parseFloat(e.target.value)||0);upd()}}))),el('div',{style:'font-size:13px;margin:2px 0 8px'},sum));upd()})};
+ const drawWho=()=>{who.textContent='';all.forEach(m=>who.append(el('label',{className:'chip'+(crew.has(m.id)?' on':'')},el('input',{type:'checkbox',checked:crew.has(m.id),onchange:e=>{e.target.checked?crew.add(m.id):crew.delete(m.id);reset();drawWho();drawQuote()}}),' '+m.handle)))};
+ const drawLoot=()=>{loot.textContent='';rows.forEach((r,k)=>{
+   const q=el('select',{'aria-label':'Qualità',onchange:e=>{r.id=e.target.value;drawQuote()}}),fillQ=()=>{q.textContent='';sec.i.filter(i=>i[4]===r.m).forEach(i=>q.append(el('option',{value:i[0],textContent:i[1]})));if(r.id)q.value=r.id;else r.id=q.value||''},
+    ms=el('select',{'aria-label':'Minerale',onchange:e=>{r.m=e.target.value;r.id='';r.ov={};fillQ();drawQuote()}},el('option',{value:'',textContent:'Minerale…'}),...mats.map(m=>el('option',{value:m,textContent:m})));
+   ms.value=r.m;fillQ();
+   loot.append(el('div',{className:'hl'},ms,q,el('input',{type:'number',min:0,step:'any',placeholder:'SCU','aria-label':'SCU estratti',value:r.v||'',oninput:e=>{r.v=Math.max(0,parseFloat(e.target.value)||0);r.ov={};drawQuote()}}),
+    rows.length>1?delBtn('Togli questa riga',()=>{rows.splice(k,1);drawLoot();drawQuote()}):el('span')))})};
+ const ok=el('button',{className:'btn',type:'button',id:'h-ok',textContent:'Conferma e aggiungi ai magazzini',onclick:async()=>{const m=sel(),shares=[];
+   rows.forEach(r=>{if(r.id&&r.v>0)m.forEach((x,i)=>{const v=num(part(r,i));if(v>0)shares.push({member_id:x.id,item_id:r.id,qty:v})})});
+   if(!shares.length)return toast('Scegli almeno un minerale, la quantità e chi c’era.',1);
+   ok.disabled=true;const res=await sb.rpc('haul_add',{p_event:ev.id,p_shares:shares});if(res.error){ok.disabled=false;return toast(res.error.message,1)}
+   delete LT.stock;await load(['stock']);closeModal();toast('Bottino diviso: le quote sono nei magazzini');if(tab==='ev')evT()}});
+ body.append(el('div',{className:'mu hh',textContent:'1. Chi c’era'}),who,el('div',{className:'mu hh',textContent:'2. Cosa avete estratto'}),loot,
+  el('button',{type:'button',className:'btn ghost',textContent:'+ Aggiungi minerale',onclick:()=>{rows.push({m:'',id:'',v:0,ov:{}});drawLoot()}}),el('div',{className:'mu hh',textContent:'3. Quote'}),quote,el('div',{style:'margin-top:12px'},ok));
+ drawWho();drawLoot();drawQuote()}
+// storico delle divisioni e uscite Mining concluse (spariscono da «In programma» dopo un giorno)
+function haulHistory(hauls,shares,past,rsvp){const box=[];
+ const todo=past.filter(ev=>!hauls.some(h=>h.event_id===ev.id)&&haulCan(ev,rsvp.filter(r=>r.event_id===ev.id)));
+ if(todo.length)box.push(el('h2',{textContent:'Uscite concluse: bottino da dividere'}),el('div',{className:'card'},...todo.map(ev=>el('div',{className:'ln'},el('div',{},el('b',{textContent:ev.title}),el('span',{className:'mu',textContent:' · '+loanWhen(ev.starts_at)})),
+  el('button',{type:'button',className:'btn ghost',textContent:'Dividi il bottino',onclick:()=>haulOpen(ev,rsvp.filter(r=>r.event_id===ev.id&&r.status==='yes').map(r=>r.member_id))})))));
+ if(!hauls.length)return box;
+ const tot={};shares.forEach(x=>tot[x.member_id]=num((tot[x.member_id]||0)+ +x.qty));
+ box.push(el('h2',{textContent:'Storico bottini'}),el('p',{className:'mu',textContent:'Ricevuto in tutto: '+Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([u,v])=>hn(u)+' '+scu(v)).join(' · ')}),
+  ...hauls.map(h=>{const by={};shares.filter(x=>x.haul_id===h.id).forEach(x=>(by[x.member_id]=by[x.member_id]||[]).push(scu(+x.qty)+' di '+x.name));
+   return el('div',{className:'card haul'},el('b',{textContent:h.title}),el('div',{className:'mu',style:'font-size:13px',textContent:loanWhen(h.created_at)+' · registrato da '+hn(h.created_by)}),
+    ...Object.entries(by).map(([u,L])=>el('div',{style:'font-size:14px'},el('b',{textContent:hn(u)}),': '+L.join(', '))),
+    h.created_by===me.id||me.role==='admin'?el('div',{className:'row',style:'margin-top:8px'},twoTap('Annulla divisione','Togliere le quote dai magazzini?','btn ghost',async()=>{const r=await sb.rpc('haul_undo',{p_id:h.id});if(r.error)return toast(r.error.message,1);delete LT.stock;await load(['stock']);toast('Divisione annullata');evT()})):null)}));
+ return box}
+const haulCan=(ev,rs)=>ev.created_by===me.id||me.role==='admin'||rs.some(r=>r.member_id===me.id&&r.status==='yes');
 // modulo «Nuovo evento»: resta lo stesso nodo finché la scheda è aperta, così un aggiornamento non cancella quello che si sta scrivendo
 function evForm(){
   const kindS=el('select',{},el('option',{value:'mining',textContent:'Mining'}),el('option',{value:'hauling',textContent:'Hauling'}));
@@ -1795,10 +1922,15 @@ async function evT(){
   const since=new Date(Date.now()-864e5).toISOString();
   const q=await sb.from('events').select('id,kind,title,location,description,starts_at,created_by').gte('starts_at',since).order('starts_at',{ascending:true}).limit(60);
   const list=q.data||[];
-  const ids=list.map(e=>e.id);
-  const [{data:rs},{data:mm}]=await Promise.all([
+  const [hq,pq]=await Promise.all([sb.from('hauls').select('*').order('created_at',{ascending:false}).limit(15),
+    sb.from('events').select('id,kind,title,starts_at,created_by').eq('kind','mining').lt('starts_at',since).gte('starts_at',new Date(Date.now()-14*864e5).toISOString()).order('starts_at',{ascending:false}).limit(10)]);
+  const haulOn=!hq.error,hauls=haulOn?hq.data||[]:[],past=haulOn?pq.data||[]:[];
+  const ids=list.concat(past).map(e=>e.id);
+  const [{data:rs},{data:mm},hs]=await Promise.all([
     ids.length?sb.from('event_rsvp').select('*').in('event_id',ids):{data:[]},
-    sb.from('members').select('notify_discord,notify_email').eq('id',me?.id).maybeSingle()]);
+    sb.from('members').select('notify_discord,notify_email').eq('id',me?.id).maybeSingle(),
+    hauls.length?sb.from('haul_shares').select('*').in('haul_id',hauls.map(h=>h.id)):{data:[]}]);
+  const shares=hs.data||[];
   // se nel frattempo si è cambiata scheda o è partito un aggiornamento più recente, non ridisegnare
   if(!me||tab!=='ev'||seq!==EV.seq)return;
   fail(q);
@@ -1818,7 +1950,12 @@ async function evT(){
     }}));
     const more=[el('button',{type:'button',className:'btn ghost evics',textContent:'Aggiungi al calendario',title:'Scarica il file .ics (durata indicativa 2 ore)',onclick:()=>icsSave(ev)}),
       el('a',{className:'btn ghost evgc',href:gcalUrl(ev),target:'_blank',rel:'noopener',textContent:'Google Calendar'})];
-    if(ev.kind==='mining'&&new Date(ev.starts_at)<=new Date())more.push(el('button',{type:'button',className:'btn ghost',textContent:'Carica il bottino',onclick:()=>go('ms')}));
+    if(ev.kind==='mining'&&new Date(ev.starts_at)<=new Date()){
+      const diviso=hauls.some(h=>h.event_id===ev.id);
+      if(haulOn&&haulCan(ev,mine))more.push(el('button',{type:'button',className:diviso?'btn ghost':'btn',textContent:diviso?'Dividi altro bottino':'Dividi il bottino',onclick:()=>haulOpen(ev,yes.map(r=>r.member_id))}));
+      if(diviso)more.push(el('span',{className:'ok',textContent:'✓ bottino diviso'}));
+      more.push(el('button',{type:'button',className:'btn ghost',textContent:haulOn?'Aggiungi solo il mio':'Carica il bottino',onclick:()=>go('ms')}));
+    }
     if(isAdmin||ev.created_by===me.id)more.push(el('button',{type:'button',className:'btn ghost',textContent:'Elimina',onclick:async()=>{
       if(!confirm('Eliminare questo evento?'))return;
       if(fail(await sb.from('events').delete().eq('id',ev.id)))return;
@@ -1852,15 +1989,16 @@ async function evT(){
     nw,form,
     el('h2',{textContent:'In programma'}),
     ...(cards.length?cards:[emptyBox('ev','Nessun evento in programma.','Organizza la prossima uscita di mining o hauling: data, luogo e chi viene.','Crea il primo evento',()=>{if(!form.classList.contains('open')&&getComputedStyle(nw).display!=='none')nw.click();form.scrollIntoView({block:'center'});form.querySelector('input').focus({preventScroll:true})})]),
+    ...haulHistory(hauls,shares,past,rs||[]),
     notify);
   if(act)act.focus({preventScroll:true});
   else if(actId)document.getElementById(actId)?.focus({preventScroll:true});
 }
-const T={home:['Home',homeT],news:['News',newsT],ev:['Eventi',evT],org:['Magazzino ORG',orgT],use:['Da usare',useT],log:['Log',logT],craft:['Craft Planner',craftT],bp:['Blueprint',bpT],ord:['Ordini di gruppo',()=>{OR=null;return ordT()}],set:['Set armatura',setT],mem:['Membri',memT],gal:['Hangar',galT],ut:['Siti utili',utT],mt:['Manutenzione',mtT],db:['Database',dbT],mp:['Profilo',mpT],ms:['Il mio magazzino',msT]};
+const T={home:['Home',homeT],news:['News',newsT],ev:['Eventi',evT],org:['Magazzino ORG',orgT],use:['Da usare',useT],pres:['Prestiti',presT],log:['Log',logT],craft:['Craft Planner',craftT],bp:['Blueprint',bpT],ord:['Ordini di gruppo',()=>{OR=null;return ordT()}],set:['Set armatura',setT],mem:['Membri',memT],gal:['Hangar',galT],ut:['Siti utili',utT],mt:['Manutenzione',mtT],db:['Database',dbT],mp:['Profilo',mpT],ms:['Il mio magazzino',msT]};
 const ICO=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
 const G=[['home','Home',ICO('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>'),['home','news'],'Novità e riepilogo della org','Home'],
  ['ev','Eventi',ICO('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),['ev'],'Eventi di mining e hauling con promemoria Discord','Eventi'],
- ['wh','Magazzino',ICO('<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'),['org','use','log'],'Scorte della org, cosa stai usando e il registro','Magazzino'],
+ ['wh','Magazzino',ICO('<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'),['org','use','pres','log'],'Scorte della org, cosa stai usando e il registro','Magazzino'],
  ['cr','Craft',ICO('<path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/>'),['craft','ord','bp','set'],'Cosa possiamo costruire, ordini di gruppo e chi ha i blueprint','Craft'],
  ['co','Membri',ICO('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.5 3.5 6"/>'),['mem','gal'],'I membri, i loro profili e gli hangar','Membri'],
  ['db','Database',ICO('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'),['db'],'Tutti i dati del gioco: oggetti, navi, componenti, blueprint, missioni e minerali','Database'],
