@@ -2,6 +2,18 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.20.1 — 11/12/2026
+
+Prestiti e divisione del bottino attivi
+
+**Magazzino**
+
+- Il database è aggiornato: la pagina «Prestiti», «L’ho consegnato» negli ordini e «Dividi il bottino» negli eventi Mining sono ora utilizzabili.
+
+**Dettagli tecnici**
+
+- Migrazione 20261211000000_prestiti_e_bottino.sql applicata dall’editor SQL di Supabase.
+
 ## 0.20.0 — 11/12/2026
 
 Cestino, prestiti, divisione del bottino
@@ -26,10 +38,6 @@ Cestino, prestiti, divisione del bottino
 
 - Home più compatta: i due pulsanti del magazzino si vedono senza scorrere.
 - Set armatura: una riga per materiale con barra e quantità mancante.
-
-**Da sapere**
-
-- Prestiti e divisione del bottino si accendono quando il database è aggiornato (migrazione ancora da applicare).
 
 **Dettagli tecnici**
 

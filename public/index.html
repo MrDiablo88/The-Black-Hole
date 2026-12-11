@@ -421,12 +421,14 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 // Registro versioni. Ogni aggiornamento pubblicato va aggiunto in testa a questa lista.
 // Numerazione: 0.X.0 per le novità, 0.X.Y per le correzioni. Il numero beta cambia in 1.0 all'uscita dalla beta.
 const CHANGELOG=[
+ {v:'0.20.1',d:'11/12/2026',t:'Prestiti e divisione del bottino attivi',g:[
+  ['Magazzino',['Il database è aggiornato: la pagina «Prestiti», «L’ho consegnato» negli ordini e «Dividi il bottino» negli eventi Mining sono ora utilizzabili.']],
+  ['Dettagli tecnici',['Migrazione 20261211000000_prestiti_e_bottino.sql applicata dall’editor SQL di Supabase.']]]},
  {v:'0.20.0',d:'11/12/2026',t:'Cestino, prestiti, divisione del bottino',g:[
   ['Magazzino',['Cestino per eliminare un materiale: in «Il mio magazzino», nel Magazzino ORG (solo sulle proprie voci) e nel proprio profilo. Subito dopo si può premere «Annulla».','Dopo «Aggiungi» c’è «Annulla», che toglie solo l’aggiunta appena fatta.','In cima a «Il mio magazzino» un pulsante porta alla lista di quello che si possiede.']],
   ['Prestiti',['Nuova pagina «Prestiti» (nel gruppo Magazzino): si segna cosa si è dato e a chi. «Usato» lo toglie dal magazzino di chi l’ha prestato, «Restituito» chiude il prestito.','Negli ordini di gruppo il pulsante «L’ho consegnato» registra il prestito; il materiale impegnato non viene contato per gli altri ordini.']],
   ['Bottino',['Dall’evento Mining, «Dividi il bottino»: si scelgono presenti, minerali, qualità e SCU, il sito propone parti uguali modificabili e le aggiunge ai magazzini. Può farlo chi organizza o partecipa.','In fondo alla scheda Eventi lo storico dei bottini, con la possibilità di annullare una divisione sbagliata.']],
   ['Telefono',['Home più compatta: i due pulsanti del magazzino si vedono senza scorrere.','Set armatura: una riga per materiale con barra e quantità mancante.']],
-  ['Da sapere',['Prestiti e divisione del bottino si accendono quando il database è aggiornato (migrazione ancora da applicare).']],
   ['Dettagli tecnici',['Migrazione 20261211000000_prestiti_e_bottino.sql: tabelle loans, hauls, haul_shares; funzioni loan_close, haul_add, haul_undo; il backup giornaliero include le nuove tabelle (il ripristino da Manutenzione non le gestisce ancora).','public/index.html: stockSet/stockDel/delBtn, toast con pulsante, presT, haulOpen/haulHistory, stockFree considera i prestiti aperti.','tests/sim.js: nuovi controlli su cestino, prestiti, bottino e vista telefono.']]]},
  {v:'0.19.2',d:'11/12/2026',t:'Dove si trovano Aluminum, Stileron e Ghiaccio',g:[
   ['Correzioni',['Per Aluminum, Stileron e Pressurized Ice il sito ora indica dove estrarli: prima diceva che non risultavano punti di estrazione (22 ricette su 83 ne usano almeno uno).','Chat: il proprio messaggio non compare più due volte, quello che si scrive durante un invio non si cancella e il conto dei messaggi da leggere non si azzera per errore.','Navi 600i e 890 Jump: la corazza di serie ha il nome giusto (prima «350r Ship Armor»).']],
