@@ -310,7 +310,7 @@
     3885
    ]
   },
-  "aluminium": {
+  "aluminum": {
    "resources": [
     "Ore_Aluminum"
    ],
@@ -5110,7 +5110,7 @@
     3200
    ]
   },
-  "sileron": {
+  "stileron": {
    "resources": [
     "Ore_Stileron"
    ],

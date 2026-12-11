@@ -413,6 +413,20 @@ async function run() {
     const shown = await page.textContent('#chatl');
     ok(label + ': messaggio compare in chat', shown.includes('Messaggio di prova ' + label));
     await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-chat.png` });
+    // 7b) chat: niente doppioni se il tempo reale arriva prima, testo scritto durante l'invio conservato, badge non azzerato
+    const chatFix = await page.evaluate(async () => {
+      const m = CH.msgs[CH.msgs.length - 1], n = CH.msgs.length; CH.rt = true; chatAdd(m); const dup = CH.msgs.length - n;
+      const i = document.querySelector('#chati'); i.value = 'primo'; const p = chatSend(); i.value = 'secondo, scritto durante l’invio'; await p; const kept = i.value; i.value = '';
+      const seen = CH.seen, all = CH.msgs; CH.msgs = []; chatBadge(); const same = CH.seen === seen && seen > 0; CH.msgs = all;
+      const a = chatLoad(); chatSet(CH.msgs.slice(0, -1)); const len = CH.msgs.length; await a; const stale = CH.msgs.length === len; CH.rt = false; await chatLoad();
+      return { dup, kept, same, stale };
+    });
+    ok(label + ': chat senza doppioni, con il testo in scrittura conservato', chatFix.dup === 0 && /^secondo/.test(chatFix.kept), JSON.stringify(chatFix));
+    ok(label + ': chat, un elenco vuoto non azzera i letti e una lettura superata viene ignorata', chatFix.same && chatFix.stale, JSON.stringify(chatFix));
+    // 7c) dati di mining: ogni materiale delle ricette che si estrae ha i suoi luoghi (Aluminum, Stileron, Pressurized Ice)
+    const noOre = await page.evaluate(async () => { const O = (await dget('mining.json')).ores; return [...new Set(CAT.c.flatMap(r => r[6].map(x => x[0])))].filter(n => { const k = oreKey(O, n); return !k || !(O[k].belts || []).length; }); });
+    // Sadaryx e Carinite non hanno giacimenti nella fonte dati: sono le sole eccezioni ammesse
+    ok(label + ': materiali delle ricette con i loro luoghi di estrazione (Aluminum, Stileron, Pressurized Ice compresi)', noOre.every(n => n === 'Sadaryx' || n === 'Carinite'), noOre.join(', '));
     await page.locator('#chatp .x').first().click().catch(() => {});
 
     // 8) assistente IA: domanda e risposta

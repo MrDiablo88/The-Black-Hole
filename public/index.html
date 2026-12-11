@@ -404,6 +404,9 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 // Registro versioni. Ogni aggiornamento pubblicato va aggiunto in testa a questa lista.
 // Numerazione: 0.X.0 per le novità, 0.X.Y per le correzioni. Il numero beta cambia in 1.0 all'uscita dalla beta.
 const CHANGELOG=[
+ {v:'0.19.2',d:'11/12/2026',t:'Dove si trovano Aluminum, Stileron e Ghiaccio',g:[
+  ['Correzioni',['Per Aluminum, Stileron e Pressurized Ice il sito ora indica dove estrarli: prima diceva che non risultavano punti di estrazione (22 ricette su 83 ne usano almeno uno).','Chat: il proprio messaggio non compare più due volte, quello che si scrive durante un invio non si cancella e il conto dei messaggi da leggere non si azzera per errore.','Navi 600i e 890 Jump: la corazza di serie ha il nome giusto (prima «350r Ship Armor»).']],
+  ['Dettagli tecnici',['public/data/mining.json: chiavi aluminium → aluminum e sileron → stileron, come le risorse di gioco (Ore_Aluminum, Ore_Stileron). public/index.html: oreKey() rimanda Pressurized Ice a ice (si ottiene raffinando Raw Ice) e oreInfo() usa la stessa ricerca.','Chat: chatLoad() ignora le risposte superate (CH.seq) e rilegge i membri solo per autori mai visti (CH.miss); nuove chatSet() e chatAdd(); chatSend() svuota il campo solo se non è cambiato; chatBadge() non salva 0; chiudendo la chat il focus torna al pulsante.','go() chiude il riquadro della qualità prevista: pushState non genera hashchange e il riquadro poteva restare sopra la scheda nuova.','Nomi delle corazze ARMR_ORIG_600i e ARMR_ORIG_890J in items-index.json e in cinque file ships/, dalla correzione di scunpacked-data del 10/12 (4.10.3 LIVE).','Fonti: voidput/sc-gamedata-dumps 5.0.204.35660 (PTU). Ricette e modificatori degli 83 prodotti invariati. tests/sim.js: nove controlli in più su chat e mining.']]]},
  {v:'0.19.1',d:'10/12/2026',t:'Equipaggio degli eventi attivo',g:[
   ['Eventi',['Chi risponde «Parteciperò» può ora scegliere nave e ruolo: la scheda mostra i ruoli coperti e quelli che mancano.']],
   ['Dettagli tecnici',['Migrazione 20261210000000_equipaggio_eventi.sql applicata al database.']]]},
@@ -747,7 +750,7 @@ async function miView(bar,out){const OR=(await dget('mining.json')).ores,st=S.mi
  const apply=()=>{const t=st.q.toLowerCase();pager(out,rows.filter(r=>!t||mt(r[1].toLowerCase(),t)),r=>card(r[1],(r[3]?'Signature '+r[3]+' · ':'')+(r[2]?'Presente in '+r[2]+' punti di estrazione':'Nessun punto di estrazione noto'),[],()=>oreInfo(r[0],true)),'minerali')};
  q.oninput=()=>{st.q=q.value.trim();apply()};bar.append(el('div',{className:'row'},q));apply()}
 async function oreInfo(name,sig){const body=modal(cap(name),skelEl(3));let OR;try{OR=(await dget('mining.json')).ores}catch(e){return dfail(body,e)}
- const key=Object.keys(OR).find(k=>nk(k)===nk(name))||Object.keys(OR).find(k=>nk(k).startsWith(nk(name))||nk(name).startsWith(nk(k)));body.textContent='';if(!key)return body.append(el('p',{className:'mu',textContent:'Per questo materiale non risultano punti di estrazione nei dati del gioco.'}));
+ const key=oreKey(OR,name)||Object.keys(OR).find(k=>nk(name).startsWith(nk(k)));body.textContent='';if(!key)return body.append(el('p',{className:'mu',textContent:'Per questo materiale non risultano punti di estrazione nei dati del gioco.'}));
  const o=OR[key],by={};o.belts.forEach(b=>(by[b.system||'null']=by[b.system||'null']||[]).push(b));body.append(el('p',{className:'mu',textContent:'Dove si trova '+cap(key)+', dai dati del gioco. La “probabilità” si confronta solo tra luoghi dello stesso tipo di estrazione (nave, a mano…).'}));
  if(sig&&o.signatures&&o.signatures.length)body.append(el('p',{className:'sigbox'},el('b',{textContent:'Signature osservate: '}),el('span',{textContent:o.signatures.join(' / ')})),el('p',{className:'mu',textContent:'Il valore cambia da giacimento a giacimento: confrontalo con lo scanner in gioco.'}));
  Object.entries(by).forEach(([sy,l])=>body.append(el('div',{className:'sec'},el('h3',{textContent:sy&&sy!=='null'?sy:'Altri luoghi'}),el('span',{textContent:plur(l.length,'luogo','luoghi')})),stk(el('table',{className:'kv wide'},el('tr',{},...['Luogo','Roccia','Tipo','Probabilità','% di materiale'].map(h=>el('th',{textContent:h}))),...l.map(b=>el('tr',{},el('td',{textContent:b.place||''}),el('td',{textContent:hum(String(b.rock||'').replace(/^MineableRock_/,''))}),el('td',{textContent:(KM[b.kind]||hum(b.kind))+(b.tier?' · '+b.tier:'')}),el('td',{textContent:b.spawnShare!=null?String(Math.round(b.spawnShare*1000)/1000):''}),el('td',{textContent:b.minPercent!=null?b.minPercent+'–'+b.maxPercent+'%':''})))))))}
@@ -1128,7 +1131,7 @@ async function ordDiscord(id,event){try{const r=await sb.functions.invoke('order
 const bpCid=()=>{const c={};CAT.b.forEach(r=>c[nrm(r[1])]=r[0]);return c},bpOwnersOfName=n=>{const id=bpCid()[nrm(n)];return id?[...new Set(BP.filter(x=>x.bp_id===id).map(x=>x.user_id))]:[]};
 async function ordLoad(){await load(['stock']).catch(()=>{});const r=await sb.from('craft_orders').select('*').order('created_at',{ascending:false});if(r.error)throw r.error;OR=r.data||[];return OR}
 async function ordAsk(o,r,u,picks,btn){const body='@'+hn(u)+', per l’ordine di craft «'+r[0]+' × '+o.qty+'» mi presteresti '+picks.map(x=>ordQty(x.use,x.m)+' di '+x.m+(x.q!=null?' Q '+x.q:'')).join(', ')+'? Grazie! (dagli Ordini di gruppo)';
- const res=await sb.from('chat').insert({user_id:me.id,body:body.slice(0,500)}).select().single();if(fail(res)){btn.disabled=false;return}if(CH.msgs){CH.msgs.push(res.data);CH.sig='';chatPaint()}toast('Richiesta inviata in chat a '+hn(u))}
+ const res=await sb.from('chat').insert({user_id:me.id,body:body.slice(0,500)}).select().single();if(fail(res)){btn.disabled=false;return}chatAdd(res.data);toast('Richiesta inviata in chat a '+hn(u))}
 function ordCard(o){const r=ordRec(o),mine=o.user_id===me.id,boss=mine||me.role==='admin',c=el('div',{className:'card ord'}),pl=r&&o.status!=='done'?ordPlan(r,o.qty,o.user_id,o.id):null;
  c.append(el('div',{className:'oh'},av(o.user_id,'sm'),el('div',{},el('h3',{textContent:o.product+(o.spec?' · '+o.spec:'')+' × '+o.qty}),el('div',{className:'mu',textContent:(mine?'Il tuo ordine':'Ordine di '+hn(o.user_id))+' · '+new Date(o.created_at||Date.now()).toLocaleDateString('it-IT',{day:'numeric',month:'long'})+(o.status==='done'?' · completato':'')}))));
  if(o.note)c.append(el('p',{style:'margin:4px 0',textContent:o.note}));
@@ -1353,7 +1356,8 @@ const fixW=(w,V)=>{if(V.has(w)||w.length<4||/^\d/.test(w))return w;const mx=w.le
 async function asData(){const [B,BD,O]=await Promise.all([dget('blueprints-index.json'),dget('blueprints.json'),dget('mining.json')]);if(!ASV){ASV=new Set();B.forEach(r=>nrm(r[1]).split(' ').forEach(w=>w.length>2&&ASV.add(w)));Object.keys(O.ores).forEach(k=>ASV.add(nk(k)))}return{B,BD,O:O.ores}}
 const asTok=n=>n.split(' ').filter(w=>w&&!STOP.has(w)).map(w=>SYN[w]||fixW(w,ASV)).filter(w=>w.length>1);
 const PIECE=/\b(arms|core|helmet|legs|backpack|undersuit|torso|flight suit)\b/g,gkey=r=>nrm(r[1]).replace(PIECE,' ').replace(/\s+/g,' ').trim(),ttl=t=>t.replace(/\b[a-z]/g,c=>c.toUpperCase());
-const oreKey=(O,n)=>Object.keys(O).find(k=>nk(k)===nk(n))||Object.keys(O).find(k=>nk(k).startsWith(nk(n))&&nk(n).length>3);
+// il ghiaccio pressurizzato si ottiene raffinando il ghiaccio grezzo: i giacimenti sono sotto «ice»
+const oreKey=(O,n)=>{const w=nk(n)==='pressurizedice'?'ice':nk(n);return Object.keys(O).find(k=>nk(k)===w)||Object.keys(O).find(k=>nk(k).startsWith(w)&&w.length>3)};
 const stockOf=(name,uid)=>num(ST.filter(r=>String(r.item_id).startsWith('m:')&&r.item_id.slice(2).split('|')[0].toLowerCase()===String(name).toLowerCase()&&(!uid||r.user_id===uid)).reduce((a,r)=>a+ +r.qty,0));
 const abtn=(t,f,ghost)=>el('button',{className:'btn'+(ghost===false?'':' ghost'),type:'button',textContent:t,onclick:f});
 function openDb(seg,q){closeModal();S.k=seg;const st=S[seg];if(st){st.q=q;if('g'in st)st.g='';if('t'in st)st.t='';if('m'in st)st.m='';if('c'in st)st.c='';if('z'in st)st.z='';if('u'in st)st.u='';if('k'in st)st.k='';if('d'in st)st.d=''}go('db')}
@@ -1592,10 +1596,10 @@ function paintTheme(){const b=$('#th'),d=isDark(),cs=document.querySelector('met
 $('#th').onclick=()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('bhtheme',n)}catch(e){}paintTheme()};
 try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',paintTheme)}catch(e){}paintTheme();
 // ---------- chat a comparsa ----------
-const CH={msgs:[],open:false,sub:null,timer:null,seen:0,busy:false,sig:''};
+const CH={msgs:[],open:false,sub:null,timer:null,seen:0,busy:false,sig:'',seq:0,miss:new Set()};
 const CHI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
 const chatKey=e=>{if(e.key==='Escape'&&CH.open)chatToggle(false)};
-function chatDestroy(){clearInterval(CH.timer);if(CH.sub){try{sb.removeChannel(CH.sub)}catch(e){}}CH.sub=null;CH.rt=false;CH.msgs=[];CH.open=false;CH.sig='';document.removeEventListener('keydown',chatKey);['#chatfab','#chatp'].forEach(s=>{const e=$(s);if(e)e.remove()})}
+function chatDestroy(){clearInterval(CH.timer);if(CH.sub){try{sb.removeChannel(CH.sub)}catch(e){}}CH.sub=null;CH.rt=false;CH.msgs=[];CH.open=false;CH.sig='';CH.seq++;CH.miss.clear();document.removeEventListener('keydown',chatKey);['#chatfab','#chatp'].forEach(s=>{const e=$(s);if(e)e.remove()})}
 function chatInit(){if($('#chatfab'))return;try{CH.seen=+localStorage.getItem('bhchat_seen_'+me.id)||0}catch(e){}
  const badge=el('span',{className:'bdg',id:'chatbdg',hidden:true}),fab=el('button',{id:'chatfab',type:'button',title:'Chat dell’org','aria-label':'Apri la chat dell’org','aria-expanded':'false',onclick:()=>chatToggle()});fab.innerHTML=CHI;fab.append(badge);
  const inp=el('input',{id:'chati',type:'text',maxLength:500,placeholder:'Scrivi un messaggio…',autocomplete:'off','aria-label':'Messaggio'}),
@@ -1604,23 +1608,32 @@ function chatInit(){if($('#chatfab'))return;try{CH.seen=+localStorage.getItem('b
  const host=$('#usr');if(host)host.prepend(fab);else document.body.append(fab);document.body.append(p);document.addEventListener('keydown',chatKey);
  // con il tempo reale attivo basta un controllo ogni minuto; senza, ogni 20 secondi
  chatLoad();CH.timer=setInterval(()=>{if(document.hidden)return;CH.tick=(CH.tick||0)+1;if(!CH.rt||CH.tick%3===0)chatLoad();if(me&&me.role==='admin'){const was=pendN();load(['members']).then(()=>{if(pendN()!==was)nav()}).catch(()=>{})}},20000)}
-async function chatLoad(){const r=await sb.from('chat').select('*').order('created_at',{ascending:false}).limit(100),n=$('#chatn');if(!n)return;
+// vale solo la risposta della richiesta più recente: una lenta non riporta indietro l'elenco
+async function chatLoad(){const s=++CH.seq,r=await sb.from('chat').select('*').order('created_at',{ascending:false}).limit(100),n=$('#chatn');if(!n||s!==CH.seq)return;
  if(r.error){n.hidden=false;n.textContent=/relation|schema cache|chat/i.test(r.error.message)?'La chat non è ancora attiva: un amministratore deve eseguire la parte “chat” di schema.sql in Supabase.':'Chat non raggiungibile: '+r.error.message;return}
- n.hidden=true;CH.msgs=r.data.reverse();if(CH.msgs.some(m=>!M[m.user_id])){try{await load(['members'])}catch(e){}}chatPaint();chatRT()}
+ n.hidden=true;CH.msgs=r.data.reverse();
+ // i membri si rileggono solo per un autore mai visto: chi non è più in elenco non fa ripetere la richiesta a ogni controllo
+ if(CH.msgs.some(m=>!M[m.user_id]&&!CH.miss.has(m.user_id))){try{await load(['members']);CH.msgs.forEach(m=>{if(!M[m.user_id])CH.miss.add(m.user_id)})}catch(e){}if(s!==CH.seq)return}chatPaint();chatRT()}
+// messaggio aggiunto o tolto qui: le letture partite prima non valgono più; senza tempo reale si rilegge subito
+function chatSet(msgs){CH.seq++;CH.msgs=msgs;CH.sig='';chatPaint();if(!CH.rt)chatLoad()}
+// il tempo reale può aver già portato il proprio messaggio prima della risposta dell'invio: niente doppioni
+const chatAdd=msg=>chatSet(CH.msgs.some(m=>m.id===msg.id)?CH.msgs:[...CH.msgs,msg]);
 function chatRT(){if(CH.sub)return;try{CH.sub=sb.channel('chat-room').on('postgres_changes',{event:'*',schema:'public',table:'chat'},()=>chatLoad()).subscribe(st=>{CH.rt=st==='SUBSCRIBED'})}catch(e){}}
-function chatBadge(){const mx=CH.msgs.reduce((a,m)=>Math.max(a,m.id),0);if(CH.open){CH.seen=mx;try{localStorage.setItem('bhchat_seen_'+me.id,mx)}catch(e){}}
+function chatBadge(){const mx=CH.msgs.reduce((a,m)=>Math.max(a,m.id),0);if(CH.open&&mx){CH.seen=mx;try{localStorage.setItem('bhchat_seen_'+me.id,mx)}catch(e){}}
  const n=CH.msgs.filter(m=>m.id>CH.seen&&m.user_id!==me.id).length;['#chatbdg','#tbchatb'].forEach(s=>{const b=$(s);if(b){b.hidden=!n;b.textContent=n>9?'9+':n}})}
 function chatPaint(){const l=$('#chatl');if(!l)return;const sig=CH.msgs.map(m=>m.id+(M[m.user_id]?'a':'b')).join();if(sig===CH.sig)return chatBadge();CH.sig=sig;
  const near=!l.children.length||l.scrollHeight-l.scrollTop-l.clientHeight<90;l.textContent='';
  if(!CH.msgs.length)l.append(el('p',{className:'mu',style:'text-align:center;margin:auto',textContent:'Nessun messaggio. Scrivi il primo!'}));
  let day='';CH.msgs.forEach(m=>{const d=new Date(m.created_at),dk=d.toLocaleDateString('it-IT',{day:'numeric',month:'long'}),mine=m.user_id===me.id;if(dk!==day){day=dk;l.append(el('div',{className:'chd',textContent:dk}))}
-  let del=null;if(mine||me.role==='admin'){del=el('button',{className:'x sm',type:'button',title:'Elimina il messaggio','aria-label':'Elimina il messaggio',textContent:'✕'});let w=0;del.onclick=async()=>{if(!w){w=1;del.textContent='Elimina?';setTimeout(()=>{w=0;del.textContent='✕'},3000);return}if(fail(await sb.from('chat').delete().eq('id',m.id)))return;CH.msgs=CH.msgs.filter(x=>x.id!==m.id);CH.sig='';chatPaint()}}
+  let del=null;if(mine||me.role==='admin'){del=el('button',{className:'x sm',type:'button',title:'Elimina il messaggio','aria-label':'Elimina il messaggio',textContent:'✕'});let w=0;del.onclick=async()=>{if(!w){w=1;del.textContent='Elimina?';setTimeout(()=>{w=0;del.textContent='✕'},3000);return}if(fail(await sb.from('chat').delete().eq('id',m.id)))return;chatSet(CH.msgs.filter(x=>x.id!==m.id))}}
   l.append(el('div',{className:'msg'+(mine?' me':'')},el('div',{className:'mh'},av(m.user_id,'sm'),el('b',{textContent:mine?'Tu':hn(m.user_id)}),el('span',{className:'mu',textContent:d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}),del),el('div',{className:'mb',textContent:m.body})))});
  if(near)l.scrollTop=l.scrollHeight;chatBadge()}
-function chatToggle(v){CH.open=v===undefined?!CH.open:v;const p=$('#chatp'),f=$('#chatfab'),tc=$('#tabbar .tbchat'),tb=$('#tabbar');p.hidden=!CH.open;f.setAttribute('aria-expanded',String(CH.open));f.classList.toggle('on',CH.open);
+function chatToggle(v){CH.open=v===undefined?!CH.open:v;const p=$('#chatp'),f=$('#chatfab'),tc=$('#tabbar .tbchat'),tb=$('#tabbar'),had=!CH.open&&p.contains(document.activeElement);p.hidden=!CH.open;f.setAttribute('aria-expanded',String(CH.open));f.classList.toggle('on',CH.open);
+ // chiudendo, il focus torna al pulsante che apre la chat (tastiera e lettori di schermo)
+ if(had)(tc&&tc.offsetParent?tc:f).focus();
  if(tc){tc.classList.toggle('on',CH.open);tc.setAttribute('aria-expanded',String(CH.open))}if(tb&&tb.offsetHeight)document.documentElement.style.setProperty('--tbh',tb.offsetHeight+'px');
  if(CH.open){CH.sig='';chatPaint();const l=$('#chatl');l.scrollTop=l.scrollHeight;if(!matchMedia('(pointer:coarse)').matches)$('#chati').focus();chatLoad()}else chatBadge()}
-async function chatSend(){const i=$('#chati'),v=i.value.trim();if(!v||CH.busy)return;CH.busy=true;const r=await sb.from('chat').insert({user_id:me.id,body:v}).select().single();CH.busy=false;if(fail(r))return;i.value='';CH.msgs.push(r.data);CH.sig='';chatPaint();const l=$('#chatl');l.scrollTop=l.scrollHeight}
+async function chatSend(){const i=$('#chati'),v=i.value.trim();if(!v||CH.busy)return;CH.busy=true;const r=await sb.from('chat').insert({user_id:me.id,body:v}).select().single();CH.busy=false;if(fail(r))return;if(i.value.trim()===v)i.value='';chatAdd(r.data);const l=$('#chatl');l.scrollTop=l.scrollHeight}
 // ---------- avviso nuovi eventi (tempo reale, come la chat) ----------
 const EV={sub:null,n:0,next:null,bar:null,tick:null,poll:null,ids:new Set(),since:null,gen:0,seq:0,form:null};
 // Controllo di riserva: se il tempo reale non consegna un evento, lo cerca la pagina ogni 30 secondi.
@@ -1877,7 +1890,7 @@ function nav(){const ab=$('#as');if(ab)ab.hidden=!me;if(!me)return navClear();co
  if(!window.__um){window.__um=1;document.addEventListener('click',()=>{const m=$('#um');if(m)m.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('#um');if(m)m.hidden=true}})}
  u.append(gsBtn(),tg,um);if(!window.__gs){window.__gs=1;document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&me){e.preventDefault();gsOpen()}})}}
 const hashTab=()=>{const m=/^#\/([a-z]+)/.exec(location.hash);return m&&T[m[1]]?m[1]:''};
-async function go(k,fromHistory){if(!T[k])k='home';if(k!==tab)delete BE[k];if(k==='mem')viewM='';tab=k;if(grp(k))lastIn[grp(k)[0]]=k;
+async function go(k,fromHistory){qClose();if(!T[k])k='home';if(k!==tab)delete BE[k];if(k==='mem')viewM='';tab=k;if(grp(k))lastIn[grp(k)[0]]=k;
  if(!fromHistory&&hashTab()!==k)history.pushState(null,'','#/'+k);document.title=T[k][0]+' · The Black Hole';
  nav();window.scrollTo(0,0);if(k==='home'){try{await load(['members','stock','bp','plans','logs'],20000)}catch(e){}nav()}else if(!['mp','news','db','ut'].includes(k)){try{await load(null,20000)}catch(e){}nav()}if(tab===k)T[k][1]()}
 window.addEventListener('popstate',()=>{const k=hashTab()||'home';if(me&&k!==tab){closeModal();go(k,true)}});
