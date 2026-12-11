@@ -2,6 +2,24 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.19.2 — 11/12/2026
+
+Dove si trovano Aluminum, Stileron e Ghiaccio
+
+**Correzioni**
+
+- Per Aluminum, Stileron e Pressurized Ice il sito ora indica dove estrarli: prima diceva che non risultavano punti di estrazione (22 ricette su 83 ne usano almeno uno).
+- Chat: il proprio messaggio non compare più due volte, quello che si scrive durante un invio non si cancella e il conto dei messaggi da leggere non si azzera per errore.
+- Navi 600i e 890 Jump: la corazza di serie ha il nome giusto (prima «350r Ship Armor»).
+
+**Dettagli tecnici**
+
+- public/data/mining.json: chiavi aluminium → aluminum e sileron → stileron, come le risorse di gioco (Ore_Aluminum, Ore_Stileron). public/index.html: oreKey() rimanda Pressurized Ice a ice (si ottiene raffinando Raw Ice) e oreInfo() usa la stessa ricerca.
+- Chat: chatLoad() ignora le risposte superate (CH.seq) e rilegge i membri solo per autori mai visti (CH.miss); nuove chatSet() e chatAdd(); chatSend() svuota il campo solo se non è cambiato; chatBadge() non salva 0; chiudendo la chat il focus torna al pulsante.
+- go() chiude il riquadro della qualità prevista: pushState non genera hashchange e il riquadro poteva restare sopra la scheda nuova.
+- Nomi delle corazze ARMR_ORIG_600i e ARMR_ORIG_890J in items-index.json e in cinque file ships/, dalla correzione di scunpacked-data del 10/12 (4.10.3 LIVE).
+- Fonti: voidput/sc-gamedata-dumps 5.0.204.35660 (PTU). Ricette e modificatori degli 83 prodotti invariati. tests/sim.js: nove controlli in più su chat e mining.
+
 ## 0.19.1 — 10/12/2026
 
 Equipaggio degli eventi attivo
