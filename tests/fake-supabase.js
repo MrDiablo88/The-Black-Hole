@@ -16,6 +16,8 @@
   const eqf = (k, v) => r => String(r[k]) === String(v);
   function exec(st) {
     SIM.log.push({ op: st.op, table: st.table, values: st.values || null });
+    // tabelle non ancora create nel database vero: stessa risposta di errore
+    if ((SIM.missing || []).includes(st.table)) return { data: null, error: { message: 'Could not find the table', code: 'PGRST205' } };
     const rows = tbl(st.table);
     if (st.op === 'select') {
       let out = rows.filter(r => st.filters.every(f => f(r)));
@@ -72,7 +74,13 @@
   const session = () => ({ data: { session: window.__SIM_ANON ? null : SESSION }, error: null });
   const client = {
     from: builder,
-    rpc(name) { SIM.log.push({ op: 'rpc', table: name }); return Promise.resolve({ data: name === 'ai_bump' ? 1 : null, error: null }); },
+    rpc(name, args) { SIM.log.push({ op: 'rpc', table: name, values: args || null });
+      // le funzioni del database che cambiano i magazzini, in versione ridotta
+      const add = (u, k, n, q) => { const stock = tbl('stock'), r = stock.find(x => x.user_id === u && x.item_id === k); if (r) r.qty = +r.qty + q; else if (q > 0) stock.push({ user_id: u, item_id: k, name: n, cat: 'Materiali', qty: q }); SIM.db.stock = stock.filter(x => +x.qty > 0); };
+      if (name === 'loan_close') { const l = tbl('loans').find(x => x.id === args.p_id); l.status = args.p_outcome; if (args.p_outcome === 'used') add(l.lender_id, l.item_id, l.name, -l.qty); }
+      if (name === 'haul_add') { const h = { id: ++SEQ, event_id: args.p_event, title: 'Bottino di prova', created_by: 'u-test', created_at: new Date().toISOString() }; tbl('hauls').push(h);
+        for (const q of args.p_shares) { const n = q.item_id.slice(2).replace('|', ' · '); tbl('haul_shares').push({ haul_id: h.id, member_id: q.member_id, item_id: q.item_id, name: n, qty: q.qty }); add(q.member_id, q.item_id, n, q.qty); } }
+      return Promise.resolve({ data: name === 'ai_bump' ? 1 : null, error: null }); },
     functions: { invoke(name, o) { const mode = o && o.body && o.body.mode; SIM.log.push({ op: 'invoke', table: name, values: o && o.body });
       return Promise.resolve({ data: mode === 'chat' ? { text: 'Risposta di prova dal mock.', quota: { used: 1, limit: 40 } } : { text: 'Briefing di prova.', quota: { used: 2, limit: 40 } }, error: null }); } },
     auth: {
