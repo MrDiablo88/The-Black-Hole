@@ -13,7 +13,13 @@
      "tier": "Uncommon",
      "spawnShare": 2.1375,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -23,7 +29,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.71,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -33,7 +45,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.71,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -43,7 +61,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.71,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -53,7 +77,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.71,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -63,7 +93,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.71,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -73,7 +109,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.065,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -83,7 +125,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.065,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -93,7 +141,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.065,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -103,7 +157,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.065,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -113,7 +173,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.852,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -123,7 +189,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.852,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -133,7 +205,13 @@
      "tier": "Epic",
      "spawnShare": 0.6,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3370,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Stanton",
@@ -143,7 +221,13 @@
      "tier": "Epic",
      "spawnShare": 0.6,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3370,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Stanton",
@@ -153,7 +237,13 @@
      "tier": "Epic",
      "spawnShare": 0.6,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3370,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": null,
@@ -163,7 +253,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0855,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -173,7 +269,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.057,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": null,
@@ -183,7 +285,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.04275,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -193,7 +301,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0426,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -203,7 +317,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0426,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": null,
@@ -213,7 +333,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -223,7 +349,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -233,7 +365,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -243,7 +381,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -253,7 +397,13 @@
      "tier": "Epic",
      "spawnShare": 0.02,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3370,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": null,
@@ -263,7 +413,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.00445,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": null,
@@ -273,7 +429,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.00267,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Nyx",
@@ -283,7 +445,8 @@
      "tier": "Uncommon",
      "spawnShare": null,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 1942
     },
     {
      "system": "Nyx",
@@ -293,7 +456,8 @@
      "tier": "Uncommon",
      "spawnShare": null,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 1920
     },
     {
      "system": "Nyx",
@@ -303,7 +467,8 @@
      "tier": "Uncommon",
      "spawnShare": null,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 1927
     }
    ],
    "signatures": [
@@ -323,7 +488,13 @@
      "tier": "Common",
      "spawnShare": 2.64,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -333,7 +504,13 @@
      "tier": "Common",
      "spawnShare": 2.088,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -343,7 +520,13 @@
      "tier": "Common",
      "spawnShare": 2.082,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -353,7 +536,13 @@
      "tier": "Common",
      "spawnShare": 1.788,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4225,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -363,7 +552,13 @@
      "tier": "Common",
      "spawnShare": 1.782,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -373,7 +568,13 @@
      "tier": "Common",
      "spawnShare": 1.32,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -383,7 +584,13 @@
      "tier": "Common",
      "spawnShare": 1.32,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4225,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -393,7 +600,13 @@
      "tier": "Common",
      "spawnShare": 0.0309,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -403,7 +616,13 @@
      "tier": "Common",
      "spawnShare": 0.02685,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4225,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -413,7 +632,13 @@
      "tier": "Common",
      "spawnShare": 0.0267,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Nyx",
@@ -423,7 +648,13 @@
      "tier": "Common",
      "spawnShare": 0.02075,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -433,7 +664,13 @@
      "tier": "Common",
      "spawnShare": 0.0179,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -443,7 +680,13 @@
      "tier": "Common",
      "spawnShare": 0.01789,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -453,7 +696,13 @@
      "tier": "Common",
      "spawnShare": 0.01789,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4225,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -463,7 +712,13 @@
      "tier": "Common",
      "spawnShare": 0.0178,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4225,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -473,7 +728,13 @@
      "tier": "Common",
      "spawnShare": 0.0149,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -483,7 +744,13 @@
      "tier": "Common",
      "spawnShare": 0.0149,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4225,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -493,7 +760,13 @@
      "tier": "Common",
      "spawnShare": 0.00551,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -503,7 +776,13 @@
      "tier": "Common",
      "spawnShare": 0.00459,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Nyx",
@@ -513,7 +792,8 @@
      "tier": "Common",
      "spawnShare": null,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 2142
     }
    ],
    "signatures": [
@@ -533,7 +813,13 @@
      "tier": null,
      "spawnShare": 15.275,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -543,7 +829,13 @@
      "tier": null,
      "spawnShare": 15.275,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -553,7 +845,13 @@
      "tier": null,
      "spawnShare": 15.275,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -563,7 +861,13 @@
      "tier": null,
      "spawnShare": 15.275,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -573,7 +877,13 @@
      "tier": null,
      "spawnShare": 15.275,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -583,7 +893,13 @@
      "tier": null,
      "spawnShare": 15.275,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -593,7 +909,13 @@
      "tier": null,
      "spawnShare": 14.65,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -603,7 +925,13 @@
      "tier": null,
      "spawnShare": 14.65,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -613,7 +941,13 @@
      "tier": null,
      "spawnShare": 14.65,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -623,7 +957,13 @@
      "tier": null,
      "spawnShare": 14.65,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -633,7 +973,13 @@
      "tier": null,
      "spawnShare": 14.65,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -643,7 +989,13 @@
      "tier": null,
      "spawnShare": 14.65,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -653,7 +1005,13 @@
      "tier": null,
      "spawnShare": 14.65,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -663,7 +1021,13 @@
      "tier": null,
      "spawnShare": 14.65,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -673,7 +1037,13 @@
      "tier": null,
      "spawnShare": 7.6375,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -683,7 +1053,13 @@
      "tier": null,
      "spawnShare": 7.6375,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -693,7 +1069,13 @@
      "tier": null,
      "spawnShare": 7.6375,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -703,7 +1085,13 @@
      "tier": null,
      "spawnShare": 7.325,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -713,7 +1101,13 @@
      "tier": null,
      "spawnShare": 7.325,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -723,7 +1117,13 @@
      "tier": null,
      "spawnShare": 7.325,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -733,7 +1133,13 @@
      "tier": null,
      "spawnShare": 7.325,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -743,7 +1149,13 @@
      "tier": null,
      "spawnShare": 7.325,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -753,7 +1165,13 @@
      "tier": null,
      "spawnShare": 7.325,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -763,7 +1181,13 @@
      "tier": null,
      "spawnShare": 7.325,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -773,7 +1197,13 @@
      "tier": null,
      "spawnShare": 7.325,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     }
    ],
    "signatures": [
@@ -794,7 +1224,13 @@
      "tier": "Uncommon",
      "spawnShare": 2.1375,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -804,7 +1240,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.71,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -814,7 +1256,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.71,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -824,7 +1272,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.71,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -834,7 +1288,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.71,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -844,7 +1304,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.71,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -854,7 +1320,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.065,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -864,7 +1336,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.065,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -874,7 +1352,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.065,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -884,7 +1368,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.065,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -894,7 +1384,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.852,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -904,7 +1400,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.852,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": null,
@@ -914,7 +1416,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0855,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -924,7 +1432,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.057,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": null,
@@ -934,7 +1448,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.04275,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -944,7 +1464,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0426,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -954,7 +1480,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0426,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": null,
@@ -964,7 +1496,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -974,7 +1512,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -984,7 +1528,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -994,7 +1544,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": null,
@@ -1004,7 +1560,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.00445,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": null,
@@ -1014,7 +1576,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.00267,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Nyx",
@@ -1024,7 +1592,8 @@
      "tier": "Uncommon",
      "spawnShare": null,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 1942
     },
     {
      "system": "Nyx",
@@ -1034,7 +1603,8 @@
      "tier": "Uncommon",
      "spawnShare": null,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 1920
     },
     {
      "system": "Nyx",
@@ -1044,7 +1614,8 @@
      "tier": "Uncommon",
      "spawnShare": null,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 1927
     }
    ],
    "signatures": [
@@ -1064,7 +1635,13 @@
      "tier": null,
      "spawnShare": 25,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -1074,7 +1651,13 @@
      "tier": null,
      "spawnShare": 25,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -1084,7 +1667,13 @@
      "tier": null,
      "spawnShare": 25,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -1094,7 +1683,13 @@
      "tier": null,
      "spawnShare": 12.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -1104,7 +1699,13 @@
      "tier": null,
      "spawnShare": 8,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -1114,7 +1715,13 @@
      "tier": null,
      "spawnShare": 7,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -1124,7 +1731,13 @@
      "tier": null,
      "spawnShare": 7,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -1134,7 +1747,13 @@
      "tier": null,
      "spawnShare": 6,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -1144,7 +1763,13 @@
      "tier": null,
      "spawnShare": 6,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -1154,7 +1779,13 @@
      "tier": null,
      "spawnShare": 3.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -1164,7 +1795,13 @@
      "tier": null,
      "spawnShare": 3,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -1174,7 +1811,13 @@
      "tier": null,
      "spawnShare": 2.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -1184,7 +1827,13 @@
      "tier": null,
      "spawnShare": 2,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -1194,7 +1843,13 @@
      "tier": null,
      "spawnShare": 1.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -1204,7 +1859,13 @@
      "tier": null,
      "spawnShare": 1.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -1214,7 +1875,13 @@
      "tier": null,
      "spawnShare": 0.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -1224,7 +1891,13 @@
      "tier": null,
      "spawnShare": 0.48077,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -1234,7 +1907,13 @@
      "tier": null,
      "spawnShare": 0.46296,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     }
    ],
    "signatures": [
@@ -1255,7 +1934,13 @@
      "tier": "Rare",
      "spawnShare": 1.08,
      "minPercent": 5.7,
-     "maxPercent": 88.3
+     "maxPercent": 88.3,
+     "sig": 3540,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Stanton",
@@ -1265,7 +1950,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12012,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -1275,7 +1966,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -1285,7 +1982,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -1295,7 +1998,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -1305,7 +2014,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -1315,7 +2030,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -1325,7 +2046,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -1335,7 +2062,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -1345,7 +2078,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -1355,7 +2094,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -1365,7 +2110,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -1375,7 +2126,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -1385,7 +2142,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -1395,7 +2158,13 @@
      "tier": "Legendary",
      "spawnShare": 0.11988,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -1405,7 +2174,13 @@
      "tier": "Rare",
      "spawnShare": 0.054,
      "minPercent": 5.7,
-     "maxPercent": 88.3
+     "maxPercent": 88.3,
+     "sig": 3540,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": null,
@@ -1415,7 +2190,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 5.7,
-     "maxPercent": 88.3
+     "maxPercent": 88.3,
+     "sig": 3540,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Stanton",
@@ -1425,7 +2206,13 @@
      "tier": "Legendary",
      "spawnShare": 0.006,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": null,
@@ -1435,7 +2222,13 @@
      "tier": "Rare",
      "spawnShare": 0.00281,
      "minPercent": 5.7,
-     "maxPercent": 88.3
+     "maxPercent": 88.3,
+     "sig": 3540,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": null,
@@ -1445,7 +2238,13 @@
      "tier": "Rare",
      "spawnShare": 0.00169,
      "minPercent": 5.7,
-     "maxPercent": 88.3
+     "maxPercent": 88.3,
+     "sig": 3540,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": null,
@@ -1455,7 +2254,13 @@
      "tier": "Legendary",
      "spawnShare": 0.00056,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": null,
@@ -1465,7 +2270,13 @@
      "tier": "Legendary",
      "spawnShare": 0.00047,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     }
    ],
    "signatures": [
@@ -1485,7 +2296,13 @@
      "tier": "Rare",
      "spawnShare": 1.35135,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3570,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1495,7 +2312,13 @@
      "tier": "Rare",
      "spawnShare": 1.35,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3570,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1505,7 +2328,13 @@
      "tier": "Rare",
      "spawnShare": 1.35,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3585,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1515,7 +2344,13 @@
      "tier": "Rare",
      "spawnShare": 1.35,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3585,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1525,7 +2360,13 @@
      "tier": "Rare",
      "spawnShare": 1.35,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3570,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1535,7 +2376,13 @@
      "tier": "Rare",
      "spawnShare": 1.35,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1545,7 +2392,13 @@
      "tier": "Rare",
      "spawnShare": 1.35,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3585,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1555,7 +2408,13 @@
      "tier": "Rare",
      "spawnShare": 0.675,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1565,7 +2424,13 @@
      "tier": "Rare",
      "spawnShare": 0.675,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3585,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1575,7 +2440,13 @@
      "tier": "Rare",
      "spawnShare": 0.675,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1585,7 +2456,13 @@
      "tier": "Rare",
      "spawnShare": 0.675,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3570,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": null,
@@ -1595,7 +2472,13 @@
      "tier": "Rare",
      "spawnShare": 0.054,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": null,
@@ -1605,7 +2488,13 @@
      "tier": "Rare",
      "spawnShare": 0.027,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3585,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": null,
@@ -1615,7 +2504,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3570,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Nyx",
@@ -1625,7 +2520,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Nyx",
@@ -1635,7 +2536,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1645,7 +2552,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3570,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1655,7 +2568,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1665,7 +2584,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3585,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Nyx",
@@ -1675,7 +2600,8 @@
      "tier": "Rare",
      "spawnShare": null,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 1800
     },
     {
      "system": "Nyx",
@@ -1685,7 +2611,8 @@
      "tier": "Rare",
      "spawnShare": null,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 1782
     }
    ],
    "signatures": [
@@ -1705,7 +2632,13 @@
      "tier": "Rare",
      "spawnShare": 1.35135,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3570,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1715,7 +2648,13 @@
      "tier": "Rare",
      "spawnShare": 1.35,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3570,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1725,7 +2664,13 @@
      "tier": "Rare",
      "spawnShare": 1.35,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3585,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1735,7 +2680,13 @@
      "tier": "Rare",
      "spawnShare": 1.35,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3585,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1745,7 +2696,13 @@
      "tier": "Rare",
      "spawnShare": 1.35,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3570,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1755,7 +2712,13 @@
      "tier": "Rare",
      "spawnShare": 1.35,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1765,7 +2728,13 @@
      "tier": "Rare",
      "spawnShare": 1.35,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3585,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1775,7 +2744,13 @@
      "tier": "Rare",
      "spawnShare": 0.675,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1785,7 +2760,13 @@
      "tier": "Rare",
      "spawnShare": 0.675,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3585,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1795,7 +2776,13 @@
      "tier": "Rare",
      "spawnShare": 0.675,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1805,7 +2792,13 @@
      "tier": "Rare",
      "spawnShare": 0.675,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3570,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": null,
@@ -1815,7 +2808,13 @@
      "tier": "Rare",
      "spawnShare": 0.054,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": null,
@@ -1825,7 +2824,13 @@
      "tier": "Rare",
      "spawnShare": 0.027,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3585,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": null,
@@ -1835,7 +2840,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3570,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Nyx",
@@ -1845,7 +2856,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Nyx",
@@ -1855,7 +2872,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1865,7 +2888,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3570,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1875,7 +2904,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -1885,7 +2920,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3585,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Nyx",
@@ -1895,7 +2936,8 @@
      "tier": "Rare",
      "spawnShare": null,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 1800
     },
     {
      "system": "Nyx",
@@ -1905,7 +2947,8 @@
      "tier": "Rare",
      "spawnShare": null,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 1782
     }
    ],
    "signatures": [
@@ -1944,7 +2987,13 @@
      "tier": "Common",
      "spawnShare": 2.7,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4195,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -1954,7 +3003,13 @@
      "tier": "Common",
      "spawnShare": 2.64,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4195,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -1964,7 +3019,13 @@
      "tier": "Common",
      "spawnShare": 2.44745,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -1974,7 +3035,13 @@
      "tier": "Common",
      "spawnShare": 2.44745,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4195,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -1984,7 +3051,13 @@
      "tier": "Common",
      "spawnShare": 2.44745,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4195,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -1994,7 +3067,13 @@
      "tier": "Common",
      "spawnShare": 2.4,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -2004,7 +3083,13 @@
      "tier": "Common",
      "spawnShare": 2.4,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -2014,7 +3099,13 @@
      "tier": "Common",
      "spawnShare": 2.088,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4195,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -2024,7 +3115,13 @@
      "tier": "Common",
      "spawnShare": 2.08591,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -2034,7 +3131,13 @@
      "tier": "Common",
      "spawnShare": 1.92943,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -2044,7 +3147,13 @@
      "tier": "Common",
      "spawnShare": 1.56,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -2054,7 +3163,13 @@
      "tier": "Common",
      "spawnShare": 1.548,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -2064,7 +3179,13 @@
      "tier": "Common",
      "spawnShare": 1.32,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4195,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -2074,7 +3195,13 @@
      "tier": "Common",
      "spawnShare": 0.0534,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -2084,7 +3211,13 @@
      "tier": "Common",
      "spawnShare": 0.041,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -2094,7 +3227,13 @@
      "tier": "Common",
      "spawnShare": 0.0309,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -2104,7 +3243,13 @@
      "tier": "Common",
      "spawnShare": 0.0267,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -2114,7 +3259,13 @@
      "tier": "Common",
      "spawnShare": 0.0267,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -2124,7 +3275,13 @@
      "tier": "Common",
      "spawnShare": 0.0267,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -2134,7 +3291,13 @@
      "tier": "Common",
      "spawnShare": 0.0178,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -2144,7 +3307,13 @@
      "tier": "Common",
      "spawnShare": 0.0149,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -2154,7 +3323,13 @@
      "tier": "Common",
      "spawnShare": 0.0148,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4195,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -2164,7 +3339,13 @@
      "tier": "Common",
      "spawnShare": 0.00551,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -2174,7 +3355,13 @@
      "tier": "Common",
      "spawnShare": 0.00459,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -2184,7 +3371,13 @@
      "tier": "Common",
      "spawnShare": 0.00278,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -2194,7 +3387,13 @@
      "tier": "Common",
      "spawnShare": 0.00167,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Nyx",
@@ -2204,7 +3403,8 @@
      "tier": "Common",
      "spawnShare": null,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 2120
     },
     {
      "system": "Nyx",
@@ -2214,7 +3414,8 @@
      "tier": "Common",
      "spawnShare": null,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 2098
     }
    ],
    "signatures": [
@@ -2234,7 +3435,13 @@
      "tier": "Common",
      "spawnShare": 2.64,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -2244,7 +3451,13 @@
      "tier": "Common",
      "spawnShare": 2.088,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -2254,7 +3467,13 @@
      "tier": "Common",
      "spawnShare": 2.082,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -2264,7 +3483,13 @@
      "tier": "Common",
      "spawnShare": 1.788,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4225,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -2274,7 +3499,13 @@
      "tier": "Common",
      "spawnShare": 1.782,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -2284,7 +3515,13 @@
      "tier": "Common",
      "spawnShare": 1.32,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -2294,7 +3531,13 @@
      "tier": "Common",
      "spawnShare": 1.32,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4225,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -2304,7 +3547,13 @@
      "tier": "Common",
      "spawnShare": 0.0309,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -2314,7 +3563,13 @@
      "tier": "Common",
      "spawnShare": 0.02685,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4225,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -2324,7 +3579,13 @@
      "tier": "Common",
      "spawnShare": 0.0267,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Nyx",
@@ -2334,7 +3595,13 @@
      "tier": "Common",
      "spawnShare": 0.02075,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -2344,7 +3611,13 @@
      "tier": "Common",
      "spawnShare": 0.0179,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -2354,7 +3627,13 @@
      "tier": "Common",
      "spawnShare": 0.01789,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -2364,7 +3643,13 @@
      "tier": "Common",
      "spawnShare": 0.01789,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4225,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -2374,7 +3659,13 @@
      "tier": "Common",
      "spawnShare": 0.0178,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4225,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -2384,7 +3675,13 @@
      "tier": "Common",
      "spawnShare": 0.0149,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -2394,7 +3691,13 @@
      "tier": "Common",
      "spawnShare": 0.0149,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4225,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -2404,7 +3707,13 @@
      "tier": "Common",
      "spawnShare": 0.00551,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -2414,7 +3723,13 @@
      "tier": "Common",
      "spawnShare": 0.00459,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4285,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Nyx",
@@ -2424,7 +3739,8 @@
      "tier": "Common",
      "spawnShare": null,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 2142
     }
    ],
    "signatures": [
@@ -2444,7 +3760,13 @@
      "tier": null,
      "spawnShare": 9.225,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2454,7 +3776,13 @@
      "tier": null,
      "spawnShare": 9.225,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2464,7 +3792,13 @@
      "tier": null,
      "spawnShare": 9.225,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2474,7 +3808,13 @@
      "tier": null,
      "spawnShare": 9.225,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2484,7 +3824,13 @@
      "tier": null,
      "spawnShare": 9.225,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2494,7 +3840,13 @@
      "tier": null,
      "spawnShare": 9.225,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2504,7 +3856,13 @@
      "tier": null,
      "spawnShare": 8.85,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2514,7 +3872,13 @@
      "tier": null,
      "spawnShare": 8.85,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2524,7 +3888,13 @@
      "tier": null,
      "spawnShare": 8.85,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2534,7 +3904,13 @@
      "tier": null,
      "spawnShare": 8.85,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2544,7 +3920,13 @@
      "tier": null,
      "spawnShare": 8.85,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2554,7 +3936,13 @@
      "tier": null,
      "spawnShare": 8.85,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2564,7 +3952,13 @@
      "tier": null,
      "spawnShare": 8.85,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2574,7 +3968,13 @@
      "tier": null,
      "spawnShare": 8.85,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -2584,7 +3984,13 @@
      "tier": null,
      "spawnShare": 4.6125,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -2594,7 +4000,13 @@
      "tier": null,
      "spawnShare": 4.6125,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -2604,7 +4016,13 @@
      "tier": null,
      "spawnShare": 4.6125,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -2614,7 +4032,13 @@
      "tier": null,
      "spawnShare": 4.425,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -2624,7 +4048,13 @@
      "tier": null,
      "spawnShare": 4.425,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -2634,7 +4064,13 @@
      "tier": null,
      "spawnShare": 4.425,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -2644,7 +4080,13 @@
      "tier": null,
      "spawnShare": 4.425,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -2654,7 +4096,13 @@
      "tier": null,
      "spawnShare": 4.425,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -2664,7 +4112,13 @@
      "tier": null,
      "spawnShare": 4.425,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -2674,7 +4128,13 @@
      "tier": null,
      "spawnShare": 4.425,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -2684,7 +4144,13 @@
      "tier": null,
      "spawnShare": 4.425,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     }
    ],
    "signatures": [
@@ -2705,7 +4171,13 @@
      "tier": null,
      "spawnShare": 25,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Pyro",
@@ -2715,7 +4187,13 @@
      "tier": null,
      "spawnShare": 25,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Pyro",
@@ -2725,7 +4203,13 @@
      "tier": null,
      "spawnShare": 25,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Pyro",
@@ -2735,7 +4219,13 @@
      "tier": null,
      "spawnShare": 25,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -2745,7 +4235,13 @@
      "tier": null,
      "spawnShare": 8,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -2755,7 +4251,13 @@
      "tier": null,
      "spawnShare": 6.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -2765,7 +4267,13 @@
      "tier": null,
      "spawnShare": 5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -2775,7 +4283,13 @@
      "tier": null,
      "spawnShare": 4.62963,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -2785,7 +4299,13 @@
      "tier": null,
      "spawnShare": 3.36538,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -2795,7 +4315,13 @@
      "tier": null,
      "spawnShare": 1.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -2805,7 +4331,13 @@
      "tier": null,
      "spawnShare": 1.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -2815,7 +4347,13 @@
      "tier": null,
      "spawnShare": 1,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -2825,7 +4363,13 @@
      "tier": null,
      "spawnShare": 0.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -2835,7 +4379,13 @@
      "tier": null,
      "spawnShare": 0.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -2845,7 +4395,13 @@
      "tier": null,
      "spawnShare": 0.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -2855,7 +4411,13 @@
      "tier": null,
      "spawnShare": 0.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -2865,7 +4427,13 @@
      "tier": null,
      "spawnShare": 0.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -2875,7 +4443,13 @@
      "tier": null,
      "spawnShare": 0,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     }
    ],
    "signatures": [
@@ -2902,7 +4476,13 @@
      "tier": null,
      "spawnShare": 25,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -2912,7 +4492,13 @@
      "tier": null,
      "spawnShare": 25,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -2922,7 +4508,13 @@
      "tier": null,
      "spawnShare": 25,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Pyro",
@@ -2932,7 +4524,13 @@
      "tier": null,
      "spawnShare": 12.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2942,7 +4540,13 @@
      "tier": null,
      "spawnShare": 11,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2952,7 +4556,13 @@
      "tier": null,
      "spawnShare": 10.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2962,7 +4572,13 @@
      "tier": null,
      "spawnShare": 8.65385,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2972,7 +4588,13 @@
      "tier": null,
      "spawnShare": 8.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2982,7 +4604,13 @@
      "tier": null,
      "spawnShare": 8.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -2992,7 +4620,13 @@
      "tier": null,
      "spawnShare": 8.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -3002,7 +4636,13 @@
      "tier": null,
      "spawnShare": 7.40741,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -3012,7 +4652,13 @@
      "tier": null,
      "spawnShare": 6,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -3022,7 +4668,13 @@
      "tier": null,
      "spawnShare": 5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -3032,7 +4684,13 @@
      "tier": null,
      "spawnShare": 4,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -3042,7 +4700,13 @@
      "tier": null,
      "spawnShare": 4,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -3052,7 +4716,13 @@
      "tier": null,
      "spawnShare": 4,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -3062,7 +4732,13 @@
      "tier": null,
      "spawnShare": 4,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     },
     {
      "system": "Stanton",
@@ -3072,7 +4748,13 @@
      "tier": null,
      "spawnShare": 1.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 4000,
+     "cl": [
+      1,
+      10,
+      21
+     ]
     }
    ],
    "signatures": []
@@ -3090,7 +4772,13 @@
      "tier": "Rare",
      "spawnShare": 1.35135,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3570,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -3100,7 +4788,13 @@
      "tier": "Rare",
      "spawnShare": 1.35,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3570,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -3110,7 +4804,13 @@
      "tier": "Rare",
      "spawnShare": 1.35,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3585,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -3120,7 +4820,13 @@
      "tier": "Rare",
      "spawnShare": 1.35,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3585,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -3130,7 +4836,13 @@
      "tier": "Rare",
      "spawnShare": 1.35,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3570,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -3140,7 +4852,13 @@
      "tier": "Rare",
      "spawnShare": 1.35,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -3150,7 +4868,13 @@
      "tier": "Rare",
      "spawnShare": 1.35,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3585,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -3160,7 +4884,13 @@
      "tier": "Rare",
      "spawnShare": 0.675,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -3170,7 +4900,13 @@
      "tier": "Rare",
      "spawnShare": 0.675,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3585,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -3180,7 +4916,13 @@
      "tier": "Rare",
      "spawnShare": 0.675,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -3190,7 +4932,13 @@
      "tier": "Rare",
      "spawnShare": 0.675,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3570,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": null,
@@ -3200,7 +4948,13 @@
      "tier": "Rare",
      "spawnShare": 0.054,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": null,
@@ -3210,7 +4964,13 @@
      "tier": "Rare",
      "spawnShare": 0.027,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3585,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": null,
@@ -3220,7 +4980,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3570,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Nyx",
@@ -3230,7 +4996,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Nyx",
@@ -3240,7 +5012,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -3250,7 +5028,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3570,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -3260,7 +5044,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3600,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -3270,7 +5060,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3585,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Nyx",
@@ -3280,7 +5076,13 @@
      "tier": "Legendary",
      "spawnShare": 0.002,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3200,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Nyx",
@@ -3290,7 +5092,13 @@
      "tier": "Legendary",
      "spawnShare": 0.002,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3200,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Nyx",
@@ -3300,7 +5108,8 @@
      "tier": "Legendary",
      "spawnShare": null,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 1600
     },
     {
      "system": "Nyx",
@@ -3310,7 +5119,8 @@
      "tier": "Rare",
      "spawnShare": null,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 1800
     },
     {
      "system": "Nyx",
@@ -3320,7 +5130,8 @@
      "tier": "Rare",
      "spawnShare": null,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 1782
     }
    ],
    "signatures": [
@@ -3340,7 +5151,13 @@
      "tier": null,
      "spawnShare": 1.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -3350,7 +5167,13 @@
      "tier": null,
      "spawnShare": 1.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -3360,7 +5183,13 @@
      "tier": null,
      "spawnShare": 1.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -3370,7 +5199,13 @@
      "tier": null,
      "spawnShare": 1.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -3380,7 +5215,13 @@
      "tier": null,
      "spawnShare": 1.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -3390,7 +5231,13 @@
      "tier": null,
      "spawnShare": 1.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -3400,7 +5247,13 @@
      "tier": null,
      "spawnShare": 1.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -3410,7 +5263,13 @@
      "tier": null,
      "spawnShare": 1.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Pyro",
@@ -3420,7 +5279,13 @@
      "tier": null,
      "spawnShare": 0.75,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Pyro",
@@ -3430,7 +5295,13 @@
      "tier": null,
      "spawnShare": 0.75,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Pyro",
@@ -3440,7 +5311,13 @@
      "tier": null,
      "spawnShare": 0.75,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Pyro",
@@ -3450,7 +5327,13 @@
      "tier": null,
      "spawnShare": 0.75,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Pyro",
@@ -3460,7 +5343,13 @@
      "tier": null,
      "spawnShare": 0.75,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Pyro",
@@ -3470,7 +5359,13 @@
      "tier": null,
      "spawnShare": 0.75,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Pyro",
@@ -3480,7 +5375,13 @@
      "tier": null,
      "spawnShare": 0.75,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Pyro",
@@ -3490,7 +5391,13 @@
      "tier": null,
      "spawnShare": 0.75,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     }
    ],
    "signatures": [
@@ -3510,7 +5417,13 @@
      "tier": "Common",
      "spawnShare": 2.7,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -3520,7 +5433,13 @@
      "tier": "Common",
      "spawnShare": 2.7,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -3530,7 +5449,13 @@
      "tier": "Common",
      "spawnShare": 2.625,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4210,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -3540,7 +5465,13 @@
      "tier": "Common",
      "spawnShare": 2.45495,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -3550,7 +5481,13 @@
      "tier": "Common",
      "spawnShare": 2.088,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -3560,7 +5497,13 @@
      "tier": "Common",
      "spawnShare": 2.082,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4210,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -3570,7 +5513,13 @@
      "tier": "Common",
      "spawnShare": 2.01,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -3580,7 +5529,13 @@
      "tier": "Common",
      "spawnShare": 2.01,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -3590,7 +5545,13 @@
      "tier": "Common",
      "spawnShare": 2.0025,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -3600,7 +5561,13 @@
      "tier": "Common",
      "spawnShare": 1.962,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -3610,7 +5577,13 @@
      "tier": "Common",
      "spawnShare": 1.95796,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -3620,7 +5593,13 @@
      "tier": "Common",
      "spawnShare": 1.548,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -3630,7 +5609,13 @@
      "tier": "Common",
      "spawnShare": 1.548,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -3640,7 +5625,13 @@
      "tier": "Common",
      "spawnShare": 1.542,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4210,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -3650,7 +5641,13 @@
      "tier": "Common",
      "spawnShare": 1.542,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4210,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -3660,7 +5657,13 @@
      "tier": "Common",
      "spawnShare": 1.32,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -3670,7 +5673,13 @@
      "tier": "Common",
      "spawnShare": 0.0309,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -3680,7 +5689,13 @@
      "tier": "Common",
      "spawnShare": 0.0267,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -3690,7 +5705,13 @@
      "tier": "Common",
      "spawnShare": 0.0267,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -3700,7 +5721,13 @@
      "tier": "Common",
      "spawnShare": 0.0267,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -3710,7 +5737,13 @@
      "tier": "Common",
      "spawnShare": 0.01789,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -3720,7 +5753,13 @@
      "tier": "Common",
      "spawnShare": 0.0178,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -3730,7 +5769,13 @@
      "tier": "Common",
      "spawnShare": 0.0149,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -3740,7 +5785,13 @@
      "tier": "Common",
      "spawnShare": 0.0149,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4210,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -3750,7 +5801,13 @@
      "tier": "Common",
      "spawnShare": 0.00551,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -3760,7 +5817,13 @@
      "tier": "Common",
      "spawnShare": 0.00459,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Nyx",
@@ -3770,7 +5833,8 @@
      "tier": "Common",
      "spawnShare": null,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 2090
     },
     {
      "system": "Nyx",
@@ -3780,7 +5844,8 @@
      "tier": "Common",
      "spawnShare": null,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 2105
     }
    ],
    "signatures": [
@@ -3800,7 +5865,13 @@
      "tier": "Common",
      "spawnShare": 2.4,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -3810,7 +5881,13 @@
      "tier": "Common",
      "spawnShare": 2.4,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -3820,7 +5897,13 @@
      "tier": "Common",
      "spawnShare": 1.962,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -3830,7 +5913,13 @@
      "tier": "Common",
      "spawnShare": 1.95796,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -3840,7 +5929,13 @@
      "tier": "Common",
      "spawnShare": 1.56,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -3850,7 +5945,13 @@
      "tier": "Common",
      "spawnShare": 0.0534,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -3860,7 +5961,13 @@
      "tier": "Common",
      "spawnShare": 0.041,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -3870,7 +5977,13 @@
      "tier": "Common",
      "spawnShare": 0.0312,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -3880,7 +5993,13 @@
      "tier": "Common",
      "spawnShare": 0.0268,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -3890,7 +6009,13 @@
      "tier": "Common",
      "spawnShare": 0.0268,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -3900,7 +6025,13 @@
      "tier": "Common",
      "spawnShare": 0.0267,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Nyx",
@@ -3910,7 +6041,13 @@
      "tier": "Common",
      "spawnShare": 0.02075,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Nyx",
@@ -3920,7 +6057,13 @@
      "tier": "Common",
      "spawnShare": 0.02075,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -3930,7 +6073,13 @@
      "tier": "Common",
      "spawnShare": 0.0178,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -3940,7 +6089,13 @@
      "tier": "Common",
      "spawnShare": 0.0149,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -3950,7 +6105,13 @@
      "tier": "Common",
      "spawnShare": 0.00551,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -3960,7 +6121,13 @@
      "tier": "Common",
      "spawnShare": 0.00459,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -3970,7 +6137,13 @@
      "tier": "Common",
      "spawnShare": 0.00278,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -3980,7 +6153,13 @@
      "tier": "Common",
      "spawnShare": 0.00167,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4300,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     }
    ],
    "signatures": [
@@ -4000,7 +6179,13 @@
      "tier": "Common",
      "spawnShare": 3.2625,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -4010,7 +6195,13 @@
      "tier": "Common",
      "spawnShare": 2.7,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -4020,7 +6211,13 @@
      "tier": "Common",
      "spawnShare": 2.625,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -4030,7 +6227,13 @@
      "tier": "Common",
      "spawnShare": 2.45495,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -4040,7 +6243,13 @@
      "tier": "Common",
      "spawnShare": 2.44745,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -4050,7 +6259,13 @@
      "tier": "Common",
      "spawnShare": 2.088,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -4060,7 +6275,13 @@
      "tier": "Common",
      "spawnShare": 2.08591,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -4070,7 +6291,13 @@
      "tier": "Common",
      "spawnShare": 2.01,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -4080,7 +6307,13 @@
      "tier": "Common",
      "spawnShare": 2.01,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -4090,7 +6323,13 @@
      "tier": "Common",
      "spawnShare": 2.0025,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -4100,7 +6339,13 @@
      "tier": "Common",
      "spawnShare": 1.96396,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -4110,7 +6355,13 @@
      "tier": "Common",
      "spawnShare": 1.956,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -4120,7 +6371,13 @@
      "tier": "Common",
      "spawnShare": 1.92943,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -4130,7 +6387,13 @@
      "tier": "Common",
      "spawnShare": 1.542,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -4140,7 +6403,13 @@
      "tier": "Common",
      "spawnShare": 0.0537,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -4150,7 +6419,13 @@
      "tier": "Common",
      "spawnShare": 0.041,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -4160,7 +6435,13 @@
      "tier": "Common",
      "spawnShare": 0.0309,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -4170,7 +6451,13 @@
      "tier": "Common",
      "spawnShare": 0.02685,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -4180,7 +6467,13 @@
      "tier": "Common",
      "spawnShare": 0.0268,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -4190,7 +6483,13 @@
      "tier": "Common",
      "spawnShare": 0.0268,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Nyx",
@@ -4200,7 +6499,13 @@
      "tier": "Common",
      "spawnShare": 0.02075,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -4210,7 +6515,13 @@
      "tier": "Common",
      "spawnShare": 0.0179,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -4220,7 +6531,13 @@
      "tier": "Common",
      "spawnShare": 0.0148,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -4230,7 +6547,13 @@
      "tier": "Common",
      "spawnShare": 0.00551,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -4240,7 +6563,13 @@
      "tier": "Common",
      "spawnShare": 0.00459,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -4250,7 +6579,13 @@
      "tier": "Common",
      "spawnShare": 0.0028,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -4260,7 +6595,13 @@
      "tier": "Common",
      "spawnShare": 0.00168,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 4270,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     }
    ],
    "signatures": [
@@ -4289,7 +6630,13 @@
      "tier": null,
      "spawnShare": 0.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -4299,7 +6646,13 @@
      "tier": null,
      "spawnShare": 0.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -4309,7 +6662,13 @@
      "tier": null,
      "spawnShare": 0.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -4319,7 +6678,13 @@
      "tier": null,
      "spawnShare": 0.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -4329,7 +6694,13 @@
      "tier": null,
      "spawnShare": 0.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Stanton",
@@ -4339,7 +6710,13 @@
      "tier": null,
      "spawnShare": 0.5,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Pyro",
@@ -4349,7 +6726,13 @@
      "tier": null,
      "spawnShare": 0.25,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Pyro",
@@ -4359,7 +6742,13 @@
      "tier": null,
      "spawnShare": 0.25,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     },
     {
      "system": "Pyro",
@@ -4369,7 +6758,13 @@
      "tier": null,
      "spawnShare": 0.25,
      "minPercent": 50,
-     "maxPercent": 100
+     "maxPercent": 100,
+     "sig": 3000,
+     "cl": [
+      1,
+      10,
+      25
+     ]
     }
    ],
    "signatures": [
@@ -4389,7 +6784,13 @@
      "tier": "Uncommon",
      "spawnShare": 2.13964,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3825,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -4399,7 +6800,13 @@
      "tier": "Uncommon",
      "spawnShare": 2.1375,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3870,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -4409,7 +6816,13 @@
      "tier": "Uncommon",
      "spawnShare": 2.1375,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3870,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -4419,7 +6832,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.71,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3825,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -4429,7 +6848,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.70829,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3825,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -4439,7 +6864,13 @@
      "tier": "Epic",
      "spawnShare": 0.75,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3385,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Pyro",
@@ -4449,7 +6880,13 @@
      "tier": "Epic",
      "spawnShare": 0.75,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3385,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Pyro",
@@ -4459,7 +6896,13 @@
      "tier": "Epic",
      "spawnShare": 0.75,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3385,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Pyro",
@@ -4469,7 +6912,13 @@
      "tier": "Epic",
      "spawnShare": 0.75,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3385,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Pyro",
@@ -4479,7 +6928,13 @@
      "tier": "Epic",
      "spawnShare": 0.75,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3385,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": null,
@@ -4489,7 +6944,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.04275,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3870,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": null,
@@ -4499,7 +6960,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3825,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -4509,7 +6976,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3870,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -4519,7 +6992,13 @@
      "tier": "Epic",
      "spawnShare": 0.01,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3385,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Pyro",
@@ -4529,7 +7008,13 @@
      "tier": "Epic",
      "spawnShare": 0.01,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3385,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Nyx",
@@ -4539,7 +7024,8 @@
      "tier": "Uncommon",
      "spawnShare": null,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 1912
     }
    ],
    "signatures": [
@@ -4559,7 +7045,13 @@
      "tier": "Epic",
      "spawnShare": 0.01,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3400,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Nyx",
@@ -4569,7 +7061,13 @@
      "tier": "Epic",
      "spawnShare": 0.01,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3400,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     }
    ],
    "signatures": [
@@ -4589,7 +7087,13 @@
      "tier": "Epic",
      "spawnShare": 0.6,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 3370,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Stanton",
@@ -4599,7 +7103,13 @@
      "tier": "Epic",
      "spawnShare": 0.6,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 3370,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Stanton",
@@ -4609,7 +7119,13 @@
      "tier": "Epic",
      "spawnShare": 0.6,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 3370,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Stanton",
@@ -4619,7 +7135,13 @@
      "tier": "Epic",
      "spawnShare": 0.02,
      "minPercent": 2.82,
-     "maxPercent": 83.18
+     "maxPercent": 83.18,
+     "sig": 3370,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     }
    ],
    "signatures": [
@@ -4639,7 +7161,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12012,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -4649,7 +7177,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -4659,7 +7193,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -4669,7 +7209,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -4679,7 +7225,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -4689,7 +7241,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -4699,7 +7257,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -4709,7 +7273,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -4719,7 +7289,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -4729,7 +7305,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -4739,7 +7321,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -4749,7 +7337,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -4759,7 +7353,13 @@
      "tier": "Legendary",
      "spawnShare": 0.12,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -4769,7 +7369,13 @@
      "tier": "Legendary",
      "spawnShare": 0.11988,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Stanton",
@@ -4779,7 +7385,13 @@
      "tier": "Legendary",
      "spawnShare": 0.006,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": null,
@@ -4789,7 +7401,13 @@
      "tier": "Legendary",
      "spawnShare": 0.00056,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": null,
@@ -4799,7 +7417,13 @@
      "tier": "Legendary",
      "spawnShare": 0.00047,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 3170,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     }
    ],
    "signatures": [
@@ -4819,7 +7443,13 @@
      "tier": "Common",
      "spawnShare": 2.625,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4210,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -4829,7 +7459,13 @@
      "tier": "Common",
      "spawnShare": 2.45495,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -4839,7 +7475,13 @@
      "tier": "Common",
      "spawnShare": 2.082,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4210,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -4849,7 +7491,13 @@
      "tier": "Common",
      "spawnShare": 2.01,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -4859,7 +7507,13 @@
      "tier": "Common",
      "spawnShare": 2.0025,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -4869,7 +7523,13 @@
      "tier": "Common",
      "spawnShare": 1.962,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -4879,7 +7539,13 @@
      "tier": "Common",
      "spawnShare": 1.95796,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -4889,7 +7555,13 @@
      "tier": "Common",
      "spawnShare": 1.542,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4210,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -4899,7 +7571,13 @@
      "tier": "Common",
      "spawnShare": 1.542,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4210,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -4909,7 +7587,13 @@
      "tier": "Common",
      "spawnShare": 1.32,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -4919,7 +7603,13 @@
      "tier": "Common",
      "spawnShare": 0.0267,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -4929,7 +7619,13 @@
      "tier": "Common",
      "spawnShare": 0.01789,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -4939,7 +7635,13 @@
      "tier": "Common",
      "spawnShare": 0.0178,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -4949,7 +7651,13 @@
      "tier": "Common",
      "spawnShare": 0.0149,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4210,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Nyx",
@@ -4959,7 +7667,8 @@
      "tier": "Common",
      "spawnShare": null,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 2090
     },
     {
      "system": "Nyx",
@@ -4969,7 +7678,8 @@
      "tier": "Common",
      "spawnShare": null,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 2105
     }
    ],
    "signatures": [
@@ -4989,7 +7699,13 @@
      "tier": "Epic",
      "spawnShare": 0.75,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3385,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Pyro",
@@ -4999,7 +7715,13 @@
      "tier": "Epic",
      "spawnShare": 0.75,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3385,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Pyro",
@@ -5009,7 +7731,13 @@
      "tier": "Epic",
      "spawnShare": 0.75,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3385,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Pyro",
@@ -5019,7 +7747,13 @@
      "tier": "Epic",
      "spawnShare": 0.75,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3385,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Pyro",
@@ -5029,7 +7763,13 @@
      "tier": "Epic",
      "spawnShare": 0.75,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3385,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Pyro",
@@ -5039,7 +7779,13 @@
      "tier": "Epic",
      "spawnShare": 0.01,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3385,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Pyro",
@@ -5049,7 +7795,13 @@
      "tier": "Epic",
      "spawnShare": 0.01,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3385,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     }
    ],
    "signatures": [
@@ -5083,7 +7835,13 @@
      "tier": "Legendary",
      "spawnShare": 0.002,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3200,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Nyx",
@@ -5093,7 +7851,13 @@
      "tier": "Legendary",
      "spawnShare": 0.002,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3200,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Nyx",
@@ -5103,7 +7867,8 @@
      "tier": "Legendary",
      "spawnShare": null,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 1600
     }
    ],
    "signatures": [
@@ -5123,7 +7888,13 @@
      "tier": "Legendary",
      "spawnShare": 0.15015,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3185,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Pyro",
@@ -5133,7 +7904,13 @@
      "tier": "Legendary",
      "spawnShare": 0.15015,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3185,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Pyro",
@@ -5143,7 +7920,13 @@
      "tier": "Legendary",
      "spawnShare": 0.15015,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3185,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Pyro",
@@ -5153,7 +7936,13 @@
      "tier": "Legendary",
      "spawnShare": 0.15,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3185,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Pyro",
@@ -5163,7 +7952,13 @@
      "tier": "Legendary",
      "spawnShare": 0.15,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3185,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Pyro",
@@ -5173,7 +7968,13 @@
      "tier": "Legendary",
      "spawnShare": 0.002,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3185,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Pyro",
@@ -5183,7 +7984,13 @@
      "tier": "Legendary",
      "spawnShare": 0.002,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3185,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     }
    ],
    "signatures": [
@@ -5203,7 +8010,13 @@
      "tier": "Common",
      "spawnShare": 2.7,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5213,7 +8026,13 @@
      "tier": "Common",
      "spawnShare": 2.7,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5223,7 +8042,13 @@
      "tier": "Common",
      "spawnShare": 2.625,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4210,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5233,7 +8058,13 @@
      "tier": "Common",
      "spawnShare": 2.45495,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5243,7 +8074,13 @@
      "tier": "Common",
      "spawnShare": 2.088,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5253,7 +8090,13 @@
      "tier": "Common",
      "spawnShare": 2.082,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4210,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5263,7 +8106,13 @@
      "tier": "Common",
      "spawnShare": 2.01,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5273,7 +8122,13 @@
      "tier": "Common",
      "spawnShare": 2.01,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5283,7 +8138,13 @@
      "tier": "Common",
      "spawnShare": 2.0025,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5293,7 +8154,13 @@
      "tier": "Common",
      "spawnShare": 1.962,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5303,7 +8170,13 @@
      "tier": "Common",
      "spawnShare": 1.95796,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5313,7 +8186,13 @@
      "tier": "Common",
      "spawnShare": 1.548,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5323,7 +8202,13 @@
      "tier": "Common",
      "spawnShare": 1.548,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5333,7 +8218,13 @@
      "tier": "Common",
      "spawnShare": 1.542,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4210,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5343,7 +8234,13 @@
      "tier": "Common",
      "spawnShare": 1.542,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4210,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5353,7 +8250,13 @@
      "tier": "Common",
      "spawnShare": 1.32,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5363,7 +8266,13 @@
      "tier": "Common",
      "spawnShare": 0.0309,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -5373,7 +8282,13 @@
      "tier": "Common",
      "spawnShare": 0.0267,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5383,7 +8298,13 @@
      "tier": "Common",
      "spawnShare": 0.0267,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5393,7 +8314,13 @@
      "tier": "Common",
      "spawnShare": 0.0267,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -5403,7 +8330,13 @@
      "tier": "Common",
      "spawnShare": 0.01789,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -5413,7 +8346,13 @@
      "tier": "Common",
      "spawnShare": 0.0178,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4180,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5423,7 +8362,13 @@
      "tier": "Common",
      "spawnShare": 0.0149,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5433,7 +8378,13 @@
      "tier": "Common",
      "spawnShare": 0.0149,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 4210,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -5443,7 +8394,13 @@
      "tier": "Common",
      "spawnShare": 0.00551,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -5453,7 +8410,13 @@
      "tier": "Common",
      "spawnShare": 0.00459,
      "minPercent": 5.7,
-     "maxPercent": 78.3
+     "maxPercent": 78.3,
+     "sig": 4255,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Nyx",
@@ -5463,7 +8426,8 @@
      "tier": "Common",
      "spawnShare": null,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 2090
     },
     {
      "system": "Nyx",
@@ -5473,7 +8437,8 @@
      "tier": "Common",
      "spawnShare": null,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 2105
     }
    ],
    "signatures": [
@@ -5493,7 +8458,13 @@
      "tier": "Rare",
      "spawnShare": 1.08,
      "minPercent": 5.7,
-     "maxPercent": 88.3
+     "maxPercent": 88.3,
+     "sig": 3555,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Stanton",
@@ -5503,7 +8474,13 @@
      "tier": "Rare",
      "spawnShare": 1.08,
      "minPercent": 5.7,
-     "maxPercent": 88.3
+     "maxPercent": 88.3,
+     "sig": 3555,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Stanton",
@@ -5513,7 +8490,13 @@
      "tier": "Rare",
      "spawnShare": 1.08,
      "minPercent": 5.7,
-     "maxPercent": 88.3
+     "maxPercent": 88.3,
+     "sig": 3555,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Stanton",
@@ -5523,7 +8506,13 @@
      "tier": "Rare",
      "spawnShare": 1.08,
      "minPercent": 5.7,
-     "maxPercent": 88.3
+     "maxPercent": 88.3,
+     "sig": 3555,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -5533,7 +8522,13 @@
      "tier": "Legendary",
      "spawnShare": 0.15015,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3185,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Pyro",
@@ -5543,7 +8538,13 @@
      "tier": "Legendary",
      "spawnShare": 0.15015,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3185,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Pyro",
@@ -5553,7 +8554,13 @@
      "tier": "Legendary",
      "spawnShare": 0.15015,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3185,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Pyro",
@@ -5563,7 +8570,13 @@
      "tier": "Legendary",
      "spawnShare": 0.15,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3185,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Pyro",
@@ -5573,7 +8586,13 @@
      "tier": "Legendary",
      "spawnShare": 0.15,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3185,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": null,
@@ -5583,7 +8602,13 @@
      "tier": "Rare",
      "spawnShare": 0.027,
      "minPercent": 5.7,
-     "maxPercent": 88.3
+     "maxPercent": 88.3,
+     "sig": 3555,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -5593,7 +8618,13 @@
      "tier": "Rare",
      "spawnShare": 0.018,
      "minPercent": 5.7,
-     "maxPercent": 88.3
+     "maxPercent": 88.3,
+     "sig": 3555,
+     "cl": [
+      1,
+      2,
+      4
+     ]
     },
     {
      "system": "Pyro",
@@ -5603,7 +8634,13 @@
      "tier": "Legendary",
      "spawnShare": 0.002,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3185,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     },
     {
      "system": "Pyro",
@@ -5613,7 +8650,13 @@
      "tier": "Legendary",
      "spawnShare": 0.002,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3185,
+     "cl": [
+      0.25,
+      1,
+      2
+     ]
     }
    ],
    "signatures": [
@@ -5633,7 +8676,13 @@
      "tier": "Common",
      "spawnShare": 2.7,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 4195,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5643,7 +8692,13 @@
      "tier": "Common",
      "spawnShare": 2.64,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 4195,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5653,7 +8708,13 @@
      "tier": "Common",
      "spawnShare": 2.44745,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5663,7 +8724,13 @@
      "tier": "Common",
      "spawnShare": 2.44745,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 4195,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5673,7 +8740,13 @@
      "tier": "Common",
      "spawnShare": 2.44745,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 4195,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5683,7 +8756,13 @@
      "tier": "Common",
      "spawnShare": 2.4,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5693,7 +8772,13 @@
      "tier": "Common",
      "spawnShare": 2.4,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5703,7 +8788,13 @@
      "tier": "Common",
      "spawnShare": 2.088,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 4195,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5713,7 +8804,13 @@
      "tier": "Common",
      "spawnShare": 2.08591,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5723,7 +8820,13 @@
      "tier": "Common",
      "spawnShare": 1.92943,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5733,7 +8836,13 @@
      "tier": "Common",
      "spawnShare": 1.56,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5743,7 +8852,13 @@
      "tier": "Common",
      "spawnShare": 1.548,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5753,7 +8868,13 @@
      "tier": "Common",
      "spawnShare": 1.32,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 4195,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -5763,7 +8884,13 @@
      "tier": "Common",
      "spawnShare": 0.0534,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5773,7 +8900,13 @@
      "tier": "Common",
      "spawnShare": 0.041,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Stanton",
@@ -5783,7 +8916,13 @@
      "tier": "Common",
      "spawnShare": 0.0309,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -5793,7 +8932,13 @@
      "tier": "Common",
      "spawnShare": 0.0267,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5803,7 +8948,13 @@
      "tier": "Common",
      "spawnShare": 0.0267,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5813,7 +8964,13 @@
      "tier": "Common",
      "spawnShare": 0.0267,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -5823,7 +8980,13 @@
      "tier": "Common",
      "spawnShare": 0.0178,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5833,7 +8996,13 @@
      "tier": "Common",
      "spawnShare": 0.0149,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Pyro",
@@ -5843,7 +9012,13 @@
      "tier": "Common",
      "spawnShare": 0.0148,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 4195,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -5853,7 +9028,13 @@
      "tier": "Common",
      "spawnShare": 0.00551,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -5863,7 +9044,13 @@
      "tier": "Common",
      "spawnShare": 0.00459,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -5873,7 +9060,13 @@
      "tier": "Common",
      "spawnShare": 0.00278,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": null,
@@ -5883,7 +9076,13 @@
      "tier": "Common",
      "spawnShare": 0.00167,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 4240,
+     "cl": [
+      1,
+      4,
+      6
+     ]
     },
     {
      "system": "Nyx",
@@ -5893,7 +9092,8 @@
      "tier": "Common",
      "spawnShare": null,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 2120
     },
     {
      "system": "Nyx",
@@ -5903,7 +9103,8 @@
      "tier": "Common",
      "spawnShare": null,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 2098
     }
    ],
    "signatures": [
@@ -5923,7 +9124,13 @@
      "tier": "Uncommon",
      "spawnShare": 2.1375,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -5933,7 +9140,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.71,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -5943,7 +9156,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.71,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -5953,7 +9172,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.71,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -5963,7 +9188,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.71,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -5973,7 +9204,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.71,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -5983,7 +9220,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.065,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -5993,7 +9236,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.065,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -6003,7 +9252,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.065,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -6013,7 +9268,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.065,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -6023,7 +9284,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.852,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -6033,7 +9300,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.852,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": null,
@@ -6043,7 +9316,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0855,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -6053,7 +9332,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.057,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": null,
@@ -6063,7 +9348,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.04275,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -6073,7 +9364,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0426,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -6083,7 +9380,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0426,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": null,
@@ -6093,7 +9396,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -6103,7 +9412,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3855,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -6113,7 +9428,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3840,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -6123,7 +9444,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": null,
@@ -6133,7 +9460,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.00445,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": null,
@@ -6143,7 +9476,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.00267,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 3885,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Nyx",
@@ -6153,7 +9492,8 @@
      "tier": "Uncommon",
      "spawnShare": null,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 1942
     },
     {
      "system": "Nyx",
@@ -6163,7 +9503,8 @@
      "tier": "Uncommon",
      "spawnShare": null,
      "minPercent": 2,
-     "maxPercent": 5
+     "maxPercent": 5,
+     "sig": 1920
     },
     {
      "system": "Nyx",
@@ -6173,7 +9514,8 @@
      "tier": "Uncommon",
      "spawnShare": null,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 1927
     }
    ],
    "signatures": [
@@ -6193,7 +9535,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 3900,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Nyx",
@@ -6203,7 +9551,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 3900,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -6213,7 +9567,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 3900,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -6223,7 +9583,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 3900,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": null,
@@ -6233,7 +9599,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.02133,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 3900,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Nyx",
@@ -6243,7 +9615,8 @@
      "tier": "Uncommon",
      "spawnShare": null,
      "minPercent": 9.7,
-     "maxPercent": 84.3
+     "maxPercent": 84.3,
+     "sig": 1950
     }
    ],
    "signatures": [
@@ -6263,7 +9636,13 @@
      "tier": "Uncommon",
      "spawnShare": 2.13964,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3825,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -6273,7 +9652,13 @@
      "tier": "Uncommon",
      "spawnShare": 2.1375,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3870,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -6283,7 +9668,13 @@
      "tier": "Uncommon",
      "spawnShare": 2.1375,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3870,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -6293,7 +9684,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.71,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3825,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Stanton",
@@ -6303,7 +9700,13 @@
      "tier": "Uncommon",
      "spawnShare": 1.70829,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3825,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": null,
@@ -6313,7 +9716,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.04275,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3870,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": null,
@@ -6323,7 +9732,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3825,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Pyro",
@@ -6333,7 +9748,13 @@
      "tier": "Uncommon",
      "spawnShare": 0.0285,
      "minPercent": 9.7,
-     "maxPercent": 74.3
+     "maxPercent": 74.3,
+     "sig": 3870,
+     "cl": [
+      1,
+      3,
+      5
+     ]
     },
     {
      "system": "Nyx",
@@ -6343,7 +9764,13 @@
      "tier": "Epic",
      "spawnShare": 0.01,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3400,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Nyx",
@@ -6353,7 +9780,13 @@
      "tier": "Epic",
      "spawnShare": 0.01,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 3400,
+     "cl": [
+      0.4,
+      1,
+      3
+     ]
     },
     {
      "system": "Nyx",
@@ -6363,7 +9796,8 @@
      "tier": "Uncommon",
      "spawnShare": null,
      "minPercent": 5,
-     "maxPercent": 10
+     "maxPercent": 10,
+     "sig": 1912
     }
    ],
    "signatures": [
@@ -6378,5 +9812,5 @@
    "signatures": []
   }
  },
- "signatureSource": "Signature di riferimento per minerale (nave, o a piedi dove indicato 4000 · 3000) da starvein.app, verse-base.com, obsidiansquad.org, citizen-starter-guide.com e grimhex.net. Il valore cambia da giacimento a giacimento: confrontalo con lo scanner in gioco."
+ "signatureSource": "Signature e gruppi di rocce dai dati del gioco (voidput/sc-gamedata-dumps, 5.0.204.47090, game-mining-spawns.json; uguali in 4.10 LIVE). Le liste «signatures» per minerale vengono da starvein.app, verse-base.com, obsidiansquad.org, citizen-starter-guide.com e grimhex.net."
 }
