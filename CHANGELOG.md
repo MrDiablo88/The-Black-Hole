@@ -2,6 +2,22 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.20.3 — 12/12/2026
+
+Signature nella finestra «Dove si trova»
+
+**Novità**
+
+- La finestra «Dove si trova» di ogni minerale mostra la signature allo scanner di ogni roccia in cui si trova, con i multipli (×2, ×3…) solo fino al numero di rocce che il gioco mette davvero in un gruppo: per esempio la roccia di Taranite arriva a ×4, quella di Stileron solo a ×2.
+- Nelle tabelle dei luoghi una colonna «Signature» con il valore di una roccia e il massimo del gruppo.
+- Se il minerale sta dentro la roccia di un altro minerale, la finestra lo spiega: lo scanner mostra la signature di quella roccia. Per i depositi a mano (3.000) e per veicolo (4.000) ricorda che il valore è uguale per tutti i minerali.
+
+**Dettagli tecnici**
+
+- Nuovo script scripts/add-mining-signatures.py: aggiunge a public/data/mining.json, per ognuno dei 599 luoghi, sig (signature della roccia) e cl (probabilità del gruppo, rocce minime e massime) da voidput/sc-gamedata-dumps game-mining-spawns.json 5.0.204.47090; valori identici in 4.10.201.48085 LIVE. Le rocce che esistono solo nella 5.0 di prova (Nyx I) non hanno il gruppo nei dati e mostrano solo ×1.
+- public/index.html: sigRows(), sigN(), oreInfo() con riquadro .sgx e colonna Signature.
+- tests/sim.js: controlli su multipli di Taranite e Stileron, colonna e depositi a mano.
+
 ## 0.20.2 — 12/12/2026
 
 Home nella barra in basso, assistente IA più leggibile
