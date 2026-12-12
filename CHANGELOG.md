@@ -2,6 +2,18 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.20.4 — 12/12/2026
+
+«Dove si trova» più leggibile su computer
+
+**Correzioni**
+
+- Su computer la finestra «Dove si trova» è più larga e le righe delle tabelle (roccia, tipo, signature, probabilità) non vanno più a capo. Su telefono resta com’era.
+
+**Dettagli tecnici**
+
+- public/index.html: .dmc.dmw (fino a 1120 px) in oreInfo(); tabella .kv.orl con white-space:nowrap da 900 px. tests/sim.js: controllo sulle righe senza ritorno a capo.
+
 ## 0.20.3 — 12/12/2026
 
 Signature nella finestra «Dove si trova»
