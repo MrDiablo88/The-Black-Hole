@@ -448,6 +448,9 @@ async function run() {
       out.col = [...document.querySelectorAll('.dm th')].some(t => t.textContent === 'Signature'); closeModal(); await oreInfo('aphorite'); await new Promise(r => setTimeout(r, 300));
       out.aph = (document.querySelector('.dm .sgx') || {}).innerText || ''; closeModal(); out.w = document.documentElement.scrollWidth <= innerWidth + 1; return out; });
     ok(label + ': «Dove si trova» con le signature: Taranite fino a ×4, Stileron solo fino a ×2, colonna nelle tabelle', sigT.noSig === 0 && /×4 14\.220/.test(sigT.tar) && !/×5/.test(sigT.tar) && /×2 6\.370/.test(sigT.sti) && !/×3/.test(sigT.sti) && sigT.col && sigT.w, JSON.stringify(sigT).slice(0, 400));
+    if (!mobile) { const orl = await page.evaluate(async () => { await oreInfo('beryl'); await new Promise(r => setTimeout(r, 300)); const d = document.querySelector('.dmc'), c = [...d.querySelectorAll('table.orl td, table.orl th')].filter(x => x.getClientRects().length);
+        const o = { n: c.length, wrap: c.filter(x => x.offsetHeight > 36).length, over: d.scrollWidth > d.clientWidth + 1 }; closeModal(); return o; });
+      ok(label + ': «Dove si trova» su computer, righe della tabella senza andare a capo', orl.n > 0 && !orl.wrap && !orl.over, JSON.stringify(orl)); }
     ok(label + ': signature dei depositi a mano (3.000) con la nota che non indicano il minerale', /×1\s+3\.000/.test(sigT.aph) && /uguale per tutti i minerali/.test(sigT.aph), sigT.aph.replace(/\s+/g, ' ').slice(0, 200));
 
     // 8) assistente IA: domanda e risposta
