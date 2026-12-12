@@ -441,6 +441,14 @@ async function run() {
     // Sadaryx e Carinite non hanno giacimenti nella fonte dati: sono le sole eccezioni ammesse
     ok(label + ': materiali delle ricette con i loro luoghi di estrazione (Aluminum, Stileron, Pressurized Ice compresi)', noOre.every(n => n === 'Sadaryx' || n === 'Carinite'), noOre.join(', '));
     await page.locator('#chatp .x').first().click().catch(() => {});
+    // 7d) 0.20.3: signature nella finestra «Dove si trova», con i soli multipli possibili per ogni roccia (dati del gioco)
+    const sigT = await page.evaluate(async () => { const O = (await dget('mining.json')).ores, all = Object.values(O).flatMap(o => o.belts), out = { noSig: all.filter(b => !b.sig).length };
+      document.querySelectorAll('.dm').forEach(() => closeModal()); await oreInfo('taranite'); await new Promise(r => setTimeout(r, 300));
+      const rows = [...document.querySelectorAll('.dm .sgr')].map(r => r.innerText.replace(/\s+/g, ' ')); out.tar = rows.find(r => /Roccia di Taranite/.test(r)) || ''; out.sti = rows.find(r => /Roccia di Stileron/.test(r)) || '';
+      out.col = [...document.querySelectorAll('.dm th')].some(t => t.textContent === 'Signature'); closeModal(); await oreInfo('aphorite'); await new Promise(r => setTimeout(r, 300));
+      out.aph = (document.querySelector('.dm .sgx') || {}).innerText || ''; closeModal(); out.w = document.documentElement.scrollWidth <= innerWidth + 1; return out; });
+    ok(label + ': «Dove si trova» con le signature: Taranite fino a ×4, Stileron solo fino a ×2, colonna nelle tabelle', sigT.noSig === 0 && /×4 14\.220/.test(sigT.tar) && !/×5/.test(sigT.tar) && /×2 6\.370/.test(sigT.sti) && !/×3/.test(sigT.sti) && sigT.col && sigT.w, JSON.stringify(sigT).slice(0, 400));
+    ok(label + ': signature dei depositi a mano (3.000) con la nota che non indicano il minerale', /×1\s+3\.000/.test(sigT.aph) && /uguale per tutti i minerali/.test(sigT.aph), sigT.aph.replace(/\s+/g, ' ').slice(0, 200));
 
     // 8) assistente IA: domanda e risposta
     await page.locator('#as').click().catch(() => {});
