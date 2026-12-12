@@ -286,6 +286,7 @@ tr:hover td{background:color-mix(in srgb,var(--card2) 60%,transparent)}
 .aiqc.low{color:var(--ac)!important;border-color:var(--ac)!important}.aiqc.out{color:var(--bad)!important;border-color:var(--bad)!important}
 .ais{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:13.5px}.ais i{width:9px;height:9px;border-radius:50%;background:var(--pu);box-shadow:0 0 10px var(--pu);animation:pulse 1s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.25;transform:scale(.7)}}
 .aiq{display:flex;gap:8px;margin:18px auto 0;width:100%;max-width:620px}.aiq input{flex:1;min-width:0;border-color:color-mix(in srgb,var(--pu) 55%,var(--ln));box-shadow:var(--well),0 0 24px color-mix(in srgb,var(--pu) 20%,transparent)}
+.aiqw{width:100%;max-width:620px;margin:18px auto 0}@media (max-width:520px){.aiqw{margin-bottom:14px}.aiqw .aiq{flex-direction:column}.aiqw .aiq input{flex:none;width:100%}}
 .brf{border-color:color-mix(in srgb,var(--pu) 50%,var(--ln));box-shadow:var(--e1),0 0 30px -12px var(--pglow)}.brf h3{margin:0 0 6px;color:var(--pu);font-size:15px}.brf ul{margin:6px 0;padding-left:20px}.brf p{margin:4px 0}
 /* chat */
 #chatfab{position:relative;flex:none;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;padding:0;color:#1a0d00;background:radial-gradient(circle at 35% 28%,#ffd6a8,var(--ac2) 30%,var(--ac) 62%,var(--acd));box-shadow:inset 0 -4px 8px rgba(0,0,0,.25),inset 0 2px 3px rgba(255,255,255,.5),0 10px 26px -6px var(--glow),0 4px 10px rgba(0,0,0,.45);display:grid;place-items:center;transition:transform .15s}
@@ -376,6 +377,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 .mtwrap{padding:10px}.mtwrap>.card{background:transparent;border:0;box-shadow:none;padding:4px 2px}.mtwrap .it{padding:12px 2px}.mtwrap .it>div:first-child{min-width:0;overflow-wrap:anywhere}.mtwrap .dbr{margin-top:14px}
 @media (max-width:430px){#tabbar{grid-auto-columns:auto;justify-content:space-between}#tabbar button{font-size:10px;letter-spacing:-.2px;padding:6px 1px 5px;min-width:56px}}
 @media (max-width:430px){#tabbar button:not(:has(span)){align-self:center;padding:8px 10px}}
+@media (max-width:359px){#tabbar{grid-auto-columns:minmax(0,1fr)}#tabbar button{min-width:0;font-size:9px;padding-left:0;padding-right:0}}
 /* telefono: la chat sta nella barra in basso e si apre sopra la barra */
 @media (max-width:700px){#usr #chatfab{display:none}#chatp{bottom:var(--tbh,64px);height:min(78dvh,calc(100dvh - 72px - var(--tbh,64px)));padding-bottom:0}}
 .frm{display:flex;flex-direction:column;gap:10px}.frm>input,.frm>select,.frm>textarea{width:100%;box-sizing:border-box}.frm>button{align-self:flex-start}@media (max-width:520px){.fl{grid-template-columns:minmax(0,1fr)}.fl select,.fl input{width:100%;box-sizing:border-box}}
@@ -421,6 +423,10 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 // Registro versioni. Ogni aggiornamento pubblicato va aggiunto in testa a questa lista.
 // Numerazione: 0.X.0 per le novità, 0.X.Y per le correzioni. Il numero beta cambia in 1.0 all'uscita dalla beta.
 const CHANGELOG=[
+ {v:'0.20.2',d:'12/12/2026',t:'Home nella barra in basso, assistente IA più leggibile',g:[
+  ['Telefono',['La barra in basso ha «Home» come prima voce, accanto a «Magazzino»; il menu «Altro» non la ripete.','In Home il riquadro dell’assistente IA si legge per intero: testo del campo più corto, pulsante «Chiedi» sotto e spazio prima del briefing.']],
+  ['Correzioni',['Assistente IA: una domanda scritta mentre sta ancora rispondendo resta nel campo invece di andare persa.','Assistente IA: chiudendo la finestra non si riapre più da sola quando finisce la quota.','Briefing: se si torna in Home mentre si sta preparando, non parte una seconda richiesta.']],
+  ['Dettagli tecnici',['public/index.html: TB_MAIN con home; #tabbar sotto 359 px (testo 9 px, colonne uguali); .aiqw sotto 520 px; openAs() (invio con AI.busy), aiTurn() (messaggio di chiusura dopo 8 passaggi), briefGen() con richiesta unica; conversazioni azzerate al cambio di account in start().','tests/sim.js: controlli su barra in basso (anche a 320 px), riquadro IA, domanda non persa e briefing unico.']]]},
  {v:'0.20.1',d:'11/12/2026',t:'Prestiti e divisione del bottino attivi',g:[
   ['Magazzino',['Il database è aggiornato: la pagina «Prestiti», «L’ho consegnato» negli ordini e «Dividi il bottino» negli eventi Mining sono ora utilizzabili.']],
   ['Dettagli tecnici',['Migrazione 20261211000000_prestiti_e_bottino.sql applicata dall’editor SQL di Supabase.']]]},
@@ -713,7 +719,7 @@ function homeT(){const pn=pendN(),note=pn?el('div',{className:'card req'},el('b'
  show(note,el('section',{className:'hero'},logo(),el('h1',{textContent:'The Black Hole'}),el('p',{className:'lead',textContent:'Il magazzino condiviso della nostra org. Ognuno segna cosa ha nell’hangar, tutti vedono cosa possiamo costruire insieme.'}),
   el('div',{className:'stats'},st(mem,'membri'),st(uni,'articoli diversi'),st(ST.length,'voci nei magazzini'),st(bps,'blueprint posseduti')),
   el('div',{className:'row',style:'justify-content:center;margin-top:8px'},el('button',{className:'btn',textContent:'Aggiorna il mio magazzino',onclick:()=>go('ms')}),el('button',{className:'btn ghost',textContent:'Guarda il magazzino ORG',onclick:()=>go('org')})),
-  aiOn()?(()=>{const i=el('input',{type:'text',maxLength:1500,placeholder:'Chiedi a Event Horizon, l’IA della org: es. dove mino il Taranite?','aria-label':'Domanda per l’assistente IA',enterKeyHint:'send'});return el('div',{style:'width:100%;max-width:620px;margin:18px auto 0'},el('form',{className:'aiq',style:'margin:0',onsubmit:e=>{e.preventDefault();const t=i.value.trim();if(t){i.value='';openAs(t)}}},i,el('button',{className:'btn',type:'submit',textContent:'Chiedi'})),el('div',{style:'margin-top:8px;text-align:center'},aiQuotaEl()))})():null),
+  aiOn()?(()=>{const i=el('input',{type:'text',maxLength:1500,placeholder:matchMedia('(max-width:520px)').matches?'Chiedi a Event Horizon…':'Chiedi a Event Horizon, l’IA della org: es. dove mino il Taranite?','aria-label':'Domanda per l’assistente IA',enterKeyHint:'send'});return el('div',{className:'aiqw'},el('form',{className:'aiq',style:'margin:0',onsubmit:e=>{e.preventDefault();const t=i.value.trim();if(t){i.value='';openAs(t)}}},i,el('button',{className:'btn',type:'submit',textContent:'Chiedi'})),el('div',{style:'margin-top:8px;text-align:center'},aiQuotaEl()))})():null),
   briefingCard(),el('div',{id:'pipc'}),
 
   el('div',{className:'steps'},step('Aggiungi','Cerca un componente o un minerale nella tua pagina e inserisci la quantità. Per i minerali scegli anche la qualità.'),step('Condividi','Quello che aggiungi compare subito nel Magazzino ORG, con il totale e il nome di chi lo possiede.'),step('Costruisci','Il Craft Planner confronta i materiali dell’org con le ricette e dice cosa si può produrre.')),
@@ -1619,7 +1625,7 @@ async function aiTurn(text,status){const mark=AI.msgs.length,R=[];AI.msgs.push({
     AI.msgs.push(...res);status('scrivo la risposta');continue}
    const txt=(r.text||'').trim();AI.msgs.push({role:'assistant',content:txt});
    return{text:(txt||'(nessuna risposta)')+(r.stop==='length'?'\n\n*(risposta interrotta perché troppo lunga)*':''),R}}
-  return{text:'Ho fatto troppi passaggi senza arrivare a una risposta: prova con una domanda più precisa.',R}}
+  const stop='Ho fatto troppi passaggi senza arrivare a una risposta: prova con una domanda più precisa.';AI.msgs.push({role:'assistant',content:stop});return{text:stop,R}}
  catch(e){AI.msgs.length=mark;throw e}}
 function aiWelcome(ask){const sug=['Cosa mi serve per craftare un set di armatura Palatino?','Dove conviene minare il Quantainium?','Cosa possiamo craftare adesso con il magazzino ORG?','Quali missioni di trasporto pagano di più?','Confronta i quantum drive di taglia 2','Cosa è successo nella org nelle ultime due settimane?'];
  return el('div',{},P('Ciao '+(me&&me.handle||'')+'! Sono ',el('b',{textContent:'Event Horizon'}),', l’assistente IA della org. Leggo il database del gioco e i dati della org (magazzino, blueprint, membri, log) e ti rispondo in italiano.'),P(el('span',{className:'mu',textContent:'Prova a chiedermi:'})),el('div',{className:'row'},...sug.map(s=>abtn(s,()=>ask(s)))))}
@@ -1642,7 +1648,7 @@ function openAs(pre){if(!aiOn())return openAsClassic(pre,CFG.AI&&AI.off?aiSwitch
    const seen=new Set(),bt=el('div',{className:'row'});r.R.forEach(([l,f])=>{if(seen.has(l)||seen.size>=6)return;seen.add(l);bt.append(abtn(l,f))});if(seen.size)w.append(bt)}
   catch(e){w.textContent='';
    // richieste finite, quota della org finita o IA spenta: passo da solo all'assistente classico, che risponde alla stessa domanda
-   if(e.code==='limit'||e.code==='quota'||AI.off){if(e.code==='quota')AI.orgOut=new Date().toISOString().slice(0,10);w.append(P(e.message||'IA non disponibile'));AI.busy=false;send.disabled=false;setTimeout(()=>openAsClassic(t,aiSwitchNote(e)),600);return}
+   if(e.code==='limit'||e.code==='quota'||AI.off){if(e.code==='quota')AI.orgOut=new Date().toISOString().slice(0,10);w.append(P(e.message||'IA non disponibile'));AI.busy=false;send.disabled=false;setTimeout(()=>{if(w.isConnected)openAsClassic(t,aiSwitchNote(e))},600);return}
    // altro errore: rispondo comunque con l'assistente classico, e si può riprovare con l'IA
    w.append(P(el('span',{className:'mu',textContent:'L’IA non ha risposto ('+(e.message||'errore')+'). Ecco la risposta dell’assistente classico (senza IA):'})));
    try{w.append(await asAnswer(t))}catch(x){}
@@ -1651,7 +1657,9 @@ function openAs(pre){if(!aiOn())return openAsClassic(pre,CFG.AI&&AI.off?aiSwitch
  AS.ask=t=>ask(t);
  body.textContent='';if(AI.nodes.length)AI.nodes.forEach(d=>msgs.append(d));else bub(0,aiWelcome(ask));
  body.append(el('div',{className:'aih'},el('span',{className:'pill',textContent:'IA generativa · gratuita'}),aiQuotaEl(),el('span',{className:'mu',textContent:'Usa i dati del sito, ma può sbagliare: verifica le cose importanti. La quota gratuita è condivisa da tutta la org.'}),abtn('Nuova chat',()=>{if(!AI.busy)reset()}),abtn('Passa all’assistente classico',()=>{if(AI.busy)return;asMode('classic');openAsClassic()})),msgs,form);
- form.onsubmit=e=>{e.preventDefault();const t=inp.value;inp.value='';ask(t)};setTimeout(()=>{inp.focus();if(pre)ask(pre)},50)}
+ form.onsubmit=e=>{e.preventDefault();if(AI.busy)return;const t=inp.value;inp.value='';ask(t)};
+ // se sta ancora rispondendo alla domanda di prima, quella nuova resta nel campo invece di andare persa
+ setTimeout(()=>{inp.focus();if(!pre)return;if(AI.busy)inp.value=pre;else ask(pre)},50)}
 // briefing della org scritto dall'IA (in Home, su richiesta, tenuto per 6 ore)
 function briefData(){const from=Date.now()-14*864e5,t=oreTot(),need={};CAT.c.forEach(r=>r[6].forEach(([m])=>need[m]=(need[m]||0)+1));
  return{oggi:new Date().toLocaleDateString('it-IT'),membri_approvati:Object.values(M).filter(m=>m.approved).length,
@@ -1659,13 +1667,15 @@ function briefData(){const from=Date.now()-14*864e5,t=oreTot(),need={};CAT.c.for
   da_usare_aperte:PL.slice(0,40).map(p=>({membro:hn(p.user_id),materiale:p.name,quantita:num(+p.qty),nota:p.note||undefined})),
   scorte_minerali_org_scu:t,minerali_piu_usati_nelle_ricette_ma_scarsi:Object.keys(need).sort((a,b)=>need[b]-need[a]).filter(m=>(t[m]||0)<10).slice(0,8),
   voci_magazzino_aggiornate_negli_ultimi_14_giorni:ST.filter(r=>r.updated_at&&+new Date(r.updated_at)>=from).length}}
+// una sola richiesta alla volta: se la Home viene ridisegnata mentre il briefing si prepara, la scheda nuova aspetta la stessa
+const briefGen=key=>AI.brief||(AI.brief=(async()=>{await load(['members','stock','plans','logs'],15000).catch(()=>{});const txt=await aiTask('briefing',JSON.stringify(briefData())),t=Date.now();try{localStorage.setItem(key,JSON.stringify({t,txt}))}catch(e){}return{txt,t}})().finally(()=>{AI.brief=null}));
 function briefingCard(){if(!aiOn())return null;const box=el('div',{className:'card brf'}),key='bhbrief_'+me.id,h=()=>el('h3',{textContent:'Briefing dell’org · IA'});
  const paint=(txt,t)=>{box.textContent='';box.append(h(),md(txt),el('div',{className:'row',style:'margin:8px 0 0'},el('span',{className:'mu',textContent:'Scritto dall’IA il '+new Date(t).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'})}),abtn('Aggiorna',gen)))};
  const gen=async()=>{box.textContent='';box.append(h(),el('div',{className:'ais'},el('i'),el('span',{textContent:'Preparo il briefing…'})));
-  try{await load(['members','stock','plans','logs'],15000).catch(()=>{});const txt=await aiTask('briefing',JSON.stringify(briefData())),t=Date.now();try{localStorage.setItem(key,JSON.stringify({t,txt}))}catch(e){}paint(txt,t)}
+  try{const{txt,t}=await briefGen(key);paint(txt,t)}
   catch(e){box.textContent='';box.append(h(),P(e.message),el('div',{className:'row'},abtn('Riprova',gen,false)))}};
  let c=null;try{c=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
- if(c&&Date.now()-c.t<216e5)paint(c.txt,c.t);else box.append(h(),P(el('span',{className:'mu',textContent:'Un riassunto di cosa è successo nella org negli ultimi giorni e di cosa conviene fare, scritto dall’IA con i dati del sito.'})),el('div',{className:'row'},abtn('Genera il briefing',gen,false)));
+ if(AI.brief)gen();else if(c&&Date.now()-c.t<216e5)paint(c.txt,c.t);else box.append(h(),P(el('span',{className:'mu',textContent:'Un riassunto di cosa è successo nella org negli ultimi giorni e di cosa conviene fare, scritto dall’IA con i dati del sito.'})),el('div',{className:'row'},abtn('Genera il briefing',gen,false)));
  return box}
 function openAsClassic(pre,note){const body=modal('Assistente del sito'),msgs=el('div',{className:'asm'}),inp=el('input',{type:'text',placeholder:'Scrivi cosa devi fare, es. devo craftare una Palatino Raider Camo','aria-label':'Scrivi all’assistente',enterKeyHint:'send',autocomplete:'off'}),form=el('form',{className:'asf'},inp,el('button',{className:'btn',type:'submit',textContent:'Invia'}));
  const bub=(u,...k)=>{const d=el('div',{className:'asb'+(u?' u':'')},...k);msgs.append(d);AS.log.push(d);d.scrollIntoView({block:'nearest'});return d};
@@ -2008,14 +2018,14 @@ const G=[['home','Home',ICO('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6
  ['mt','Manutenzione',ICO('<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),['mt'],'Backup e ripristino: solo per manutenzione ed emergenze','']];
 const grp=k=>G.find(g=>g[3].includes(k))||null,lastIn={};
 function navClear(){const cf=$('#chatfab'),tm=$('#tbm');if(tm)tm.remove();['#nav','#tabbar','#usr'].forEach(i=>{$(i).textContent=''});if(cf&&$('#usr'))$('#usr').prepend(cf);const u=$('#sub');u.textContent='';u.hidden=true}
-const TB_MAIN=['wh','cr','ev'];
+const TB_MAIN=['home','wh','cr','ev'];
 function tbMenu(v){const m=$('#tbm'),b=$('#tabbar .tbmore');if(!m)return;const o=v===undefined?m.hidden:v;m.hidden=!o;if(b)b.setAttribute('aria-expanded',String(o));if(o){const f=m.querySelector('button');f&&f.focus()}}
 document.addEventListener('click',()=>tbMenu(false));addEventListener('hashchange',()=>tbMenu(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#tbm')&&!$('#tbm').hidden){tbMenu(false);const b=$('#tabbar .tbmore');b&&b.focus()}});
 const pendN=()=>me&&me.role==='admin'?Object.values(M).filter(m=>!m.approved).length:0;
 function nav(){const ab=$('#as');if(ab)ab.hidden=!me;if(!me)return navClear();const pend=pendN(),g=grp(tab),n=$('#nav'),tb=$('#tabbar'),sb2=$('#sub'),u=$('#usr');navClear();
  const vis=G.filter(x=>x[0]!=='mt'||(me&&me.role==='admin')),tbB={};
  vis.forEach(x=>{const on=x===g,mk=short=>{const b=el('button',{type:'button',className:(on?'on':'')+(x[0]==='ev'&&EV.n?' ping':''),'data-label':x[1],'aria-label':x[1],onclick:()=>{tbMenu(false);if(short&&CH.open)chatToggle(false);go(lastIn[x[0]]||x[3][0])}});b.innerHTML=x[2];const lab=short?x[5]:x[1];if(lab)b.append(el('span',{textContent:lab}));if(x[0]==='co'&&pend)b.append(el('i',{className:'bdg',textContent:String(pend)}));if(x[0]==='ev'&&EV.n)b.append(el('i',{className:'bdg',textContent:String(EV.n)}));if(on)b.setAttribute('aria-current','page');return b};n.append(mk(0));if(TB_MAIN.includes(x[0]))tbB[x[0]]=mk(1)});
- // telefono: barra in basso con le 3 sezioni più usate, la chat e il menu "Altro" con le altre
+ // telefono: barra in basso con Home e le 3 sezioni più usate, la chat e il menu "Altro" con le altre
  TB_MAIN.forEach(k=>tbB[k]&&tb.append(tbB[k]));
  const cb=el('button',{type:'button',className:'tbchat'+(CH.open?' on':''),'aria-label':'Chat dell’org','aria-expanded':String(!!CH.open),onclick:()=>{tbMenu(false);chatToggle()}});cb.innerHTML=CHI;cb.append(el('span',{textContent:'Chat'}),el('i',{className:'bdg',id:'tbchatb',hidden:true}));tb.append(cb);
  const oth=vis.filter(x=>!TB_MAIN.includes(x[0])),oOn=oth.includes(g),tm=el('div',{id:'tbm',role:'menu','aria-label':'Altre sezioni',hidden:true}),mb=el('button',{type:'button',className:'tbmore'+(oOn?' on':''),'aria-haspopup':'menu','aria-expanded':'false','aria-label':'Altre sezioni',onclick:e=>{e.stopPropagation();if(CH.open)chatToggle(false);tbMenu()}});
@@ -2043,6 +2053,8 @@ function start(){return booting||(booting=(async()=>{
  const[cat,ses]=await Promise.all([CAT||fetch('catalog.json?v='+VER.rev).then(r=>r.ok?r.json():null).catch(()=>null),sb.auth.getSession()]);
  if(!cat)return errV('catalog.json non trovato: caricalo insieme agli altri file del sito.');CAT=cat;
  const session=ses&&ses.data&&ses.data.session;navClear();
+ // uscita o cambio di account senza ricaricare: le conversazioni con l'assistente non passano a un altro membro
+ if(who!==(session?session.user.id:null)){AI.msgs=[];AI.nodes=[];AI.brief=null;AS.log=[]}
  if(!session){me=null;who=null;chatDestroy();evDestroy();return loginV()}
  const{data:m,error}=await sb.from('members').select('*').eq('id',session.user.id).maybeSingle();if(error)return errV('Database non raggiungibile: '+error.message);
  if(!m)return registerV(session.user);if(!m.approved)return pendingV();
