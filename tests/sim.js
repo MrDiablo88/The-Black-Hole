@@ -95,14 +95,27 @@ async function run() {
     const inHeader = await page.evaluate(m => m ? !!document.querySelector('#tabbar .tbchat') && !!document.querySelector('#usr #chatfab') : !!document.querySelector('#usr #chatfab'), mobile);
     ok(label + ': pulsante chat ' + (mobile ? 'nella barra in basso' : 'nella testata'), inHeader);
     if (mobile) {
-      // 3b) barra in basso: Magazzino, Craft, Eventi, Chat, Altro; il menu Altro porta alle altre sezioni
+      // 3b) barra in basso: Home, Magazzino, Craft, Eventi, Chat, Altro; il menu Altro porta alle altre sezioni (senza ripetere Home)
       const tb = await page.$$eval('#tabbar button', bs => bs.map(b => b.textContent.trim()).join(','));
-      ok(label + ': barra in basso con 4 voci principali e Altro', /^Magazzino,Craft,Eventi,Chat\d*,Altro\d*$/.test(tb), tb);
+      ok(label + ': barra in basso con Home, 4 voci principali e Altro', /^Home,Magazzino,Craft,Eventi,Chat\d*,Altro\d*$/.test(tb), tb);
+      const fit = [];
+      for (const w of [320, vp.width]) { await page.setViewportSize({ width: w, height: vp.height }); await page.waitForTimeout(250);
+        fit.push(await page.evaluate(() => ({ w: innerWidth, out: [...document.querySelectorAll('#tabbar button')].some(b => { const r = b.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth + 1; }),
+          cut: [...document.querySelectorAll('#tabbar button span:not(.bdg)')].filter(x => x.scrollWidth > x.clientWidth + 1).map(x => x.textContent),
+          on: document.querySelector('#tabbar button.on')?.textContent }))); }
+      ok(label + ': barra in basso senza testi tagliati (anche a 320 px), Home evidenziata in Home', fit.every(f => !f.out && !f.cut.length && f.on === 'Home'), JSON.stringify(fit));
+      // 3c) 0.20.2: riquadro dell'assistente IA in Home leggibile su telefono
+      const aiq = await page.evaluate(() => { const i = document.querySelector('.aiqw input'); if (!i) return null; const b = document.querySelector('.aiqw button'), q = document.querySelector('.aiqw .aiqc'), br = document.querySelector('.brf'),
+          c = getComputedStyle(i), cx = document.createElement('canvas').getContext('2d'); cx.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
+        return { text: Math.ceil(cx.measureText(i.placeholder).width), room: Math.floor(i.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight)),
+          below: b.getBoundingClientRect().top >= i.getBoundingClientRect().bottom, gap: br ? Math.round(br.getBoundingClientRect().top - q.getBoundingClientRect().bottom) : null }; });
+      ok(label + ': assistente IA in Home, testo del campo intero, pulsante sotto e spazio prima del briefing', !!aiq && aiq.text <= aiq.room && aiq.below && aiq.gap >= 10, JSON.stringify(aiq));
+      await page.locator('.aiqw').evaluate(e => e.scrollIntoView({ block: 'center' })); await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-home-ia.png` }); await page.evaluate(() => window.scrollTo(0, 0));
       await page.locator('#tabbar .tbmore').click(); await page.waitForTimeout(200);
       const menu = await page.evaluate(() => { const m = document.querySelector('#tbm'); return m && !m.hidden ? m.innerText : ''; });
       await page.locator('#tbm button', { hasText: 'Membri' }).click().catch(() => {}); await page.waitForTimeout(500);
       const onMem = await page.evaluate(() => location.hash === '#/mem' && document.querySelector('#tbm').hidden && document.querySelector('#tabbar .tbmore').classList.contains('on'));
-      ok(label + ': menu Altro con Home, Membri, Database e Utility e apertura di Membri', /Home/.test(menu) && /Database/.test(menu) && /Utility/.test(menu) && onMem, menu.replace(/\s+/g, ' ').slice(0, 60));
+      ok(label + ': menu Altro con Membri, Database e Utility (senza Home) e apertura di Membri', !/\bHome\b/.test(menu) && /Database/.test(menu) && /Utility/.test(menu) && onMem, menu.replace(/\s+/g, ' ').slice(0, 60));
       await page.goto(SITE.replace(/index\.html$/,'') + 'index.html#/home', { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(1200);
     }
     await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-home.png`, fullPage: false });
@@ -442,6 +455,19 @@ async function run() {
       else ok(label + ': campo domanda IA presente', false);
       await page.keyboard.press('Escape'); await page.waitForTimeout(200);
     }
+    // 8b) 0.20.2: la domanda scritta mentre l'IA risponde resta nel campo; un solo briefing alla volta
+    const aiFix = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), keep = sb.functions.invoke; let free, calls = 0;
+      const gate = new Promise(r => free = r); sb.functions.invoke = async () => { calls++; await gate; return { data: { text: 'Fatto.', quota: { used: 1, limit: 40 } }, error: null }; };
+      const inp = () => document.querySelector('.dm input[maxlength="1500"]'), send = t => { inp().value = t; inp().closest('form').requestSubmit(); };
+      openAs(); await w(150); send('prima domanda'); await w(80); send('scritta durante'); const kept = inp().value; closeModal();
+      openAs('dalla home'); await w(150); const fromHome = inp().value; free(); await w(150); closeModal();
+      const one = calls; let free2; const gate2 = new Promise(r => free2 = r); sb.functions.invoke = async () => { calls++; await gate2; return { data: { text: 'Briefing lento.', quota: { used: 2, limit: 40 } }, error: null }; };
+      localStorage.removeItem('bhbrief_' + me.id); const a = briefingCard(); [...a.querySelectorAll('button')].find(b => /Genera/.test(b.textContent)).click(); await w(150);
+      const b = briefingCard(); await w(150); free2(); await w(300);
+      const out = { kept, fromHome, one, brief: calls - one, shown: /Briefing lento/.test(a.textContent) && /Briefing lento/.test(b.textContent) };
+      sb.functions.invoke = keep; localStorage.removeItem('bhbrief_' + me.id); return out; });
+    ok(label + ': IA, domande scritte durante una risposta non vanno perse', aiFix.kept === 'scritta durante' && aiFix.fromHome === 'dalla home' && aiFix.one === 1, JSON.stringify(aiFix));
+    ok(label + ': IA, un solo briefing richiesto anche se la scheda viene ridisegnata', aiFix.brief === 1 && aiFix.shown, JSON.stringify(aiFix));
     // 8c) 0.20.0: elimina dal magazzino, prestiti, divisione del bottino, telefono
     const delRes = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, K = CAT.s.find(x => x.id === 'm').i.filter(i => i[4] === 'Hephaestanite')[3][0], qty = () => (db.stock.find(r => r.user_id === 'u-test' && r.item_id === K) || {}).qty || 0;
       document.querySelectorAll('.dm').forEach(() => closeModal()); db.stock.push({ user_id: 'u-test', item_id: K, name: 'Hephaestanite · di prova', cat: 'Materiali', qty: 3 }); delete LT.stock; await go('org'); await w(500);

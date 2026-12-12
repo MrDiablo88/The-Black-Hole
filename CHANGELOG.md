@@ -2,6 +2,26 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.20.2 — 12/12/2026
+
+Home nella barra in basso, assistente IA più leggibile
+
+**Telefono**
+
+- La barra in basso ha «Home» come prima voce, accanto a «Magazzino»; il menu «Altro» non la ripete.
+- In Home il riquadro dell’assistente IA si legge per intero: testo del campo più corto, pulsante «Chiedi» sotto e spazio prima del briefing.
+
+**Correzioni**
+
+- Assistente IA: una domanda scritta mentre sta ancora rispondendo resta nel campo invece di andare persa.
+- Assistente IA: chiudendo la finestra non si riapre più da sola quando finisce la quota.
+- Briefing: se si torna in Home mentre si sta preparando, non parte una seconda richiesta.
+
+**Dettagli tecnici**
+
+- public/index.html: TB_MAIN con home; #tabbar sotto 359 px (testo 9 px, ogni voce larga quanto serve al suo nome); .aiqw sotto 520 px; openAs() (invio con AI.busy), aiTurn() (messaggio di chiusura dopo 8 passaggi), briefGen() con richiesta unica; conversazioni azzerate al cambio di account in start().
+- tests/sim.js: controlli su barra in basso (anche a 320 px), riquadro IA, domanda non persa e briefing unico.
+
 ## 0.20.1 — 11/12/2026
 
 Prestiti e divisione del bottino attivi
