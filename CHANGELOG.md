@@ -19,7 +19,7 @@ Home nella barra in basso, assistente IA più leggibile
 
 **Dettagli tecnici**
 
-- public/index.html: TB_MAIN con home; #tabbar sotto 359 px (testo 9 px, colonne uguali); .aiqw sotto 520 px; openAs() (invio con AI.busy), aiTurn() (messaggio di chiusura dopo 8 passaggi), briefGen() con richiesta unica; conversazioni azzerate al cambio di account in start().
+- public/index.html: TB_MAIN con home; #tabbar sotto 359 px (testo 9 px, ogni voce larga quanto serve al suo nome); .aiqw sotto 520 px; openAs() (invio con AI.busy), aiTurn() (messaggio di chiusura dopo 8 passaggi), briefGen() con richiesta unica; conversazioni azzerate al cambio di account in start().
 - tests/sim.js: controlli su barra in basso (anche a 320 px), riquadro IA, domanda non persa e briefing unico.
 
 ## 0.20.1 — 11/12/2026

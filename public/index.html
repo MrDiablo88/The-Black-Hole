@@ -377,7 +377,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 .mtwrap{padding:10px}.mtwrap>.card{background:transparent;border:0;box-shadow:none;padding:4px 2px}.mtwrap .it{padding:12px 2px}.mtwrap .it>div:first-child{min-width:0;overflow-wrap:anywhere}.mtwrap .dbr{margin-top:14px}
 @media (max-width:430px){#tabbar{grid-auto-columns:auto;justify-content:space-between}#tabbar button{font-size:10px;letter-spacing:-.2px;padding:6px 1px 5px;min-width:56px}}
 @media (max-width:430px){#tabbar button:not(:has(span)){align-self:center;padding:8px 10px}}
-@media (max-width:359px){#tabbar{grid-auto-columns:minmax(0,1fr)}#tabbar button{min-width:0;font-size:9px;padding-left:0;padding-right:0}}
+@media (max-width:359px){#tabbar button{min-width:44px;font-size:9px}}
 /* telefono: la chat sta nella barra in basso e si apre sopra la barra */
 @media (max-width:700px){#usr #chatfab{display:none}#chatp{bottom:var(--tbh,64px);height:min(78dvh,calc(100dvh - 72px - var(--tbh,64px)));padding-bottom:0}}
 .frm{display:flex;flex-direction:column;gap:10px}.frm>input,.frm>select,.frm>textarea{width:100%;box-sizing:border-box}.frm>button{align-self:flex-start}@media (max-width:520px){.fl{grid-template-columns:minmax(0,1fr)}.fl select,.fl input{width:100%;box-sizing:border-box}}
@@ -426,7 +426,7 @@ const CHANGELOG=[
  {v:'0.20.2',d:'12/12/2026',t:'Home nella barra in basso, assistente IA più leggibile',g:[
   ['Telefono',['La barra in basso ha «Home» come prima voce, accanto a «Magazzino»; il menu «Altro» non la ripete.','In Home il riquadro dell’assistente IA si legge per intero: testo del campo più corto, pulsante «Chiedi» sotto e spazio prima del briefing.']],
   ['Correzioni',['Assistente IA: una domanda scritta mentre sta ancora rispondendo resta nel campo invece di andare persa.','Assistente IA: chiudendo la finestra non si riapre più da sola quando finisce la quota.','Briefing: se si torna in Home mentre si sta preparando, non parte una seconda richiesta.']],
-  ['Dettagli tecnici',['public/index.html: TB_MAIN con home; #tabbar sotto 359 px (testo 9 px, colonne uguali); .aiqw sotto 520 px; openAs() (invio con AI.busy), aiTurn() (messaggio di chiusura dopo 8 passaggi), briefGen() con richiesta unica; conversazioni azzerate al cambio di account in start().','tests/sim.js: controlli su barra in basso (anche a 320 px), riquadro IA, domanda non persa e briefing unico.']]]},
+  ['Dettagli tecnici',['public/index.html: TB_MAIN con home; #tabbar sotto 359 px (testo 9 px, ogni voce larga quanto serve al suo nome); .aiqw sotto 520 px; openAs() (invio con AI.busy), aiTurn() (messaggio di chiusura dopo 8 passaggi), briefGen() con richiesta unica; conversazioni azzerate al cambio di account in start().','tests/sim.js: controlli su barra in basso (anche a 320 px), riquadro IA, domanda non persa e briefing unico.']]]},
  {v:'0.20.1',d:'11/12/2026',t:'Prestiti e divisione del bottino attivi',g:[
   ['Magazzino',['Il database è aggiornato: la pagina «Prestiti», «L’ho consegnato» negli ordini e «Dividi il bottino» negli eventi Mining sono ora utilizzabili.']],
   ['Dettagli tecnici',['Migrazione 20261211000000_prestiti_e_bottino.sql applicata dall’editor SQL di Supabase.']]]},
