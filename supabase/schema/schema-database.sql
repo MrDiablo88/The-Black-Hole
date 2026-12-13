@@ -155,7 +155,8 @@ alter table public.events add constraint events_pkey PRIMARY KEY (id);
 alter table public.hangar_backup_log add constraint hangar_backup_log_pkey PRIMARY KEY (id);
 alter table public.hangar_backup_log add constraint hangar_backup_log_name_etag_key UNIQUE (name, etag);
 alter table public.logs add constraint logs_pkey PRIMARY KEY (id);
-alter table public.members add constraint members_role_check CHECK ((role = ANY (ARRAY['member'::text, 'admin'::text])));
+alter table public.members add constraint members_role_check CHECK ((role = ANY (ARRAY['member'::text, 'admin'::text, 'owner'::text])));
+CREATE UNIQUE INDEX IF NOT EXISTS members_single_owner ON public.members USING btree ((true)) WHERE (role = 'owner'::text);
 alter table public.members add constraint members_pkey PRIMARY KEY (id);
 alter table public.members add constraint members_avatar_check CHECK (((avatar IS NULL) OR (char_length(avatar) < 60000)));
 alter table public.members add constraint members_spec_check CHECK (((spec IS NULL) OR (char_length(spec) <= 160)));
@@ -204,7 +205,16 @@ CREATE OR REPLACE FUNCTION public.is_admin()
  LANGUAGE sql
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$ select exists (select 1 from members where id = auth.uid() and approved and role = 'admin') $function$;
+AS $function$ select exists (select 1 from members where id = auth.uid() and approved and role in ('admin','owner')) $function$;
+
+CREATE OR REPLACE FUNCTION public.is_owner()
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$ select exists (select 1 from members where id = auth.uid() and approved and role = 'owner') $function$;
+
+-- members_guard(): protects the owner and reserves roles and deletions to them (see migration 20261213010000_owner_role.sql)
 
 CREATE OR REPLACE FUNCTION public.is_approved()
  RETURNS boolean
@@ -288,8 +298,8 @@ declare
   safety_id bigint;
   res jsonb := '{}'::jsonb;
 begin
-  if not public.is_admin() then
-    raise exception 'solo gli admin possono ripristinare';
+  if not public.is_owner() then
+    raise exception 'solo il proprietario può ripristinare';
   end if;
   if p_sections is null or cardinality(p_sections) = 0 then
     raise exception 'nessuna sezione selezionata';
@@ -511,10 +521,16 @@ create policy "rsvp_update" on public.event_rsvp for update to authenticated
   with check (((member_id = ( SELECT auth.uid() AS uid)) AND ( SELECT is_approved() AS is_approved)));
 create policy "rsvp_delete" on public.event_rsvp for delete to authenticated
   using (((member_id = ( SELECT auth.uid() AS uid)) AND ( SELECT is_approved() AS is_approved)));
-create policy "backups_admin_select" on public.backups for select to authenticated
+create policy "backups_owner_select" on public.backups for select to authenticated
+  using (( SELECT is_owner() AS is_owner));
+create policy "hbl_owner_select" on public.hangar_backup_log for select to authenticated
+  using (( SELECT is_owner() AS is_owner));
+create policy "admin modificano magazzino - insert" on public.stock for insert to authenticated
+  with check ((( SELECT is_admin() AS is_admin) AND (EXISTS ( SELECT 1 FROM members m WHERE ((m.id = stock.user_id) AND m.approved)))));
+create policy "admin modificano magazzino - update" on public.stock for update to authenticated
+  using (( SELECT is_admin() AS is_admin)) with check (( SELECT is_admin() AS is_admin));
+create policy "admin modificano magazzino - delete" on public.stock for delete to authenticated
   using (( SELECT is_admin() AS is_admin));
-create policy "hbl_admin_select" on public.hangar_backup_log for select to authenticated
-  using (is_admin());
 
 -- Permessi sulle funzioni chiamate dal sito
 -- execute su public.is_admin concesso a authenticated (default Supabase)
@@ -617,8 +633,8 @@ declare
   safety_id bigint;
   res jsonb := '{}'::jsonb;
 begin
-  if not public.is_admin() then
-    raise exception 'solo gli admin possono ripristinare';
+  if not public.is_owner() then
+    raise exception 'solo il proprietario può ripristinare';
   end if;
   if p_sections is null or cardinality(p_sections) = 0 then
     raise exception 'nessuna sezione selezionata';
@@ -875,3 +891,33 @@ begin
 end;
 $function$;
 revoke all on function public.make_backup(text) from public, anon, authenticated;
+
+-- Owner role (0.22.0): member protection
+create or replace function public.members_guard()
+ returns trigger language plpgsql security definer set search_path to 'public'
+as $f$
+declare own boolean;
+begin
+  if auth.uid() is null then return coalesce(new, old); end if;
+  own := public.is_owner();
+  if tg_op = 'DELETE' then
+    if old.role = 'owner' then raise exception 'L''account del proprietario non si può eliminare'; end if;
+    if not own and (old.role = 'admin' or old.approved) then
+      raise exception 'Solo il proprietario può eliminare un membro già approvato o un admin'; end if;
+    return old;
+  end if;
+  if new.role = 'owner' and old.role <> 'owner' then
+    raise exception 'Il ruolo di proprietario non si assegna dal sito'; end if;
+  if old.role = 'owner' and (new.role <> 'owner' or not new.approved or new.id <> old.id) then
+    raise exception 'Il proprietario non può perdere ruolo o approvazione'; end if;
+  if new.role <> old.role and not own then
+    raise exception 'Solo il proprietario può nominare o togliere gli admin'; end if;
+  if new.approved <> old.approved and old.role = 'admin' and not own then
+    raise exception 'Solo il proprietario può revocare l''approvazione a un admin'; end if;
+  return new;
+end $f$;
+revoke execute on function public.members_guard() from public, anon, authenticated;
+
+drop trigger if exists members_guard on public.members;
+create trigger members_guard before update or delete on public.members
+  for each row execute function public.members_guard();
