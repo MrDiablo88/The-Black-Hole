@@ -242,12 +242,13 @@ async function run() {
     const qb = page.locator('main .qb').first();
     const qbTxt = (await qb.count()) ? await qb.textContent() : '';
     ok(label + ': craft planner mostra la qualità prevista', /Q 9\d\d/.test(qbTxt), qbTxt.trim());
-    await qb.click().catch(() => {}); await page.waitForTimeout(300);
+    // clic diretto sul pulsante: su computer il passaggio del mouse apre già la tabella, che può coprire il pulsante e far fallire un clic del mouse
+    await qb.evaluate(b => b.click()).catch(() => {}); await page.waitForTimeout(300);
     const pop = await page.evaluate(() => { const p = document.querySelector('.qpop'); if (!p) return null; const r = p.getBoundingClientRect(); return { t: p.innerText, ok: r.left >= 0 && r.right <= innerWidth + 1 }; });
     ok(label + ': tabella qualità con pezzi, slot e statistiche, dentro lo schermo', !!pop && pop.ok && /× 1/.test(pop.t) && /Integrità \+19%/.test(pop.t) && /474 HP/.test(pop.t), pop ? pop.t.slice(0, 60).replace(/\s+/g, ' ') : 'nessuna tabella');
     await page.keyboard.press('Escape');
     await page.locator('#c-f').fill('Fierell'); await page.waitForTimeout(300);
-    await page.locator('main .qb').first().click().catch(() => {}); await page.waitForTimeout(300);
+    await page.locator('main .qb').first().evaluate(b => b.click()).catch(() => {}); await page.waitForTimeout(300);
     const pip = await page.evaluate(() => { const p = document.querySelector('.qpop'); return p ? p.innerText : ''; });
     ok(label + ': power plant mostra i pip in più (16 → 18)', /\+2 pip/.test(pip) && /18 pip/.test(pip), pip.slice(0, 80).replace(/\s+/g, ' '));
     const meter = await page.evaluate(() => { const p = document.querySelector('.qpop'); return p ? [p.querySelectorAll('.qm').length, p.querySelectorAll('.qmb i').length, (p.querySelector('.qm small') || {}).textContent] : null; });
