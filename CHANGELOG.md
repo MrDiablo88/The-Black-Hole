@@ -2,6 +2,27 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.22.0 — 13/12/2026
+
+Ruolo di proprietario e admin con più poteri sul magazzino
+
+**Novità**
+
+- Nuovo ruolo «proprietario», uno solo: solo lui nomina e toglie gli admin, revoca o elimina un admin o un membro già approvato, vede i backup e ripristina database e file del magazzino (scheda Manutenzione).
+- Nessuno, dal sito, può togliere al proprietario ruolo, approvazione o account.
+- Gli admin possono modificare il magazzino di ogni membro: dal profilo del membro, scheda Magazzino, «Modifica il magazzino di…» oppure il cestino accanto a ogni voce.
+
+**Variazioni**
+
+- Gli admin continuano ad approvare i nuovi membri, revocare i membri semplici e moderare chat, foto, news, eventi e ordini; non gestiscono più gli altri admin né i backup.
+- Nei profili compare l’etichetta «proprietario».
+
+**Dettagli tecnici**
+
+- Migrazione 20261213010000_ruolo_proprietario.sql (da applicare dall’editor SQL di Supabase): ruolo owner, is_owner(), is_admin() vero anche per il proprietario, trigger members_guard, backup e restore_backup solo al proprietario, policy degli admin su stock.
+- Funzione restore-hangar: controlla is_owner (da ripubblicare).
+- public/index.html: isAdm(), isOwn(), roleTxt(), stockSet/stockDel con il membro di destinazione, msT() per il magazzino di un altro membro (editStockOf).
+
 ## 0.21.1 — 13/12/2026
 
 Il nostro gruppo ora si chiama «squadriglia», non più «org»

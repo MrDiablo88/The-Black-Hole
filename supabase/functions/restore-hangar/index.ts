@@ -2,7 +2,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json" } });
 
-// Ripristino di un file del magazzino da una copia di sicurezza. Solo admin.
+// Ripristino di un file del magazzino da una copia di sicurezza. Solo il proprietario.
 // Prima di sovrascrivere, salva la versione attuale come nuova copia: nulla va perso.
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "metodo non valido" }, 405);
@@ -11,10 +11,10 @@ Deno.serve(async (req) => {
   const auth = req.headers.get("Authorization") ?? "";
   if (!auth) return json({ error: "accesso negato" }, 401);
 
-  // Verifica che chi chiama sia admin, con il suo stesso token.
+  // Verifica che chi chiama sia il proprietario, con il suo stesso token.
   const userSb = createClient(url, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: auth } }, auth: { persistSession: false } });
-  const { data: isAdmin, error: adErr } = await userSb.rpc("is_admin");
-  if (adErr || isAdmin !== true) return json({ error: "solo gli admin possono ripristinare" }, 403);
+  const { data: isOwner, error: adErr } = await userSb.rpc("is_owner");
+  if (adErr || isOwner !== true) return json({ error: "solo il proprietario può ripristinare" }, 403);
 
   const body = await req.json().catch(() => null);
   const id = Number(body?.id);
