@@ -2,6 +2,21 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.20.5 — 13/12/2026
+
+News più affidabili
+
+**Correzioni**
+
+- Una notizia senza data non compare più come «1 gennaio 1970»: resta senza data.
+- Passando subito dalla Home alle News l’elenco viene letto una volta sola.
+- Se al primo caricamento la rete manca, le immagini delle navi (banner e news) vengono richieste di nuovo invece di restare vuote per tutta la sessione.
+
+**Dettagli tecnici**
+
+- public/index.html: newsGet() condivide la richiesta in corso (newsLoad); nella lettura da Supabase solo indirizzi https; newsCard() con published_at nullo; bnPool() non conserva un elenco vuoto. tests/sim.js: controllo 5a sulle tre correzioni.
+- Controllo notturno: 83 prodotti della Qualità prevista e 83 ricette coincidono con scunpacked-data 4.10.3-LIVE.13165946; dati di gioco invariati.
+
 ## 0.20.4 — 12/12/2026
 
 «Dove si trova» più leggibile su computer
