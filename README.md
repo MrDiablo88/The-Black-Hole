@@ -1,6 +1,8 @@
-# The Black Hole · sito della org
+# The Black Hole · sito della squadriglia
 
-Sito privato della org Star Citizen "The Black Hole": magazzino condiviso, database di gioco, blueprint e Craft Planner, set di armatura, ordini di gruppo, eventi con presenze, equipaggio e calendario, chat, assistente IA Event Horizon, log e news RSI.
+«Squadriglia» è il nome che usiamo per il nostro gruppo: amici che fanno parte di un’organizzazione (org) più grande. Nei testi del sito e nei documenti si scrive «squadriglia», non «org».
+
+Sito privato della squadriglia Star Citizen "The Black Hole": magazzino condiviso, database di gioco, blueprint e Craft Planner, set di armatura, ordini di gruppo, eventi con presenze, equipaggio e calendario, chat, assistente IA Event Horizon, log e news RSI.
 
 ## Come è organizzato
 

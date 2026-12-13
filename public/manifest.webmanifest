@@ -1,7 +1,7 @@
 {
   "name": "The Black Hole",
   "short_name": "Black Hole",
-  "description": "Magazzino condiviso, craft planner, blueprint e assistente IA della org The Black Hole.",
+  "description": "Magazzino condiviso, craft planner, blueprint e assistente IA della squadriglia The Black Hole.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -274,7 +274,7 @@ async function run() {
     ok(label + ': l\u2019ordine indica chi possiede il blueprint', /Può craftarlo|Nessun membro ha ancora/.test(canC), canC.slice(0, 60));
     await page.evaluate(() => go('bp')); await page.waitForTimeout(700);
     const cov = await page.evaluate(() => { const c = document.querySelector('main .bpc'); return c ? { t: c.innerText.slice(0, 120).replace(/\s+/g, ' '), bars: c.querySelectorAll('.cvb').length, w: document.documentElement.scrollWidth <= window.innerWidth + 1 } : null; });
-    ok(label + ': copertura blueprint dell\u2019org con barre e senza overflow', !!cov && /Copertura dell.org: \d+ blueprint su \d+/.test(cov.t) && cov.bars >= 3 && cov.w, cov ? cov.t : 'assente');
+    ok(label + ': copertura blueprint della squadriglia con barre e senza overflow', !!cov && /Copertura della squadriglia: \d+ blueprint su \d+/.test(cov.t) && cov.bars >= 3 && cov.w, cov ? cov.t : 'assente');
     if (label === 'mobile390' || label === 'desktop') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-copertura.png` });
     await page.keyboard.press('Control+k'); await page.waitForTimeout(300);
     await page.fill('#gsi', 'Bolt'); await page.waitForTimeout(300);
@@ -499,7 +499,7 @@ async function run() {
       tb.click(); await w(400); out.undoAdd = qty();
       [...document.querySelectorAll('main .card > .it')].find(x => x.textContent.includes('Hephaestanite')).querySelector('.del').click(); await w(400); out.gone = qty(); out.jump = document.querySelector('.jump')?.textContent || '';
       document.querySelector('.toast button').click(); await w(400); out.back2 = qty(); return out; });
-    ok(label + ': cestino nel Magazzino ORG solo sulle proprie voci, con Annulla', delRes.has && delRes.altrui && delRes.deleted === 0 && delRes.back === 3, JSON.stringify(delRes));
+    ok(label + ': cestino nel Magazzino di squadriglia solo sulle proprie voci, con Annulla', delRes.has && delRes.altrui && delRes.deleted === 0 && delRes.back === 3, JSON.stringify(delRes));
     ok(label + ': Il mio magazzino, annulla dell’aggiunta e cestino con ripristino', delRes.added === 5 && delRes.undoAdd === 3 && delRes.gone === 0 && delRes.back2 === 3, JSON.stringify(delRes));
     const loan = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, K = CAT.s.find(x => x.id === 'm').i.filter(i => i[4] === 'Hephaestanite')[3][0];
       db.loans = []; delete LT.stock; await go('pres'); await w(600); const f = id => document.querySelector(id); f('#p-it').value = K; f('#p-to').value = 'u-two'; f('#p-q').value = '9'; f('main form').requestSubmit(); await w(300);
@@ -596,7 +596,7 @@ async function run() {
     await ctx.close();
   }
 
-  // 8b) il file pubblico non deve contenere una copia della pagina già compilata (nomi, foto, numeri dell'org)
+  // 8b) il file pubblico non deve contenere una copia della pagina già compilata (nomi, foto, numeri della squadriglia)
   const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
   const stat = html.slice(html.indexOf('</head><body>'), html.indexOf('<footer>'));
   ok('file pubblico: intestazione e contenuto vuoti, senza dati di membri', /<main id="app"><p class="mu">Caricamento…<\/p><\/main>/.test(stat) && !/data:image|class="un"|class="stat"/.test(stat) && stat.length < 3000, 'caratteri=' + stat.length);
