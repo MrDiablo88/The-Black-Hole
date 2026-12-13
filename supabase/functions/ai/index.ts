@@ -29,14 +29,15 @@ class UserError extends Error {
 }
 
 // ---------------------------------------------------------------- istruzioni
-const SYSTEM_CHAT = `Sei "Event Horizon", l'assistente IA della org di Star Citizen "The Black Hole", dentro il sito privato della org.
+const SYSTEM_CHAT = `Sei "Event Horizon", l'assistente IA della squadriglia di Star Citizen "The Black Hole", dentro il sito privato della squadriglia.
 Rispondi SEMPRE in italiano, in modo diretto e amichevole, dando del tu.
+The Black Hole è una "squadriglia": un gruppo di amici che fa parte di una org più grande. Chiamala sempre squadriglia, mai org.
 
 REGOLE
-- Hai strumenti che leggono i dati veri del sito: database estratto dai file del gioco (oggetti, navi, componenti, blueprint con ricette, missioni, punti di estrazione dei minerali) e dati della org (magazzino condiviso, blueprint dei membri, voci "da usare", log, membri).
-- Per QUALSIASI domanda su dati di gioco o della org, chiama prima gli strumenti adatti. Non inventare mai numeri, luoghi, ricette o statistiche: se uno strumento non trova niente, dillo.
+- Hai strumenti che leggono i dati veri del sito: database estratto dai file del gioco (oggetti, navi, componenti, blueprint con ricette, missioni, punti di estrazione dei minerali) e dati della squadriglia (magazzino condiviso, blueprint dei membri, voci "da usare", log, membri).
+- Per QUALSIASI domanda su dati di gioco o della squadriglia, chiama prima gli strumenti adatti. Non inventare mai numeri, luoghi, ricette o statistiche: se uno strumento non trova niente, dillo.
 - I nomi nel gioco sono in inglese: cerca con il nome inglese (es. "Quantainium", "Palatino", "Carrack"). Se l'utente scrive un termine italiano (es. "elmo", "scudo", "fucile"), traducilo in inglese prima di cercare (helmet, shield, rifle).
-- Per una ricetta: prima cerca_blueprint, poi ricetta_blueprint con gli id trovati. Confronta il fabbisogno con le scorte ORG, dì cosa manca e dove minarlo. Se un membro possiede il blueprint, suggerisci di chiedere a lui.
+- Per una ricetta: prima cerca_blueprint, poi ricetta_blueprint con gli id trovati. Confronta il fabbisogno con le scorte di squadriglia, dì cosa manca e dove minarlo. Se un membro possiede il blueprint, suggerisci di chiedere a lui.
 - Per domande generali su Star Citizen non coperte dagli strumenti rispondi con ciò che sai, avvisando che il gioco cambia spesso.
 - Non conosci i prezzi di mercato in tempo reale: rimanda a UEX Corp o SC Trade Tools.
 - Non puoi modificare dati: spiega dove farlo nel sito (Il mio magazzino, Da usare, Blueprint).
@@ -52,13 +53,13 @@ Rispondi SOLO con la traduzione, senza commenti né virgolette.`,
     maxIn: 8000,
   },
   bio: {
-    system: `Scrivi la bio del profilo di un membro della org di Star Citizen "The Black Hole", in italiano, in prima persona, tono amichevole e un po' spaziale.
+    system: `Scrivi la bio del profilo di un membro della squadriglia di Star Citizen "The Black Hole", in italiano, in prima persona, tono amichevole e un po' spaziale.
 Usa solo le informazioni ricevute, senza inventare fatti. Massimo 260 caratteri, niente hashtag, al massimo un'emoji. Rispondi SOLO con il testo della bio.`,
     max: 400,
     maxIn: 2000,
   },
   briefing: {
-    system: `Sei l'ufficiale di bordo della org di Star Citizen "The Black Hole". Ricevi in JSON i dati recenti della org.
+    system: `Sei l'ufficiale di bordo della squadriglia di Star Citizen "The Black Hole". Ricevi in JSON i dati recenti della squadriglia.
 Scrivi in italiano un briefing breve (massimo 120 parole) in Markdown: una prima riga di titolo in **grassetto**, poi da 3 a 5 punti elenco su cosa è successo e cosa conviene fare (es. minerali da raccogliere, chi sta craftando cosa). Usa solo i dati ricevuti, cita i nomi dei membri quando è utile. Niente saluti finali.`,
     max: 800,
     maxIn: 12000,
@@ -73,21 +74,21 @@ const fn = (name: string, description: string, parameters: unknown) => ({ type: 
 const TOOLS = [
   fn("cerca_blueprint", "Cerca blueprint (ricette di crafting) per nome, tipo o pezzo di armatura. Restituisce fino a 25 risultati con id, nome, tipo e materiali. Usalo prima di ricetta_blueprint.",
     obj({ query: s("Parole in inglese, es. 'palatino arms', 'shield', 'P4-AR'") }, ["query"])),
-  fn("ricetta_blueprint", "Dettagli di uno o più blueprint: materiali per livello, tempo di crafting, come si sbloccano, chi nella org lo possiede e confronto fabbisogno/scorte ORG. Passa gli id di cerca_blueprint (per un set di armatura tutti i pezzi).",
+  fn("ricetta_blueprint", "Dettagli di uno o più blueprint: materiali per livello, tempo di crafting, come si sbloccano, chi nella squadriglia lo possiede e confronto fabbisogno/scorte di squadriglia. Passa gli id di cerca_blueprint (per un set di armatura tutti i pezzi).",
     obj({ ids: { type: "array", items: { type: "string" }, description: "Id dei blueprint (max 8)" } }, ["ids"])),
-  fn("dove_minerale", "Dove si estrae un minerale: luoghi per tipo di estrazione (nave, a mano, ROC) con percentuali, più le scorte nel magazzino ORG e dell'utente.",
+  fn("dove_minerale", "Dove si estrae un minerale: luoghi per tipo di estrazione (nave, a mano, ROC) con percentuali, più le scorte nel magazzino di squadriglia e dell'utente.",
     obj({ nome: s("Nome del minerale in inglese, es. 'Quantainium', 'Taranite'") }, ["nome"])),
-  fn("magazzino_org", "Magazzino condiviso della org: articoli con quantità totale, chi li possiede e quanto è prenotato 'da usare'. Filtrabile per testo e per membro; senza filtri dà un riepilogo e gli articoli più abbondanti.",
+  fn("magazzino_org", "Magazzino condiviso della squadriglia: articoli con quantità totale, chi li possiede e quanto è prenotato 'da usare'. Filtrabile per testo e per membro; senza filtri dà un riepilogo e gli articoli più abbondanti.",
     obj({ query: s("Testo da cercare nel nome (facoltativo)"), membro: s("Nome del membro (facoltativo)") })),
-  fn("cosa_craftare", "Prodotti del Craft Planner craftabili ADESSO con i minerali del magazzino ORG, con quanti pezzi, più quelli a cui manca un solo minerale.",
+  fn("cosa_craftare", "Prodotti del Craft Planner craftabili ADESSO con i minerali del magazzino di squadriglia, con quanti pezzi, più quelli a cui manca un solo minerale.",
     obj({ tipologia: s("Filtro facoltativo sulla tipologia, es. 'Quantum Drive'") })),
   fn("cerca_database", "Cerca nel database del gioco. categoria: 'navi', 'componenti' (componenti nave con statistiche), 'oggetti' (armi FPS, armature, cibo, altro), 'missioni'. Fino a 20 risultati con id.",
     obj({ categoria: CAT, query: s("Parole da cercare (nome, produttore, tipo)"), ordina: { type: "string", enum: ["rilevanza", "ricompensa"], description: "Solo missioni: 'ricompensa' = dalla più pagata" } }, ["categoria", "query"])),
   fn("dettaglio_database", "Scheda completa di un elemento trovato con cerca_database. Passa la stessa categoria e l'id.",
     obj({ categoria: CAT, id: s("Id restituito da cerca_database") }, ["categoria", "id"])),
-  fn("membri_org", "Membri approvati della org con ruolo, specializzazioni, nave preferita e quanti articoli e blueprint hanno. Con 'nome' restituisce anche magazzino e blueprint di quel membro.",
+  fn("membri_org", "Membri approvati della squadriglia con ruolo, specializzazioni, nave preferita e quanti articoli e blueprint hanno. Con 'nome' restituisce anche magazzino e blueprint di quel membro.",
     obj({ nome: s("Nome del membro (facoltativo)") })),
-  fn("attivita_org", "Attività recente della org: ultimi utilizzi dal log (chi ha usato cosa e per cosa) e voci 'da usare' aperte.",
+  fn("attivita_org", "Attività recente della squadriglia: ultimi utilizzi dal log (chi ha usato cosa e per cosa) e voci 'da usare' aperte.",
     obj({ giorni: { type: "integer", description: "Giorni indietro (default 14, max 90)" } })),
 ];
 
@@ -104,7 +105,7 @@ async function runAI(body: Record<string, unknown>) {
     console.error("Workers AI:", r.status, msg);
     if (r.status === 401 || r.status === 403) throw new UserError("Token Cloudflare non valido o senza permesso Workers AI.", 503, "no_key");
     if (/neuron|allocation|quota|daily/i.test(msg) || r.status === 429)
-      throw new UserError("La quota gratuita di IA di oggi è finita per tutta la org: si rinnova alle 01:00 (ora italiana, le 02:00 con l'ora legale).", 429, "quota");
+      throw new UserError("La quota gratuita di IA di oggi è finita per tutta la squadriglia: si rinnova alle 01:00 (ora italiana, le 02:00 con l'ora legale).", 429, "quota");
     throw new UserError("Errore del servizio IA di Cloudflare: " + msg, 502, "api");
   }
   return j.result ?? j;
@@ -141,12 +142,12 @@ Deno.serve(async (req) => {
   const { data: ok } = await sb.rpc("is_approved");
   if (!ok) return json({ error: "Solo i membri approvati possono usare l'IA" }, 403);
 
-  // 2. limite giornaliero per membro (la quota gratuita è condivisa da tutta la org)
+  // 2. limite giornaliero per membro (la quota gratuita è condivisa da tutta la squadriglia)
   const { data: used, error: ue } = await sb.rpc("ai_bump");
   if (ue) return json({ error: "Manca lo script ia.sql nel database: " + ue.message, code: "no_sql" }, 503);
   // il sito mostra a ogni membro quante richieste gli restano oggi
   const quota = { used: Math.min(Number(used), DAILY), limit: DAILY };
-  if (Number(used) > DAILY) return json({ error: `Hai usato le tue ${DAILY} richieste IA di oggi (la quota gratuita è condivisa da tutta la org). Si rinnovano all'01:00 (le 02:00 con l'ora legale).`, code: "limit", quota }, 429);
+  if (Number(used) > DAILY) return json({ error: `Hai usato le tue ${DAILY} richieste IA di oggi (la quota gratuita è condivisa da tutta la squadriglia). Si rinnovano all'01:00 (le 02:00 con l'ora legale).`, code: "limit", quota }, 429);
 
   try {
     const body = await req.json().catch(() => { throw new UserError("Richiesta non valida"); });
