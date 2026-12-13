@@ -1,39 +1,37 @@
 #!/usr/bin/env python3
-"""Genera public/data/craft-mods.json: per ogni prodotto del Craft Planner i modificatori di qualità
-completi di ogni slot e i valori base del componente, usati dalla "Qualità prevista".
+"""Builds public/data/craft-mods.json: for every Craft Planner product, the full quality modifiers
+of each slot and the component base values used by predicted quality.
 
-Fonti
-- public/data/blueprints.json conserva solo il primo segmento dei modificatori lineari (Q 0-500).
-  Nei file originali di StarCitizenWiki/scunpacked-data (blueprints/<chiave>.json) i modificatori
-  che arrivano a 1,0 a Q 500 proseguono con un secondo segmento simmetrico (Q 501-1000, da 1,0 a 2-q0):
-  verificato il 05/12/2026 su tutti gli 83 prodotti (modificatori, fasce e quantità delle ricette).
-- I Power Pips (linear_integer_additive) non sono in blueprints.json: le fasce sono riportate qui
-  sotto in PIPS, lette una per una dai file di scunpacked-data.
-- Valori base: public/data/components.json (hp e stats del componente con lo stesso nome); consumo quantum da FUEL.
-Uso: python3 scripts/build-craft-mods.py
+Sources
+- public/data/blueprints.json keeps only the first segment of linear modifiers (Q0-500).
+  In the original StarCitizenWiki/scunpacked-data files (blueprints/<key>.json), modifiers reaching 1.0
+  at Q500 continue with a symmetric second segment (Q501-1000, from 1.0 to 2-q0).
+- Power Pips (linear_integer_additive) are not in blueprints.json: their tiers are listed below in PIPS.
+- Base values: public/data/components.json (hp and stats of the component with the same name); quantum fuel from FUEL.
+Usage: python3 scripts/build-craft-mods.py
 """
 import json, re, os
 R = os.path.join(os.path.dirname(__file__), '..', 'public')
 key = lambda s: re.sub('[^a-z0-9]', '', s.lower())
-# fasce dei Power Pips (Voltage Regulator, Stator Cores) dai file scunpacked-data
+# Power Pip tiers (Voltage Regulator, Stator Cores) from scunpacked-data
 A = [[0, 249, -2, -2], [250, 499, -1, -1], [500, 699, 0, 0], [700, 899, 1, 1], [900, 1000, 2, 2]]
 B = [[0, 399, -1, -1], [400, 899, 0, 0], [900, 1000, 1, 1]]
 C = [[0, 249, -3, -3], [250, 349, -2, -2], [350, 499, -1, -1], [500, 699, 0, 0], [700, 799, 1, 1], [800, 899, 2, 2], [900, 1000, 3, 3]]
 PIPS = {'js300': (A, B), 'js400': (A, A), 'fulgur': (A, A), 'js500': (C, A), 'quadracellmx': (C, A), 'lotus': (A, A),
         'fierellcascade': (B, B), 'bolide': (A, B), 'gammamax': (A, B), 'ionburst': (B, B), 'ionsurge': (A, B),
         'ionsurgepro': (A, A), 'newdawn': (A, A)}
-# consumo quantum a precisione piena: components.json lo arrotonda a 4 decimali (Colossus 0,0055 invece di 0,005488).
-# Valori uguali in scunpacked-data 4.10.3 LIVE (ship-items.json) e sc-gamedata-dumps 5.0.204 PTU, letti l'08/12/2026.
+# full-precision quantum fuel use: components.json rounds it to 4 decimals (Colossus 0.0055 instead of 0.005488).
+# Same values in scunpacked-data 4.10.3 LIVE (ship-items.json) and sc-gamedata-dumps 5.0.204 PTU, read on 2026-12-08.
 FUEL = {'bolt': 0.01962, 'ts2': 0.14168, 'siren': 0.02058, 'spectre': 0.01862, 'spicule': 0.02071, 'balandin': 0.13524,
         'colossus': 0.005488, 'huracan': 0.006104, 'agni': 0.036064}
-# scudi: il database è la 5.0 PTU, ma in LIVE (scunpacked-data 4.10.3 e sc-gamedata-dumps 4.10.201.48085) lo scudo base è diverso.
-# nome -> (valore del database, valore LIVE); il sito lo dice sotto la tabella. Da togliere quando la 5.0 diventa LIVE.
+# shields: the database is 5.0 PTU, but on LIVE (scunpacked-data 4.10.3, sc-gamedata-dumps 4.10.201.48085) the base shield differs.
+# name -> (database value, LIVE value), shown below the table. Remove once 5.0 is LIVE.
 SHIELD_LIVE = {'fr86': (126720, 105600), 'guardian': (2527, 2160), 'obscura': (7181, 7480), 'barbican': (86400, 72000),
                'forcewall': (3707, 3168), 'palisade': (2527, 2160), 'fullblock': (126720, 105600), '5sarhada': (3510, 3000),
                '5machimalli': (9600, 10000), '6makozane': (9600, 10000), '7malorica': (9600, 10000), '5caakura': (120000, 100000),
                '6cabila': (120000, 100000), '7canargun': (120000, 100000), '6saarbiter': (3510, 3000), '7saconcord': (3510, 3000)}
 LIVE_VER = '4.10.3'
-# nome del modificatore nel blueprint -> chiave di gioco
+# blueprint modifier name -> game key
 MK = {'Integrity': 'health_maxhealth', 'Quantum Speed': 'quantum_speed', 'Quantum Fuel Burn': 'quantum_fuelrequirement',
       'Max. Shield Strength': 'shield_maxhealth', 'Coolant Rating': 'itemresource_coolantgeneration',
       'Min. Assist Distance': 'radar_minaimassistdistance', 'Max. Assist Distance': 'radar_maxaimassistdistance',
@@ -41,7 +39,7 @@ MK = {'Integrity': 'health_maxhealth', 'Quantum Speed': 'quantum_speed', 'Quantu
       'Recoil Kick': 'weapon_recoil_kick', 'Recoil Smoothness': 'weapon_recoil_smoothness',
       'Damage Mitigation': 'armor_damagemitigation', 'Max Temp': 'armor_temperaturemax', 'Min Temp': 'armor_temperaturemin',
       'Power Pips': 'itemresource_powergeneration'}
-# chiave di gioco -> valore base nel componente
+# game key -> component base value
 BASE = {'health_maxhealth': lambda d: d.get('hp'), 'itemresource_powergeneration': lambda d: d['stats'].get('powerOutput'),
         'quantum_speed': lambda d: d['stats'].get('driveSpeed'), 'quantum_fuelrequirement': lambda d: d['stats'].get('quantumFuelRequirement'),
         'shield_maxhealth': lambda d: d['stats'].get('MaxShieldHealth'), 'itemresource_coolantgeneration': lambda d: d['stats'].get('coolantOutput')}
@@ -65,7 +63,7 @@ out, miss = {}, []
 for r in cat:
     k = key(r[0]); ids = bpk.get(k)
     if not ids: miss.append(r[0]); continue
-    # più blueprint con lo stesso nome (es. BroadSpec S2 e S3): vale quello con materiali e quantità della ricetta
+    # several blueprints with the same name (e.g. BroadSpec S2 and S3): use the one matching the recipe
     same = lambda i: [[x['c'][0]['name'], x['c'][0]['q']] for x in bd[i]['tiers'][0]['req']['c'] if x.get('c')] == [list(x) for x in r[6]]
     i = next((i for i in ids if same(i)), ids[0])
     slots = bd[i]['tiers'][0]['req']['c']; pip = PIPS.get(k); s = []
@@ -83,9 +81,9 @@ for r in cat:
     e = {'s': s, 'b': {}}
     d = cd.get(cpk.get(k))
     if d:
-        for g in dict.fromkeys(x[0] for sl in s for x in sl['m']):  # ordine stabile: stesso file a ogni rigenerazione
+        for g in dict.fromkeys(x[0] for sl in s for x in sl['m']):  # stable order: same file on every run
             v = BASE.get(g, lambda d: None)(d)
-            # il valore preciso vale solo finché coincide, arrotondato, con quello del database: se il gioco cambia torna il database
+            # the precise value is used only while it matches the rounded database value: if the game changes, the database wins
             if g == 'quantum_fuelrequirement' and v is not None and k in FUEL and abs(FUEL[k] - v) <= 5e-5 + 1e-12: v = FUEL[k]
             if v is not None: e['b'][g] = v
     sh = SHIELD_LIVE.get(k)

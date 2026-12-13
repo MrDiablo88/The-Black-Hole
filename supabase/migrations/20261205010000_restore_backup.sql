@@ -1,7 +1,7 @@
--- Ripristino del database da una copia (public.backups). Solo admin.
--- Prima di toccare i dati salva lo stato attuale come copia "pre-ripristino" (non cancellata dalla pulizia).
--- Sezioni: stock, bp, plans, photos, chat, eventi (eventi = events + event_rsvp + event_notices).
--- Account e membri non vengono toccati: sono legati al login e alle approvazioni.
+-- Database restore from a snapshot (public.backups). Admins only.
+-- Saves the current state as a "pre-ripristino" snapshot first (never purged).
+-- Sections: stock, bp, plans, photos, chat, eventi (events + event_rsvp + event_notices).
+-- Accounts and members are never touched: they are tied to login and approvals.
 
 create or replace function public.restore_backup(p_id bigint, p_sections text[])
 returns jsonb
@@ -32,7 +32,7 @@ begin
   if pl is null then
     raise exception 'copia non trovata';
   end if;
-  -- Controlla che la copia contenga tutte le sezioni richieste: altrimenti non cancella nulla.
+  -- Check that the snapshot has every requested section, otherwise delete nothing.
   foreach sec in array p_sections loop
     if sec = 'eventi' then
       if pl->'events' is null or pl->'event_rsvp' is null or pl->'event_notices' is null then
@@ -43,11 +43,11 @@ begin
     end if;
   end loop;
 
-  -- Rete di sicurezza: stato attuale salvato prima di qualsiasi modifica.
+  -- Safety net: current state saved before any change.
   safety_id := public.make_backup('pre-ripristino');
   res := res || jsonb_build_object('copia_di_sicurezza', safety_id);
 
-  -- Cancella prima i figli, poi i padri.
+  -- Delete children first, then parents.
   if 'eventi' = any(p_sections) then
     delete from public.event_notices;
     delete from public.event_rsvp;
@@ -59,7 +59,7 @@ begin
   if 'photos' = any(p_sections) then delete from public.photos; end if;
   if 'chat' = any(p_sections) then delete from public.chat; end if;
 
-  -- Reinserisce dalla copia.
+  -- Reinsert from the snapshot.
   if 'eventi' = any(p_sections) then
     insert into public.events select * from jsonb_populate_recordset(null::public.events, pl->'events');
     get diagnostics n = row_count; res := res || jsonb_build_object('events', n);
@@ -87,7 +87,7 @@ begin
   if 'chat' = any(p_sections) then
     insert into public.chat overriding system value select * from jsonb_populate_recordset(null::public.chat, pl->'chat');
     get diagnostics n = row_count; res := res || jsonb_build_object('chat', n);
-    -- La sequenza dell'id riparte dal massimo ripristinato, così i nuovi messaggi non collidono.
+    -- Restart the id sequence from the restored maximum so new rows do not collide.
     perform setval(pg_get_serial_sequence('public.chat', 'id'), greatest((select coalesce(max(id), 0) from public.chat), 1));
   end if;
 

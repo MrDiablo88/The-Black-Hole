@@ -1,15 +1,15 @@
-# Simulazione del sito
+# Simulation
 
-Test automatici che aprono il sito in Chrome con un database finto (nessun dato reale viene toccato).
-Verificano layout su telefono e desktop senza scorrimento orizzontale, apertura di ogni scheda, magazzino,
-Craft Planner e qualità prevista, ordini di gruppo, eventi, chat, assistente IA, news, temi e versione del Registro.
+End-to-end test that opens the site in Chromium against a mocked Supabase (no real data is touched).
+It covers layout on phone and desktop, every tab, hangar, Craft Planner and predicted quality, group orders,
+loans and loot, events, chat, AI assistant, news, themes and the release notes.
 
-## Avvio
-1. Servire la cartella `public/`, per esempio: `python3 -m http.server 8765 --directory public`
-2. Con Node e il pacchetto `playwright` installati: `node tests/sim.js`
-   (variabili opzionali: `SITE_URL`, `CHROME_PATH`)
+## Run
 
-Gli screenshot finiscono in `tests/screenshots/` (da non committare).
+1. Serve `public/`: `python3 -m http.server 8765 --directory public`
+2. With Node and `playwright` installed: `node tests/sim.js`
+   (optional environment variables: `SITE_URL`, `CHROME_PATH`)
 
-Nota: la simulazione intercetta le chiamate a Supabase, quindi non verifica la libreria reale né il login Discord.
-Login Discord e permessi reali vanno verificati sul sito.
+Screenshots are written to `tests/screenshots/` (ignored by git).
+
+The mock replaces the Supabase client, so Discord login and real permissions must be checked on the live site.

@@ -1,8 +1,7 @@
-// The Black Hole · annuncio degli ordini di gruppo su un canale Discord
-// Il sito chiama questa funzione dopo aver pubblicato un ordine ({order_id, event:"new"}) o averlo chiuso ({order_id, event:"done"}).
-// Il testo è costruito qui dai dati dell'ordine (letti con il token dell'utente, quindi con le regole RLS): il client non può
-// far scrivere frasi a piacere. Richiede il segreto DISCORD_ORDERS_WEBHOOK (URL del webhook del canale); se manca risponde
-// {sent:false} senza errori e il sito continua a funzionare.
+// The Black Hole · group order announcements on a Discord channel
+// Called by the site after publishing ({order_id, event:"new"}) or closing ({order_id, event:"done"}) an order.
+// The message is built here from the order (read with the user's token, so RLS applies): the client cannot
+// inject arbitrary text. Requires the DISCORD_ORDERS_WEBHOOK secret; without it the function answers {sent:false}.
 // Deploy: Supabase > Edge Functions > order-discord (verify_jwt = true).
 
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -31,7 +30,7 @@ Deno.serve(async (req) => {
   const { data: o } = await sb.from("craft_orders").select("id,user_id,product,spec,qty,note,status,created_at").eq("id", body.order_id).maybeSingle();
   if (!o) return json({ error: "ordine non trovato" }, 404);
 
-  // «new» solo dall'autore e entro 10 minuti dalla pubblicazione; «done» solo se l'ordine risulta chiuso
+  // "new" only from the author within 10 minutes of publishing; "done" only if the order is closed
   if (event === "new" && (o.user_id !== u.user.id || Date.now() - new Date(o.created_at).getTime() > 10 * 60_000)) return json({ sent: false, reason: "non consentito" });
   if (event === "done" && o.status !== "done") return json({ sent: false, reason: "ordine non chiuso" });
 
