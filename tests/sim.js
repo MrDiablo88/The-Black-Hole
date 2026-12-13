@@ -217,11 +217,12 @@ async function run() {
       const before = document.querySelector('main').textContent, was = tab;
       tab = 'org'; await evT(); tab = was;
       const b = document.querySelector('#evcd');
-      return { kept, same: document.querySelector('main').textContent === before, role: b && b.getAttribute('role'), ti: b && b.tabIndex, live: b && b.getAttribute('aria-live') };
+      const g = b && b.querySelector('button.evgo');
+      return { kept, same: document.querySelector('main').textContent === before, role: g && g.tagName, ti: g && g.tabIndex, live: b && b.getAttribute('aria-live') };
     });
     ok(label + ': aggiornare Eventi conserva il testo che si sta scrivendo', evr.kept === 'Bozza', JSON.stringify(evr));
     ok(label + ': Eventi non ridisegna se si è su un’altra scheda', evr.same);
-    ok(label + ': conto alla rovescia raggiungibile da tastiera e senza annunci ogni secondo', evr.role === 'button' && evr.ti === 0 && !evr.live, JSON.stringify(evr));
+    ok(label + ': conto alla rovescia raggiungibile da tastiera e senza annunci ogni secondo', evr.role === 'BUTTON' && evr.ti === 0 && !evr.live, JSON.stringify(evr));
 
     // 6) magazzino: ricerca
     await page.locator(mobile ? '#tabbar button' : '#nav button', { hasText: /Magazzino/ }).first().click().catch(() => {});
@@ -533,6 +534,65 @@ async function run() {
       ok(label + ': Home, i due pulsanti del magazzino visibili senza scorrere', hm.btn <= hm.bar, JSON.stringify(hm));
       await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-home-compatta.png` });
     }
+
+    // 0.21.0: le cinque novità (Home compatta, conto alla rovescia, tipi in italiano, «Stasera ci sono», «Dall'ultima tua visita»)
+    if (!mobile) {
+      await page.evaluate(async () => { await go('home'); window.scrollTo(0, 0); }); await page.waitForTimeout(900);
+      const hd = await page.evaluate(() => ({ h: innerHeight, stats: document.querySelector('.hero .stats').getBoundingClientRect().bottom, btn: Math.max(...[...document.querySelectorAll('.hero .row .btn')].map(b => b.getBoundingClientRect().bottom)), ai: (document.querySelector('.hero .aiqw') || document.querySelector('.hero .row')).getBoundingClientRect().bottom }));
+      ok(label + ': Home, contatori, pulsanti e assistente visibili senza scorrere', hd.stats <= hd.h && hd.btn <= hd.h && hd.ai <= hd.h, JSON.stringify(hd));
+      await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-home-021.png` });
+    }
+    const cd = await page.evaluate(async () => { const SIM = window.__SIM; window.__keepEv = SIM.db.events;
+      SIM.db.events = [{ id: 'ev-cd', kind: 'mining', title: 'Uscita di prova con un titolo molto lungo per stare su una riga', starts_at: new Date(Date.now() + 2 * 864e5).toISOString(), created_by: 'u-two', created_at: '2026-01-01T00:00:00Z' }];
+      sessionStorage.removeItem('bhevx'); EV.hid = null; await go('home'); await evNext();
+      const b = document.querySelector('#evcd'), x = b.querySelector('.evx'), shown = () => getComputedStyle(b).display !== 'none';
+      return { h: b.getBoundingClientRect().height, go: b.querySelector('.evgo').getBoundingClientRect().height, x: getComputedStyle(x).display !== 'none', shown: shown(), wide: document.documentElement.scrollWidth - innerWidth }; });
+    if (mobile) {
+      await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-conto.png` });
+      const cx = await page.evaluate(async () => { const b = document.querySelector('#evcd'), shown = () => getComputedStyle(b).display !== 'none';
+        b.querySelector('.evx').click(); const off = !shown(); await evNext(); const still = !shown();
+        window.__SIM.db.events[0].id = 'ev-cd2'; await evNext(); return { off, still, back: shown() }; });
+      ok(label + ': conto alla rovescia su una riga, la × lo nasconde e un altro evento lo riporta', cd.shown && cd.x && cd.go <= 30 && cd.h <= 52 && cd.wide <= 1 && cx.off && cx.still && cx.back, JSON.stringify({ cd, cx }));
+    } else ok(label + ': conto alla rovescia senza × su computer', cd.shown && !cd.x, JSON.stringify(cd));
+    await page.evaluate(async () => { window.__SIM.db.events = window.__keepEv; sessionStorage.removeItem('bhevx'); EV.hid = null; await evNext(); });
+
+    const tp = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)); S.k = 'it'; S.it.g = ''; S.it.t = ''; await go('db'); await w(1800);
+      const sel = document.querySelector('main select[aria-label="Tipo preciso"]'); if (!sel) return { err: 'manca il menu' };
+      const names = [...sel.querySelectorAll('option')].map(o => o.textContent);
+      return { groups: sel.querySelectorAll('optgroup').length, n: names.length, raw: names.filter(t => /_|^Char|AIModule|Weapon|[a-z][A-Z]/.test(t) && t !== 'mobiGlas'), helmet: names.includes('Caschi'), val: [...sel.options].some(o => o.value === 'Char_Armor_Helmet') }; });
+    ok(label + ': Database Oggetti, tipi in italiano raccolti per categoria', tp.groups > 5 && tp.n > 50 && tp.raw.length === 0 && tp.helmet && tp.val, JSON.stringify(tp));
+
+    const tn = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), SIM = window.__SIM, db = SIM.db, keep = db.events; db.events = []; db.tonight = [];
+      await go('home'); await w(700); const card = () => document.querySelector('main .card.tn'), out = { empty: !card().hidden && /Ancora nessuno/.test(card().textContent) };
+      card().querySelector('input[type=time]').value = '21:30'; card().querySelector('select').value = 'mining'; card().querySelector('form').requestSubmit(); await w(500);
+      out.row = db.tonight.map(r => [r.user_id, r.from_time, r.activity, r.day === tnDay()]); card().querySelector('form').requestSubmit(); await w(500); out.one = db.tonight.length;
+      out.alone = !card().querySelector('.tnm');
+      db.tonight.push({ user_id: 'u-two', day: tnDay(), from_time: '22:00', activity: 'any' }); await tnPaint(card()); out.tip = (card().querySelector('.tnm') || {}).textContent;
+      card().querySelector('.tnm button').click(); await w(200); const f = document.querySelector('.ov form, dialog form, .modal form') || [...document.querySelectorAll('form')].find(x => x.querySelector('input[type=datetime-local]'));
+      out.when = f.querySelector('input[type=datetime-local]').value.slice(11); f.requestSubmit(); await w(700); out.ev = db.events.map(e => [e.kind, e.title]); out.tab = tab;
+      await go('home'); await w(700); out.done = /c’è già/.test(card().textContent);
+      [...card().querySelectorAll('button')].find(b => b.textContent === 'Non ci sono più').click(); await w(500); out.left = db.tonight.map(r => r.user_id);
+      out.night = tnMatch([{ activity: 'craft', from_time: '23:00' }, { activity: 'craft', from_time: '00:30' }]).at;
+      SIM.missing = ['tonight']; await go('home'); await w(700); out.off = card().hidden; SIM.missing = []; db.tonight = []; db.events = keep; return out; });
+    ok(label + ': «Stasera ci sono», un tocco, coincidenza e proposta di evento', tn.empty && tn.row.length === 1 && tn.row[0][1] === '21:30' && tn.row[0][2] === 'mining' && tn.row[0][3] && tn.one === 1 && tn.alone && /Siete in 2 per Mining dalle 22:00/.test(tn.tip) && tn.when === '22:00' && tn.ev.length === 1 && tn.ev[0][0] === 'mining' && tn.tab === 'ev' && tn.done && tn.left.join() === 'u-two' && tn.night === '00:30' && tn.off, JSON.stringify(tn));
+    await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)); window.__SIM.db.tonight = [{ user_id: 'u-two', day: tnDay(), from_time: '21:00', activity: 'hauling' }, { user_id: 'u-test', day: tnDay(), from_time: '21:30', activity: 'hauling' }]; await go('home'); await w(700); document.querySelector('main .card.tn').scrollIntoView({ block: 'center' }); });
+    await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-stasera.png` });
+
+    const sn = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), SIM = window.__SIM, db = SIM.db, keep = { events: db.events, orders: db.craft_orders, chat: db.chat, loans: db.loans }, k = 'bhvisit:' + me.id, out = {};
+      localStorage.removeItem(k); VIS.id = null; await go('home'); await w(700); out.first = !document.querySelector('main .since');
+      const now = new Date().toISOString();
+      db.events = [{ id: 'ev-s', kind: 'hauling', title: 'Carico nuovo', starts_at: new Date(Date.now() + 864e5).toISOString(), created_by: 'u-two', created_at: now }];
+      db.craft_orders = [{ id: 'o-s', user_id: 'u-two', product: 'JS-300', spec: '', qty: 2, note: '', status: 'open', created_at: now }]; OR = null;
+      db.chat = [{ id: 901, user_id: 'u-two', body: '@Tester, mi presti il Tungsten?', created_at: now }]; db.loans = [];
+      localStorage.setItem(k, JSON.stringify({ seen: Date.now() - 36e5, since: null })); VIS.id = null; await go('home'); await w(900);
+      const box = document.querySelector('main .since'); out.rows = box && !box.hidden ? [...box.querySelectorAll('li button')].map(b => b.textContent) : [];
+      out.wide = document.documentElement.scrollWidth - innerWidth; window.__snKeep = keep; return out; });
+    await page.evaluate(() => { const b = document.querySelector('main .since'); if (b) b.scrollIntoView({ block: 'center' }); });
+    await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-visita.png` });
+    const sn2 = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, keep = window.__snKeep;
+      [...document.querySelectorAll('main .since li button')].find(b => /Nuovo ordine/.test(b.textContent)).click(); await w(500); const t = tab;
+      db.events = keep.events; db.craft_orders = keep.orders; db.chat = keep.chat; db.loans = keep.loans; db.tonight = []; OR = null; localStorage.removeItem('bhvisit:' + me.id); VIS.id = null; await go('home'); await w(400); return t; });
+    ok(label + ': «Dall’ultima tua visita», novità elencate e ogni riga porta alla scheda', sn.first && sn.rows.some(r => /ti chiede un prestito/.test(r)) && sn.rows.some(r => /Nuovo evento Hauling: Carico nuovo/.test(r)) && sn.rows.some(r => /Nuovo ordine di Altro: JS-300 × 2/.test(r)) && sn.wide <= 1 && sn2 === 'ord', JSON.stringify({ sn, sn2 }));
     await ctx.close();
   }
 

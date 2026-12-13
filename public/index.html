@@ -414,6 +414,16 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 .gst{background:transparent;border:0;color:var(--ac);font-size:17px;line-height:1;cursor:pointer;padding:0 6px 0 0;vertical-align:-1px}.gst:not(.on){color:var(--mu)}.gst:hover{color:var(--ac2)}
 .gl ul,.obl{margin:6px 0 0;padding-left:18px}.gl li,.obl li{margin:3px 0}.obl{list-style:none;padding:0}.obl li{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .qob{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+/* 0.21.0: intestazione della Home più bassa su computer, così contatori, pulsanti e assistente si vedono subito */
+@media (min-width:701px){.bn.big{height:150px}.bn.big+.hero{margin-top:-84px;gap:9px}.hero .disc{width:118px;margin:0 0 2px}.hero h1{font-size:34px;margin:0}.hero .stats{margin-top:2px}.hero .aiqw{margin-top:6px}}
+/* conto alla rovescia: un pulsante per gli eventi e, su telefono, una riga sola con la × per nasconderlo */
+#evcd{display:flex;align-items:center;gap:6px;cursor:default}#evcd[hidden]{display:none}
+#evcd .evgo{flex:1;min-width:0;display:flex;justify-content:center;flex-wrap:wrap;gap:0 .35em;background:none;border:0;padding:0;margin:0;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
+#evcd .evx{display:none;flex:none;background:none;border:0;color:inherit;font:700 20px/1 var(--fd);width:34px;height:34px;margin:-6px -8px -6px 0;cursor:pointer}
+@media (max-width:700px){#evcd{padding-top:8px;padding-bottom:8px}#evcd .evgo{flex-wrap:nowrap;white-space:nowrap}#evcd .evt{overflow:hidden;text-overflow:ellipsis;min-width:0}#evcd .evr{flex:none}#evcd .evx{display:block}#evcd.hid{display:none}.evl{display:none}}
+/* stasera ci sono e dall'ultima visita */
+.tn ul,.since ul{list-style:none;margin:8px 0;padding:0}.tn li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--ln)}.tn h3,.since h3{margin:0 0 6px}
+.tn .row select,.tn .row input{flex:0 1 auto}.since li{border-bottom:1px solid var(--ln)}.since li button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:9px 0;cursor:pointer}.since li button:hover{color:var(--ac)}
 </style></head><body>
 <header><img class="lg" src="logo.jpg" alt="" width="50" height="50"><span class="brand"><i class="tt">The </i><span>Black</span> Hole</span><nav id="nav" aria-label="Sezioni"></nav><span id="usr"></span><button id="as" hidden class="ic" type="button" title="Assistente IA (Event Horizon)" aria-label="Assistente IA (Event Horizon)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg></button><button id="th" class="ic" type="button" title="Passa al tema chiaro" aria-label="Passa al tema chiaro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"></path></svg></button><div id="sub" aria-label="Pagine della sezione" hidden></div></header><nav id="tabbar" aria-label="Sezioni"></nav>
 <main id="app"><p class="mu">Caricamento…</p></main>
@@ -425,6 +435,10 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 // Registro versioni. Ogni aggiornamento pubblicato va aggiunto in testa a questa lista.
 // Numerazione: 0.X.0 per le novità, 0.X.Y per le correzioni. Il numero beta cambia in 1.0 all'uscita dalla beta.
 const CHANGELOG=[
+ {v:'0.21.0',d:'13/12/2026',t:'«Stasera ci sono» e novità dall’ultima visita',g:[
+  ['Novità',['«Stasera ci sono»: in Home segni con un tocco che stasera giochi, da che ora e cosa vuoi fare (mining, hauling, craft o quello che c’è). Vedi chi c’è e, quando due o più coincidono, puoi creare l’evento già compilato. La serata si azzera alle 5 del mattino.','«Dall’ultima tua visita»: in Home un riquadro con eventi e ordini nuovi, richieste di prestito a te e materiali che ti servono aggiunti da altri; ogni riga porta alla scheda giusta. L’ora dell’ultima visita è ricordata su ogni dispositivo separatamente.']],
+  ['Variazioni',['Su computer l’intestazione della Home è più bassa: contatori, «Aggiorna il mio magazzino» e assistente si vedono senza scorrere.','Su telefono il conto alla rovescia dell’evento sta su una riga sola e ha una × per nasconderlo fino alla visita successiva.','Nel Database, sezione Oggetti, i tipi sono in italiano e raccolti per categoria.']],
+  ['Dettagli tecnici',['public/index.html: tonightCard()/tnMatch(), visitSince()/sinceCard(), TIT/tName(), barra #evcd con pulsanti .evgo e .evx, CSS 0.21.0. Nuova tabella tonight (supabase/migrations/20261213000000_stasera_ci_sono.sql), con RLS; dati temporanei, fuori dal backup. tests/sim.js: controlli sulle cinque novità.']]]},
  {v:'0.20.5',d:'13/12/2026',t:'News più affidabili',g:[
   ['Correzioni',['Una notizia senza data non compare più come «1 gennaio 1970»: resta senza data.','Passando subito dalla Home alle News l’elenco viene letto una volta sola.','Se al primo caricamento la rete manca, le immagini delle navi (banner e news) vengono richieste di nuovo invece di restare vuote per tutta la sessione.']],
   ['Dettagli tecnici',['public/index.html: newsGet() condivide la richiesta in corso (newsLoad); nella lettura da Supabase solo indirizzi https; newsCard() con published_at nullo; bnPool() non conserva un elenco vuoto. tests/sim.js: controllo 5a sulle tre correzioni.','Controllo notturno: 83 prodotti della Qualità prevista e 83 ricette coincidono con scunpacked-data 4.10.3-LIVE.13165946; dati di gioco invariati.']]]},
@@ -725,6 +739,65 @@ function registerV(u){const md=u.user_metadata||{},i=el('input',{id:'handle',max
  show(el('div',{className:'card center'},el('h2',{textContent:'Scegli il tuo nome'}),el('p',{className:'mu',textContent:'È il nome che vedranno gli altri membri. Usa preferibilmente il tuo nome in gioco.'}),
   el('form',{className:'row',style:'justify-content:center',onsubmit:async e=>{e.preventDefault();const v=i.value.trim();if(!v)return i.focus();ok.disabled=true;const r=await sb.from('members').insert({id:u.id,handle:v});ok.disabled=false;if(r.error)return toast(r.error.code==='23505'?'Questo nome è già in uso: scegline un altro.':r.error.message,1);start()}},i,ok)))}
 function pendingV(){show(el('div',{className:'card center'},el('h2',{textContent:'Richiesta inviata'}),el('p',{className:'mu',textContent:'Un amministratore dell’org deve approvare il tuo accesso. Quando succede, ricarica la pagina.'}),el('div',{className:'row',style:'justify-content:center'},el('button',{className:'btn',textContent:'Ricontrolla',onclick:start}),el('button',{className:'btn ghost',textContent:'Esci',onclick:()=>sb.auth.signOut()}))))}
+// ---------- dall'ultima tua visita ----------
+// L'ora dell'ultima visita resta nel browser, per membro. Una ricarica entro mezz'ora è la stessa visita.
+const VIS={id:null,since:null};
+function visitSince(){if(VIS.id===me.id)return VIS.since;VIS.id=me.id;VIS.since=null;
+ try{const k='bhvisit:'+me.id,c=JSON.parse(localStorage.getItem(k)||'null'),now=Date.now();
+  const since=c?(now-c.seen>18e5?c.seen:c.since):null;localStorage.setItem(k,JSON.stringify({seen:now,since}));VIS.since=since?new Date(since).toISOString():null}catch(e){}
+ return VIS.since}
+async function sinceItems(since){const q=async p=>{try{const r=await p;return r.error?[]:r.data||[]}catch(e){return[]}};
+ const [ev,or,ch,ln]=await Promise.all([
+  q(sb.from('events').select('id,kind,title,starts_at,created_by,created_at').gt('created_at',since).order('created_at',{ascending:false}).limit(20)),
+  q(sb.from('craft_orders').select('*').order('created_at',{ascending:false}).limit(60)),
+  q(sb.from('chat').select('id,user_id,body,created_at').gt('created_at',since).order('created_at',{ascending:false}).limit(100)),
+  q(sb.from('loans').select('*').gt('created_at',since).order('created_at',{ascending:false}).limit(20))]);
+ const out=[],mine='@'+me.handle+',';
+ // richieste di prestito arrivate in chat dagli Ordini di gruppo
+ ch.filter(m=>m.user_id!==me.id&&String(m.body).startsWith(mine)).slice(0,3).forEach(m=>out.push([hn(m.user_id)+' ti chiede un prestito: '+String(m.body).slice(mine.length).trim(),()=>chatToggle(true)]));
+ ln.filter(l=>l.borrower_id===me.id&&l.status==='open').slice(0,3).forEach(l=>out.push([hn(l.lender_id)+' ti ha prestato '+num(+l.qty)+' di '+l.name,()=>go('pres')]));
+ ev.filter(e=>e.created_by!==me.id&&new Date(e.starts_at)>new Date()).slice(0,4).forEach(e=>out.push(['Nuovo evento '+evKind(e.kind)+': '+e.title+' · '+new Date(e.starts_at).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'}),()=>go('ev')]));
+ or.filter(o=>o.user_id!==me.id&&o.status!=='done'&&o.created_at>since).slice(0,4).forEach(o=>out.push(['Nuovo ordine di '+hn(o.user_id)+': '+o.product+' × '+o.qty,()=>go('ord')]));
+ // materiali che servono ai miei obiettivi e ai miei ordini aperti, messi o aggiornati da altri
+ await glLoad();const names=new Set((GL||[]).filter(g=>g.user_id===me.id).map(g=>g.product).concat(or.filter(o=>o.user_id===me.id&&o.status!=='done').map(o=>o.product)));
+ const need=new Set(CAT.c.filter(r=>names.has(r[0])).flatMap(r=>r[6].map(x=>x[0])));
+ ST.filter(r=>r.user_id!==me.id&&String(r.item_id).startsWith('m:')&&need.has(r.item_id.slice(2).split('|')[0])&&r.updated_at&&new Date(r.updated_at)>new Date(since)).sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at))).slice(0,5)
+  .forEach(r=>out.push(['Ti serve: '+hn(r.user_id)+' ha '+num(+r.qty)+' di '+r.name,()=>go('org')]));
+ return out}
+function sinceCard(){const since=visitSince();if(!since)return null;const box=el('div',{className:'card since',hidden:true});
+ sinceItems(since).then(L=>{if(!L.length)return;box.hidden=false;box.append(el('h3',{textContent:'Dall’ultima tua visita'}),el('div',{className:'mu',textContent:new Date(since).toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}),el('ul',{},...L.map(([t,fn])=>el('li',{},el('button',{type:'button',textContent:t+' ›',onclick:fn})))))}).catch(()=>{});
+ return box}
+// ---------- stasera ci sono ----------
+// Una riga per membro, valida per la serata: la giornata cambia alle 5 del mattino (ora italiana). TN = null se la tabella non c'è.
+let TN=null,TNS=0;
+const TNA={mining:'Mining',hauling:'Hauling',craft:'Craft',any:'Quello che c’è'};
+const tnDay=(t=Date.now())=>new Date(t-5*36e5).toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'});
+// quando due o più coincidono: stessa attività (chi va bene tutto si unisce); l'ora è quella in cui ci sono tutti
+function tnMatch(L){let best=null;['mining','hauling','craft'].forEach(k=>{const g=L.filter(x=>x.activity===k||x.activity==='any');if(g.length>1&&(!best||g.length>best.g.length))best={k,g}});
+ if(!best)return null;const night=t=>(t<'05:00'?'1':'0')+t,at=best.g.map(x=>x.from_time).sort((a,b)=>night(a).localeCompare(night(b))).pop();return{kind:best.k,at,n:best.g.length}}
+// data e ora locali per il campo del modulo, a partire dalla serata in corso
+function tnWhen(at){const d=new Date(tnDay()+'T'+at);if(at<'05:00')d.setDate(d.getDate()+1);const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())}
+function tnEvent(m){const ti=el('input',{type:'text',maxLength:120,'aria-label':'Titolo',value:TNA[m.kind]+' di stasera'}),dt=el('input',{type:'datetime-local','aria-label':'Data e ora',value:tnWhen(m.at)}),ok=el('button',{type:'submit',className:'btn',textContent:'Crea evento'});
+ modal('Evento di stasera',el('form',{className:'frm',onsubmit:async e=>{e.preventDefault();if(!ti.value.trim()||!dt.value)return toast('Titolo e data sono obbligatori',true);ok.disabled=true;
+  const x=await sb.from('events').insert({kind:m.kind,title:ti.value.trim(),starts_at:new Date(dt.value).toISOString()});ok.disabled=false;if(fail(x))return;closeModal();toast('Evento creato');go('ev')}},ti,dt,ok))}
+function tonightCard(){const box=el('div',{className:'card tn',hidden:true});tnPaint(box);return box}
+async function tnPaint(box){const seq=++TNS;let today=[];
+ try{const r=await sb.from('tonight').select('*').eq('day',tnDay()).order('from_time');TN=r.error?null:r.data||[]}catch(e){TN=null}
+ if(TN===null||seq!==TNS){return}
+ const m=tnMatch(TN);
+ if(m&&m.kind!=='craft'){try{const d=new Date(tnDay()+'T05:00'),r=await sb.from('events').select('id,kind').eq('kind',m.kind).gte('starts_at',d.toISOString()).lt('starts_at',new Date(+d+864e5).toISOString());today=r.data||[]}catch(e){}if(seq!==TNS)return}
+ const mine=TN.find(x=>x.user_id===me.id),t=el('input',{type:'time',required:true,'aria-label':'Da che ora',value:mine?mine.from_time:'21:00'}),
+  a=el('select',{'aria-label':'Cosa vuoi fare'},...Object.entries(TNA).map(([v,n])=>el('option',{value:v,textContent:n})));a.value=mine?mine.activity:'any';
+ const send=el('button',{type:'submit',className:'btn',textContent:mine?'Aggiorna':'Ci sono'});
+ const form=el('form',{className:'row',onsubmit:async e=>{e.preventDefault();if(!t.value)return t.focus();send.disabled=true;const x=await sb.from('tonight').upsert({user_id:me.id,day:tnDay(),from_time:t.value.slice(0,5),activity:a.value},{onConflict:'user_id'});send.disabled=false;if(fail(x))return;tnPaint(box)}},t,a,send,
+  mine?el('button',{type:'button',className:'btn ghost',textContent:'Non ci sono più',onclick:async e=>{e.currentTarget.disabled=true;if(fail(await sb.from('tonight').delete().eq('user_id',me.id)))return;tnPaint(box)}}):null);
+ let tip=null;
+ if(m){const what=m.n+' per '+TNA[m.kind]+' dalle '+m.at;
+  if(m.kind==='craft')tip=el('div',{className:'row tnm'},el('b',{textContent:'Siete in '+what+'.'}),el('button',{type:'button',className:'btn ghost',textContent:'Apri gli Ordini di gruppo',onclick:()=>go('ord')}));
+  else if(today.length)tip=el('div',{className:'row tnm'},el('b',{textContent:'Siete in '+what+': l’evento c’è già.'}),el('button',{type:'button',className:'btn ghost',textContent:'Apri Eventi',onclick:()=>go('ev')}));
+  else tip=el('div',{className:'row tnm'},el('b',{textContent:'Siete in '+what+'.'}),el('button',{type:'button',className:'btn',textContent:'Crea l’evento',onclick:()=>tnEvent(m)}))}
+ box.textContent='';box.hidden=false;
+ box.append(el('h3',{textContent:'Stasera ci sono'}),TN.length?el('ul',{},...TN.map(x=>el('li',{},av(x.user_id,'sm'),el('b',{textContent:hn(x.user_id)}),el('span',{className:'mu',textContent:'dalle '+x.from_time+' · '+(TNA[x.activity]||x.activity)})))):el('p',{className:'mu',textContent:'Ancora nessuno. Segna che giochi stasera: gli altri lo vedono qui.'}),...(tip?[tip]:[]),form)}
 // ---------- home ----------
 function homeT(){const pn=pendN(),note=pn?el('div',{className:'card req'},el('b',{textContent:pn+(pn===1?' persona aspetta':' persone aspettano')+' la tua approvazione'}),' ',el('button',{className:'btn',type:'button',textContent:'Vai alle richieste',onclick:()=>go('mem')})):null,hn3=el('div',{className:'ng'}),uni=new Set(ST.map(r=>r.item_id)).size,bps=new Set(BP.map(r=>r.bp_id)).size,mem=Object.values(M).filter(m=>m.approved).length;
  const st=(n,l)=>el('div',{className:'stat'},el('b',{textContent:n}),el('span',{textContent:l})),step=(t,p)=>el('div',{className:'card'},el('h3',{textContent:t}),el('p',{textContent:p}));
@@ -732,7 +805,7 @@ function homeT(){const pn=pendN(),note=pn?el('div',{className:'card req'},el('b'
   el('div',{className:'stats'},st(mem,'membri'),st(uni,'articoli diversi'),st(ST.length,'voci nei magazzini'),st(bps,'blueprint posseduti')),
   el('div',{className:'row',style:'justify-content:center;margin-top:8px'},el('button',{className:'btn',textContent:'Aggiorna il mio magazzino',onclick:()=>go('ms')}),el('button',{className:'btn ghost',textContent:'Guarda il magazzino ORG',onclick:()=>go('org')})),
   aiOn()?(()=>{const i=el('input',{type:'text',maxLength:1500,placeholder:matchMedia('(max-width:520px)').matches?'Chiedi a Event Horizon…':'Chiedi a Event Horizon, l’IA della org: es. dove mino il Taranite?','aria-label':'Domanda per l’assistente IA',enterKeyHint:'send'});return el('div',{className:'aiqw'},el('form',{className:'aiq',style:'margin:0',onsubmit:e=>{e.preventDefault();const t=i.value.trim();if(t){i.value='';openAs(t)}}},i,el('button',{className:'btn',type:'submit',textContent:'Chiedi'})),el('div',{style:'margin-top:8px;text-align:center'},aiQuotaEl()))})():null),
-  briefingCard(),el('div',{id:'pipc'}),
+  sinceCard(),tonightCard(),briefingCard(),el('div',{id:'pipc'}),
 
   el('div',{className:'steps'},step('Aggiungi','Cerca un componente o un minerale nella tua pagina e inserisci la quantità. Per i minerali scegli anche la qualità.'),step('Condividi','Quello che aggiungi compare subito nel Magazzino ORG, con il totale e il nome di chi lo possiede.'),step('Costruisci','Il Craft Planner confronta i materiali dell’org con le ricette e dice cosa si può produrre.')),
   el('h2',{textContent:'Ultime dal gioco',style:'margin-top:26px'}),hn3,el('div',{className:'row'},el('button',{className:'btn ghost',textContent:'Tutte le news e i canali ufficiali',onclick:()=>go('news')})));newsFill(hn3,3);pipPaint();setTimeout(()=>pipCheck(),400)}
@@ -761,6 +834,8 @@ const dfail=(b,e)=>{b.textContent='';b.append(el('p',{className:'mu',textContent
 const fmtT=s=>s>=60?Math.floor(s/60)+' min'+(s%60?' '+s%60+' s':''):s+' s';
 const GRP=[['Armi FPS',['WeaponPersonal']],['Accessori armi',['WeaponAttachment']],['Armature',t=>/^Char_Armor_/.test(t)],['Abiti',t=>/^Char_(Clothing|Accessory|Head)/.test(t)],['Cibo e bevande',['Food','Drink','Bottle']],['Consumabili e gadget',['FPS_Consumable','Gadget','Grenade']],['Armi navali',['WeaponGun','WeaponDefensive','Turret','TurretBase','UtilityTurret']],['Missili e bombe',['Missile','MissileLauncher','Bomb','BombLauncher','EMP','SpaceMine','GroundVehicleMissileLauncher']],['Parti di nave',['QuantumDrive','PowerPlant','Shield','Cooler','Radar','JumpDrive','FuelTank','QuantumFuelTank','ShieldController','FlightController','MainThruster','ManneuverThruster','FuelIntake','ExternalFuelTank','LifeSupportGenerator']],['Mining e salvage',['WeaponMining','MiningModifier','SalvageModifier','SalvageHead','TractorBeam','TowingBeam']],['Paint',['Paints']]];
 const gOf=t=>{for(const [n,f] of GRP)if(typeof f==='function'?f(t):f.includes(t))return n;return 'Altro'};
+const TIT={AIModule:'Moduli IA',Armor:'Corazze',AttachedPart:'Parti agganciate',Battery:'Batterie',Bomb:'Bombe',BombLauncher:'Lanciabombe',Bottle:'Bottiglie',Cargo:'Merci e contenitori da carico',Char_Accessory_Eyes:'Occhiali',Char_Armor_Arms:'Armatura: braccia',Char_Armor_Backpack:'Armatura: zaini',Char_Armor_Helmet:'Caschi',Char_Armor_Legs:'Armatura: gambe',Char_Armor_Torso:'Armatura: torso',Char_Armor_Undersuit:'Sottotute',Char_Clothing_Backpack:'Zaini civili',Char_Clothing_Feet:'Scarpe',Char_Clothing_Hands:'Guanti',Char_Clothing_Hat:'Cappelli',Char_Clothing_Legs:'Pantaloni',Char_Clothing_Torso_0:'Magliette e camicie',Char_Clothing_Torso_1:'Giacche',Char_Head_Piercings:'Piercing',CommsController:'Controllo comunicazioni',Container:'Contenitori',ControlPanel:'Pannelli di controllo',Cooler:'Cooler',CoolerController:'Controllo cooler',Crafter:'Fabbricatori',Currency:'Valuta',Display:'Schermi',DockingAnimator:'Animazioni di attracco',DockingCollar:'Collari di attracco',Door:'Porte',DoorController:'Controllo porte',Drink:'Bevande',EMP:'Generatori EMP',Elevator:'Ascensori',EnergyController:'Controllo energia',ExternalFuelTank:'Serbatoi esterni',FPS_Consumable:'Consumabili',Flair_Cockpit:'Decorazioni da abitacolo',Flair_Floor:'Decorazioni da pavimento',Flair_Surface:'Decorazioni da tavolo',Flair_Wall:'Decorazioni da parete',FlightController:'Controllo di volo',Food:'Cibo',FuelIntake:'Prese carburante',FuelTank:'Serbatoi',Gadget:'Gadget',Grenade:'Granate',GroundVehicleMissileLauncher:'Lanciamissili per veicoli',InventoryContainer:'Vani di inventario',JumpDrive:'Jump drive',LifeSupportGenerator:'Supporto vitale',LightController:'Controllo luci',MainThruster:'Propulsori principali',ManneuverThruster:'Propulsori di manovra',MiningModifier:'Moduli da mining',Misc:'Varie',Missile:'Missili',MissileController:'Controllo missili',MissileLauncher:'Rastrelliere missili',MobiGlas:'mobiGlas',Module:'Moduli nave',NOITEM_Vehicle:'Parti interne dei veicoli',Paints:'Livree',PowerPlant:'Power plant',QuantumDrive:'Quantum drive',QuantumFuelTank:'Serbatoi quantum',QuantumInterdictionGenerator:'Interdizione quantum',Radar:'Radar',Relay:'Relè',RemovableChip:'Chip rimovibili',SalvageFillerStation:'Stazioni di riempimento salvage',SalvageHead:'Testine da salvage',SalvageModifier:'Moduli da salvage',Seat:'Sedili',SeatAccess:'Accessi ai sedili',SeatDashboard:'Cruscotti',SelfDestruct:'Autodistruzione',Shield:'Scudi',ShieldController:'Controllo scudi',SpaceMine:'Mine spaziali',Suit:'Tute',TargetSelector:'Selettori bersaglio',ToolArm:'Bracci utensile',TowingBeam:'Raggi da traino',TractorBeam:'Raggi traenti',Turret:'Torrette',TurretBase:'Basi torretta',Usable:'Oggetti utilizzabili',UtilityTurret:'Torrette di servizio',WeaponAttachment:'Accessori per armi',WeaponController:'Controllo armi',WeaponDefensive:'Contromisure',WeaponGun:'Cannoni e repeater',WeaponMining:'Laser da mining',WeaponMount:'Supporti armi',WeaponPersonal:'Armi personali',WheeledController:'Controllo veicoli a ruote'};
+const tName=t=>TIT[t]||hum(t);
 const S={it:{q:'',g:'',t:'',m:''},sh:{q:'',k:'',c:'',m:''},bp:{q:'',t:'',m:'',d:''},mi:{q:''},co:{q:'',c:'',z:'',m:''},ms:{q:'',t:'',g:'',s:'',u:''},k:'it'};
 function pager(out,rows,make,label){out.textContent='';const grid=el('div',{className:'dbg'}),more=el('div',{className:'row',style:'justify-content:center;margin-top:14px'});let n=0,obs=null;
  const add=()=>{if(obs){obs.disconnect();obs=null}rows.slice(n,n+60).forEach(r=>grid.append(make(r)));n+=60;more.textContent='';if(n<rows.length){const b=el('button',{className:'btn ghost',type:'button',textContent:'Mostra altri ('+(rows.length-n)+')',onclick:add});more.append(b);if('IntersectionObserver'in window){obs=new IntersectionObserver(e=>{if(e[0].isIntersecting)add()},{rootMargin:'500px'});obs.observe(b)}}};
@@ -771,9 +846,11 @@ async function itemsView(bar,out){const I=await dget('items-index.json'),st=S.it
  const groups=[...GRP.map(g=>g[0]),'Altro'].filter(g=>cnt[g]);
  const q=el('input',{type:'search',placeholder:'Cerca per nome (es. P4-AR, Agni, Pembroke)…','aria-label':'Cerca per nome',value:st.q,style:'flex:1 1 240px'}),chips=el('div',{className:'chips',style:'margin-bottom:10px'}),row=el('div',{className:'row'},q);let tsel;
  const apply=()=>{const t=st.q.toLowerCase();const rows=I.items.filter(r=>(!st.g||gOf(I.types[r[2]])===st.g)&&(!st.t||I.types[r[2]]===st.t)&&(!st.m||I.mfr[r[6]-1]===st.m)&&(!t||mt(r[1].toLowerCase(),t)||(r[6]&&I.mfr[r[6]-1].toLowerCase().includes(t))));
-  pager(out,rows,r=>card(r[1],[gOf(I.types[r[2]]),r[3]&&hum(r[3])].filter(Boolean).join(' · ')+(r[6]?' · '+I.mfr[r[6]-1]:''),[r[4]?'Taglia '+r[4]:'',r[5]>1?'Grado '+r[5]:'',gOf(I.types[r[2]])==='Altro'||st.g===''?hum(I.types[r[2]]):''],()=>itemDetail(I,r)),'oggetti')};
+  pager(out,rows,r=>card(r[1],[gOf(I.types[r[2]]),r[3]&&hum(r[3])].filter(Boolean).join(' · ')+(r[6]?' · '+I.mfr[r[6]-1]:''),[r[4]?'Taglia '+r[4]:'',r[5]>1?'Grado '+r[5]:'',gOf(I.types[r[2]])==='Altro'||st.g===''?tName(I.types[r[2]]):''],()=>itemDetail(I,r)),'oggetti')};
  const drawChips=()=>{chips.textContent='';[['', 'Tutti ('+I.items.length+')']].concat(groups.map(g=>[g,g+' ('+cnt[g]+')'])).forEach(([g,t])=>chips.append(el('button',{type:'button',className:'chip'+(st.g===g?' on':''),textContent:t,onclick:()=>{st.g=g;st.t='';drawChips();fillT();apply()}})))};
- const fillT=()=>{const ts=I.types.filter(t=>!st.g||gOf(t)===st.g);tsel.textContent='';tsel.append(el('option',{value:'',textContent:'Tutti i tipi'}),...ts.map(t=>el('option',{value:t,textContent:hum(t)})));tsel.value=st.t};
+ // nomi in italiano; senza una categoria scelta i tipi sono raccolti sotto il nome del loro gruppo
+ const opt=t=>el('option',{value:t,textContent:tName(t)}),byName=(a,b)=>tName(a).localeCompare(tName(b),'it');
+ const fillT=()=>{const ts=I.types.filter(t=>!st.g||gOf(t)===st.g).sort(byName);tsel.textContent='';tsel.append(el('option',{value:'',textContent:'Tutti i tipi'}),...(st.g?ts.map(opt):groups.map(g=>el('optgroup',{label:g},...ts.filter(t=>gOf(t)===g).map(opt)))));tsel.value=st.t};
  q.oninput=(()=>{let tm;return()=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=q.value.trim();apply()},250)}})();
  tsel=el('select',{'aria-label':'Tipo preciso'});tsel.onchange=()=>{st.t=tsel.value;apply()};const msel=el('select',{'aria-label':'Produttore'},el('option',{value:'',textContent:'Tutti i produttori'}),...I.mfr.map(m=>el('option',{value:m,textContent:m})));msel.value=st.m;msel.onchange=()=>{st.m=msel.value;apply()};
  row.append(tsel,msel);bar.append(chips,row);drawChips();fillT();apply()}
@@ -1771,16 +1848,21 @@ const evHH=()=>{const h=$('header');document.documentElement.style.setProperty('
 function evSince(){const g=EV.gen;sb.from('events').select('created_at').order('created_at',{ascending:false}).limit(1).then(r=>{if(g===EV.gen)EV.since=(!r.error&&r.data&&r.data[0]&&r.data[0].created_at)||new Date().toISOString()})}
 function evInit(){if(EV.sub||!me)return;evSince();
  try{EV.sub=sb.channel('events-room').on('postgres_changes',{event:'*',schema:'public',table:'events'},p=>{if(p.eventType==='INSERT'&&p.new&&!EV.ids.has(p.new.id)){EV.ids.add(p.new.id);evNew(p.new)}evNext()}).subscribe()}catch(e){}
- if(!EV.bar){EV.bar=el('div',{id:'evcd',role:'button',tabIndex:0,title:'Apri la scheda Eventi',hidden:true,onclick:()=>go('ev'),onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go('ev')}}});const h=$('header');if(h)h.after(EV.bar);else document.body.prepend(EV.bar);
+ if(!EV.bar){EV.bar=el('div',{id:'evcd',hidden:true},
+  el('button',{type:'button',className:'evgo',title:'Apri la scheda Eventi',onclick:()=>go('ev')},el('span',{className:'evt'}),el('span',{className:'evr'})),
+  // nascosto fino alla visita successiva (solo su telefono); un evento diverso lo fa ricomparire
+  el('button',{type:'button',className:'evx',textContent:'×','aria-label':'Nascondi il conto alla rovescia',onclick:()=>{try{sessionStorage.setItem('bhevx',EV.next?EV.next.id:'')}catch(e){}EV.hid=EV.next&&EV.next.id;evPaint()}}));const h=$('header');if(h)h.after(EV.bar);else document.body.prepend(EV.bar);
   evHH();window.addEventListener('resize',evHH)}
  evNext();EV.tick=setInterval(evPaint,1000);EV.poll=setInterval(()=>{evNext();evPoll()},30000)}
 async function evNext(){if(!me)return;const r=await sb.from('events').select('id,kind,title,starts_at').gte('starts_at',new Date(Date.now()-2*36e5).toISOString()).order('starts_at',{ascending:true}).limit(1);
  if(r.error)return;EV.next=(r.data&&r.data[0])||null;evPaint()}
 function evPaint(){const b=EV.bar;if(!b)return;const ev=EV.next;if(!ev){b.hidden=true;return}
- b.hidden=false;const lbl=ev.kind==='mining'?'Mining':'Hauling',t=new Date(ev.starts_at).getTime()-Date.now();
- if(t<=0){b.className='now';b.textContent='● IN CORSO · '+lbl+': '+ev.title;return}
+ b.hidden=false;const lbl=ev.kind==='mining'?'Mining':'Hauling',t=new Date(ev.starts_at).getTime()-Date.now(),tt=b.querySelector('.evt'),tr=b.querySelector('.evr');
+ let hid=EV.hid;try{hid=hid||sessionStorage.getItem('bhevx')}catch(e){}const off=hid&&String(ev.id)===String(hid)?' hid':'';
+ if(t<=0){b.className='now'+off;tt.textContent='● IN CORSO · '+lbl+': '+ev.title;tr.textContent='';return}
  const s=Math.floor(t/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),p=n=>String(n).padStart(2,'0');
- b.className=t<=36e5?'soon':'';b.textContent='⏳ '+lbl+' · '+ev.title+' · inizia tra '+(d?d+'g ':'')+p(h)+':'+p(m)+':'+p(s%60)}
+ b.className=(t<=36e5?'soon':'')+off;tt.textContent='⏳ '+lbl+' · '+ev.title;
+ tr.textContent='';tr.append('· ',el('span',{className:'evl',textContent:'inizia '}),'tra '+(d?d+'g ':'')+p(h)+':'+p(m)+':'+p(s%60))}
 function evNew(ev){if(!ev||ev.created_by===me.id)return;
  if(tab==='ev'){evT();return}
  EV.n++;nav();evPop(ev)}

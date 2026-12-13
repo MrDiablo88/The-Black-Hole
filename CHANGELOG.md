@@ -2,6 +2,25 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.21.0 — 13/12/2026
+
+«Stasera ci sono» e novità dall’ultima visita
+
+**Novità**
+
+- «Stasera ci sono»: in Home segni con un tocco che stasera giochi, da che ora e cosa vuoi fare (mining, hauling, craft o quello che c’è). Vedi chi c’è e, quando due o più coincidono, puoi creare l’evento già compilato. La serata si azzera alle 5 del mattino.
+- «Dall’ultima tua visita»: in Home un riquadro con eventi e ordini nuovi, richieste di prestito a te e materiali che ti servono aggiunti da altri; ogni riga porta alla scheda giusta. L’ora dell’ultima visita è ricordata su ogni dispositivo separatamente.
+
+**Variazioni**
+
+- Su computer l’intestazione della Home è più bassa: contatori, «Aggiorna il mio magazzino» e assistente si vedono senza scorrere.
+- Su telefono il conto alla rovescia dell’evento sta su una riga sola e ha una × per nasconderlo fino alla visita successiva.
+- Nel Database, sezione Oggetti, i tipi sono in italiano e raccolti per categoria.
+
+**Dettagli tecnici**
+
+- public/index.html: tonightCard()/tnMatch(), visitSince()/sinceCard(), TIT/tName(), barra #evcd con pulsanti .evgo e .evx, CSS 0.21.0. Nuova tabella tonight (supabase/migrations/20261213000000_stasera_ci_sono.sql), con RLS; dati temporanei, fuori dal backup. tests/sim.js: controlli sulle cinque novità.
+
 ## 0.20.5 — 13/12/2026
 
 News più affidabili
