@@ -3,6 +3,9 @@
 All notable changes to The Black Hole. Versioning follows [SemVer](https://semver.org): MINOR for new features, PATCH for fixes and maintenance. 1.0 will mark the end of the beta.
 The in-site release notes (footer → version) carry the same history in Italian.
 
+## 0.22.2 — 2026-12-13
+- Home: “Stasera ci sono” renamed to “Oggi atterro nel Verse?” with the hint “Fallo sapere agli altri membri.”
+
 ## 0.22.1 — 2026-12-13
 - Maintenance tab lists only the latest 5 database snapshots, in chronological order.
 - Retention script also removes manual snapshots older than 5 days.
