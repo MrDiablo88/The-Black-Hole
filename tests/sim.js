@@ -140,6 +140,14 @@ async function run() {
     await page.waitForTimeout(900);
     const newsCards = await page.locator('.nw').count();
     ok(label + ': news caricate dal database', newsCards >= 1, 'cards=' + newsCards);
+    // 5a) 0.20.5: News senza data di RSI, una sola lettura per due richieste insieme, immagini di riserva ritentate
+    const nw = await page.evaluate(async () => { const SIM = window.__SIM, rows = SIM.db.news.slice();
+      SIM.db.news.push({ rsi_id: 2, channel: 'Comm-Link', title: 'Senza data', url: 'https://robertsspaceindustries.com/comm-link/2', published_at: null }); sessionStorage.removeItem(NK);
+      const n = () => SIM.log.filter(x => x.op === 'select' && x.table === 'news').length, a = n(); await Promise.all([newsGet(), newsGet()]); const reads = n() - a;
+      await go('news'); await new Promise(r => setTimeout(r, 400)); const txt = [...document.querySelectorAll('.nw')].map(e => e.textContent).find(t => t.includes('Senza data')) || '';
+      BNP = null; for (const k in WC) if (/\|(800|1400)$/.test(k)) delete WC[k]; await bnPool(); const retry = BNP === null;
+      SIM.db.news = rows; sessionStorage.removeItem(NK); return { reads, txt, retry }; });
+    ok(label + ': news senza data senza «1970», lettura unica, immagini di riserva ritentate', nw.reads === 1 && !!nw.txt && !/1970/.test(nw.txt) && nw.retry, JSON.stringify(nw));
 
     // 5b) eventi: scheda, creazione evento, RSVP
     await page.goto(SITE.replace(/index\.html$/,'') + 'index.html#/ev', { waitUntil: 'domcontentloaded' });

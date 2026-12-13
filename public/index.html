@@ -425,6 +425,9 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 // Registro versioni. Ogni aggiornamento pubblicato va aggiunto in testa a questa lista.
 // Numerazione: 0.X.0 per le novità, 0.X.Y per le correzioni. Il numero beta cambia in 1.0 all'uscita dalla beta.
 const CHANGELOG=[
+ {v:'0.20.5',d:'13/12/2026',t:'News più affidabili',g:[
+  ['Correzioni',['Una notizia senza data non compare più come «1 gennaio 1970»: resta senza data.','Passando subito dalla Home alle News l’elenco viene letto una volta sola.','Se al primo caricamento la rete manca, le immagini delle navi (banner e news) vengono richieste di nuovo invece di restare vuote per tutta la sessione.']],
+  ['Dettagli tecnici',['public/index.html: newsGet() condivide la richiesta in corso (newsLoad); nella lettura da Supabase solo indirizzi https; newsCard() con published_at nullo; bnPool() non conserva un elenco vuoto. tests/sim.js: controllo 5a sulle tre correzioni.','Controllo notturno: 83 prodotti della Qualità prevista e 83 ricette coincidono con scunpacked-data 4.10.3-LIVE.13165946; dati di gioco invariati.']]]},
  {v:'0.20.4',d:'12/12/2026',t:'«Dove si trova» più leggibile su computer',g:[
   ['Correzioni',['Su computer la finestra «Dove si trova» è più larga e le righe delle tabelle (roccia, tipo, signature, probabilità) non vanno più a capo. Su telefono resta com’era.']],
   ['Dettagli tecnici',['public/index.html: .dmc.dmw (fino a 1120 px) in oreInfo(); tabella .kv.orl con white-space:nowrap da 900 px. tests/sim.js: controllo sulle righe senza ritorno a capo.']]]},
@@ -667,7 +670,8 @@ async function flush(){setTimeout(async()=>{const q=Q;Q=[];const seen={};
 const SHIPS=['Carrack','Idris','Polaris','Hammerhead','Perseus','Prospector','MOLE','Reclaimer','Cutlass Black','890 Jump','Javelin','Constellation Andromeda','Caterpillar','Corsair','Hull C','Vulture','Nomad','Redeemer','Gladius','Sabre','Eclipse','Pioneer','Valkyrie','Starfarer','Hercules Starlifter','Mercury Star Runner','Arrow','Aurora MR','Zeus Mk II','Cutter','Ironclad','Asgard','Odyssey','Genesis Starliner','Nautilus','Orion','Merchantman','Kraken','Galaxy','Terrapin'];
 let BNP=null,BE={},lastBn='';
 // sul telefono basta un'immagine più piccola: si carica molto prima
-const bnPool=()=>BNP||(BNP=wiki(SHIPS,matchMedia('(max-width:700px)').matches?800:1400).then(o=>Object.entries(o)));
+// se la lettura non riesce (rete assente) non si tiene l'elenco vuoto: si riprova alla volta dopo
+const bnPool=()=>BNP||(BNP=wiki(SHIPS,matchMedia('(max-width:700px)').matches?800:1400).then(o=>{const l=Object.entries(o);if(!l.length)BNP=null;return l}));
 function banner(big){const im=el('div',{className:'im'}),cr=el('span',{className:'cr'}),d=el('div',{className:'bn'+(big?' big':'')},im,cr);
  bnPool().then(l=>{if(!l.length)return;let p=l[Math.floor(Math.random()*l.length)];if(l.length>1&&p[0]===lastBn)p=l[(l.findIndex(x=>x[0]===p[0])+1)%l.length];lastBn=p[0];
   const i=new Image();i.referrerPolicy='no-referrer';i.onload=()=>{im.style.backgroundImage='url("'+p[1]+'")';d.classList.add('on');cr.textContent=p[0]+' · Star Citizen Wiki'};i.src=p[1]}).catch(()=>{});return d}
@@ -1842,8 +1846,11 @@ function profileCard(){const m=M[me.id]||me;let pic64=null,clear=false;const sel
 const SOCIAL=[['Comm-Link','https://robertsspaceindustries.com/comm-link','Annunci e articoli ufficiali','C',265],['Patch notes','https://robertsspaceindustries.com/patch-notes','Note di ogni aggiornamento','P',150],['Roadmap','https://robertsspaceindustries.com/roadmap/progress-tracker/deliverables','Cosa arriva e quando','R',38],['Spectrum','https://robertsspaceindustries.com/spectrum/community/SC','Forum ufficiale','S',205],['Stato dei server','https://status.robertsspaceindustries.com','Servizi e manutenzioni','!',10],
  ['YouTube','https://www.youtube.com/channel/UCTeLqJq1mXUX5WWoNXLmOIA','Canale ufficiale','Y',0],['X','https://x.com/RobertsSpaceInd','@RobertsSpaceInd','X',215],['Twitch','https://www.twitch.tv/starcitizen','Dirette del gioco','T',270],['Facebook','https://www.facebook.com/RobertsSpaceIndustries','Pagina ufficiale','F',220],['Instagram','https://www.instagram.com/robertsspaceind/','@robertsspaceind','I',325],['Reddit','https://www.reddit.com/r/starcitizen/','Community (non ufficiale)','r',18],['Star Citizen Wiki','https://starcitizen.tools','Enciclopedia della community','W',182]];
 const NK='bhnews3';
-async function newsGet(){try{const c=JSON.parse(sessionStorage.getItem(NK)||'null');if(c&&Date.now()-c.t<9e5)return c.d}catch(e){}
- let out=[];try{const{data,error}=await sb.from('news').select('rsi_id,channel,title,url,published_at').order('published_at',{ascending:false,nullsFirst:false}).limit(12);if(!error&&data&&data.length)out=data.map(x=>({id:x.rsi_id,t:x.title,u:x.url,d:x.published_at,c:x.channel,i:''}))}catch(e){}
+// una sola lettura alla volta: Home e News che si aprono insieme aspettano la stessa risposta
+let NGP=null;
+const newsGet=()=>NGP||(NGP=newsLoad().finally(()=>{NGP=null}));
+async function newsLoad(){try{const c=JSON.parse(sessionStorage.getItem(NK)||'null');if(c&&Date.now()-c.t<9e5)return c.d}catch(e){}
+ let out=[];try{const{data,error}=await sb.from('news').select('rsi_id,channel,title,url,published_at').order('published_at',{ascending:false,nullsFirst:false}).limit(12);if(!error&&data&&data.length)out=data.filter(x=>/^https:\/\//i.test(x.url||'')).map(x=>({id:x.rsi_id,t:x.title,u:x.url,d:x.published_at,c:x.channel,i:''}))}catch(e){}
  if(!out.length)out=await newsApi();
  try{sessionStorage.setItem(NK,JSON.stringify({t:Date.now(),d:out}))}catch(e){}return out}
 async function newsApi(){
@@ -1856,7 +1863,7 @@ async function newsApi(){
 function newsImg(im,x){const put=u=>{im.style.backgroundImage='url("'+u+'")';im.classList.add('on')},alt=()=>bnPool().then(l=>{if(l.length)put(l[[...x.t].reduce((a,c)=>a+c.charCodeAt(0),0)%l.length][1])}).catch(()=>{});
  if(!x.i)return alt();const i=new Image();i.referrerPolicy='no-referrer';i.onload=()=>put(x.i);i.onerror=alt;i.src=x.i}
 function newsCard(x){const im=el('div',{className:'nm'});newsImg(im,x)
- const d=new Date(x.d);return el('a',{className:'nw',href:x.u,target:'_blank',rel:'noopener noreferrer'},im,el('div',{className:'nb'},el('span',{className:'mu',textContent:(isNaN(d)?'':d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}))+(x.c&&x.c!=='Undefined'?' · '+x.c:'')}),el('h3',{textContent:x.t}),el('span',{className:'mu',style:'color:var(--ac)',textContent:'Leggi su RSI (in inglese)'})))}
+ const d=new Date(x.d||NaN);return el('a',{className:'nw',href:x.u,target:'_blank',rel:'noopener noreferrer'},im,el('div',{className:'nb'},el('span',{className:'mu',textContent:(isNaN(d)?'':d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}))+(x.c&&x.c!=='Undefined'?' · '+x.c:'')}),el('h3',{textContent:x.t}),el('span',{className:'mu',style:'color:var(--ac)',textContent:'Leggi su RSI (in inglese)'})))}
 async function newsFill(box,n){box.textContent='';box.append(skelEl(3));
  try{const l=(await newsGet()).slice(0,n);box.textContent='';l.forEach(x=>box.append(newsCard(x)))}catch(e){box.textContent='';box.append(el('div',{className:'card',style:'grid-column:1/-1'},el('p',{style:'margin:0 0 10px',textContent:'Non riesco a caricare le news dall’API in questo momento.'}),el('a',{className:'btn',href:'https://robertsspaceindustries.com/comm-link',target:'_blank',rel:'noopener noreferrer',textContent:'Apri il Comm-Link ufficiale'})))}}
 function socialGrid(){return el('div',{className:'sg'},...SOCIAL.map(([n,u,d,ic,h])=>{const i=el('i',{textContent:ic,'aria-hidden':'true'});i.style.setProperty('--h',h);return el('a',{className:'sl',href:u,target:'_blank',rel:'noopener noreferrer'},i,el('div',{},el('b',{textContent:n}),el('span',{textContent:d})))}))}
