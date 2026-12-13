@@ -3,6 +3,10 @@
 All notable changes to The Black Hole. Versioning follows [SemVer](https://semver.org): MINOR for new features, PATCH for fixes and maintenance. 1.0 will mark the end of the beta.
 The in-site release notes (footer → version) carry the same history in Italian.
 
+## 0.22.1 — 2026-12-13
+- Maintenance tab lists only the latest 5 database snapshots, in chronological order.
+- Retention script also removes manual snapshots older than 5 days.
+
 ## 0.22.0 — 2026-12-13
 - New “owner” role: only the owner appoints and removes admins, revokes or deletes admins and approved members, and manages backups and restores. Nobody can take the owner's role or access away from the site.
 - Admins can edit every member's hangar from the member's profile.

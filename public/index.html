@@ -433,6 +433,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 <script>
 // Release notes shown in the site footer (newest first). SemVer: MINOR for new features, PATCH for fixes.
 const CHANGELOG=[
+ {v:'0.22.1',d:'13/12/2026',t:'Copie del database',g:[['Miglioramenti',['Manutenzione: compaiono solo le ultime 5 copie del database, in ordine cronologico.']]]},
  {v:'0.22.0',d:'13/12/2026',t:'Ruolo di proprietario',g:[['Novità',['Nuovo ruolo «proprietario»: solo lui nomina e toglie gli admin, revoca o elimina admin e membri approvati, gestisce backup e ripristini. Nessuno può togliergli ruolo o accesso.','Gli admin possono modificare il magazzino di ogni membro dal suo profilo.']]]},
  {v:'0.21.2',d:'13/12/2026',t:'Pulizia in vista della 5.0 LIVE',g:[['Miglioramenti',['Registro versioni riscritto in forma sintetica.','Backup del magazzino e del database conservati per 5 giorni.']],['Manutenzione',['Rimossi codice e controlli superati dopo l’attivazione di tutte le tabelle.','Repository riordinato e documentato in inglese.']]]},
  {v:'0.21.1',d:'13/12/2026',t:'«Squadriglia» al posto di «org»',g:[['Miglioramenti',['Il gruppo si chiama «squadriglia» in tutto il sito e in Event Horizon.']]]},
@@ -900,12 +901,14 @@ async function backupBlock(){
   return box;
 }
 async function dbRestoreBlock(){
-  const box=el('div',{className:'dbr'},el('h3',{textContent:'Ripristino del database'}),el('p',{className:'mu',textContent:'Riporta magazzino, blueprint, piani, foto, chat ed eventi a una copia precedente. Account e membri non cambiano.'}));
+  const box=el('div',{className:'dbr'},el('h3',{textContent:'Ripristino del database'}),el('p',{className:'mu',textContent:'Riporta magazzino, blueprint, piani, foto, chat ed eventi a una copia precedente. Restano disponibili gli ultimi 5 giorni. Account e membri non cambiano.'}));
   const list=el('div',{},ldEl('Carico le copie del database…'));
   box.append(list);
   try{
-    const {data,error}=await sb.from('backups').select('id,label,created_at,size_bytes').order('created_at',{ascending:false}).limit(30);
+    // latest 5 snapshots, shown oldest to newest
+    const {data:rows,error}=await sb.from('backups').select('id,label,created_at,size_bytes').order('created_at',{ascending:false}).limit(5);
     if(error)throw error;
+    const data=rows.slice().reverse();
     list.textContent='';
     if(!data.length)list.append(el('p',{className:'mu',textContent:'Nessuna copia del database.'}));
     data.forEach(r=>list.append(el('div',{className:'it'},el('div',{},el('div',{textContent:r.label||'automatica'}),el('div',{className:'mu',textContent:new Date(r.created_at).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'})+' · '+Math.max(1,Math.round((r.size_bytes||0)/1024))+' kB'})),el('button',{type:'button',className:'btn ghost',textContent:'Ripristina…',onclick:()=>restoreDbDialog(r)}))));

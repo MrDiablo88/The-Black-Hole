@@ -1,4 +1,4 @@
--- Backup retention: keep automatic database snapshots for 5 days (was 30).
+-- Backup retention: keep database snapshots for 5 days (was 30), whatever their label.
 -- Same snapshot content as before; only the cleanup window changes.
 create or replace function public.make_backup(p_label text default 'auto')
 returns bigint
@@ -30,7 +30,10 @@ begin
   insert into public.backups (label, payload, size_bytes)
   values (p_label, v_payload, octet_length(v_payload::text))
   returning id into v_id;
-  delete from public.backups where label = 'auto' and created_at < now() - interval '5 days';
+  delete from public.backups where created_at < now() - interval '5 days';
   return v_id;
 end;
 $function$;
+
+-- Remove the snapshots that are already older than 5 days.
+delete from public.backups where created_at < now() - interval '5 days';
