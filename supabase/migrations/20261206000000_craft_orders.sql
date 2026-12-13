@@ -1,5 +1,5 @@
--- Ordini di crafting di gruppo (0.15.0): un membro pubblica cosa vuole craftare, il sito propone i lotti migliori
--- tra i magazzini dei membri. Lettura per i membri approvati; scrive solo l'autore (o un admin per chiudere/eliminare).
+-- Group crafting orders (0.15.0): a member posts what they want to craft and the site suggests the best lots
+-- across members' hangars. Readable by approved members; written by the author (admins can close/delete).
 create table if not exists public.craft_orders (
   id uuid default gen_random_uuid() not null primary key,
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
@@ -24,8 +24,8 @@ create policy "ordini elimina" on public.craft_orders for delete to authenticate
   using (is_approved() and (user_id = (select auth.uid()) or is_admin()));
 grant select, insert, update, delete on public.craft_orders to authenticated;
 
--- Il backup giornaliero include gli ordini; il ripristino ha la sezione 'ordini'
--- (una copia fatta prima di questa versione non la contiene: la sezione viene saltata senza errori).
+-- The daily backup includes orders; restore has an 'ordini' section
+-- (older snapshots lack it: the section is skipped without errors).
 create or replace function public.make_backup(p_label text default 'auto')
 returns bigint
 language plpgsql
@@ -54,7 +54,7 @@ begin
   values (p_label, v_payload, octet_length(v_payload::text))
   returning id into v_id;
 
-  -- conserva 30 giorni di backup automatici
+  -- keep 30 days of automatic backups
   delete from public.backups
   where label = 'auto' and created_at < now() - interval '30 days';
 
@@ -91,7 +91,7 @@ begin
   if pl is null then
     raise exception 'copia non trovata';
   end if;
-  -- Controlla che la copia contenga tutte le sezioni richieste: altrimenti non cancella nulla.
+  -- Check that the snapshot has every requested section, otherwise delete nothing.
   foreach sec in array p_sections loop
     if sec = 'ordini' then
       null; -- le copie precedenti alla 0.15.0 non hanno gli ordini: sezione saltata più sotto
@@ -104,11 +104,11 @@ begin
     end if;
   end loop;
 
-  -- Rete di sicurezza: stato attuale salvato prima di qualsiasi modifica.
+  -- Safety net: current state saved before any change.
   safety_id := public.make_backup('pre-ripristino');
   res := res || jsonb_build_object('copia_di_sicurezza', safety_id);
 
-  -- Cancella prima i figli, poi i padri.
+  -- Delete children first, then parents.
   if 'eventi' = any(p_sections) then
     delete from public.event_notices;
     delete from public.event_rsvp;
@@ -121,7 +121,7 @@ begin
   if 'chat' = any(p_sections) then delete from public.chat; end if;
   if 'ordini' = any(p_sections) and pl->'craft_orders' is not null then delete from public.craft_orders; end if;
 
-  -- Reinserisce dalla copia.
+  -- Reinsert from the snapshot.
   if 'eventi' = any(p_sections) then
     insert into public.events select * from jsonb_populate_recordset(null::public.events, pl->'events');
     get diagnostics n = row_count; res := res || jsonb_build_object('events', n);
@@ -149,7 +149,7 @@ begin
   if 'chat' = any(p_sections) then
     insert into public.chat overriding system value select * from jsonb_populate_recordset(null::public.chat, pl->'chat');
     get diagnostics n = row_count; res := res || jsonb_build_object('chat', n);
-    -- La sequenza dell'id riparte dal massimo ripristinato, così i nuovi messaggi non collidono.
+    -- Restart the id sequence from the restored maximum so new rows do not collide.
     perform setval(pg_get_serial_sequence('public.chat', 'id'), greatest((select coalesce(max(id), 0) from public.chat), 1));
   end if;
 

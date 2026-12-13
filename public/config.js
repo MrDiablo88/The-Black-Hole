@@ -1,7 +1,7 @@
-// Incolla qui i valori del tuo progetto Supabase (Project Settings > API)
-// API = indirizzo da cui il sito prende le immagini. Se la documentazione dell'API indica un altro indirizzo base, cambialo qui.
-// AI  = nome della funzione Supabase con l'IA generativa (funzione "ai", vedi supabase/functions). Metti "" per spegnere l'IA:
-//       il sito torna all'assistente classico senza IA.
+// Supabase project settings (Project Settings > API)
+// API = base URL used for game images.
+// AI  = name of the Supabase function backing the AI assistant (see supabase/functions/ai).
+//       Set it to "" to turn the AI off: the site falls back to the classic assistant.
 window.CFG = {
   URL: "https://kvhfeeqgsifuajhnaotm.supabase.co",
   KEY: "sb_publishable_ne46As2q9rZS6XE7o38UdQ_O1LhfWR3",

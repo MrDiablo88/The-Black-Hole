@@ -1,5 +1,5 @@
--- Il backup giornaliero include anche lo storico degli utilizzi del magazzino (tabella logs),
--- finora escluso. Nessun'altra modifica: stessa retention di 30 giorni.
+-- The daily backup now also includes the hangar usage history (logs table).
+-- No other change.
 create or replace function public.make_backup(p_label text default 'auto')
 returns bigint
 language plpgsql
@@ -27,7 +27,7 @@ begin
   values (p_label, v_payload, octet_length(v_payload::text))
   returning id into v_id;
 
-  -- conserva 30 giorni di backup automatici
+  -- keep 30 days of automatic backups
   delete from public.backups
   where label = 'auto' and created_at < now() - interval '30 days';
 

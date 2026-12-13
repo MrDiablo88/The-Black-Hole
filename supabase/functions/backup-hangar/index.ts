@@ -2,9 +2,9 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json" } });
 
-// Copia dei file del bucket "hangar" nel bucket privato "backups".
-// Copia solo i file nuovi o modificati (chiave: nome + etag). Tiene le copie degli ultimi 7 giorni.
-// Pianificata con pg_cron ogni notte. Senza autenticazione come le altre funzioni: può solo copiare file in un bucket privato.
+// Nightly copy of the "hangar" bucket into the private "backups" bucket.
+// Only new or changed files are copied (key: name + etag). Copies are kept for 5 days.
+// Scheduled with pg_cron. No auth, like the other functions: it can only copy files into a private bucket.
 Deno.serve(async () => {
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 
@@ -36,9 +36,10 @@ Deno.serve(async () => {
     copied++;
   }
 
-  // Pulizia: elimina le copie più vecchie di 7 giorni. Resta sempre l'ultima copia di ogni file
-  // ancora presente nel magazzino, così un file non modificato non perde la sua copia di sicurezza.
-  const cutoffMs = Date.now() - 7 * 864e5;
+  // Cleanup: delete copies older than 5 days. The latest copy of every file still in the
+  // hangar is always kept, so an unchanged file never loses its safety copy.
+  const RETENTION_DAYS = 5;
+  const cutoffMs = Date.now() - RETENTION_DAYS * 864e5;
   const { data: all, error: aErr } = await sb.from("hangar_backup_log").select("id,name,path,created_at").order("created_at", { ascending: false });
   if (aErr) return json({ copied, skipped, errors: [...errors, "pulizia: " + aErr.message] }, 500);
   const live = new Set((objs ?? []).map((o: { name: string }) => o.name));

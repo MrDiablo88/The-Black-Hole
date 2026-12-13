@@ -2,8 +2,8 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json" } });
 
-// Promemoria eventi via messaggio privato Discord (solo Discord, nessuna email).
-// Pianificata con pg_cron ogni 15 minuti. Richiede il segreto DISCORD_BOT_TOKEN.
+// Event reminders via Discord direct message.
+// Scheduled with pg_cron every 15 minutes. Requires the DISCORD_BOT_TOKEN secret.
 Deno.serve(async () => {
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
   const now = new Date();
