@@ -1,9 +1,8 @@
-// The Black Hole · sincronizzazione notizie da RSI (Comm-Link)
-// Legge la lista pubblica dei Comm-Link e salva in public.news solo le voci nuove.
-// È idempotente (ON CONFLICT DO NOTHING) e ha un limite di frequenza di 20 minuti,
-// così chiamate ripetute non sovraccaricano il sito di RSI.
+// The Black Hole · RSI news sync (Comm-Link)
+// Reads the public Comm-Link list and stores only new entries in public.news.
+// Idempotent (ON CONFLICT DO NOTHING) and rate limited to once every 20 minutes.
 // Deploy: Supabase > Edge Functions > sync-news (verify_jwt = false).
-// Pianificazione: pg_cron "sync-news-daily", ogni giorno alle 06:17 UTC.
+// Schedule: pg_cron "sync-news-daily", every day at 06:17 UTC.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -33,7 +32,7 @@ function postedAt(text: string): string | null {
   return new Date(Date.now() - Number(m[1]) * unit[m[2].toLowerCase()] * 1000).toISOString();
 }
 
-// testo della voce: "post <Titolo> <commenti> Posted: N ore fa <estratto>"
+// entry text: "post <Title> <comments> Posted: N hours ago <excerpt>"
 function splitEntry(text: string, fallback: string): { title: string; excerpt: string | null } {
   const body = text.replace(/^(post|video)\s+/i, "");
   const m = body.match(/^(.*?)\s+\d+\s+Posted:\s*\d+\s*\w+\s*ago\s*(.*)$/i);
@@ -49,7 +48,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
-  // limite di frequenza
+  // rate limit
   const { data: last } = await sb.from("news_sync_runs").select("ran_at").order("ran_at", { ascending: false }).limit(1);
   if (last?.[0] && Date.now() - new Date(last[0].ran_at).getTime() < COOLDOWN_MIN * 60000)
     return json({ skipped: true, reason: "cooldown" });
@@ -64,7 +63,7 @@ Deno.serve(async (req) => {
     return json({ error: "Lettura di RSI fallita" }, 502);
   }
 
-  // ogni voce ha un link del tipo /comm-link/<canale>/<id>-<titolo-con-trattini>
+  // every entry links to /comm-link/<channel>/<id>-<dashed-title>
   const re = /<a\b[^>]*href="((?:https:\/\/robertsspaceindustries\.com)?\/comm-link\/+(?:([a-z0-9-]+)\/+)?(\d+)-([^"?#\s]+))"[^>]*>([\s\S]*?)<\/a>/gi;
   const seen = new Map<number, any>();
   let m: RegExpExecArray | null;
@@ -74,7 +73,7 @@ Deno.serve(async (req) => {
     const slugTitle = safeDecode(m[4]).replace(/-/g, " ").trim() || "Comm-Link";
     const { title, excerpt } = splitEntry(text, slugTitle);
     const prev = seen.get(id);
-    if (prev && (prev.excerpt || !excerpt)) continue; // tiene il primo link con testo
+    if (prev && (prev.excerpt || !excerpt)) continue; // keep the first link with text
     const href = m[1].startsWith("http") ? m[1] : "https://robertsspaceindustries.com" + m[1].replace(/^\/+/, "/");
     seen.set(id, {
       rsi_id: id,

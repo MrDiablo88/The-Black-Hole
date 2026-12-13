@@ -1,23 +1,53 @@
-# The Black Hole · sito della squadriglia
+# The Black Hole
 
-«Squadriglia» è il nome che usiamo per il nostro gruppo: amici che fanno parte di un’organizzazione (org) più grande. Nei testi del sito e nei documenti si scrive «squadriglia», non «org».
+Private web app for **The Black Hole**, a Star Citizen squad (*squadriglia*). The interface is in Italian.
 
-Sito privato della squadriglia Star Citizen "The Black Hole": magazzino condiviso, database di gioco, blueprint e Craft Planner, set di armatura, ordini di gruppo, eventi con presenze, equipaggio e calendario, chat, assistente IA Event Horizon, log e news RSI.
+**Features:** shared hangar and inventory, game database, blueprints and Craft Planner with predicted quality, armor sets, group crafting orders, loans and loot split, events with RSVP, crew roles and calendar export, chat, the Event Horizon AI assistant, activity log and RSI news.
 
-## Come è organizzato
+## Tech stack
 
-- `public/`: i file pubblicati da Cloudflare Workers. `index.html` (tutto il sito, JavaScript senza librerie oltre a Supabase), `config.js`, `catalog.json`, `logo.jpg`, `manifest.webmanifest` e `data/` (dati estratti dai file di gioco).
-- `supabase/functions/`: le Edge Function di Supabase (`ai`, `backup-hangar`, `restore-hangar`, `event-reminders`, `order-discord`, `sync-news`).
-- `supabase/migrations/` e `supabase/schema/`: le modifiche al database e lo schema completo, come riferimento. Si applicano dall'editor SQL di Supabase.
-- `scripts/`: strumenti per rigenerare i dati (per esempio `build-craft-mods.py`).
-- `tests/`: la simulazione `sim.js`, obbligatoria su ogni pull request (vedi `tests/README.md`).
-- `docs/`: proposte e report del controllo notturno.
-- `wrangler.toml`: dice a Cloudflare Workers di pubblicare solo la cartella `public/`.
+| Layer | Technology |
+|---|---|
+| Front end | Single-page app in vanilla JavaScript (`public/index.html`), no build step |
+| Backend | [Supabase](https://supabase.com): Postgres with row-level security, Auth (Discord), Storage, Realtime, Edge Functions, `pg_cron` |
+| Hosting | Cloudflare Workers static assets, deployed automatically from `main` |
+| Game data | Extracted from the game files via [scunpacked-data](https://github.com/StarCitizenWiki/scunpacked-data) and [sc-gamedata-dumps](https://github.com/voidput/sc-gamedata-dumps) |
 
-## Come pubblicare una modifica
+## Repository layout
 
-1. Crea un branch, fai le modifiche e apri una pull request verso `main`.
-2. Aggiungi la voce nel Registro versioni di `index.html` e in `CHANGELOG.md` (SemVer: MINOR per nuove funzioni, PATCH per correzioni).
-3. Quando il check `sim` è verde e la unisci su `main`, Cloudflare Workers pubblica automaticamente il sito.
+```
+public/               Site served by Cloudflare (index.html, config.js, catalog.json, data/)
+supabase/functions/   Edge Functions: ai, backup-hangar, restore-hangar, event-reminders, order-discord, sync-news
+supabase/migrations/  Database migrations, applied in order from the Supabase SQL editor
+supabase/schema/      Full database schema, to rebuild the project from scratch
+scripts/              Data generation tools (craft modifiers, mining signatures)
+tests/                End-to-end simulation run on every pull request
+docs/backlog.md       Maintenance backlog
+wrangler.toml         Cloudflare Workers config (publishes public/ only)
+```
 
-Indirizzo del sito: https://the-black-hole.blackhole-sc.workers.dev
+## Development
+
+```bash
+python3 -m http.server 8765 --directory public   # serve the site locally
+npm install --no-save playwright                  # once
+node tests/sim.js                                 # run the simulation
+```
+
+The simulation mocks Supabase, so it never touches real data. See [`tests/README.md`](tests/README.md).
+
+## Release process
+
+1. Work on a branch and open a pull request against `main`.
+2. Add the release to `CHANGELOG.md` and to the in-site release notes (`CHANGELOG` in `public/index.html`), following SemVer.
+3. The `sim` check must pass before merging. Every merge to `main` is deployed automatically.
+
+## Backups
+
+- Database snapshot every night at 02:30 UTC, kept for 5 days.
+- Hangar files copied every night at 02:45 UTC, kept for 5 days (the latest copy of each file is always kept).
+- Admins can restore from the Maintenance tab.
+
+---
+
+Star Citizen® is a trademark of Cloud Imperium Games. This is an unofficial fan project.

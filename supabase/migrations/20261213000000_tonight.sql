@@ -1,6 +1,6 @@
--- 0.21.0: «Stasera ci sono». Solo aggiunte: nessun dato esistente viene modificato.
--- Una riga per membro, valida per la serata indicata in "day"; la volta dopo viene sovrascritta.
--- Dati di un giorno: fuori dal backup.
+-- 0.21.0: "Stasera ci sono" (who is playing tonight). Additive only.
+-- One row per member for the evening in "day"; overwritten next time.
+-- One-day data: excluded from backups.
 create table if not exists public.tonight (
   user_id uuid primary key default auth.uid() references auth.users(id) on delete cascade,
   day date not null,

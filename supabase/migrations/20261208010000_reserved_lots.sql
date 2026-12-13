@@ -1,6 +1,6 @@
--- Lotti prenotati per gli ordini di gruppo (0.17.0): chi accetta di fornire materiale prenota un proprio lotto.
--- Finché l'ordine è aperto e la prenotazione non è scaduta (7 giorni), il sito non lo conta per gli altri.
--- Dati temporanei: non entrano nel backup giornaliero (si cancellano con l'ordine).
+-- Reserved lots for group orders (0.17.0): a supplier reserves one of their own lots.
+-- While the order is open and the reservation has not expired (7 days), the lot is not counted for others.
+-- Temporary data: excluded from the daily backup (deleted with the order).
 create table if not exists public.craft_reservations (
   id uuid default gen_random_uuid() not null primary key,
   order_id uuid not null references public.craft_orders(id) on delete cascade,
@@ -21,7 +21,7 @@ create policy "prenotazioni crea" on public.craft_reservations for insert to aut
 create policy "prenotazioni modifica" on public.craft_reservations for update to authenticated
   using ((select public.is_approved()) and user_id = (select auth.uid()))
   with check ((select public.is_approved()) and user_id = (select auth.uid()));
--- può liberare il lotto chi l'ha prenotato, l'autore dell'ordine o un admin
+-- the reserver, the order author or an admin can release the lot
 create policy "prenotazioni elimina" on public.craft_reservations for delete to authenticated
   using ((select public.is_approved()) and (user_id = (select auth.uid()) or (select public.is_admin())
     or exists (select 1 from public.craft_orders o where o.id = order_id and o.user_id = (select auth.uid()))));

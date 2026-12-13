@@ -1,7 +1,7 @@
--- Backup giornaliero del database (tabelle principali) con retention di 30 giorni.
--- Eseguito ogni notte alle 02:30 UTC tramite pg_cron.
--- Per ripristinare: select payload->'members' from public.backups where id = <id>;
--- (le righe di ogni tabella sono array JSON in payload).
+-- Daily database backup (main tables), originally kept for 30 days (5 days since 20261213020000).
+-- Runs every night at 02:30 UTC via pg_cron.
+-- To inspect: select payload->'members' from public.backups where id = <id>;
+-- (each table's rows are JSON arrays in payload).
 
 create table if not exists public.backups (
   id bigserial primary key,
@@ -40,7 +40,7 @@ begin
   values (p_label, v_payload, octet_length(v_payload::text))
   returning id into v_id;
 
-  -- conserva 30 giorni di backup automatici
+  -- keep 30 days of automatic backups
   delete from public.backups
   where label = 'auto' and created_at < now() - interval '30 days';
 

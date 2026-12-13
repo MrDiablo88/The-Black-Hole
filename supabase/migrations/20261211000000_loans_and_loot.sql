@@ -1,8 +1,8 @@
--- 0.20.0: registro prestiti e divisione del bottino. Solo aggiunte: nessun dato esistente viene modificato.
+-- 0.20.0: loan register and loot split. Additive only: no existing data is changed.
 
--- ===== prestiti =====
--- Il prestatore segna quello che ha dato. Finché è aperto il materiale resta nel suo magazzino ma risulta impegnato;
--- «usato» lo scala dal suo magazzino, «restituito» chiude il prestito senza toccare le quantità.
+-- ===== loans =====
+-- The lender records what was given. While open, the material stays in their hangar but is committed;
+-- "used" subtracts it from their hangar, "returned" closes the loan without touching quantities.
 create table if not exists public.loans (
   id uuid primary key default gen_random_uuid(),
   lender_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
@@ -31,7 +31,7 @@ create policy "prestiti annulla" on public.loans for delete to authenticated
 revoke all on public.loans from anon, authenticated;
 grant select, insert, delete on public.loans to authenticated;
 
--- chiude un prestito: solo chi l'ha dato o chi l'ha ricevuto
+-- closes a loan: only the lender or the borrower
 create or replace function public.loan_close(p_id uuid, p_outcome text)
 returns void language plpgsql security definer set search_path = public as $$
 declare l public.loans%rowtype;
@@ -53,7 +53,7 @@ end $$;
 revoke all on function public.loan_close(uuid, text) from public, anon;
 grant execute on function public.loan_close(uuid, text) to authenticated;
 
--- ===== divisione del bottino =====
+-- ===== loot split =====
 create table if not exists public.hauls (
   id uuid primary key default gen_random_uuid(),
   event_id uuid references public.events(id) on delete set null,
@@ -80,8 +80,8 @@ create policy "quote leggi" on public.haul_shares for select to authenticated us
 revoke all on public.hauls, public.haul_shares from anon, authenticated;
 grant select on public.hauls, public.haul_shares to authenticated; -- si scrive solo dalle funzioni qui sotto
 
--- Registra il bottino di un'uscita Mining e aggiunge le quote ai magazzini.
--- Può farlo chi ha creato l'evento, chi ha risposto «Parteciperò» o un admin. p_shares: [{member_id, item_id, qty}]
+-- Records the haul of a mining run and adds the shares to hangars.
+-- Allowed for the event creator, attendees and admins. p_shares: [{member_id, item_id, qty}]
 create or replace function public.haul_add(p_event uuid, p_shares jsonb)
 returns uuid language plpgsql security definer set search_path = public as $$
 declare ev public.events%rowtype; h uuid; s record; v_name text;
@@ -111,7 +111,7 @@ end $$;
 revoke all on function public.haul_add(uuid, jsonb) from public, anon;
 grant execute on function public.haul_add(uuid, jsonb) to authenticated;
 
--- annulla una divisione sbagliata: toglie le quote dai magazzini (mai sotto zero)
+-- undoes a wrong split: removes the shares from hangars (never below zero)
 create or replace function public.haul_undo(p_id uuid)
 returns void language plpgsql security definer set search_path = public as $$
 declare h public.hauls%rowtype; s record;
@@ -129,7 +129,7 @@ end $$;
 revoke all on function public.haul_undo(uuid) from public, anon;
 grant execute on function public.haul_undo(uuid) to authenticated;
 
--- il backup giornaliero include anche prestiti e bottini
+-- the daily backup also includes loans and hauls
 create or replace function public.make_backup(p_label text default 'auto')
 returns bigint language plpgsql security definer set search_path to 'public' as $function$
 declare

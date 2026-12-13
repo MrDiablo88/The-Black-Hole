@@ -1,4 +1,4 @@
-// Client Supabase simulato per i test: stessa forma delle chiamate usate dal sito, dati in memoria.
+// Mock Supabase client for the simulation: same call shapes as the site, in-memory data.
 (function () {
   const SESSION = { access_token: 'tok', refresh_token: 'ref', token_type: 'bearer', expires_in: 3600,
     expires_at: Math.floor(Date.now() / 1000) + 86400, user: { id: 'u-test', aud: 'authenticated', role: 'authenticated', email: 't@t.it' } };
@@ -16,7 +16,7 @@
   const eqf = (k, v) => r => String(r[k]) === String(v);
   function exec(st) {
     SIM.log.push({ op: st.op, table: st.table, values: st.values || null });
-    // tabelle non ancora create nel database vero: stessa risposta di errore
+    // tables marked as missing: same error response as the real API
     if ((SIM.missing || []).includes(st.table)) return { data: null, error: { message: 'Could not find the table', code: 'PGRST205' } };
     const rows = tbl(st.table);
     if (st.op === 'select') {
@@ -75,7 +75,7 @@
   const client = {
     from: builder,
     rpc(name, args) { SIM.log.push({ op: 'rpc', table: name, values: args || null });
-      // le funzioni del database che cambiano i magazzini, in versione ridotta
+      // simplified versions of the database functions that change hangars
       const add = (u, k, n, q) => { const stock = tbl('stock'), r = stock.find(x => x.user_id === u && x.item_id === k); if (r) r.qty = +r.qty + q; else if (q > 0) stock.push({ user_id: u, item_id: k, name: n, cat: 'Materiali', qty: q }); SIM.db.stock = stock.filter(x => +x.qty > 0); };
       if (name === 'loan_close') { const l = tbl('loans').find(x => x.id === args.p_id); l.status = args.p_outcome; if (args.p_outcome === 'used') add(l.lender_id, l.item_id, l.name, -l.qty); }
       if (name === 'haul_add') { const h = { id: ++SEQ, event_id: args.p_event, title: 'Bottino di prova', created_by: 'u-test', created_at: new Date().toISOString() }; tbl('hauls').push(h);

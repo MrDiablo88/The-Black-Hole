@@ -1,22 +1,22 @@
--- 0.22.0 · Ruolo «proprietario» (owner) e poteri degli admin
--- Da incollare nell'editor SQL di Supabase (progetto kvhfeeqgsifuajhnaotm) e avviare una volta sola.
+-- 0.22.0 · Owner role and admin powers
+-- Run once from the Supabase SQL editor (project kvhfeeqgsifuajhnaotm).
 --
--- Proprietario: un solo account, l'unico che può
---   · nominare e togliere gli admin
---   · revocare l'approvazione o eliminare un admin, eliminare un membro già approvato
---   · vedere i backup e ripristinare database e file del magazzino
--- Nessuno, dal sito, può togliere al proprietario ruolo, approvazione o account.
--- Il ruolo di proprietario si assegna solo da qui (editor SQL), mai dal sito.
--- Admin: tutto come prima tranne quanto sopra, e in più modificano il magazzino di tutti.
+-- Owner: a single account, the only one that can
+--   · appoint and remove admins
+--   · revoke approval of or delete an admin, delete an approved member
+--   · read backups and restore the database and hangar files
+-- From the site nobody can take the owner's role, approval or account away.
+-- The owner role is assigned only here (SQL editor), never from the site.
+-- Admins: everything as before except the above, plus they can edit every member's stock.
 
 begin;
 
--- 1) nuovo ruolo ammesso, al massimo un proprietario
+-- 1) new allowed role, at most one owner
 alter table public.members drop constraint if exists members_role_check;
 alter table public.members add constraint members_role_check check (role = any (array['member','admin','owner']));
-create unique index if not exists members_un_solo_proprietario on public.members ((true)) where role = 'owner';
+create unique index if not exists members_single_owner on public.members ((true)) where role = 'owner';
 
--- 2) funzioni di ruolo: il proprietario ha anche tutti i poteri da admin
+-- 2) role helpers: the owner also has every admin power
 create or replace function public.is_admin()
  returns boolean language sql stable security definer set search_path to 'public'
 as $f$ select exists (select 1 from members where id = auth.uid() and approved and role in ('admin','owner')) $f$;
@@ -27,8 +27,8 @@ as $f$ select exists (select 1 from members where id = auth.uid() and approved a
 revoke execute on function public.is_owner() from public, anon;
 grant execute on function public.is_owner() to authenticated, service_role;
 
--- 3) protezione dei membri, controllata a ogni modifica fatta dal sito.
---    Dall'editor SQL (nessun utente collegato) resta tutto permesso, per le emergenze.
+-- 3) member protection, checked on every change made from the site.
+--    From the SQL editor (no signed-in user) everything stays allowed, for emergencies.
 create or replace function public.members_guard()
  returns trigger language plpgsql security definer set search_path to 'public'
 as $f$
@@ -58,7 +58,7 @@ drop trigger if exists members_guard on public.members;
 create trigger members_guard before update or delete on public.members
   for each row execute function public.members_guard();
 
--- 4) backup e ripristini: solo il proprietario
+-- 4) backups and restores: owner only
 drop policy if exists backups_admin_select on public.backups;
 drop policy if exists backups_owner_select on public.backups;
 create policy backups_owner_select on public.backups for select to authenticated using ((select public.is_owner()));
@@ -81,7 +81,7 @@ begin
   end loop;
 end $d$;
 
--- 5) gli admin modificano il magazzino di tutti (oltre al proprio, come già prima)
+-- 5) admins edit every member's stock (besides their own, as before)
 drop policy if exists "admin modificano magazzino - insert" on public.stock;
 create policy "admin modificano magazzino - insert" on public.stock for insert to authenticated
   with check ((select public.is_admin()) and exists (select 1 from public.members m where m.id = user_id and m.approved));
@@ -92,7 +92,7 @@ drop policy if exists "admin modificano magazzino - delete" on public.stock;
 create policy "admin modificano magazzino - delete" on public.stock for delete to authenticated
   using ((select public.is_admin()));
 
--- 6) il proprietario: Raffaele (EreticoDiablo)
+-- 6) the owner: EreticoDiablo
 update public.members set role = 'owner', approved = true
  where id = '6e267a7a-72df-4f27-9609-3689ef73b178' and handle = 'EreticoDiablo';
 do $d$ begin
@@ -102,5 +102,5 @@ end $d$;
 
 commit;
 
--- Verifica: deve mostrare EreticoDiablo con role = owner
+-- Check: must list EreticoDiablo with role = owner
 select handle, role, approved from public.members where role <> 'member' order by role desc;

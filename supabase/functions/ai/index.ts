@@ -1,14 +1,14 @@
-// The Black Hole · funzione IA (Supabase Edge Function, Deno)
-// Fa da ponte sicuro tra il sito e Cloudflare Workers AI (piano GRATUITO: 10.000 "neuroni" al giorno
-// per tutto l'account). Il token resta qui, mai nel browser. Solo i membri APPROVATI possono usarla,
-// con un limite di richieste al giorno per membro.
+// The Black Hole · AI function (Supabase Edge Function, Deno)
+// Secure bridge between the site and Cloudflare Workers AI (free plan: 10,000 neurons per day
+// for the whole account). The token stays here, never in the browser. Only approved members can use it,
+// with a daily request limit per member.
 //
-// Segreti da impostare (Supabase > Edge Functions > Secrets):
-//   CF_ACCOUNT_ID    (obbligatorio)  Account ID di Cloudflare
-//   CF_API_TOKEN     (obbligatorio)  token API con permesso "Workers AI"
-//   AI_MODEL         (facoltativo)   modello, default @cf/zai-org/glm-4.7-flash
-//   AI_DAILY_LIMIT   (facoltativo)   richieste al giorno per membro, default 40
-// SUPABASE_URL e SUPABASE_ANON_KEY sono già presenti in automatico.
+// Secrets (Supabase > Edge Functions > Secrets):
+//   CF_ACCOUNT_ID    (required)  Cloudflare account ID
+//   CF_API_TOKEN     (required)  API token with "Workers AI" permission
+//   AI_MODEL         (optional)  model, default @cf/zai-org/glm-4.7-flash
+//   AI_DAILY_LIMIT   (optional)  requests per member per day, default 40
+// SUPABASE_URL and SUPABASE_ANON_KEY are provided automatically.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -28,7 +28,7 @@ class UserError extends Error {
   constructor(msg: string, public status = 400, public code = "input") { super(msg); }
 }
 
-// ---------------------------------------------------------------- istruzioni
+// ---------------------------------------------------------------- instructions
 const SYSTEM_CHAT = `Sei "Event Horizon", l'assistente IA della squadriglia di Star Citizen "The Black Hole", dentro il sito privato della squadriglia.
 Rispondi SEMPRE in italiano, in modo diretto e amichevole, dando del tu.
 The Black Hole è una "squadriglia": un gruppo di amici che fa parte di una org più grande. Chiamala sempre squadriglia, mai org.
@@ -66,7 +66,7 @@ Scrivi in italiano un briefing breve (massimo 120 parole) in Markdown: una prima
   },
 };
 
-// ---------------------------------------------------------------- strumenti (eseguiti nel browser del membro)
+// ---------------------------------------------------------------- tools (run in the member's browser)
 const obj = (props: Record<string, unknown>, required: string[] = []) => ({ type: "object", properties: props, required });
 const s = (description: string) => ({ type: "string", description });
 const CAT = { type: "string", enum: ["navi", "componenti", "oggetti", "missioni"] };
@@ -110,10 +110,10 @@ async function runAI(body: Record<string, unknown>) {
   }
   return j.result ?? j;
 }
-// accetta sia la risposta in stile OpenAI (choices) sia quella "nativa" (response + tool_calls)
+// accepts both OpenAI-style (choices) and native (response + tool_calls) responses
 function parseOut(res: any) {
   const ch = res?.choices?.[0], m = ch?.message || {};
-  // il ragionamento interno del modello (se presente nel testo) non va mostrato al membro
+  // the model's internal reasoning (if present in the text) is never shown
   const text = String(m.content ?? res?.response ?? "").replace(/<think>[\s\S]*?(<\/think>|$)/g, "").trim();
   const raw = m.tool_calls || res?.tool_calls || [];
   const calls = raw.map((c: any, i: number) => {
@@ -131,9 +131,9 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "Metodo non consentito" }, 405);
   if (!ACCOUNT || !TOKEN) return json({ error: "IA non configurata: mancano i segreti CF_ACCOUNT_ID e CF_API_TOKEN.", code: "no_key" }, 503);
 
-  // 1. chi chiama? Deve essere un membro approvato.
+  // 1. caller must be an approved member.
   const auth = req.headers.get("Authorization") || "";
-  // la chiave pubblica arriva dal sito stesso (header "apikey"): funziona sia con le chiavi nuove "publishable" sia con la vecchia "anon"
+  // the public key comes from the site ("apikey" header): works with both publishable and legacy anon keys
   const apikey = req.headers.get("apikey") || Deno.env.get("SUPABASE_ANON_KEY") || "";
   if (!apikey || !auth) return json({ error: "Accesso richiesto" }, 401);
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, apikey, { global: { headers: { Authorization: auth } } });
@@ -142,10 +142,10 @@ Deno.serve(async (req) => {
   const { data: ok } = await sb.rpc("is_approved");
   if (!ok) return json({ error: "Solo i membri approvati possono usare l'IA" }, 403);
 
-  // 2. limite giornaliero per membro (la quota gratuita è condivisa da tutta la squadriglia)
+  // 2. daily limit per member (the free quota is shared by the whole squad)
   const { data: used, error: ue } = await sb.rpc("ai_bump");
   if (ue) return json({ error: "Manca lo script ia.sql nel database: " + ue.message, code: "no_sql" }, 503);
-  // il sito mostra a ogni membro quante richieste gli restano oggi
+  // the site shows each member how many requests are left today
   const quota = { used: Math.min(Number(used), DAILY), limit: DAILY };
   if (Number(used) > DAILY) return json({ error: `Hai usato le tue ${DAILY} richieste IA di oggi (la quota gratuita è condivisa da tutta la squadriglia). Si rinnovano all'01:00 (le 02:00 con l'ora legale).`, code: "limit", quota }, 429);
 
@@ -161,7 +161,7 @@ Deno.serve(async (req) => {
   }
 });
 
-// Il sito manda la conversazione in un formato semplice; qui diventa il formato del modello.
+// The site sends the conversation in a simple format; here it becomes the model format.
 //   {role:"user", content} · {role:"assistant", content, tool_calls:[{id,name,args}]} · {role:"tool", tool_call_id, content}
 function toModel(messages: any[]) {
   return messages.map((m) => {

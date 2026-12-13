@@ -156,7 +156,7 @@ alter table public.hangar_backup_log add constraint hangar_backup_log_pkey PRIMA
 alter table public.hangar_backup_log add constraint hangar_backup_log_name_etag_key UNIQUE (name, etag);
 alter table public.logs add constraint logs_pkey PRIMARY KEY (id);
 alter table public.members add constraint members_role_check CHECK ((role = ANY (ARRAY['member'::text, 'admin'::text, 'owner'::text])));
-CREATE UNIQUE INDEX IF NOT EXISTS members_un_solo_proprietario ON public.members USING btree ((true)) WHERE (role = 'owner'::text);
+CREATE UNIQUE INDEX IF NOT EXISTS members_single_owner ON public.members USING btree ((true)) WHERE (role = 'owner'::text);
 alter table public.members add constraint members_pkey PRIMARY KEY (id);
 alter table public.members add constraint members_avatar_check CHECK (((avatar IS NULL) OR (char_length(avatar) < 60000)));
 alter table public.members add constraint members_spec_check CHECK (((spec IS NULL) OR (char_length(spec) <= 160)));
@@ -214,7 +214,7 @@ CREATE OR REPLACE FUNCTION public.is_owner()
  SET search_path TO 'public'
 AS $function$ select exists (select 1 from members where id = auth.uid() and approved and role = 'owner') $function$;
 
--- members_guard(): protegge il proprietario e riserva a lui ruoli ed eliminazioni (vedi migrazione 20261213010000_ruolo_proprietario.sql)
+-- members_guard(): protects the owner and reserves roles and deletions to them (see migration 20261213010000_owner_role.sql)
 
 CREATE OR REPLACE FUNCTION public.is_approved()
  RETURNS boolean
@@ -892,7 +892,7 @@ end;
 $function$;
 revoke all on function public.make_backup(text) from public, anon, authenticated;
 
--- Ruolo proprietario (0.22.0): protezione dei membri
+-- Owner role (0.22.0): member protection
 create or replace function public.members_guard()
  returns trigger language plpgsql security definer set search_path to 'public'
 as $f$

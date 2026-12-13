@@ -1,5 +1,5 @@
--- 0.18.0: «Stima contro gioco» (com'è venuto davvero un pezzo craftato) e obiettivi di craft della squadriglia.
--- Dati di servizio dei membri: lettura per i membri approvati, scrive solo chi li ha inseriti (un admin può eliminare).
+-- 0.18.0: estimate vs in-game result for crafted items, and squad craft goals.
+-- Readable by approved members; written by their author (admins can delete).
 create table if not exists public.craft_observations (
   id uuid default gen_random_uuid() not null primary key,
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
