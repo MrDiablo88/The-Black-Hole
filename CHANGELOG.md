@@ -2,6 +2,18 @@
 
 Registro delle versioni di The Black Hole. Numerazione SemVer: MINOR per nuove funzioni rilevanti, PATCH per correzioni e variazioni; 1.0 sarà l’uscita dalla beta.
 
+## 0.21.1 — 13/12/2026
+
+Il nostro gruppo ora si chiama «squadriglia», non più «org»
+
+**Variazioni**
+
+- In tutto il sito, nell’assistente IA Event Horizon, nel README e nei documenti il gruppo si chiama «squadriglia»: siamo amici che fanno parte di un’organizzazione più grande. «Magazzino ORG» diventa «Magazzino di squadriglia».
+
+**Dettagli tecnici**
+
+- Sostituiti solo i testi visibili; nomi interni del codice e del database invariati. specList() mostra con il nuovo nome la specializzazione già salvata. Va ripubblicata la funzione ai.
+
 ## 0.21.0 — 13/12/2026
 
 «Stasera ci sono» e novità dall’ultima visita
@@ -102,7 +114,7 @@ Cestino, prestiti, divisione del bottino
 
 **Magazzino**
 
-- Cestino per eliminare un materiale: in «Il mio magazzino», nel Magazzino ORG (solo sulle proprie voci) e nel proprio profilo. Subito dopo si può premere «Annulla».
+- Cestino per eliminare un materiale: in «Il mio magazzino», nel Magazzino di squadriglia (solo sulle proprie voci) e nel proprio profilo. Subito dopo si può premere «Annulla».
 - Dopo «Aggiungi» c’è «Annulla», che toglie solo l’aggiunta appena fatta.
 - In cima a «Il mio magazzino» un pulsante porta alla lista di quello che si possiede.
 
@@ -170,7 +182,7 @@ Eventi con equipaggio e calendario, set di armatura
 
 **Craft**
 
-- Nuova pagina «Set armatura»: materiali per un set completo, cosa c’è nel magazzino ORG, cosa manca e chi ha i blueprint.
+- Nuova pagina «Set armatura»: materiali per un set completo, cosa c’è nel magazzino di squadriglia, cosa manca e chi ha i blueprint.
 
 **Altro**
 
@@ -284,8 +296,8 @@ Stima contro gioco, obiettivi di craft e rifiniture di Craft Planner e telefono
 
 **Novità**
 
-- Qualità prevista → «Com’è venuto in gioco?»: dopo un craft scrivi qualità, pip e altri valori visti nel gioco; il sito li salva con la stima, i lotti e la versione e mostra lo scarto medio dell’org per quel prodotto.
-- Craft Planner: una stella ★ accanto a ogni prodotto lo mette tra gli obiettivi dell’org. In Ordini di gruppo compare «Obiettivi di craft dell’org» con chi può craftarli e i minerali da cercare, in ordine di quanti obiettivi sbloccano.
+- Qualità prevista → «Com’è venuto in gioco?»: dopo un craft scrivi qualità, pip e altri valori visti nel gioco; il sito li salva con la stima, i lotti e la versione e mostra lo scarto medio della squadriglia per quel prodotto.
+- Craft Planner: una stella ★ accanto a ogni prodotto lo mette tra gli obiettivi della squadriglia. In Ordini di gruppo compare «Obiettivi di craft della squadriglia» con chi può craftarli e i minerali da cercare, in ordine di quanti obiettivi sbloccano.
 - Craft Planner su computer: le intestazioni della tabella restano visibili mentre si scorre.
 
 **Su telefono**
@@ -321,13 +333,13 @@ Pagina iniziale più leggera e riservata
 
 **Correzioni**
 
-- Il file della pagina non contiene più una vecchia copia della home con nome, foto profilo e numeri dell’org, leggibile anche senza accedere.
+- Il file della pagina non contiene più una vecchia copia della home con nome, foto profilo e numeri della squadriglia, leggibile anche senza accedere.
 - All’apertura compare «Caricamento…» al posto dei dati vecchi.
 
 **Dettagli tecnici**
 
 - public/index.html: header, nav#tabbar e main#app tornano contenitori vuoti, riempiti da nav() e show(); button#as parte nascosto.
-- tests/sim.js: controllo che il file servito non contenga nomi, foto o numeri dell’org.
+- tests/sim.js: controllo che il file servito non contenga nomi, foto o numeri della squadriglia.
 
 ## 0.17.0 — 08/12/2026
 
@@ -381,8 +393,8 @@ Ricerca globale, copertura blueprint e ordini su Discord
 **Novità**
 
 - Ricerca globale: icona a lente in alto (o Ctrl+K, Cmd+K su Mac) per saltare a sezioni, materiali, ricette del Craft Planner, blueprint e membri, con frecce e Invio; in più la ricerca dello stesso testo in ogni sezione del Database di gioco.
-- Blueprint → Copertura dell’org: quanti blueprint ha l’org in totale e per tipologia, quanti ne ha ogni membro e quali prodotti del Craft Planner nessuno può craftare (un tocco li cerca nell’elenco).
-- Ordini di gruppo: ogni ordine mostra chi può craftarlo (chi ha segnato il blueprint) e, con la spunta «Annuncia su Discord», viene annunciato nel canale dell’org alla pubblicazione e al completamento (serve che l’admin attivi il webhook).
+- Blueprint → Copertura della squadriglia: quanti blueprint ha la squadriglia in totale e per tipologia, quanti ne ha ogni membro e quali prodotti del Craft Planner nessuno può craftare (un tocco li cerca nell’elenco).
+- Ordini di gruppo: ogni ordine mostra chi può craftarlo (chi ha segnato il blueprint) e, con la spunta «Annuncia su Discord», viene annunciato nel canale della squadriglia alla pubblicazione e al completamento (serve che l’admin attivi il webhook).
 - Telefono: anche le tabelle dell’assistente (materiali e tabelle nelle risposte) diventano schede impilate, senza scorrimento orizzontale.
 
 **Dettagli tecnici**
@@ -398,7 +410,7 @@ Ordini di gruppo, avviso dei pip, soglie di qualità e barra in basso su telefon
 **Novità**
 
 - Ordini di gruppo (Craft → Ordini di gruppo): pubblichi cosa vuoi craftare e il sito sceglie tra i magazzini di tutti i membri i lotti di qualità più alta, mostra la qualità prevista e prepara le richieste di prestito da mandare in chat con un tocco.
-- Avviso salto di pip: quando un nuovo lotto nel magazzino ORG porta un power plant in una fascia di pip superiore compare un avviso (e un riquadro in Home), anche subito dopo aver aggiunto il lotto nel tuo magazzino.
+- Avviso salto di pip: quando un nuovo lotto nel magazzino di squadriglia porta un power plant in una fascia di pip superiore compare un avviso (e un riquadro in Home), anche subito dopo aver aggiunto il lotto nel tuo magazzino.
 - Qualità prevista: sotto ogni qualità, per pezzo e per slot, una barra con le soglie Q 500, 700 e 900 e quanto manca alla fascia successiva.
 - Telefono: barra in basso con Magazzino, Craft, Eventi, Chat e il menu Altro per Home, Membri, Database e Utility; la chat si apre sopra la barra. Il logo riporta alla Home.
 - Jaclium: aggiunte le qualità da scegliere nel magazzino (Tier F, E, D, C, B, A, S e Perfect), come per gli altri minerali.
@@ -458,7 +470,7 @@ Qualità prevista nel Craft Planner
 
 **Novità**
 
-- Craft Planner: nuova colonna “Qualità prevista” con tasto ⓘ e fascia di qualità ottenibile con i materiali del magazzino ORG.
+- Craft Planner: nuova colonna “Qualità prevista” con tasto ⓘ e fascia di qualità ottenibile con i materiali del magazzino di squadriglia.
 - Passando il mouse (o toccando su telefono) si apre una tabella: qualità prevista, quanti pezzi a quella qualità e qualità del materiale in ogni slot.
 - Sotto la tabella, le statistiche del pezzo migliore rispetto al valore base, calcolate dai modificatori del blueprint (da qualità 0 a 1000).
 
