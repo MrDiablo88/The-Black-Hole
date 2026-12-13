@@ -593,6 +593,22 @@ async function run() {
       [...document.querySelectorAll('main .since li button')].find(b => /Nuovo ordine/.test(b.textContent)).click(); await w(500); const t = tab;
       db.events = keep.events; db.craft_orders = keep.orders; db.chat = keep.chat; db.loans = keep.loans; db.tonight = []; OR = null; localStorage.removeItem('bhvisit:' + me.id); VIS.id = null; await go('home'); await w(400); return t; });
     ok(label + ': «Dall’ultima tua visita», novità elencate e ogni riga porta alla scheda', sn.first && sn.rows.some(r => /ti chiede un prestito/.test(r)) && sn.rows.some(r => /Nuovo evento Hauling: Carico nuovo/.test(r)) && sn.rows.some(r => /Nuovo ordine di Altro: JS-300 × 2/.test(r)) && sn.wide <= 1 && sn2 === 'ord', JSON.stringify({ sn, sn2 }));
+    // ruoli 0.22.0: admin modifica il magazzino altrui ma non tocca ruoli e backup; il proprietario sì
+    const rl = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, out = {}, setR = (id, r) => { M[id].role = r; if (id === me.id) me.role = r; },
+      btns = () => [...document.querySelectorAll('main .mc')].filter(c => /Altro/.test(c.textContent)).flatMap(c => [...c.querySelectorAll('button')].map(b => b.textContent));
+      setR('u-test', 'admin'); nav(); viewM = ''; await go('mem'); await w(300); out.adm = btns(); out.navMt = !!document.querySelector('#nav [data-g="mt"], #tbm') && G.filter(x => x[0] === 'mt' && isOwn(me)).length;
+      await go('mt'); await w(200); out.mt = /riservata al proprietario/.test(document.querySelector('main').textContent);
+      await go('mem'); viewM = 'u-two'; msub = 'st'; memT(); await w(200);
+      const eb = [...document.querySelectorAll('main button')].find(b => /Modifica il magazzino di Altro/.test(b.textContent)); if (eb) eb.click(); await w(400);
+      out.tab = tab; out.h2 = (document.querySelector('main h2') || {}).textContent;
+      const add = [...document.querySelectorAll('main button')].find(b => b.textContent === 'Aggiungi'); if (add) add.click(); await w(900);
+      out.other = (db.stock || []).some(r => r.user_id === 'u-two'); out.mineSame = myStock().length;
+      await go('ms'); await w(200); out.back = (document.querySelector('main h2') || {}).textContent;
+      setR('u-two', 'admin'); viewM = ''; await go('mem'); await w(200); out.admOnAdm = btns();
+      setR('u-test', 'owner'); viewM = ''; await go('mem'); await w(200); out.own = btns(); out.pill = [...document.querySelectorAll('main .mc .pill')].map(p => p.textContent);
+      setR('u-two', 'member'); setR('u-test', 'member'); (db.stock || []).forEach((r, i, a) => { if (r.user_id === 'u-two') a.splice(i, 1); }); delete LT.stock; nav(); viewM = ''; await go('home'); await w(200); return out; });
+    ok(label + ': ruoli, l’admin modifica il magazzino di un altro membro', rl.tab === 'ms' && rl.h2 === 'Magazzino di Altro' && rl.other && rl.back === 'Il mio magazzino', JSON.stringify(rl));
+    ok(label + ': ruoli, solo il proprietario gestisce admin e manutenzione', rl.mt && !rl.adm.includes('Rendi admin') && rl.adm.includes('Revoca') && !rl.admOnAdm.includes('Revoca') && rl.own.includes('Togli admin') && rl.own.includes('Revoca') && rl.pill.includes('proprietario'), JSON.stringify(rl));
     await ctx.close();
   }
 

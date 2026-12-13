@@ -435,6 +435,10 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 // Registro versioni. Ogni aggiornamento pubblicato va aggiunto in testa a questa lista.
 // Numerazione: 0.X.0 per le novità, 0.X.Y per le correzioni. Il numero beta cambia in 1.0 all'uscita dalla beta.
 const CHANGELOG=[
+ {v:'0.22.0',d:'13/12/2026',t:'Ruolo di proprietario e admin con più poteri sul magazzino',g:[
+  ['Novità',['Nuovo ruolo «proprietario», uno solo: solo lui nomina e toglie gli admin, revoca o elimina un admin o un membro già approvato, vede i backup e ripristina database e file del magazzino (scheda Manutenzione).','Nessuno, dal sito, può togliere al proprietario ruolo, approvazione o account.','Gli admin possono modificare il magazzino di ogni membro: dal profilo del membro, scheda Magazzino, «Modifica il magazzino di…» oppure il cestino accanto a ogni voce.']],
+  ['Variazioni',['Gli admin continuano ad approvare i nuovi membri, revocare i membri semplici e moderare chat, foto, news, eventi e ordini; non gestiscono più gli altri admin né i backup.','Nei profili compare l’etichetta «proprietario».']],
+  ['Dettagli tecnici',['Migrazione 20261213010000_ruolo_proprietario.sql (da applicare dall’editor SQL di Supabase): ruolo owner, is_owner(), is_admin() vero anche per il proprietario, trigger members_guard, backup e restore_backup solo al proprietario, policy degli admin su stock.','Funzione restore-hangar: controlla is_owner (da ripubblicare).','public/index.html: isAdm(), isOwn(), roleTxt(), stockSet/stockDel con il membro di destinazione, msT() per il magazzino di un altro membro (editStockOf).']]]},
  {v:'0.21.1',d:'13/12/2026',t:'Il nostro gruppo ora si chiama «squadriglia», non più «org»',g:[
   ['Variazioni',['In tutto il sito, nell’assistente IA Event Horizon, nel README e nei documenti il gruppo si chiama «squadriglia»: siamo amici che fanno parte di un’organizzazione più grande. «Magazzino ORG» diventa «Magazzino di squadriglia».']],
   ['Dettagli tecnici',['Sostituiti solo i testi visibili; nomi interni del codice e del database invariati. specList() mostra con il nuovo nome la specializzazione già salvata. Va ripubblicata la funzione ai.']]]},
@@ -701,13 +705,16 @@ async function all(t){const out=[];for(let f=0;;f+=1000){let q=sb.from(t).select
 const LT={};
 async function load(which,maxAge){let w=which||['members','stock','bp','plans','logs','photos'];if(maxAge)w=w.filter(t=>!(Date.now()-(LT[t]||0)<maxAge));if(!w.length)return;const now=Date.now();const r=await Promise.all(w.map(t=>all(t).catch(e=>{if(t==='photos')return[];throw e})));if(w.includes('stock'))await Promise.all([resLoad(),loanLoad()]);w.forEach((t,i)=>{if(t==='members'){M={};r[i].forEach(m=>M[m.id]=m)}else if(t==='stock')ST=r[i];else if(t==='bp')BP=r[i];else if(t==='plans')PL=r[i];else if(t==='photos')PT=r[i];else LG=r[i];LT[t]=now})}
 const myStock=()=>ST.filter(r=>r.user_id===me.id);
+// ruoli: owner (proprietario, uno solo) ha anche tutti i poteri da admin
+const isAdm=m=>!!m&&(m.role==='admin'||m.role==='owner'),isOwn=m=>!!m&&m.role==='owner',roleTxt=m=>m.role==='owner'?'proprietario':m.role==='admin'?'admin':'membro';
 // scrive una voce del mio magazzino (q=0 la elimina). In coda: «elimina» e «annulla» arrivano al database nell'ordine dei clic
 let SQ=Promise.resolve(),stockRedraw=()=>{};
-const stockSet=(k,n,c,q)=>SQ=SQ.catch(()=>{}).then(async()=>{const x=q>0?await sb.from('stock').upsert({user_id:me.id,item_id:k,name:n,cat:c,qty:q,updated_at:new Date().toISOString()},{onConflict:'user_id,item_id'}):await sb.from('stock').delete().eq('user_id',me.id).eq('item_id',k);delete LT.stock;if(fail(x))return false;
- const i=ST.findIndex(y=>y.user_id===me.id&&y.item_id===k);if(q>0){if(i>=0)ST[i].qty=q;else ST.push({user_id:me.id,item_id:k,name:n,cat:c,qty:q})}else if(i>=0)ST.splice(i,1);
- if(k.startsWith('m:'))pipCheck(true);return true});
+// u: di chi è il magazzino (gli admin possono modificare quello degli altri)
+const stockSet=(k,n,c,q,u=me.id)=>SQ=SQ.catch(()=>{}).then(async()=>{const x=q>0?await sb.from('stock').upsert({user_id:u,item_id:k,name:n,cat:c,qty:q,updated_at:new Date().toISOString()},{onConflict:'user_id,item_id'}):await sb.from('stock').delete().eq('user_id',u).eq('item_id',k);delete LT.stock;if(fail(x))return false;
+ const i=ST.findIndex(y=>y.user_id===u&&y.item_id===k);if(q>0){if(i>=0)ST[i].qty=q;else ST.push({user_id:u,item_id:k,name:n,cat:c,qty:q})}else if(i>=0)ST.splice(i,1);
+ if(u===me.id&&k.startsWith('m:'))pipCheck(true);return true});
 // elimina una voce, con «Annulla» per ripristinarla
-async function stockDel(k,n,c,q){if(!await stockSet(k,n,c,0))return;stockRedraw();toast('Eliminato: '+n+' ×'+num(q),0,['Annulla',async()=>{if(await stockSet(k,n,c,q)){stockRedraw();toast('Ripristinato: '+n)}}])}
+async function stockDel(k,n,c,q,u=me.id){if(!await stockSet(k,n,c,0,u))return;stockRedraw();toast('Eliminato: '+n+' ×'+num(q),0,['Annulla',async()=>{if(await stockSet(k,n,c,q,u)){stockRedraw();toast('Ripristinato: '+n)}}])}
 const TRASH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
 const delBtn=(label,fn)=>{const b=el('button',{type:'button',className:'del',title:label,'aria-label':label,onclick:fn});b.innerHTML=TRASH;return b};
 // pulsante «elimina» di una mia voce nelle liste in sola lettura (Magazzino di squadriglia, il mio profilo)
@@ -1057,7 +1064,7 @@ function restoreDbDialog(r){
   };
 }
 async function mtT(){
-  if(!me||me.role!=='admin'){show(el('p',{className:'mu',textContent:'Questa sezione è riservata agli admin.'}));return}
+  if(!me||!isOwn(me)){show(el('p',{className:'mu',textContent:'Questa sezione è riservata al proprietario.'}));return}
   const warn=el('div',{className:'mtwarn',role:'note'},el('b',{textContent:'Area di manutenzione'}),el('span',{textContent:' Usare solo per manutenzione ed emergenze del sito: le azioni qui sovrascrivono dati.'}));
   const wrap=el('div',{className:'mtwrap'},warn,await backupBlock());
   show(el('h2',{textContent:'Manutenzione'}),wrap);
@@ -1080,29 +1087,31 @@ function linkBlock(){const a=(n,u,d)=>el('a',{href:u,target:'_blank',rel:'noopen
   el('a',{className:'lf',href:LOOT[1],target:'_blank',rel:'noopener noreferrer'},el('em',{textContent:'Novità'}),el('b',{textContent:LOOT[0]}),el('span',{textContent:LOOT[2]}),el('small',{textContent:'Apri '+host(LOOT[1])})),
   ...LINKS.flatMap(([t,l])=>[el('div',{className:'sec'},el('h3',{textContent:t})),el('div',{className:'lk'},...l.map(x=>a(...x)))]))}
 // ---------- la mia pagina ----------
-function msT(){const SEC=CAT.s,sel=el('select',{id:'m-sec','aria-label':'Categoria'}),f=el('input',{type:'search',id:'m-f',placeholder:'Cerca nel catalogo…','aria-label':'Cerca nel catalogo'}),res=el('div'),own=el('div',{className:'card'}),tm={};
+// msFor: membro di cui un admin sta modificando il magazzino (null = il mio)
+let msFor=null,msNext=null;const editStockOf=id=>{msNext=id;go('ms')};
+function msT(){if(msFor&&(!isAdm(me)||!M[msFor]||msFor===me.id))msFor=null;const U=msFor||me.id,oth=U!==me.id,who=oth?M[U].handle:'',SEC=CAT.s,sel=el('select',{id:'m-sec','aria-label':'Categoria'}),f=el('input',{type:'search',id:'m-f',placeholder:'Cerca nel catalogo…','aria-label':'Cerca nel catalogo'}),res=el('div'),own=el('div',{className:'card'}),tm={};
  SEC.forEach(s=>sel.append(el('option',{value:s.id,textContent:s.t})));
- const mine={};myStock().forEach(r=>mine[r.item_id]={n:r.name,c:r.cat,q:+r.qty});
+ const uSt=()=>ST.filter(r=>r.user_id===U),mine={};uSt().forEach(r=>mine[r.item_id]={n:r.name,c:r.cat,q:+r.qty});
  // salva dopo mezzo secondo dall'ultima modifica
- const save=k=>{clearTimeout(tm[k]);tm[k]=setTimeout(()=>{const r=mine[k];if(r)stockSet(k,r.n,r.c,r.q>0?r.q:0)},500)};
- const del=(k,r)=>{clearTimeout(tm[k]);const q=r.q>0?r.q:(+(ST.find(y=>y.user_id===me.id&&y.item_id===k)||{}).qty||0);delete mine[k];drawOwn();stockDel(k,r.n,r.c,q)};
- const jump=el('button',{type:'button',className:'btn ghost jump',onclick:()=>hh.scrollIntoView({behavior:'smooth',block:'start'})}),hh=el('div',{className:'sec'},el('h3',{textContent:'Nel mio hangar'}),el('span',{textContent:'tocca il cestino per eliminare'}));
+ const save=k=>{clearTimeout(tm[k]);tm[k]=setTimeout(()=>{const r=mine[k];if(r)stockSet(k,r.n,r.c,r.q>0?r.q:0,U)},500)};
+ const del=(k,r)=>{clearTimeout(tm[k]);const q=r.q>0?r.q:(+(ST.find(y=>y.user_id===U&&y.item_id===k)||{}).qty||0);delete mine[k];drawOwn();stockDel(k,r.n,r.c,q,U)};
+ const jump=el('button',{type:'button',className:'btn ghost jump',onclick:()=>hh.scrollIntoView({behavior:'smooth',block:'start'})}),hh=el('div',{className:'sec'},el('h3',{textContent:oth?'Nell’hangar di '+who:'Nel mio hangar'}),el('span',{textContent:'tocca il cestino per eliminare'}));
  const drawOwn=()=>{own.textContent='';Object.entries(mine).filter(([,r])=>r.q>0).sort((a,b)=>a[1].c.localeCompare(b[1].c)||a[1].n.localeCompare(b[1].n)).forEach(([k,r])=>{
    const inp=el('input',{type:'number',min:0,step:'any',value:r.q,'aria-label':'Quantità '+r.n,oninput:e=>{r.q=parseFloat(e.target.value)||0;save(k)},onchange:()=>{if(!(r.q>0)){delete mine[k];drawOwn()}}});
-   own.append(el('div',{className:'it'},pic(k,nm(k)),el('div',{},r.n,el('div',{className:'mu',textContent:r.c+(loanTxt(me.id,k)?' · in prestito: '+loanTxt(me.id,k):'')})),el('div',{className:'qc'},inp,delBtn('Elimina dal magazzino: '+r.n,()=>del(k,r)))))});
+   own.append(el('div',{className:'it'},pic(k,nm(k)),el('div',{},r.n,el('div',{className:'mu',textContent:r.c+(loanTxt(U,k)?' · in prestito: '+loanTxt(U,k):'')})),el('div',{className:'qc'},inp,delBtn('Elimina dal magazzino: '+r.n,()=>del(k,r)))))});
   const n=own.children.length;jump.hidden=!n;jump.textContent='Quello che hai: '+plur(n,'voce','voci')+' — modifica o elimina ↓';
-  if(!n)own.textContent='Non hai ancora aggiunto nulla: usa “Aggiungi” qui sopra.';flush()};
- stockRedraw=()=>{for(const k in mine)delete mine[k];myStock().forEach(r=>mine[r.item_id]={n:r.name,c:r.cat,q:+r.qty});drawOwn()};
+  if(!n)own.textContent=oth?who+' non ha ancora nulla in magazzino: usa “Aggiungi” qui sopra.':'Non hai ancora aggiunto nulla: usa “Aggiungi” qui sopra.';flush()};
+ stockRedraw=()=>{for(const k in mine)delete mine[k];uSt().forEach(r=>mine[r.item_id]={n:r.name,c:r.cat,q:+r.qty});drawOwn()};
  const add=(sec,i,v)=>{if(!(v>0))return toast('Inserisci una quantità maggiore di zero.',1);const c=mine[i[0]],n=i[4]?i[4]+' · '+i[1]:i[1];const prima=c?c.q:0;if(c)c.q=num(c.q+v);else mine[i[0]]={n,c:sec.t,q:v};save(i[0]);drawOwn();
   // «Annulla» toglie solo l'aggiunta appena fatta: torna la quantità di prima
-  toast('Aggiunto: '+n+' ×'+num(v),0,['Annulla',async()=>{clearTimeout(tm[i[0]]);if(await stockSet(i[0],n,sec.t,prima)){stockRedraw();toast('Aggiunta annullata: '+n)}}])};
+  toast('Aggiunto: '+n+' ×'+num(v),0,['Annulla',async()=>{clearTimeout(tm[i[0]]);if(await stockSet(i[0],n,sec.t,prima,U)){stockRedraw();toast('Aggiunta annullata: '+n)}}])};
  const drawRes=()=>{res.textContent='';const sec=SEC.find(x=>x.id===sel.value),t=nrm(f.value);
   const line=(k,title,sub,extra,get)=>{const q=el('input',{type:'number',min:0,step:'any',value:1,'aria-label':'Quantità da aggiungere'});res.append(el('div',{className:'it'},pic(sec.id,k),el('div',{},title,sub?el('div',{className:'mu',textContent:sub}):null,extra),el('div',{className:'qc'},q,el('button',{className:'btn',textContent:'Aggiungi',onclick:()=>add(sec,get(),parseFloat(q.value))}))))};
   if(sec.id==='m')[...new Set(sec.i.map(i=>i[4]))].filter(m=>!t||nrm(m).includes(t)).slice(0,40).forEach(m=>{const qs=sec.i.filter(i=>i[4]===m),qsel=el('select',{},...qs.map(i=>el('option',{value:i[0],textContent:i[1]})));line(m,m,'Scegli la qualità:',el('div',{},qsel,' ',el('button',{className:'lv',type:'button',textContent:'Dove si trova ↗',onclick:()=>oreInfo(m)})),()=>qs.find(i=>i[0]===qsel.value))});
   else sec.i.filter(i=>!t||nrm(i[1]).includes(t)).slice(0,40).forEach(i=>line(i[1],i[1],i[3],null,()=>i));
   if(!res.children.length)res.textContent='Nessun risultato.';flush()};
  sel.onchange=f.oninput=drawRes;
- show(el('h2',{textContent:'Il mio magazzino'}),el('p',{className:'mu',textContent:'Quello che aggiungi qui compare nel Magazzino di squadriglia e lo vedono tutti i membri. Solo tu puoi modificarlo.'}),jump,el('details',{open:true,className:'card'},el('summary',{textContent:'Aggiungi componenti e materiali'}),el('div',{className:'row',style:'margin-top:10px'},sel,f),res),hh,own);drawRes();drawOwn()}
+ show(oth?el('div',{className:'row'},el('button',{className:'btn ghost',type:'button',textContent:'← Profilo di '+who,onclick:async()=>{const id=U;await go('mem');viewM=id;msub='st';memT();window.scrollTo(0,0)}})):null,el('h2',{textContent:oth?'Magazzino di '+who:'Il mio magazzino'}),oth?el('div',{className:'mtwarn',role:'note'},el('b',{textContent:'Modifica da admin'}),el('span',{textContent:' Stai cambiando il magazzino di '+who+': le modifiche valgono subito e le vedono tutti.'})):el('p',{className:'mu',textContent:'Quello che aggiungi qui compare nel Magazzino di squadriglia e lo vedono tutti i membri. Solo tu e gli admin potete modificarlo.'}),jump,el('details',{open:true,className:'card'},el('summary',{textContent:'Aggiungi componenti e materiali'}),el('div',{className:'row',style:'margin-top:10px'},sel,f),res),hh,own);drawRes();drawOwn()}
 function mpT(){show(profileCard(),photoCard())}
 // ---------- magazzino di squadriglia (sola lettura) ----------
 const plN=()=>{const t={};PL.forEach(p=>t[p.item_id]=num((t[p.item_id]||0)+ +p.qty));return t};
@@ -1256,7 +1265,7 @@ async function obOpen(r,g){qClose();const body=modal('Com’è venuto: '+r[0],ld
    ok.disabled=true;const x=await sb.from('craft_observations').insert({user_id:me.id,product:r[0],spec:obSpec(r),est_q:g&&g.q!=null?g.q:null,est_pips:estP,obs_q:q,obs_pips:pi,obs_text:tx,lots:lots.slice(0,400),game_ver:iv.value.trim().slice(0,40)}).select().single();ok.disabled=false;if(fail(x))return;toast('Confronto salvato');obOpen(r,g)}},
    el('label',{},'Qualità vista in gioco ',iq),el('label',{},'Pip visti (power plant) ',ip),el('label',{},'Altri valori o note ',it),el('label',{},'Versione del gioco ',iv),ok));
  const L=obFor(r).slice(0,8);body.append(el('h4',{textContent:'Confronti della squadriglia per questo prodotto'}),L.length?el('ul',{className:'obl'},...L.map(o=>el('li',{},el('span',{textContent:new Date(o.created_at||Date.now()).toLocaleDateString('it-IT',{day:'numeric',month:'short'})+' · '+hn(o.user_id)+' · '+(o.est_q!=null?'stima Q '+o.est_q:'senza stima')+(o.obs_q!=null?' → gioco Q '+o.obs_q+(o.est_q!=null?' ('+sgn(o.obs_q-o.est_q)+')':''):'')+(o.obs_pips!=null?' · pip '+(o.est_pips!=null?o.est_pips+' → ':'')+o.obs_pips:'')+(o.obs_text?' · '+o.obs_text:'')+(o.game_ver?' · '+o.game_ver:'')}),
-   o.user_id===me.id||me.role==='admin'?el('button',{className:'btn ghost',type:'button',textContent:'Elimina',onclick:async e=>{e.currentTarget.disabled=true;if(fail(await sb.from('craft_observations').delete().eq('id',o.id)))return;OB=OB.filter(x=>x.id!==o.id);obOpen(r,g)}}):null))):el('p',{className:'mu',textContent:'Nessun confronto ancora.'}))}
+   o.user_id===me.id||isAdm(me)?el('button',{className:'btn ghost',type:'button',textContent:'Elimina',onclick:async e=>{e.currentTarget.disabled=true;if(fail(await sb.from('craft_observations').delete().eq('id',o.id)))return;OB=OB.filter(x=>x.id!==o.id);obOpen(r,g)}}):null))):el('p',{className:'mu',textContent:'Nessun confronto ancora.'}))}
 // ---------- obiettivi di craft della squadriglia (0.18.0) ----------
 // Una stella sulle ricette che si vorrebbero: il sito somma i materiali mancanti e ordina i minerali da cercare. GL = null se la tabella non c'è ancora.
 let GL=null;
@@ -1324,7 +1333,7 @@ const bpCid=()=>{const c={};CAT.b.forEach(r=>c[nrm(r[1])]=r[0]);return c},bpOwne
 async function ordLoad(){await load(['stock']).catch(()=>{});const r=await sb.from('craft_orders').select('*').order('created_at',{ascending:false});if(r.error)throw r.error;OR=r.data||[];return OR}
 async function ordAsk(o,r,u,picks,btn){const body='@'+hn(u)+', per l’ordine di craft «'+r[0]+' × '+o.qty+'» mi presteresti '+picks.map(x=>ordQty(x.use,x.m)+' di '+x.m+(x.q!=null?' Q '+x.q:'')).join(', ')+'? Grazie! (dagli Ordini di gruppo)';
  const res=await sb.from('chat').insert({user_id:me.id,body:body.slice(0,500)}).select().single();if(fail(res)){btn.disabled=false;return}chatAdd(res.data);toast('Richiesta inviata in chat a '+hn(u))}
-function ordCard(o){const r=ordRec(o),mine=o.user_id===me.id,boss=mine||me.role==='admin',c=el('div',{className:'card ord'}),pl=r&&o.status!=='done'?ordPlan(r,o.qty,o.user_id,o.id):null;
+function ordCard(o){const r=ordRec(o),mine=o.user_id===me.id,boss=mine||isAdm(me),c=el('div',{className:'card ord'}),pl=r&&o.status!=='done'?ordPlan(r,o.qty,o.user_id,o.id):null;
  c.append(el('div',{className:'oh'},av(o.user_id,'sm'),el('div',{},el('h3',{textContent:o.product+(o.spec?' · '+o.spec:'')+' × '+o.qty}),el('div',{className:'mu',textContent:(mine?'Il tuo ordine':'Ordine di '+hn(o.user_id))+' · '+new Date(o.created_at||Date.now()).toLocaleDateString('it-IT',{day:'numeric',month:'long'})+(o.status==='done'?' · completato':'')}))));
  if(o.note)c.append(el('p',{style:'margin:4px 0',textContent:o.note}));
  if(r){const ow=bpOwnersOfName(r[0]);c.append(el('p',{className:'mu bpo',style:'font-size:13px;margin:4px 0',textContent:ow.length?'Può craftarlo (blueprint posseduto): '+ow.map(hn).join(', '):'Nessun membro ha ancora segnato questo blueprint.'}))}
@@ -1373,7 +1382,7 @@ function resBox(o,pl){const mine=RSV.filter(x=>x.order_id===o.id),us=[...new Set
  if(us.length)box.append(el('div',{className:'mu',style:'font-size:12px;font-weight:600;margin-top:8px',textContent:'Lotti prenotati per questo ordine'}));
  us.forEach(u=>{const L=mine.filter(x=>x.user_id===u),end=new Date(Math.min(...L.map(x=>new Date(x.expires_at).getTime())));
   box.append(el('div',{className:'ln'},el('div',{},el('b',{textContent:u===me.id?'Tu':hn(u)}),': '+L.map(x=>{const [m,l]=x.item_id.slice(2).split('|'),mq=/Q (\d+)/.exec(l||'');return ordQty(x.qty,m)+' di '+m+(mq?' Q '+mq[1]:'')}).join(', ')+' · fino al '+end.toLocaleDateString('it-IT',{day:'numeric',month:'long'})),
-   u===me.id||o.user_id===me.id||me.role==='admin'?el('button',{className:'btn ghost',type:'button',textContent:'Annulla prenotazione',onclick:e=>resFreeUp(o,u,e.currentTarget)}):null))});
+   u===me.id||o.user_id===me.id||isAdm(me)?el('button',{className:'btn ghost',type:'button',textContent:'Annulla prenotazione',onclick:e=>resFreeUp(o,u,e.currentTarget)}):null))});
  if(canTake)box.append(el('div',{className:'row',style:'margin-top:8px'},el('button',{className:'btn ghost rsvb',type:'button',textContent:'Prenota i miei lotti per questo ordine',onclick:e=>resTake(o,pl,e.currentTarget)})));
  return box}
 // ---------- spedizione di mining dai materiali mancanti ----------
@@ -1454,7 +1463,7 @@ async function setT(){const head=[el('h2',{textContent:'Set di armatura'}),el('p
  fill();draw();show(...head,el('div',{className:'card'},el('div',{className:'row'},q,sel,n)),out)}
 // ---------- ricerca globale (Ctrl+K) ----------
 function gsIndex(){const L=[],add=(g,t,sub,f)=>L.push({g,t,sub,n:nrm(t+' '+(sub||'')),f});
- Object.entries(T).forEach(([k,v])=>{if(k==='mt'&&me.role!=='admin')return;add('Sezioni',v[0],'',()=>go(k))});
+ Object.entries(T).forEach(([k,v])=>{if(k==='mt'&&!isOwn(me))return;add('Sezioni',v[0],'',()=>go(k))});
  const mat=CAT.s.find(x=>x.id==='m'),seen=new Set();(mat?mat.i:[]).forEach(r=>{if(seen.has(r[4]))return;seen.add(r[4]);add('Materiali',r[4],'Magazzino di squadriglia',()=>{OF.s='';OF.f=r[4];orgM='';go('org')})});
  CAT.c.forEach(r=>add('Ricette del Craft Planner',r[0],[r[1],r[2],r[3]].filter(Boolean).join(' · '),()=>go('craft').then(()=>{const f=$('#c-f');if(f){f.value=r[0];f.oninput&&f.oninput()}})));
  CAT.b.forEach(r=>add('Blueprint',r[1],[r[2],r[3]].filter(Boolean).join(' · '),()=>openOrgBp(r[1])));
@@ -1478,7 +1487,7 @@ function lightbox(p){const old=$('#lb');if(old)old.remove();const back=document.
 async function delPhoto(p){if(fail(await sb.from('photos').delete().eq('id',p.id)))return false;await sb.storage.from('hangar').remove([p.path]);PT=PT.filter(x=>x.id!==p.id);return true}
 function photoGrid(list,mine,redraw){const g=el('div',{className:'pg'});
  list.forEach(p=>{const c=el('div',{className:'pc'},el('span',{className:'mu',textContent:p.caption||(mine?'':hn(p.user_id))}));
-  if(mine||me.role==='admin'){const b=el('button',{type:'button',className:'x',title:'Elimina la foto','aria-label':'Elimina la foto',textContent:'✕'});let w=0;b.onclick=async()=>{if(!w){w=1;b.textContent='Elimina?';setTimeout(()=>{w=0;b.textContent='✕'},3000);return}if(await delPhoto(p))redraw()};c.append(b)}
+  if(mine||isAdm(me)){const b=el('button',{type:'button',className:'x',title:'Elimina la foto','aria-label':'Elimina la foto',textContent:'✕'});let w=0;b.onclick=async()=>{if(!w){w=1;b.textContent='Elimina?';setTimeout(()=>{w=0;b.textContent='✕'},3000);return}if(await delPhoto(p))redraw()};c.append(b)}
   g.append(el('div',{className:'pt'},el('button',{type:'button',className:'pi',title:'Ingrandisci','aria-label':'Ingrandisci la foto'+(p.caption?': '+p.caption:''),onclick:()=>lightbox(p)},el('img',{src:photoUrl(p),alt:p.caption||'Foto dell’hangar',loading:'lazy'})),c))});return g}
 function photoCard(){const box=el('div'),cap=el('input',{type:'text',maxLength:120,placeholder:'Didascalia (facoltativa)','aria-label':'Didascalia',style:'flex:1 1 220px'}),file=el('input',{type:'file',accept:'image/*',hidden:true}),cnt=el('p',{className:'hint'}),
   btn=el('button',{className:'btn',type:'button',textContent:'Carica foto',onclick:()=>file.click()});
@@ -1507,9 +1516,9 @@ function memberV(id){const m=M[id];if(!m){viewM='';return memT()}
   f=el('input',{type:'search',placeholder:'Cerca…','aria-label':'Cerca',style:'flex:1 1 200px'}),body=el('div'),seg=el('div',{className:'seg',role:'group','aria-label':'Sezione del profilo'});
  const note=t=>el('div',{className:'card mu',textContent:t}),tbl=(h,rows)=>{const T=el('table');T.append(el('tr',{},...h.map(x=>el('th',{textContent:x}))));rows.forEach(r=>T.append(el('tr',{},...r)));return el('div',{className:'card sc'},stk(T))};
  const draw=()=>{body.textContent='';const t=nrm(f.value);
-  if(msub==='st'){const rows=sts.filter(r=>!t||nrm(r.name+' '+r.cat).includes(t)).sort((a,b)=>a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name));
+  if(msub==='st'){if(isAdm(me)&&id!==me.id)body.append(el('div',{className:'row'},el('button',{className:'btn',type:'button',textContent:'Modifica il magazzino di '+m.handle,onclick:()=>editStockOf(id)})));const rows=sts.filter(r=>!t||nrm(r.name+' '+r.cat).includes(t)).sort((a,b)=>a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name));
    if(!rows.length)body.append(note(sts.length?'Nessun risultato.':m.handle+' non ha ancora aggiunto nulla al magazzino.'));
-   else{const box=el('div',{className:'card'});let last='';rows.forEach(r=>{if(r.cat!==last){last=r.cat;box.append(el('div',{className:'gh',textContent:r.cat}))}box.append(el('div',{className:'it stkrow'},pic(r.item_id,nm(r.item_id)),el('div',{textContent:r.name}),el('div',{className:'stkend'},el('b',{className:'num',textContent:num(+r.qty)}),id===me.id?myDel(r.item_id):null)))});body.append(box)}}
+   else{const box=el('div',{className:'card'});let last='';rows.forEach(r=>{if(r.cat!==last){last=r.cat;box.append(el('div',{className:'gh',textContent:r.cat}))}box.append(el('div',{className:'it stkrow'},pic(r.item_id,nm(r.item_id)),el('div',{textContent:r.name}),el('div',{className:'stkend'},el('b',{className:'num',textContent:num(+r.qty)}),id===me.id?myDel(r.item_id):isAdm(me)?delBtn('Elimina dal magazzino di '+m.handle+': '+r.name+' ×'+num(+r.qty),()=>stockDel(r.item_id,r.name,r.cat,+r.qty,id)):null)))});body.append(box)}}
   else if(msub==='bp'){const rows=bps.map(r=>bm.get(r.bp_id)||[r.bp_id,r.bp_id,'—','']).filter(r=>!t||nrm(r[1]+' '+r[2]).includes(t)).sort((a,b)=>String(a[2]).localeCompare(String(b[2]))||a[1].localeCompare(b[1]));
    if(!rows.length)body.append(note(bps.length?'Nessun risultato.':m.handle+' non ha ancora segnato blueprint.'));
    else{body.append(tbl(['Blueprint','Tipologia','Size'],rows.slice(0,400).map(r=>[el('td',{textContent:r[1]}),el('td',{textContent:r[2]}),el('td',{textContent:r[3]||'—'})])));if(rows.length>400)body.append(el('p',{className:'mu',textContent:'Mostrati i primi 400 su '+rows.length+': usa la ricerca.'}))}}
@@ -1521,18 +1530,19 @@ function memberV(id){const m=M[id];if(!m){viewM='';return memT()}
  const paint=()=>{seg.textContent='';[['st','Magazzino',sts.length],['bp','Blueprint',bps.length],['ph','Foto hangar',phs.length],['lg','Utilizzi',lgs.length]].forEach(([k,l,n])=>seg.append(el('button',{type:'button',className:'chip'+(msub===k?' on':''),'aria-pressed':String(msub===k),textContent:l+' ('+n+')',onclick:()=>{msub=k;f.value='';paint();draw()}})))};
  f.oninput=draw;paint();
  stockRedraw=()=>{if(tab==='mem'&&viewM===id)memberV(id)};
- const sp=specList(m),head=el('div',{className:'card'},el('div',{className:'mh2'},av(id,'xl'),el('div',{},el('h2',{textContent:m.handle}),el('span',{className:'pill '+(m.role==='admin'?'warn':'ok'),textContent:m.role==='admin'?'admin':'membro'}),m.bio?el('p',{className:'bio',textContent:m.bio}):null,
+ const sp=specList(m),head=el('div',{className:'card'},el('div',{className:'mh2'},av(id,'xl'),el('div',{},el('h2',{textContent:m.handle}),el('span',{className:'pill '+(isAdm(m)?'warn':'ok'),textContent:roleTxt(m)}),m.bio?el('p',{className:'bio',textContent:m.bio}):null,
   sp.length?el('div',{className:'chips'},...sp.map(x=>el('span',{className:'chip on',textContent:x}))):null,m.ship?shipLine(m.ship):null)));
  show(el('div',{className:'row'},el('button',{className:'btn ghost',type:'button',textContent:'← Tutti i membri',onclick:()=>{viewM='';memT();window.scrollTo(0,0)}})),head,
   el('div',{className:'stats',style:'max-width:none;margin:0 0 14px'},...[[sts.length,'articoli nel magazzino'],[bps.length,'blueprint'],[lgs.length,'utilizzi registrati']].map(([n,l])=>el('div',{className:'stat'},el('b',{textContent:n}),el('span',{textContent:l})))),
   seg,el('div',{className:'row'},f),body);draw()}
-function memT(){if(viewM)return memberV(viewM);const admin=me.role==='admin',n={},p={};ST.forEach(r=>n[r.user_id]=(n[r.user_id]||0)+1);BP.forEach(r=>p[r.user_id]=(p[r.user_id]||0)+1);
+function memT(){if(viewM)return memberV(viewM);const admin=isAdm(me),owner=isOwn(me),n={},p={};ST.forEach(r=>n[r.user_id]=(n[r.user_id]||0)+1);BP.forEach(r=>p[r.user_id]=(p[r.user_id]||0)+1);
  const act=async(id,patch)=>{if(fail(await sb.from('members').update(patch).eq('id',id)))return;await load(['members']);nav();memT()},grid=el('div',{className:'mg'});
  Object.values(M).filter(m=>m.approved).sort((a,b)=>a.handle.localeCompare(b.handle)).forEach(m=>{const c=el('div',{className:'qc'});
   if(m.approved)c.append(el('button',{className:'btn ghost',textContent:'Apri profilo',onclick:()=>openM(m.id)}));
-  if(admin&&m.id!==me.id){if(!m.approved)c.append(el('button',{className:'btn',textContent:'Approva',onclick:()=>act(m.id,{approved:true})}));else c.append(el('button',{className:'btn ghost',textContent:'Revoca',onclick:()=>act(m.id,{approved:false})}),m.role==='admin'?el('button',{className:'btn ghost',textContent:'Togli admin',onclick:()=>act(m.id,{role:'member'})}):el('button',{className:'btn ghost',textContent:'Rendi admin',onclick:()=>act(m.id,{role:'admin'})}))}
+  // proprietario intoccabile; gli admin gestiscono solo i membri semplici; ruoli solo dal proprietario
+  if(admin&&m.id!==me.id&&!isOwn(m)&&(owner||m.role==='member')){if(!m.approved)c.append(el('button',{className:'btn',textContent:'Approva',onclick:()=>act(m.id,{approved:true})}));else c.append(el('button',{className:'btn ghost',textContent:'Revoca',onclick:()=>act(m.id,{approved:false})}),owner?(m.role==='admin'?el('button',{className:'btn ghost',textContent:'Togli admin',onclick:()=>act(m.id,{role:'member'})}):el('button',{className:'btn ghost',textContent:'Rendi admin',onclick:()=>act(m.id,{role:'admin'})})):null)}
   const sp=specList(m);
-  grid.append(el('div',{className:'card mc'},el('div',{className:'mt',role:m.approved?'button':'',tabIndex:m.approved?0:-1,title:m.approved?'Apri il profilo di '+m.handle:'',onclick:()=>openM(m.id),onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openM(m.id)}}},av(m.id,'lg'),el('div',{},el('h3',{textContent:m.handle}),el('span',{className:'pill '+(m.approved?'ok':'warn'),textContent:m.approved?(m.role==='admin'?'admin':'membro'):'in attesa'}))),
+  grid.append(el('div',{className:'card mc'},el('div',{className:'mt',role:m.approved?'button':'',tabIndex:m.approved?0:-1,title:m.approved?'Apri il profilo di '+m.handle:'',onclick:()=>openM(m.id),onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openM(m.id)}}},av(m.id,'lg'),el('div',{},el('h3',{textContent:m.handle}),el('span',{className:'pill '+(m.approved?'ok':'warn'),textContent:m.approved?roleTxt(m):'in attesa'}))),
    m.bio?el('p',{className:'bio',textContent:m.bio}):null,
    sp.length?el('div',{className:'chips'},...sp.map(x=>el('span',{className:'chip on',textContent:x}))):el('p',{className:'mu',style:'margin:0',textContent:'Specializzazione non indicata'}),
    m.ship?shipLine(m.ship):el('p',{className:'mu',style:'margin:0',textContent:'Nave preferita non scelta'}),
@@ -1720,8 +1730,8 @@ const AIT={
   return{errore:'categoria non valida'}},
  async membri_org({nome}){await load(['members','stock','bp'],15000).catch(()=>{});const n={},p={};ST.forEach(r=>n[r.user_id]=(n[r.user_id]||0)+1);BP.forEach(r=>p[r.user_id]=(p[r.user_id]||0)+1);
   if(nome){const m=mfind(nome);if(!m)return{errore:'membro non trovato',membri:memNames()};const bm=new Map(CAT.b.map(r=>[r[0],r]));
-   return{nome:m.handle,ruolo:m.role,specializzazioni:specList(m),nave_preferita:m.ship||undefined,bio:m.bio||undefined,magazzino:ST.filter(r=>r.user_id===m.id).slice(0,100).map(r=>r.name+': '+num(+r.qty)),blueprint_totali:p[m.id]||0,blueprint:BP.filter(r=>r.user_id===m.id).slice(0,100).map(r=>(bm.get(r.bp_id)||[0,r.bp_id])[1])}}
-  return{membri:Object.values(M).filter(m=>m.approved).map(m=>({nome:m.handle,ruolo:m.role,specializzazioni:specList(m),nave_preferita:m.ship||undefined,articoli_magazzino:n[m.id]||0,blueprint:p[m.id]||0}))}},
+   return{nome:m.handle,ruolo:roleTxt(m),specializzazioni:specList(m),nave_preferita:m.ship||undefined,bio:m.bio||undefined,magazzino:ST.filter(r=>r.user_id===m.id).slice(0,100).map(r=>r.name+': '+num(+r.qty)),blueprint_totali:p[m.id]||0,blueprint:BP.filter(r=>r.user_id===m.id).slice(0,100).map(r=>(bm.get(r.bp_id)||[0,r.bp_id])[1])}}
+  return{membri:Object.values(M).filter(m=>m.approved).map(m=>({nome:m.handle,ruolo:roleTxt(m),specializzazioni:specList(m),nave_preferita:m.ship||undefined,articoli_magazzino:n[m.id]||0,blueprint:p[m.id]||0}))}},
  async attivita_org({giorni}){await load(['members','plans','logs'],15000).catch(()=>{});const g=Math.min(90,Math.max(1,+giorni||14)),from=Date.now()-g*864e5;
   return{periodo_giorni:g,utilizzi:LG.filter(r=>+new Date(r.created_at)>=from).sort((a,b)=>a.created_at<b.created_at?1:-1).slice(0,80).map(r=>({data:new Date(r.created_at).toLocaleDateString('it-IT'),membro:hn(r.user_id),materiale:r.name,quantita:num(+r.qty),per_cosa:r.note||undefined})),da_usare_aperte:PL.map(x=>({membro:hn(x.user_id),materiale:x.name,quantita:num(+x.qty),nota:x.note||undefined}))}}};
 const AIL={cerca_blueprint:'cerco i blueprint',ricetta_blueprint:'leggo le ricette',dove_minerale:'cerco dove si mina',magazzino_org:'controllo il magazzino di squadriglia',cosa_craftare:'calcolo cosa si può craftare',cerca_database:'cerco nel database del gioco',dettaglio_database:'apro le schede',membri_org:'guardo i membri',attivita_org:'leggo il log'};
@@ -1812,7 +1822,7 @@ function chatInit(){if($('#chatfab'))return;try{CH.seen=+localStorage.getItem('b
   p=el('div',{id:'chatp',role:'dialog','aria-label':'Chat della squadriglia',hidden:true},el('div',{className:'chh'},el('b',{textContent:'Chat della squadriglia'}),el('button',{className:'x',type:'button','aria-label':'Chiudi la chat',textContent:'✕',onclick:()=>chatToggle(false)})),el('div',{id:'chatl',className:'chl',role:'log','aria-live':'polite'}),el('p',{id:'chatn',className:'chn',hidden:true}),form);
  const host=$('#usr');if(host)host.prepend(fab);else document.body.append(fab);document.body.append(p);document.addEventListener('keydown',chatKey);
  // con il tempo reale attivo basta un controllo ogni minuto; senza, ogni 20 secondi
- chatLoad();CH.timer=setInterval(()=>{if(document.hidden)return;CH.tick=(CH.tick||0)+1;if(!CH.rt||CH.tick%3===0)chatLoad();if(me&&me.role==='admin'){const was=pendN();load(['members']).then(()=>{if(pendN()!==was)nav()}).catch(()=>{})}},20000)}
+ chatLoad();CH.timer=setInterval(()=>{if(document.hidden)return;CH.tick=(CH.tick||0)+1;if(!CH.rt||CH.tick%3===0)chatLoad();if(me&&isAdm(me)){const was=pendN();load(['members']).then(()=>{if(pendN()!==was)nav()}).catch(()=>{})}},20000)}
 // vale solo la risposta della richiesta più recente: una lenta non riporta indietro l'elenco
 async function chatLoad(){const s=++CH.seq,r=await sb.from('chat').select('*').order('created_at',{ascending:false}).limit(100),n=$('#chatn');if(!n||s!==CH.seq)return;
  if(r.error){n.hidden=false;n.textContent=/relation|schema cache|chat/i.test(r.error.message)?'La chat non è ancora attiva: un amministratore deve eseguire la parte “chat” di schema.sql in Supabase.':'Chat non raggiungibile: '+r.error.message;return}
@@ -1830,7 +1840,7 @@ function chatPaint(){const l=$('#chatl');if(!l)return;const sig=CH.msgs.map(m=>m
  const near=!l.children.length||l.scrollHeight-l.scrollTop-l.clientHeight<90;l.textContent='';
  if(!CH.msgs.length)l.append(el('p',{className:'mu',style:'text-align:center;margin:auto',textContent:'Nessun messaggio. Scrivi il primo!'}));
  let day='';CH.msgs.forEach(m=>{const d=new Date(m.created_at),dk=d.toLocaleDateString('it-IT',{day:'numeric',month:'long'}),mine=m.user_id===me.id;if(dk!==day){day=dk;l.append(el('div',{className:'chd',textContent:dk}))}
-  let del=null;if(mine||me.role==='admin'){del=el('button',{className:'x sm',type:'button',title:'Elimina il messaggio','aria-label':'Elimina il messaggio',textContent:'✕'});let w=0;del.onclick=async()=>{if(!w){w=1;del.textContent='Elimina?';setTimeout(()=>{w=0;del.textContent='✕'},3000);return}if(fail(await sb.from('chat').delete().eq('id',m.id)))return;chatSet(CH.msgs.filter(x=>x.id!==m.id))}}
+  let del=null;if(mine||isAdm(me)){del=el('button',{className:'x sm',type:'button',title:'Elimina il messaggio','aria-label':'Elimina il messaggio',textContent:'✕'});let w=0;del.onclick=async()=>{if(!w){w=1;del.textContent='Elimina?';setTimeout(()=>{w=0;del.textContent='✕'},3000);return}if(fail(await sb.from('chat').delete().eq('id',m.id)))return;chatSet(CH.msgs.filter(x=>x.id!==m.id))}}
   l.append(el('div',{className:'msg'+(mine?' me':'')},el('div',{className:'mh'},av(m.user_id,'sm'),el('b',{textContent:mine?'Tu':hn(m.user_id)}),el('span',{className:'mu',textContent:d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}),del),el('div',{className:'mb',textContent:m.body})))});
  if(near)l.scrollTop=l.scrollHeight;chatBadge()}
 function chatToggle(v){CH.open=v===undefined?!CH.open:v;const p=$('#chatp'),f=$('#chatfab'),tc=$('#tabbar .tbchat'),tb=$('#tabbar'),had=!CH.open&&p.contains(document.activeElement);p.hidden=!CH.open;f.setAttribute('aria-expanded',String(CH.open));f.classList.toggle('on',CH.open);
@@ -2021,9 +2031,9 @@ function haulHistory(hauls,shares,past,rsvp){const box=[];
   ...hauls.map(h=>{const by={};shares.filter(x=>x.haul_id===h.id).forEach(x=>(by[x.member_id]=by[x.member_id]||[]).push(scu(+x.qty)+' di '+x.name));
    return el('div',{className:'card haul'},el('b',{textContent:h.title}),el('div',{className:'mu',style:'font-size:13px',textContent:loanWhen(h.created_at)+' · registrato da '+hn(h.created_by)}),
     ...Object.entries(by).map(([u,L])=>el('div',{style:'font-size:14px'},el('b',{textContent:hn(u)}),': '+L.join(', '))),
-    h.created_by===me.id||me.role==='admin'?el('div',{className:'row',style:'margin-top:8px'},twoTap('Annulla divisione','Togliere le quote dai magazzini?','btn ghost',async()=>{const r=await sb.rpc('haul_undo',{p_id:h.id});if(r.error)return toast(r.error.message,1);delete LT.stock;await load(['stock']);toast('Divisione annullata');evT()})):null)}));
+    h.created_by===me.id||isAdm(me)?el('div',{className:'row',style:'margin-top:8px'},twoTap('Annulla divisione','Togliere le quote dai magazzini?','btn ghost',async()=>{const r=await sb.rpc('haul_undo',{p_id:h.id});if(r.error)return toast(r.error.message,1);delete LT.stock;await load(['stock']);toast('Divisione annullata');evT()})):null)}));
  return box}
-const haulCan=(ev,rs)=>ev.created_by===me.id||me.role==='admin'||rs.some(r=>r.member_id===me.id&&r.status==='yes');
+const haulCan=(ev,rs)=>ev.created_by===me.id||isAdm(me)||rs.some(r=>r.member_id===me.id&&r.status==='yes');
 // modulo «Nuovo evento»: resta lo stesso nodo finché la scheda è aperta, così un aggiornamento non cancella quello che si sta scrivendo
 function evForm(){
   const kindS=el('select',{},el('option',{value:'mining',textContent:'Mining'}),el('option',{value:'hauling',textContent:'Hauling'}));
@@ -2047,7 +2057,7 @@ function evForm(){
 }
 async function evT(){
   if(EV.n){EV.n=0;nav()}
-  const seq=++EV.seq,isAdmin=me.role==='admin';
+  const seq=++EV.seq,isAdmin=isAdm(me);
   const since=new Date(Date.now()-864e5).toISOString();
   const q=await sb.from('events').select('id,kind,title,location,description,starts_at,created_by').gte('starts_at',since).order('starts_at',{ascending:true}).limit(60);
   const list=q.data||[];
@@ -2138,9 +2148,9 @@ function navClear(){const cf=$('#chatfab'),tm=$('#tbm');if(tm)tm.remove();['#nav
 const TB_MAIN=['home','wh','cr','ev'];
 function tbMenu(v){const m=$('#tbm'),b=$('#tabbar .tbmore');if(!m)return;const o=v===undefined?m.hidden:v;m.hidden=!o;if(b)b.setAttribute('aria-expanded',String(o));if(o){const f=m.querySelector('button');f&&f.focus()}}
 document.addEventListener('click',()=>tbMenu(false));addEventListener('hashchange',()=>tbMenu(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#tbm')&&!$('#tbm').hidden){tbMenu(false);const b=$('#tabbar .tbmore');b&&b.focus()}});
-const pendN=()=>me&&me.role==='admin'?Object.values(M).filter(m=>!m.approved).length:0;
+const pendN=()=>me&&isAdm(me)?Object.values(M).filter(m=>!m.approved).length:0;
 function nav(){const ab=$('#as');if(ab)ab.hidden=!me;if(!me)return navClear();const pend=pendN(),g=grp(tab),n=$('#nav'),tb=$('#tabbar'),sb2=$('#sub'),u=$('#usr');navClear();
- const vis=G.filter(x=>x[0]!=='mt'||(me&&me.role==='admin')),tbB={};
+ const vis=G.filter(x=>x[0]!=='mt'||isOwn(me)),tbB={};
  vis.forEach(x=>{const on=x===g,mk=short=>{const b=el('button',{type:'button',className:(on?'on':'')+(x[0]==='ev'&&EV.n?' ping':''),'data-label':x[1],'aria-label':x[1],onclick:()=>{tbMenu(false);if(short&&CH.open)chatToggle(false);go(lastIn[x[0]]||x[3][0])}});b.innerHTML=x[2];const lab=short?x[5]:x[1];if(lab)b.append(el('span',{textContent:lab}));if(x[0]==='co'&&pend)b.append(el('i',{className:'bdg',textContent:String(pend)}));if(x[0]==='ev'&&EV.n)b.append(el('i',{className:'bdg',textContent:String(EV.n)}));if(on)b.setAttribute('aria-current','page');return b};n.append(mk(0));if(TB_MAIN.includes(x[0]))tbB[x[0]]=mk(1)});
  // telefono: barra in basso con Home e le 3 sezioni più usate, la chat e il menu "Altro" con le altre
  TB_MAIN.forEach(k=>tbB[k]&&tb.append(tbB[k]));
@@ -2157,7 +2167,7 @@ function nav(){const ab=$('#as');if(ab)ab.hidden=!me;if(!me)return navClear();co
  if(!window.__um){window.__um=1;document.addEventListener('click',()=>{const m=$('#um');if(m)m.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('#um');if(m)m.hidden=true}})}
  u.append(gsBtn(),tg,um);if(!window.__gs){window.__gs=1;document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&me){e.preventDefault();gsOpen()}})}}
 const hashTab=()=>{const m=/^#\/([a-z]+)/.exec(location.hash);return m&&T[m[1]]?m[1]:''};
-async function go(k,fromHistory){qClose();if(!T[k])k='home';if(k!==tab)delete BE[k];if(k==='mem')viewM='';tab=k;if(grp(k))lastIn[grp(k)[0]]=k;
+async function go(k,fromHistory){qClose();msFor=k==='ms'?msNext:null;msNext=null;if(!T[k])k='home';if(k!==tab)delete BE[k];if(k==='mem')viewM='';tab=k;if(grp(k))lastIn[grp(k)[0]]=k;
  if(!fromHistory&&hashTab()!==k)history.pushState(null,'','#/'+k);document.title=T[k][0]+' · The Black Hole';
  nav();window.scrollTo(0,0);if(k==='home'){try{await load(['members','stock','bp','plans','logs'],20000)}catch(e){}nav()}else if(!['mp','news','db','ut'].includes(k)){try{await load(null,20000)}catch(e){}nav()}if(tab===k)T[k][1]()}
 window.addEventListener('popstate',()=>{const k=hashTab()||'home';if(me&&k!==tab){closeModal();go(k,true)}});
