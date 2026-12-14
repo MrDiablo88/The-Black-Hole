@@ -3,6 +3,9 @@
 All notable changes to The Black Hole. Versioning follows [SemVer](https://semver.org): MINOR for new features, PATCH for fixes and maintenance. 1.0 will mark the end of the beta.
 The in-site release notes (footer → version) carry the same history in Italian.
 
+## 0.24.4 — 2026-12-14
+- Craft Planner: products without the simulator now use the same fixed-width quality pill as the others.
+
 ## 0.24.3 — 2026-12-14
 - Faster loading: the catalog is preloaded with the page, and game data, catalog and logo are cached by the browser until the next release (`public/_headers`).
 

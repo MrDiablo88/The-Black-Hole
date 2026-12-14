@@ -396,6 +396,10 @@ async function run() {
     ok(label + ': double tap saves once and the chosen tab stays open', !!ordRace && ordRace[0] === 1 && ordRace[1] === 'craft' && ordRace[2] && !ordRace[3], JSON.stringify(ordRace));
     await page.evaluate(async () => { window.__SIM.db.stock = window.__SIM.db.stock.filter(r => !String(r.item_id).startsWith('m:')); window.__SIM.db.craft_orders = []; OR = null; await load(['stock']); });
 
+    // 6b3) every predicted quality and Simula pill in the Craft Planner has the same width
+    await page.locator('#c-f').fill(''); await page.waitForTimeout(400);
+    const pills = await page.evaluate(() => { const w = [...document.querySelectorAll('main table.cpl td .qb')].filter(b => b.offsetParent).map(b => Math.round(b.getBoundingClientRect().width)), bare = [...document.querySelectorAll('main table.cpl td .qb')].filter(b => !b.closest('.qbw')).length; return { n: w.length, widths: [...new Set(w)], bare, rows: document.querySelectorAll('main table.cpl tr').length - 1 }; });
+    ok(label + ': all quality and Simula pills share one width, in every row', pills.n > 20 && pills.widths.length === 1 && pills.bare === 0, JSON.stringify(pills));
     // 6m) bottom bar, sticky headers, craft goals and in-game comparison
     await page.evaluate(async () => { const add = (lab, q, u) => window.__SIM.db.stock.push({ user_id: u, item_id: 'm:' + lab, name: lab.split('|')[0], cat: 'Materiali', qty: q, updated_at: '2026-12-01T00:00:00Z' });
       add('Tungsten|Q 964 · S', 1.8, 'u-test'); add('Tungsten|Q 662 · D', 2, 'u-two'); add('Ouratite|Q 912 · A', 1, 'u-two'); window.__SIM.db.craft_goals = []; window.__SIM.db.craft_observations = []; await load(['stock']); await go('craft'); });
