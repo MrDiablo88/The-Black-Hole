@@ -243,6 +243,14 @@ async function run() {
     await qb.evaluate(b => b.click()).catch(() => {}); await page.waitForTimeout(300);
     const pop = await page.evaluate(() => { const p = document.querySelector('.qpop'); if (!p) return null; const r = p.getBoundingClientRect(); return { t: p.innerText, ok: r.left >= 0 && r.right <= innerWidth + 1 }; });
     ok(label + ': quality table with pieces, slots and stats fits the screen', !!pop && pop.ok && /× 1/.test(pop.t) && /Integrità \+19%/.test(pop.t) && /474 HP/.test(pop.t), pop ? pop.t.slice(0, 60).replace(/\s+/g, ' ') : 'nessuna tabella');
+    // 6b2) quality simulator: one slider for all parts, one per part, live stats
+    await page.evaluate(() => { qClose(); const b = document.querySelector('main .qsb'); if (b) b.click(); }); await page.waitForTimeout(500);
+    const qsim = await page.evaluate(async () => { const m = document.querySelector('.dmc.qsim'); if (!m) return null; const r = m.getBoundingClientRect(), rg = [...m.querySelectorAll('input[type=range]')], set = (i, v) => { rg[i].value = v; rg[i].dispatchEvent(new Event('input')); };
+      const t0 = m.textContent; set(0, 1000); const t1 = m.querySelector('.qst').innerText, n1 = [...m.querySelectorAll('.qsr input[type=number]')].map(x => x.value).join(',');
+      set(1, 0); const t2 = m.querySelector('.qst').innerText, g2 = rg[0].value; const best = [...m.querySelectorAll('button')].find(x => /Lotti migliori/.test(x.textContent)); if (best) best.click();
+      const t3 = m.querySelector('.qst').innerText; document.querySelector('#dm .dmh button').click(); await new Promise(r => setTimeout(r, 100));
+      return { fit: r.left >= 0 && r.right <= innerWidth + 1, n: rg.length, parts: /Case/.test(t0) && /Injector Nozzles/.test(t0) && /Containment Matrix/.test(t0), t1: /\+20,00%/.test(t1) && /-20,00%/.test(t1), n1, t2: /-20,00%/.test(t2) && /Integrità/.test(t2), g2, t3: /474 HP/.test(t3) && /\+18,56%/.test(t3), closed: !document.querySelector('.qsim') }; });
+    ok(label + ': quality simulator, global and per-part sliders update the stats', !!qsim && qsim.fit && qsim.n === 4 && qsim.parts && qsim.t1 && qsim.n1 === '1000,1000,1000,1000' && qsim.t2 && qsim.g2 === '667' && qsim.t3 && qsim.closed, JSON.stringify(qsim));
     await page.keyboard.press('Escape');
     await page.locator('#c-f').fill('Fierell'); await page.waitForTimeout(300);
     await page.locator('main .qb').first().evaluate(b => b.click()).catch(() => {}); await page.waitForTimeout(300);
