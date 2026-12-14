@@ -429,7 +429,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 /* tonight and since last visit */
 .tn ul,.since ul{list-style:none;margin:8px 0;padding:0}.tn li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--ln)}.tn h3,.since h3{margin:0 0 6px}.tn h3{margin-bottom:2px}.tn .tns{margin:0 0 8px}
 .tn .row select,.tn .row input{flex:0 1 auto}.since li{border-bottom:1px solid var(--ln)}.since li button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:9px 0;cursor:pointer}.since li button:hover{color:var(--ac)}
-.qsb{margin-left:6px;color:var(--ac2);border-color:color-mix(in srgb,var(--ac) 45%,var(--ln2))}.qsb:hover{border-color:var(--ac)}
+.qbw{display:inline-grid;gap:6px}.qbw .qb{justify-content:center}.qbw .qsb{margin-left:0}.qsb{margin-left:6px;color:var(--ac2);border-color:color-mix(in srgb,var(--ac) 45%,var(--ln2))}.qsb:hover{border-color:var(--ac)}
 .dmc.qsim{width:min(900px,100%)}.qsim .qsg{border:1px solid var(--ln);border-radius:14px;padding:12px 14px;background:var(--card2)}.qsim .qsh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.qsim .qsh>b{font:700 13px var(--fd);letter-spacing:.06em;text-transform:uppercase}
 .qsr{display:flex;align-items:center;gap:10px;margin:6px 0}.qsr input[type=range]{flex:1;min-width:0;accent-color:var(--ac);height:28px;margin:0;padding:0;background:none;border:0;box-shadow:none}.qsr input[type=number]{width:76px;flex:none;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .qsim .qsg .qm{width:100%}.qsim .qsx{margin:16px 0 8px;font:700 13px var(--fd);letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
@@ -446,6 +446,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 <script>
 // Release notes shown in the site footer (newest first). SemVer: MINOR for new features, PATCH for fixes.
 const CHANGELOG=[
+ {v:'0.24.1',d:'14/12/2026',t:'Tasto Simula allineato',g:[['Miglioramenti',['Craft Planner: il tasto «Simula» è largo come la qualità prevista sopra, con la scritta centrata.']]]},
  {v:'0.24.0',d:'14/12/2026',t:'Simulatore di qualità',g:[['Novità',['Craft Planner: tasto «Simula» con una barra per la qualità di tutte le parti e una per ogni parte, con l’effetto su ogni statistica aggiornato dal vivo.']]]},
  {v:'0.23.0',d:'14/12/2026',t:'Qualità e confronti a colpo d’occhio',g:[['Novità',['Magazzino di squadriglia: barra colorata con le fasce di qualità dei materiali.','Database, componenti: barrette di confronto con i migliori della stessa taglia.']]]},
  {v:'0.22.3',d:'14/12/2026',t:'Correzioni magazzino e manutenzione',g:[['Correzioni',['Magazzino: le quantità appena modificate non si perdono più e scrivendo 0 la voce si elimina.','Manutenzione: la scheda non compare più sopra un’altra sezione e «Ripristina» torna utilizzabile.']]]},
@@ -1192,7 +1193,7 @@ function qCell(r,cr,rows){const td=el('td'),plan=cr>0?qPlan(r,qSlots(r),rows):[]
  if(!(cr>0)||!plan.length){td.append(el('span',{className:'mu',textContent:cr>0?'sotto la qualità minima':'—'}),sim||'');return td}
  const qs=plan.map(g=>g.q).filter(q=>q!=null),hi=qs.length?Math.max(...qs):null,lo=qs.length?Math.min(...qs):null;
  const b=el('button',{className:'qb',type:'button',title:'Qualità prevista con i materiali del magazzino di squadriglia','aria-haspopup':'dialog',onclick:e=>{e.stopPropagation();qShow(b,r,plan,cr)}},el('i',{textContent:'i','aria-hidden':'true'}),el('span',{className:'qd',style:'background:'+qCol(hi)}),hi==null?'n.d.':'Q '+hi+(lo!==hi?' – '+lo:''));
- if(matchMedia('(hover:hover)').matches)b.onmouseenter=()=>qShow(b,r,plan,cr);td.append(b,sim||'');return td}
+ if(matchMedia('(hover:hover)').matches)b.onmouseenter=()=>qShow(b,r,plan,cr);td.append(sim?el('div',{className:'qbw'},b,sim):b);return td}
 // ---------- estimate vs game ----------
 // Members record how a crafted item actually turned out; the site shows it next to the estimate and keeps squad totals.
 // OB = null if the table cannot be read (features stay hidden), otherwise the list of comparisons.
