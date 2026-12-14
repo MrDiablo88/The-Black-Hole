@@ -1,0 +1,11 @@
+# Browser cache for static files (Cloudflare Workers static assets).
+# Data and catalog are always requested with ?v=<site version>, so a new release
+# fetches them again; the same version is reused from the browser cache.
+/data/*
+  Cache-Control: public, max-age=2592000
+
+/catalog.json
+  Cache-Control: public, max-age=2592000
+
+/logo.jpg
+  Cache-Control: public, max-age=604800
