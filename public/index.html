@@ -433,6 +433,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 <script>
 // Release notes shown in the site footer (newest first). SemVer: MINOR for new features, PATCH for fixes.
 const CHANGELOG=[
+ {v:'0.22.3',d:'14/12/2026',t:'Correzioni magazzino e manutenzione',g:[['Correzioni',['Magazzino: le quantità appena modificate non si perdono più e scrivendo 0 la voce si elimina.','Manutenzione: la scheda non compare più sopra un’altra sezione e «Ripristina» torna utilizzabile.']]]},
  {v:'0.22.2',d:'13/12/2026',t:'Oggi atterro nel Verse?',g:[['Miglioramenti',['Home: «Stasera ci sono» diventa «Oggi atterro nel Verse? Fallo sapere agli altri membri.»']]]},
  {v:'0.22.1',d:'13/12/2026',t:'Copie del database',g:[['Miglioramenti',['Manutenzione: compaiono solo le ultime 5 copie del database, in ordine cronologico.']]]},
  {v:'0.22.0',d:'13/12/2026',t:'Ruolo di proprietario',g:[['Novità',['Nuovo ruolo «proprietario»: solo lui nomina e toglie gli admin, revoca o elimina admin e membri approvati, gestisce backup e ripristini. Nessuno può togliergli ruolo o accesso.','Gli admin possono modificare il magazzino di ogni membro dal suo profilo.']]]},
@@ -954,6 +955,7 @@ async function mtT(){
   if(!me||!isOwn(me)){show(el('p',{className:'mu',textContent:'Questa sezione è riservata al proprietario.'}));return}
   const warn=el('div',{className:'mtwarn',role:'note'},el('b',{textContent:'Area di manutenzione'}),el('span',{textContent:' Usare solo per manutenzione ed emergenze del sito: le azioni qui sovrascrivono dati.'}));
   const wrap=el('div',{className:'mtwrap'},warn,await backupBlock());
+  if(tab!=='mt')return;
   show(el('h2',{textContent:'Manutenzione'}),wrap);
 }
 function restoreBtn(r){
@@ -964,7 +966,7 @@ function restoreBtn(r){
     try{
       const {data,error}=await sb.functions.invoke('restore-hangar',{body:{id:r.id}});
       if(error||(data&&data.error))throw new Error(data&&data.error||'non riuscito');
-      toast('Ripristinato: '+r.name);
+      toast('Ripristinato: '+r.name);b.disabled=false;b.textContent='Ripristina';w=0;
     }catch(e){toast('Ripristino non riuscito: '+e.message,true);b.disabled=false;b.textContent='Ripristina';w=0}
   };
   return b;
@@ -979,19 +981,19 @@ let msFor=null,msNext=null;const editStockOf=id=>{msNext=id;go('ms')};
 function msT(){if(msFor&&(!isAdm(me)||!M[msFor]||msFor===me.id))msFor=null;const U=msFor||me.id,oth=U!==me.id,who=oth?M[U].handle:'',SEC=CAT.s,sel=el('select',{id:'m-sec','aria-label':'Categoria'}),f=el('input',{type:'search',id:'m-f',placeholder:'Cerca nel catalogo…','aria-label':'Cerca nel catalogo'}),res=el('div'),own=el('div',{className:'card'}),tm={};
  SEC.forEach(s=>sel.append(el('option',{value:s.id,textContent:s.t})));
  const uSt=()=>ST.filter(r=>r.user_id===U),mine={};uSt().forEach(r=>mine[r.item_id]={n:r.name,c:r.cat,q:+r.qty});
- // save half a second after the last change
- const save=k=>{clearTimeout(tm[k]);tm[k]=setTimeout(()=>{const r=mine[k];if(r)stockSet(k,r.n,r.c,r.q>0?r.q:0,U)},500)};
- const del=(k,r)=>{clearTimeout(tm[k]);const q=r.q>0?r.q:(+(ST.find(y=>y.user_id===U&&y.item_id===k)||{}).qty||0);delete mine[k];drawOwn();stockDel(k,r.n,r.c,q,U)};
+ // save half a second after the last change; "wait" keeps unsaved entries so a redraw cannot replace them with old values
+ const wait={},cancel=k=>{clearTimeout(tm[k]);delete wait[k]},save=k=>{const r=mine[k];cancel(k);if(!r)return;wait[k]=r;tm[k]=setTimeout(()=>{delete wait[k];stockSet(k,r.n,r.c,r.q>0?r.q:0,U)},500)};
+ const del=(k,r)=>{cancel(k);const q=r.q>0?r.q:(+(ST.find(y=>y.user_id===U&&y.item_id===k)||{}).qty||0);delete mine[k];drawOwn();stockDel(k,r.n,r.c,q,U)};
  const jump=el('button',{type:'button',className:'btn ghost jump',onclick:()=>hh.scrollIntoView({behavior:'smooth',block:'start'})}),hh=el('div',{className:'sec'},el('h3',{textContent:oth?'Nell’hangar di '+who:'Nel mio hangar'}),el('span',{textContent:'tocca il cestino per eliminare'}));
  const drawOwn=()=>{own.textContent='';Object.entries(mine).filter(([,r])=>r.q>0).sort((a,b)=>a[1].c.localeCompare(b[1].c)||a[1].n.localeCompare(b[1].n)).forEach(([k,r])=>{
    const inp=el('input',{type:'number',min:0,step:'any',value:r.q,'aria-label':'Quantità '+r.n,oninput:e=>{r.q=parseFloat(e.target.value)||0;save(k)},onchange:()=>{if(!(r.q>0)){delete mine[k];drawOwn()}}});
    own.append(el('div',{className:'it'},pic(k,nm(k)),el('div',{},r.n,el('div',{className:'mu',textContent:r.c+(loanTxt(U,k)?' · in prestito: '+loanTxt(U,k):'')})),el('div',{className:'qc'},inp,delBtn('Elimina dal magazzino: '+r.n,()=>del(k,r)))))});
   const n=own.children.length;jump.hidden=!n;jump.textContent='Quello che hai: '+plur(n,'voce','voci')+' — modifica o elimina ↓';
   if(!n)own.textContent=oth?who+' non ha ancora nulla in magazzino: usa “Aggiungi” qui sopra.':'Non hai ancora aggiunto nulla: usa “Aggiungi” qui sopra.';flush()};
- stockRedraw=()=>{for(const k in mine)delete mine[k];uSt().forEach(r=>mine[r.item_id]={n:r.name,c:r.cat,q:+r.qty});drawOwn()};
+ stockRedraw=()=>{for(const k in mine)delete mine[k];uSt().forEach(r=>mine[r.item_id]={n:r.name,c:r.cat,q:+r.qty});Object.assign(mine,wait);drawOwn()};
  const add=(sec,i,v)=>{if(!(v>0))return toast('Inserisci una quantità maggiore di zero.',1);const c=mine[i[0]],n=i[4]?i[4]+' · '+i[1]:i[1];const prima=c?c.q:0;if(c)c.q=num(c.q+v);else mine[i[0]]={n,c:sec.t,q:v};save(i[0]);drawOwn();
   // Undo removes only the addition just made: the previous quantity comes back
-  toast('Aggiunto: '+n+' ×'+num(v),0,['Annulla',async()=>{clearTimeout(tm[i[0]]);if(await stockSet(i[0],n,sec.t,prima,U)){stockRedraw();toast('Aggiunta annullata: '+n)}}])};
+  toast('Aggiunto: '+n+' ×'+num(v),0,['Annulla',async()=>{cancel(i[0]);if(await stockSet(i[0],n,sec.t,prima,U)){stockRedraw();toast('Aggiunta annullata: '+n)}}])};
  const drawRes=()=>{res.textContent='';const sec=SEC.find(x=>x.id===sel.value),t=nrm(f.value);
   const line=(k,title,sub,extra,get)=>{const q=el('input',{type:'number',min:0,step:'any',value:1,'aria-label':'Quantità da aggiungere'});res.append(el('div',{className:'it'},pic(sec.id,k),el('div',{},title,sub?el('div',{className:'mu',textContent:sub}):null,extra),el('div',{className:'qc'},q,el('button',{className:'btn',textContent:'Aggiungi',onclick:()=>add(sec,get(),parseFloat(q.value))}))))};
   if(sec.id==='m')[...new Set(sec.i.map(i=>i[4]))].filter(m=>!t||nrm(m).includes(t)).slice(0,40).forEach(m=>{const qs=sec.i.filter(i=>i[4]===m),qsel=el('select',{},...qs.map(i=>el('option',{value:i[0],textContent:i[1]})));line(m,m,'Scegli la qualità:',el('div',{},qsel,' ',el('button',{className:'lv',type:'button',textContent:'Dove si trova ↗',onclick:()=>oreInfo(m)})),()=>qs.find(i=>i[0]===qsel.value))});
@@ -1423,11 +1425,11 @@ function memberV(id){const m=M[id];if(!m){viewM='';return memT()}
   el('div',{className:'stats',style:'max-width:none;margin:0 0 14px'},...[[sts.length,'articoli nel magazzino'],[bps.length,'blueprint'],[lgs.length,'utilizzi registrati']].map(([n,l])=>el('div',{className:'stat'},el('b',{textContent:n}),el('span',{textContent:l})))),
   seg,el('div',{className:'row'},f),body);draw()}
 function memT(){if(viewM)return memberV(viewM);const admin=isAdm(me),owner=isOwn(me),n={},p={};ST.forEach(r=>n[r.user_id]=(n[r.user_id]||0)+1);BP.forEach(r=>p[r.user_id]=(p[r.user_id]||0)+1);
- const act=async(id,patch)=>{if(fail(await sb.from('members').update(patch).eq('id',id)))return;await load(['members']);nav();memT()},grid=el('div',{className:'mg'});
+ const redraw=async()=>{await load(['members']);nav();if(tab==='mem')memT()},act=async(id,patch)=>{if(!fail(await sb.from('members').update(patch).eq('id',id)))await redraw()},grid=el('div',{className:'mg'});
  Object.values(M).filter(m=>m.approved).sort((a,b)=>a.handle.localeCompare(b.handle)).forEach(m=>{const c=el('div',{className:'qc'});
-  if(m.approved)c.append(el('button',{className:'btn ghost',textContent:'Apri profilo',onclick:()=>openM(m.id)}));
+  c.append(el('button',{className:'btn ghost',textContent:'Apri profilo',onclick:()=>openM(m.id)}));
   // the owner is untouchable; admins manage plain members only; roles only by the owner
-  if(admin&&m.id!==me.id&&!isOwn(m)&&(owner||m.role==='member')){if(!m.approved)c.append(el('button',{className:'btn',textContent:'Approva',onclick:()=>act(m.id,{approved:true})}));else c.append(el('button',{className:'btn ghost',textContent:'Revoca',onclick:()=>act(m.id,{approved:false})}),owner?(m.role==='admin'?el('button',{className:'btn ghost',textContent:'Togli admin',onclick:()=>act(m.id,{role:'member'})}):el('button',{className:'btn ghost',textContent:'Rendi admin',onclick:()=>act(m.id,{role:'admin'})})):null)}
+  if(admin&&m.id!==me.id&&!isOwn(m)&&(owner||m.role==='member')){c.append(el('button',{className:'btn ghost',textContent:'Revoca',onclick:()=>act(m.id,{approved:false})}),owner?(m.role==='admin'?el('button',{className:'btn ghost',textContent:'Togli admin',onclick:()=>act(m.id,{role:'member'})}):el('button',{className:'btn ghost',textContent:'Rendi admin',onclick:()=>act(m.id,{role:'admin'})})):null)}
   const sp=specList(m);
   grid.append(el('div',{className:'card mc'},el('div',{className:'mt',role:m.approved?'button':'',tabIndex:m.approved?0:-1,title:m.approved?'Apri il profilo di '+m.handle:'',onclick:()=>openM(m.id),onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openM(m.id)}}},av(m.id,'lg'),el('div',{},el('h3',{textContent:m.handle}),el('span',{className:'pill '+(m.approved?'ok':'warn'),textContent:m.approved?roleTxt(m):'in attesa'}))),
    m.bio?el('p',{className:'bio',textContent:m.bio}):null,
@@ -1436,7 +1438,7 @@ function memT(){if(viewM)return memberV(viewM);const admin=isAdm(me),owner=isOwn
    el('p',{className:'mu',style:'margin:0',textContent:plur(n[m.id]||0,'voce','voci')+' nel magazzino · '+(p[m.id]||0)+' blueprint'}),c))});
  const pend=admin?Object.values(M).filter(m=>!m.approved).sort((a,b)=>a.created_at<b.created_at?1:-1):[];
  const reqs=pend.length?el('div',{className:'card req'},el('h2',{textContent:'Richieste di accesso ('+pend.length+')',style:'margin-top:0'}),el('p',{className:'mu',textContent:'Queste persone hanno fatto il login con Discord e aspettano la tua approvazione.'}),...pend.map(m=>{const rb=el('button',{className:'btn ghost',type:'button',textContent:'Rifiuta'});let w=0;
-  rb.onclick=async()=>{if(!w){w=1;rb.textContent='Rifiuta?';setTimeout(()=>{w=0;rb.textContent='Rifiuta'},3000);return}if(fail(await sb.from('members').delete().eq('id',m.id)))return;await load(['members']);nav();memT()};
+  rb.onclick=async()=>{if(!w){w=1;rb.textContent='Rifiuta?';setTimeout(()=>{w=0;rb.textContent='Rifiuta'},3000);return}if(!fail(await sb.from('members').delete().eq('id',m.id)))await redraw()};
   return el('div',{className:'it'},av(m.id,''),el('div',{},el('b',{textContent:m.handle}),el('div',{className:'mu',textContent:'Richiesta del '+new Date(m.created_at).toLocaleDateString('it-IT',{day:'numeric',month:'long'})})),el('div',{className:'qc'},el('button',{className:'btn',type:'button',textContent:'Approva',onclick:()=>act(m.id,{approved:true})}),rb))})):null;
  show(reqs,el('h2',{textContent:'Membri ('+Object.values(M).filter(m=>m.approved).length+')'}),grid)}
 // ---------- light / dark theme ----------
@@ -1823,7 +1825,7 @@ function profileCard(){const m=M[me.id]||me;let pic64=null,clear=false;const sel
    el('button',{className:'btn',type:'button',textContent:'Salva profilo',onclick:async()=>{const hv=m.hangar||'';
     const r=await sb.rpc('set_profile',{p_avatar:pic64,p_spec:[...sel].join('; '),p_ship:fav.get(),p_clear_avatar:clear&&!pic64,p_bio:bio.value.trim(),p_fleet:m.fleet||[],p_hangar:hv});
     if(r.error)return toast(r.error.message,1);
-    await load(['members']);me=M[me.id]||me;toast('Profilo salvato');mpT()}}))))}
+    await load(['members']);me=M[me.id]||me;toast('Profilo salvato');if(tab==='mp')mpT()}}))))}
 // ---------- news and official channels ----------
 const SOCIAL=[['Comm-Link','https://robertsspaceindustries.com/comm-link','Annunci e articoli ufficiali','C',265],['Patch notes','https://robertsspaceindustries.com/patch-notes','Note di ogni aggiornamento','P',150],['Roadmap','https://robertsspaceindustries.com/roadmap/progress-tracker/deliverables','Cosa arriva e quando','R',38],['Spectrum','https://robertsspaceindustries.com/spectrum/community/SC','Forum ufficiale','S',205],['Stato dei server','https://status.robertsspaceindustries.com','Servizi e manutenzioni','!',10],
  ['YouTube','https://www.youtube.com/channel/UCTeLqJq1mXUX5WWoNXLmOIA','Canale ufficiale','Y',0],['X','https://x.com/RobertsSpaceInd','@RobertsSpaceInd','X',215],['Twitch','https://www.twitch.tv/starcitizen','Dirette del gioco','T',270],['Facebook','https://www.facebook.com/RobertsSpaceIndustries','Pagina ufficiale','F',220],['Instagram','https://www.instagram.com/robertsspaceind/','@robertsspaceind','I',325],['Reddit','https://www.reddit.com/r/starcitizen/','Community (non ufficiale)','r',18],['Star Citizen Wiki','https://starcitizen.tools','Enciclopedia della community','W',182]];
