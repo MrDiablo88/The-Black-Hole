@@ -100,6 +100,11 @@ main{max-width:1120px;margin:0 auto;padding:22px 0 90px;overflow-x:clip}
 .mu{color:var(--mu);font-size:14px}.err{color:var(--bad)}.ok{color:var(--ok)}.bad{color:var(--bad)}
 .hint{font-size:13px;color:var(--mu);margin:4px 0 0}
 .num{font-weight:700;font-size:18px;color:var(--act)}
+.qdist{display:flex;gap:2px;height:7px;margin-top:6px;max-width:420px;border-radius:999px;overflow:hidden}.qdist i{flex-basis:0;min-width:4px}
+.mqh{padding:14px 4px 4px}.mqt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.mqt b{font:700 15px var(--fd)}
+.qdl{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:5px;font-size:12px;color:var(--mu)}.qdl span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.qdl i{width:8px;height:8px;border-radius:2px}
+.cmp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}.cmpb{width:110px;height:6px;border-radius:999px;background:var(--ln);overflow:hidden;flex:none}.cmpb b{display:block;height:100%;border-radius:999px}.cmp small{font-size:11.5px;color:var(--mu)}
+@media (max-width:520px){.kv th{text-transform:none;font-size:12.5px;letter-spacing:0;padding-right:8px}}
 .center{max-width:460px;margin:30px auto;text-align:center}
 .sec{margin:26px 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.sec h3{margin:0;font-size:18px}.sec span{color:var(--mu);font-size:13px}
 .gh{font:700 14px var(--fd);letter-spacing:.06em;text-transform:uppercase;color:var(--ac);padding:12px 0 4px;border-bottom:1px solid var(--ln)}.gh+.it{border-top:0}
@@ -433,6 +438,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 <script>
 // Release notes shown in the site footer (newest first). SemVer: MINOR for new features, PATCH for fixes.
 const CHANGELOG=[
+ {v:'0.23.0',d:'14/12/2026',t:'Qualità e confronti a colpo d’occhio',g:[['Novità',['Magazzino di squadriglia: barra colorata con le fasce di qualità dei materiali.','Database, componenti: barrette di confronto con i migliori della stessa taglia.']]]},
  {v:'0.22.3',d:'14/12/2026',t:'Correzioni magazzino e manutenzione',g:[['Correzioni',['Magazzino: le quantità appena modificate non si perdono più e scrivendo 0 la voce si elimina.','Manutenzione: la scheda non compare più sopra un’altra sezione e «Ripristina» torna utilizzabile.']]]},
  {v:'0.22.2',d:'13/12/2026',t:'Oggi atterro nel Verse?',g:[['Miglioramenti',['Home: «Stasera ci sono» diventa «Oggi atterro nel Verse? Fallo sapere agli altri membri.»']]]},
  {v:'0.22.1',d:'13/12/2026',t:'Copie del database',g:[['Miglioramenti',['Manutenzione: compaiono solo le ultime 5 copie del database, in ordine cronologico.']]]},
@@ -841,10 +847,18 @@ async function compView(bar,out){const C=await dget('components-index.json'),st=
  q.oninput=(()=>{let tm;return()=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=q.value.trim();apply()},250)}})();
  row.append(el('select',{'aria-label':'Taglia',onchange:e=>{st.z=e.target.value;apply()}},el('option',{value:'',textContent:'Tutte le taglie'}),...sizes.map(z=>el('option',{value:String(z),textContent:'Taglia '+z,selected:st.z===String(z)}))),el('select',{'aria-label':'Produttore',onchange:e=>{st.m=e.target.value;apply()}},el('option',{value:'',textContent:'Tutti i produttori'}),...C.mfr.map(m=>el('option',{value:m,textContent:m,selected:st.m===m}))));
  bar.append(chips,row);draw();apply()}
-async function compDetail(C,r){const body=modal(r[1],ldEl('Carico i dettagli…'));let d;try{d=(await dget('components.json'))[r[0]]||{}}catch(e){return dfail(body,e)}body.textContent='';
- const base=[['Categoria',d.cat],['Tipo',d.type&&hum(d.type)+(d.sub?' · '+hum(d.sub):'')],...['power','em','ir','hp','mass'].map(k=>[LBL[k],d[k]!=null?nf(d[k]):null]),['Resistenze (moltiplicatori)',d.res&&Object.entries(d.res).map(([k,v])=>(RES[k]||k)+' '+nf(v)).join(' · ')],...Object.entries(d.stats||{}).map(([k,v])=>[LBL[k]||cap(k),typeof v==='boolean'?(v?'sì':'no'):nf(v)])].filter(x=>x[1]!=null&&x[1]!=='');
+// stats where the comparison makes sense: 1 = higher is better, -1 = lower is better
+const CMP={hp:1,mass:-1,em:-1,ir:-1,power:-1,powerOutput:1,coolantOutput:1,MaxShieldHealth:1,MaxShieldRegen:1,DownedRegenDelay:-1,DamagedRegenDelay:-1,driveSpeed:1,quantumFuelRequirement:-1,spoolUpTime:-1,cooldownTime:-1,jammerRange:1,lockTime:-1,lockRangeMax:1,linearSpeed:1};
+const cmpVal=(d,k)=>{const v=d&&(['hp','mass','em','ir','power'].includes(k)?d[k]:d.stats&&d.stats[k]);return typeof v==='number'?v:null};
+// fraction of the best value among peers (1 = best); null when there is nothing to compare
+function cmpBar(peers,d,k){const dir=CMP[k],v=cmpVal(d,k),a=peers.map(x=>cmpVal(x,k)).filter(x=>x!=null);if(!dir||v==null||a.length<2)return null;const best=dir>0?Math.max(...a):Math.min(...a);if(best<=0||a.every(x=>x===a[0]))return null;
+ const f=Math.max(0,Math.min(1,dir>0?v/best:best/v)),top=v===best;return el('div',{className:'cmp'},el('span',{className:'cmpb','aria-hidden':'true'},el('b',{style:'width:'+Math.round(f*100)+'%;background:'+(top?'var(--ok)':'var(--cy)')})),el('small',{textContent:top?'il migliore':'migliore: '+nf(best)}))}
+async function compDetail(C,r){const body=modal(r[1],ldEl('Carico i dettagli…'));let d,all;try{all=await dget('components.json');d=all[r[0]]||{}}catch(e){return dfail(body,e)}body.textContent='';
+ const base=[['Categoria',d.cat],['Tipo',d.type&&hum(d.type)+(d.sub?' · '+hum(d.sub):'')],...['power','em','ir','hp','mass'].map(k=>[LBL[k],d[k]!=null?nf(d[k]):null,k]),['Resistenze (moltiplicatori)',d.res&&Object.entries(d.res).map(([k,v])=>(RES[k]||k)+' '+nf(v)).join(' · ')],...Object.entries(d.stats||{}).map(([k,v])=>[LBL[k]||cap(k),typeof v==='boolean'?(v?'sì':'no'):nf(v),k])].filter(x=>x[1]!=null&&x[1]!=='');
+ const peers=r[3]?C.items.filter(x=>x[2]===r[2]&&x[3]===r[3]).map(x=>all[x[0]]).filter(Boolean):[],tb=base.length?kv(base):null;let bars=0;
+ base.forEach((x,i)=>{const b=x[2]&&cmpBar(peers,d,x[2]);if(b){tb.rows[i].cells[1].append(b);bars++}});
  const more=[];if(d.det)flat(d.det,'',more,0);
- body.append(tags(C.cats[r[2]],C.mfr[r[5]-1],r[3]?'Taglia '+r[3]:'',r[4]>1?'Grado '+r[4]:''),descBlock(d.desc),base.length?kv(base):null,
+ body.append(tags(C.cats[r[2]],C.mfr[r[5]-1],r[3]?'Taglia '+r[3]:'',r[4]>1?'Grado '+r[4]:''),descBlock(d.desc),bars?el('p',{className:'mu cmpn',textContent:'Le barrette confrontano con i '+peers.length+' componenti della stessa categoria e taglia: piena = il migliore.'}):null,tb,
   more.length?el('details',{},el('summary',{textContent:'Altri dettagli tecnici ('+more.length+')'}),kv(more)):null,
   (d.on||[]).length?el('details',{},el('summary',{textContent:'Montato di serie su '+plur(d.onn||d.on.length,'nave','navi')}),el('p',{textContent:d.on.join(', ')+(d.onn>d.on.length?' … e altre '+(d.onn-d.on.length):'')})):null,
   d.rec?el('p',{className:'mu',textContent:'Nome interno: '+d.rec}):null)}
@@ -1006,6 +1020,11 @@ function mpT(){show(profileCard(),photoCard())}
 const plN=()=>{const t={};PL.forEach(p=>t[p.item_id]=num((t[p.item_id]||0)+ +p.qty));return t};
 const OF={s:'',f:''};
 const memOpts=()=>Object.values(M).filter(m=>m.approved).sort((a,b)=>a.handle.localeCompare(b.handle)).map(m=>el('option',{value:m.id,textContent:m.handle}));
+// squad hangar: how much of a material sits in each quality tier (same colors as the Craft Planner)
+const QTIERS=[[900,'Q 900+'],[700,'Q 700–899'],[500,'Q 500–699'],[0,'sotto Q 500'],[null,'qualità n.d.']];
+function qDist(lots){const t=QTIERS.map(([min,label],i)=>({label,color:qCol(min),n:num(lots.filter(l=>min==null?l.q==null:l.q!=null&&l.q>=min&&(!i||l.q<QTIERS[i-1][0])).reduce((a,l)=>a+l.qty,0))})).filter(x=>x.n>0);
+ const bar=el('div',{className:'qdist',role:'img','aria-label':'Qualità: '+t.map(x=>x.label+' '+x.n).join(', ')},...t.map(x=>el('i',{title:x.label+': '+x.n,style:'flex-grow:'+x.n+';background:'+x.color})));
+ const legend=el('div',{className:'qdl'},...t.map(x=>el('span',{},el('i',{style:'background:'+x.color}),x.label+': '+x.n)));return{bar,legend}}
 function orgT(){const sel=el('select',{id:'o-cat','aria-label':'Categoria'},el('option',{value:'',textContent:'Tutte le categorie'}),...CAT.s.map(s=>el('option',{textContent:s.t}))),ms=el('select',{id:'o-mem','aria-label':'Membro'},el('option',{value:'',textContent:'Tutti i membri'}),...memOpts()),f=el('input',{type:'search',id:'o-f',placeholder:'Cerca…','aria-label':'Cerca nel magazzino di squadriglia'}),box=el('div',{className:'card'}),pl=plN();
  sel.value=OF.s;f.value=OF.f;ms.value=orgM;
  let cur=[];const exp=el('button',{className:'btn ghost',type:'button',textContent:'Esporta CSV',title:'Scarica l’elenco filtrato, si apre con Excel',onclick:()=>{if(!cur.length)return toast('Nessun articolo da esportare.',1);
@@ -1013,7 +1032,10 @@ function orgT(){const sel=el('select',{id:'o-cat','aria-label':'Categoria'},el('
    const a=el('a',{href:URL.createObjectURL(new Blob(['﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'})),download:'magazzino-org-'+new Date().toISOString().slice(0,10)+'.csv'});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}});
  const d=()=>{OF.s=sel.value;OF.f=f.value;orgM=ms.value;box.textContent='';const s=nrm(f.value),g={};
   ST.filter(r=>(!sel.value||r.cat===sel.value)&&(!ms.value||r.user_id===ms.value)).forEach(r=>{const x=g[r.item_id]=g[r.item_id]||{k:r.item_id,n:r.name,c:r.cat,t:0,w:[]};x.t+=+r.qty;const pr=loanTxt(r.user_id,r.item_id);x.w.push(hn(r.user_id)+': '+num(+r.qty)+(pr?' (in prestito '+pr+')':''))});
-  cur=Object.values(g).filter(x=>!s||nrm(x.n+' '+x.c).includes(s)).sort((p,q)=>p.n.localeCompare(q.n));cur.forEach(x=>box.append(el('div',{className:'it stkrow'},pic(x.k,nm(x.k)),el('div',{},x.n,el('div',{className:'mu',textContent:x.c+' · '+x.w.join(' · ')+(pl[x.k]?' · da usare: '+num(pl[x.k]):'')})),el('div',{className:'stkend'},el('b',{className:'num',textContent:num(x.t)}),myDel(x.k)))));
+  cur=Object.values(g).filter(x=>!s||nrm(x.n+' '+x.c).includes(s)).sort((p,q)=>p.n.localeCompare(q.n));const mat={},mOf=k=>String(k).startsWith('m:')?k.slice(2).split('|')[0]:'';cur.forEach(x=>{const m=mOf(x.k);if(!m)return;const q=/Q (\d+)/.exec(x.k.split('|')[1]||'');(mat[m]=mat[m]||[]).push({q:q?+q[1]:null,qty:x.t})});
+  // several lots of one material: one summary bar above them; a single lot carries its own bar
+  let last='';cur.forEach(x=>{const m=mOf(x.k),lots=mat[m];if(lots&&lots.length>1&&m!==last){const q=qDist(lots);box.append(el('div',{className:'mqh'},el('div',{className:'mqt'},el('b',{textContent:m}),el('span',{className:'mu',textContent:'totale '+num(lots.reduce((a,l)=>a+l.qty,0))})),q.bar,q.legend))}last=m;
+   box.append(el('div',{className:'it stkrow'},pic(x.k,nm(x.k)),el('div',{},x.n,el('div',{className:'mu',textContent:x.c+' · '+x.w.join(' · ')+(pl[x.k]?' · da usare: '+num(pl[x.k]):'')}),lots&&lots.length===1?qDist(lots).bar:null),el('div',{className:'stkend'},el('b',{className:'num',textContent:num(x.t)}),myDel(x.k))))});
   if(!box.children.length)box.textContent=ST.length?'Nessun articolo con questi filtri.':'Il magazzino di squadriglia è vuoto: ogni membro aggiunge le proprie scorte da “Il mio magazzino”.';flush()};
  sel.onchange=ms.onchange=f.oninput=d;stockRedraw=d;show(el('h2',{textContent:'Magazzino di squadriglia'}),el('p',{className:'mu',textContent:'Il cestino elimina solo la tua parte; quella degli altri la gestisce ciascuno. Per cambiare le quantità o aggiungere, apri «Il mio magazzino».'}),el('div',{className:'row'},el('button',{className:'btn',type:'button',textContent:'Il mio magazzino',onclick:()=>go('ms')})),el('div',{className:'row'},sel,ms,f,exp),box);d()}
 // ---------- loans ----------

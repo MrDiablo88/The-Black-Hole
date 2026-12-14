@@ -3,6 +3,10 @@
 All notable changes to The Black Hole. Versioning follows [SemVer](https://semver.org): MINOR for new features, PATCH for fixes and maintenance. 1.0 will mark the end of the beta.
 The in-site release notes (footer → version) carry the same history in Italian.
 
+## 0.23.0 — 2026-12-14
+- **New:** quality tier bars for materials in the squad hangar.
+- **New:** component details compare each stat with the best of the same category and size.
+
 ## 0.22.3 — 2026-12-14
 - Hangar: freshly typed quantities are no longer overwritten by a redraw, and typing 0 removes the entry.
 - Slow loads no longer render over another tab; the file “Restore” button is usable again after a restore.
