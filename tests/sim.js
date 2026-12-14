@@ -243,6 +243,9 @@ async function run() {
     await qb.evaluate(b => b.click()).catch(() => {}); await page.waitForTimeout(300);
     const pop = await page.evaluate(() => { const p = document.querySelector('.qpop'); if (!p) return null; const r = p.getBoundingClientRect(); return { t: p.innerText, ok: r.left >= 0 && r.right <= innerWidth + 1 }; });
     ok(label + ': quality table with pieces, slots and stats fits the screen', !!pop && pop.ok && /× 1/.test(pop.t) && /Integrità \+19%/.test(pop.t) && /474 HP/.test(pop.t), pop ? pop.t.slice(0, 60).replace(/\s+/g, ' ') : 'nessuna tabella');
+    // 6b1) the quality window does not open on mouse hover
+    if (!mobile) { await page.evaluate(() => qClose()); await page.locator('main .qb:not(.qsb)').first().hover(); await page.waitForTimeout(300);
+      ok(label + ': quality window opens only on click, not on hover', !(await page.evaluate(() => !!document.querySelector('.qpop')))); }
     // 6b2) quality simulator: one slider for all parts, one per part, live stats
     await page.evaluate(() => { qClose(); const b = document.querySelector('main .qsb'); if (b) b.click(); }); await page.waitForTimeout(500);
     const qsim = await page.evaluate(async () => { const m = document.querySelector('.dmc.qsim'); if (!m) return null; const r = m.getBoundingClientRect(), rg = [...m.querySelectorAll('input[type=range]')], set = (i, v) => { rg[i].value = v; rg[i].dispatchEvent(new Event('input')); };
