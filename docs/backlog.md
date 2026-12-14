@@ -21,6 +21,5 @@ Completed items live in `CHANGELOG.md`.
 
 | Date | Note | Status |
 |---|---|---|
-| 2026-12-14 | The deployed `ai` edge function predates 0.21.1: its prompt still says “org”. Needs a deploy from `supabase/functions/ai`. | Waiting for deploy |
 | 2026-12-14 | Database snapshots do not include craft goals, in-game results or “tonight”; restore does not cover loans and loot, although they are in the snapshot. Needs a migration. | Pending |
 | 2026-12-14 | `event-reminders` ignores the error when reading already sent notices, so a failed read could send reminders twice. Fix together with its next deploy. | Pending |

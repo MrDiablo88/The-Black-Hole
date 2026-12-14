@@ -602,6 +602,18 @@ async function run() {
       setR('u-two', 'member'); setR('u-test', 'member'); (db.stock || []).forEach((r, i, a) => { if (r.user_id === 'u-two') a.splice(i, 1); }); delete LT.stock; nav(); viewM = ''; await go('home'); await w(200); return out; });
     ok(label + ': ruoli, l’admin modifica il magazzino di un altro membro', rl.tab === 'ms' && rl.h2 === 'Magazzino di Altro' && rl.other && rl.back === 'Il mio magazzino', JSON.stringify(rl));
     ok(label + ': ruoli, solo il proprietario gestisce admin e manutenzione', rl.mt && !rl.adm.includes('Rendi admin') && rl.adm.includes('Revoca') && !rl.admOnAdm.includes('Revoca') && rl.own.includes('Togli admin') && rl.own.includes('Revoca') && rl.pill.includes('proprietario'), JSON.stringify(rl));
+    // 0.23.0: quality tier bars in the squad hangar, stat bars in component details
+    const gx = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, out = {};
+      for (const [k, q] of [['m:Provite|Q 950 · S', 2], ['m:Provite|Q 720 · C', 5], ['m:Provite|Q 300 · F', 1], ['m:Unico|Q 600 · D', 3]]) await stockSet(k, k.slice(2).replace('|', ' · '), 'Materiali', q);
+      await go('org'); await w(300); const h = [...document.querySelectorAll('main .mqh')].find(e => /Provite/.test(e.textContent));
+      out.head = !!h && /totale 8/.test(h.textContent) && h.querySelectorAll('.qdist i').length === 3 && /Q 900\+: 2/.test(h.textContent) && /sotto Q 500: 1/.test(h.textContent);
+      const one = [...document.querySelectorAll('main .stkrow')].find(e => /Unico/.test(e.textContent)); out.one = !!one && one.querySelectorAll('.qdist i').length === 1;
+      const C = await dget('components-index.json'), r = C.items.find(x => x[1] === 'JS-300'); await compDetail(C, r); await w(200);
+      const b = [...document.querySelectorAll('.cmp')]; out.bars = b.length; out.best = b.some(e => e.textContent === 'il migliore'); out.note = !!document.querySelector('.cmpn');
+      out.wide = document.documentElement.scrollWidth <= innerWidth + 1; closeModal();
+      db.stock = db.stock.filter(r => !/^m:(Provite|Unico)/.test(r.item_id)); delete LT.stock; await go('home'); await w(200); return out; });
+    ok(label + ': barre qualità nel magazzino di squadriglia', gx.head && gx.one, JSON.stringify(gx));
+    ok(label + ': confronto a barrette nei componenti', gx.bars >= 3 && gx.best && gx.note && gx.wide, JSON.stringify(gx));
     // 0.22.3: typed quantities survive a redraw, "0" + Enter deletes, late renders do not replace another tab
     const fx = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, out = {}, q = k => (db.stock.find(r => r.user_id === 'u-test' && r.item_id === k) || {}).qty,
       inp = n => document.querySelector('main input[aria-label="Quantità ' + n + '"]'), type = (e, v) => { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
