@@ -429,6 +429,14 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 /* tonight and since last visit */
 .tn ul,.since ul{list-style:none;margin:8px 0;padding:0}.tn li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--ln)}.tn h3,.since h3{margin:0 0 6px}.tn h3{margin-bottom:2px}.tn .tns{margin:0 0 8px}
 .tn .row select,.tn .row input{flex:0 1 auto}.since li{border-bottom:1px solid var(--ln)}.since li button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:9px 0;cursor:pointer}.since li button:hover{color:var(--ac)}
+.qsb{margin-left:6px;color:var(--ac2);border-color:color-mix(in srgb,var(--ac) 45%,var(--ln2))}.qsb:hover{border-color:var(--ac)}
+.dmc.qsim{width:min(900px,100%)}.qsim .qsg{border:1px solid var(--ln);border-radius:14px;padding:12px 14px;background:var(--card2)}.qsim .qsh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.qsim .qsh>b{font:700 13px var(--fd);letter-spacing:.06em;text-transform:uppercase}
+.qsr{display:flex;align-items:center;gap:10px;margin:6px 0}.qsr input[type=range]{flex:1;min-width:0;accent-color:var(--ac);height:28px;margin:0;padding:0;background:none;border:0;box-shadow:none}.qsr input[type=number]{width:76px;flex:none;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.qsim .qsg .qm{width:100%}.qsim .qsx{margin:16px 0 8px;font:700 13px var(--fd);letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.qsps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.qsp{border:1px solid var(--ln);border-radius:14px;padding:10px 12px;background:var(--card2);min-width:0}.qsp .qsh>b{color:var(--tx)}.qsm{display:flex;gap:8px;align-items:baseline;margin:4px 0 2px}.qsm b{color:var(--ok)}.qsl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-top:4px}
+.qsim .qcs{display:flex;flex-wrap:wrap;gap:4px}.qsc{display:inline-block;padding:2px 8px;border:1px solid var(--ln2);border-radius:8px;font:600 12px/1.5 var(--fd);white-space:nowrap;background:var(--card)}
+.qsim .qst{width:100%;border-collapse:collapse}.qsim .qst th{font-size:12px;text-align:left;color:var(--mu);font-weight:600;padding:6px;border-bottom:1px solid var(--ln)}.qsim .qst td{padding:7px 6px;border-bottom:1px solid var(--ln)}.qsim .qst th:not(:first-child),.qsim .qst td:not(:first-child){text-align:right}
+@media (max-width:599px){.qsim .qsg{padding:10px}.qsim .qst th,.qsim .qst td{padding:5px 3px;font-size:12.5px}.qsim .row .btn{padding:6px 10px;font-size:13px}}
 </style></head><body>
 <header><img class="lg" src="logo.jpg" alt="" width="50" height="50"><span class="brand"><i class="tt">The </i><span>Black</span> Hole</span><nav id="nav" aria-label="Sezioni"></nav><span id="usr"></span><button id="as" hidden class="ic" type="button" title="Assistente IA (Event Horizon)" aria-label="Assistente IA (Event Horizon)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg></button><button id="th" class="ic" type="button" title="Passa al tema chiaro" aria-label="Passa al tema chiaro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"></path></svg></button><div id="sub" aria-label="Pagine della sezione" hidden></div></header><nav id="tabbar" aria-label="Sezioni"></nav>
 <main id="app"><p class="mu">Caricamento…</p></main>
@@ -438,6 +446,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 <script>
 // Release notes shown in the site footer (newest first). SemVer: MINOR for new features, PATCH for fixes.
 const CHANGELOG=[
+ {v:'0.24.0',d:'14/12/2026',t:'Simulatore di qualità',g:[['Novità',['Craft Planner: tasto «Simula» con una barra per la qualità di tutte le parti e una per ogni parte, con l’effetto su ogni statistica aggiornato dal vivo.']]]},
  {v:'0.23.0',d:'14/12/2026',t:'Qualità e confronti a colpo d’occhio',g:[['Novità',['Magazzino di squadriglia: barra colorata con le fasce di qualità dei materiali.','Database, componenti: barrette di confronto con i migliori della stessa taglia.']]]},
  {v:'0.22.3',d:'14/12/2026',t:'Correzioni magazzino e manutenzione',g:[['Correzioni',['Magazzino: le quantità appena modificate non si perdono più e scrivendo 0 la voce si elimina.','Manutenzione: la scheda non compare più sopra un’altra sezione e «Ripristina» torna utilizzabile.']]]},
  {v:'0.22.2',d:'13/12/2026',t:'Oggi atterro nel Verse?',g:[['Miglioramenti',['Home: «Stasera ci sono» diventa «Oggi atterro nel Verse? Fallo sapere agli altri membri.»']]]},
@@ -1153,11 +1162,37 @@ function qShow(btn,r,plan,cr){if(qOpen&&qOpen._b===btn)return;qClose();const slo
 document.addEventListener('click',e=>{if(qOpen&&!qOpen.contains(e.target)&&!e.target.closest('.qb'))qClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qOpen){const b=qOpen._b;qClose();b&&b.focus()}});
 addEventListener('hashchange',qClose);addEventListener('scroll',()=>{if(qOpen&&!qOpen.matches(':hover'))qClose()},{passive:true});
-function qCell(r,cr,rows){const td=el('td');if(!(cr>0)){td.append(el('span',{className:'mu',textContent:'—'}));return td}const plan=qPlan(r,qSlots(r),rows);
- if(!plan.length){td.append(el('span',{className:'mu',textContent:'sotto la qualità minima'}));return td}
+// quality simulator: one slider for all parts and one per part, stats recomputed live from blueprint modifiers
+const qPct=(d,hi)=>{const v=Math.round(d*10000)/100,c=Math.abs(v)<1e-9?'var(--mu)':(hi?v>0:v<0)?'var(--ok)':'var(--bad)';return[(v>0?'+':'')+v.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+'%',c]};
+const qPipT=(n,hi)=>[(n>0?'+':'')+n+' pip',n===0?'var(--mu)':(hi?n>0:n<0)?'var(--ok)':'var(--bad)'];
+function qSimChip(L,[t,c]){return el('span',{className:'qsc'},L+' ',el('b',{style:'color:'+c,textContent:t}))}
+async function qSim(r,plan){qClose();const body=modal('Simulatore qualità · '+r[0]);body.closest('.dmc').classList.add('qsim');try{await qLoad()}catch(e){}
+ const qm=QM[qKey(r[0])],ok=qm&&qm.s.length===r[6].length?qm:null,slots=qSlots(r),mn=r[6].map((x,i)=>{const v=slots&&slots[i].c[0].min;return v>1?v:0});
+ body.append(tags(r[1],r[2]&&'Size '+r[2],r[3]&&'Grade '+r[3],r[4]));
+ if(!ok)return body.append(el('p',{className:'mu',textContent:'Per questo prodotto i dati di gioco sull’effetto della qualità non sono ancora disponibili.'}));
+ const q=r[6].map((x,i)=>Math.max(500,mn[i])),cl=(v,i)=>Math.min(1000,Math.max(i==null?0:mn[i],Math.round(+v||0)));
+ const rng=(v,lab)=>{const a=el('input',{type:'range',min:0,max:1000,step:1,value:v,'aria-label':lab}),b=el('input',{type:'number',min:0,max:1000,step:1,value:v,inputMode:'numeric','aria-label':lab});return{a,b,w:el('div',{className:'qsr'},a,b)}};
+ const G=rng(q[0],'Qualità di tutte le parti'),P=r[6].map(([m,n],i)=>{const R=rng(q[i],'Qualità '+ok.s[i].g),fx=el('div',{className:'qcs'});return{R,fx,card:el('div',{className:'qsp'},el('div',{className:'qsh'},el('b',{textContent:ok.s[i].g}),mn[i]?el('span',{className:'mu',textContent:'min Q '+mn[i]}):null),el('div',{className:'qsm'},el('b',{textContent:m}),el('span',{className:'mu',textContent:ordQty(n,m)})),el('div',{className:'qsl',textContent:'Qualità'}),R.w,fx)}});
+ const S=el('table',{className:'qst'}),avg=el('b'),meter=el('span');
+ const upd=()=>{P.forEach((p,i)=>{p.R.a.value=p.R.b.value=q[i];p.R.b.style.color=qCol(q[i]);p.fx.textContent='';ok.s[i].m.forEach(([k,t,sg])=>{const v=qSeg(sg,q[i]),hi=qSeg(sg,1000)>qSeg(sg,0),L=(QSL[k]||[])[4]||k;p.fx.append(qSimChip(L,t==='add'?((a,n)=>[(n>0?'+':n<0?'':'±')+n,a[1]])(qPipT(Math.round(v),hi),Math.round(v)):qPct(v-1,hi)))})});
+  const av=Math.round(q.reduce((a,b)=>a+b,0)/q.length);G.a.value=G.b.value=av;G.b.style.color=qCol(av);avg.textContent='Q '+av;avg.style.color=qCol(av);meter.textContent='';meter.append(qMeter(av));
+  const st=qStats(ok,q.map(v=>({q:v})))||[];S.textContent='';S.append(el('tr',{},...(innerWidth<600?['Statistica','Base','Craftato','Diff.']:['Statistica','Pezzo base','Craftato','Differenza']).map(h=>el('th',{textContent:h}))));
+  st.forEach(x=>{const[t,c]=x.pip?qPipT(x.add,x.hi):qPct(x.mul-1,x.hi);S.append(el('tr',{},el('td',{textContent:(QSL[x.k]||[x.k])[0]}),el('td',{className:'num',textContent:x.b!=null?qFmt(x.k,x.b):'—'}),el('td',{className:'num'},el('b',{textContent:x.b!=null?qFmt(x.k,x.v):t})),el('td',{className:'num'},el('b',{style:'color:'+c,textContent:t}))))})};
+ const setAll=v=>{q.forEach((x,i)=>q[i]=cl(v,i));upd()};
+ G.a.oninput=()=>setAll(G.a.value);G.b.onchange=()=>setAll(G.b.value);
+ P.forEach((p,i)=>{p.R.a.oninput=()=>{q[i]=cl(p.R.a.value,i);upd()};p.R.b.onchange=()=>{q[i]=cl(p.R.b.value,i);upd()}});
+ const best=plan&&plan[0]&&plan[0].sq.every(x=>x.q!=null)?plan[0]:null;
+ body.append(el('div',{className:'qsg'},el('div',{className:'qsh'},el('b',{textContent:'Qualità globale'}),el('span',{className:'mu'},'media ',avg)),G.w,meter,
+  el('div',{className:'row',style:'margin:8px 0 0'},...[500,700,900,1000].map(v=>el('button',{className:'btn ghost',type:'button',textContent:'Q '+v,onclick:()=>setAll(v)})),best?el('button',{className:'btn ghost',type:'button',textContent:'Lotti migliori del magazzino',title:'Usa le qualità del pezzo migliore che si può fare con il magazzino di squadriglia',onclick:()=>{best.sq.forEach((x,i)=>q[i]=cl(x.q,i));upd()}}):null)),
+  el('h4',{className:'qsx',textContent:'Parti'}),el('div',{className:'qsps'},...P.map(p=>p.card)),el('h4',{className:'qsx',textContent:'Risultato'}),S,
+  el('p',{className:'mu',style:'font-size:12px;margin:8px 0 0',textContent:'Valori del pezzo base dal database del gioco, modificatori dai dati dei blueprint: sotto Q 500 il pezzo peggiora, sopra migliora. Se più parti toccano la stessa statistica, i loro effetti si combinano.'}));
+ const lv=qLive(ok,(qStats(ok,q.map(v=>({q:v})))||[]).filter(x=>x.b!=null));if(lv)body.append(el('p',{className:'mu qlv',style:'font-size:12px;margin:4px 0 0',textContent:lv}));
+ upd()}
+function qCell(r,cr,rows){const td=el('td'),plan=cr>0?qPlan(r,qSlots(r),rows):[],sim=QM[qKey(r[0])]?el('button',{className:'qb qsb',type:'button',title:'Prova le qualità di ogni parte e guarda come cambiano le statistiche','aria-label':'Simula la qualità: '+r[0],onclick:e=>{e.stopPropagation();qSim(r,plan)}},el('span',{'aria-hidden':'true',textContent:'🎚'}),'Simula'):null;
+ if(!(cr>0)||!plan.length){td.append(el('span',{className:'mu',textContent:cr>0?'sotto la qualità minima':'—'}),sim||'');return td}
  const qs=plan.map(g=>g.q).filter(q=>q!=null),hi=qs.length?Math.max(...qs):null,lo=qs.length?Math.min(...qs):null;
  const b=el('button',{className:'qb',type:'button',title:'Qualità prevista con i materiali del magazzino di squadriglia','aria-haspopup':'dialog',onclick:e=>{e.stopPropagation();qShow(b,r,plan,cr)}},el('i',{textContent:'i','aria-hidden':'true'}),el('span',{className:'qd',style:'background:'+qCol(hi)}),hi==null?'n.d.':'Q '+hi+(lo!==hi?' – '+lo:''));
- if(matchMedia('(hover:hover)').matches)b.onmouseenter=()=>qShow(b,r,plan,cr);td.append(b);return td}
+ if(matchMedia('(hover:hover)').matches)b.onmouseenter=()=>qShow(b,r,plan,cr);td.append(b,sim||'');return td}
 // ---------- estimate vs game ----------
 // Members record how a crafted item actually turned out; the site shows it next to the estimate and keeps squad totals.
 // OB = null if the table cannot be read (features stay hidden), otherwise the list of comparisons.

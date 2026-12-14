@@ -3,6 +3,9 @@
 All notable changes to The Black Hole. Versioning follows [SemVer](https://semver.org): MINOR for new features, PATCH for fixes and maintenance. 1.0 will mark the end of the beta.
 The in-site release notes (footer → version) carry the same history in Italian.
 
+## 0.24.0 — 2026-12-14
+- **New:** quality simulator in the Craft Planner: one slider for all parts and one per part, with each stat's change updated live.
+
 ## 0.23.0 — 2026-12-14
 - **New:** quality tier bars for materials in the squad hangar.
 - **New:** component details compare each stat with the best of the same category and size.
