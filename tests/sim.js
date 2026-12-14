@@ -85,6 +85,9 @@ async function run() {
     await page.goto(SITE.replace(/index\.html$/,'') + 'index.html#/home', { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(1800);
 
+    // 0) catalog preload matches the URL the app fetches (same version)
+    const pre = await page.evaluate(() => { const l = document.querySelector('link[rel=preload][as=fetch]'); return l ? [l.getAttribute('href'), 'catalog.json?v=' + VER.rev, l.crossOrigin] : null; });
+    ok(label + ': catalog preload uses the current version', !!pre && pre[0] === pre[1] && pre[2] === 'anonymous', JSON.stringify(pre));
     // 1) layout: no horizontal scrolling
     const sw = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     ok(label + ': no horizontal scrolling', sw[0] <= sw[1] + 1, sw.join('/'));

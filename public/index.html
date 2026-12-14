@@ -7,6 +7,7 @@
 <link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Black Hole">
 <script>try{var t=localStorage.getItem("bhtheme");if(t)document.documentElement.dataset.theme=t;var d=t?t==="dark":!matchMedia("(prefers-color-scheme: light)").matches;document.querySelector('meta[name="color-scheme"]').content=d?"only dark":"only light"}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link rel="preload" href="catalog.json?v=0.24.3" as="fetch" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="all" onload="this.media='all'">
 <style>
 /* ===== themes ===== */
@@ -446,6 +447,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 <script>
 // Release notes shown in the site footer (newest first). SemVer: MINOR for new features, PATCH for fixes.
 const CHANGELOG=[
+ {v:'0.24.3',d:'14/12/2026',t:'Caricamento più veloce',g:[['Miglioramenti',['Il catalogo si scarica in parallelo al resto della pagina.','Dati del gioco, catalogo e logo restano nella cache del browser fino alla versione successiva: le visite dopo la prima sono più rapide.']]]},
  {v:'0.24.2',d:'14/12/2026',t:'Finestre solo al clic',g:[['Miglioramenti',['Craft Planner su computer: la finestra della qualità prevista si apre solo cliccando, non più al passaggio del mouse.','Ovali della qualità prevista e di «Simula» tutti della stessa larghezza; dove non c’è qualità, «Simula» va sotto il trattino.']]]},
  {v:'0.24.1',d:'14/12/2026',t:'Tasto Simula allineato',g:[['Miglioramenti',['Craft Planner: il tasto «Simula» è largo come la qualità prevista sopra, con la scritta centrata.']]]},
  {v:'0.24.0',d:'14/12/2026',t:'Simulatore di qualità',g:[['Novità',['Craft Planner: tasto «Simula» con una barra per la qualità di tutte le parti e una per ogni parte, con l’effetto su ogni statistica aggiornato dal vivo.']]]},
