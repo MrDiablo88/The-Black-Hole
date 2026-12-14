@@ -3,6 +3,9 @@
 All notable changes to The Black Hole. Versioning follows [SemVer](https://semver.org): MINOR for new features, PATCH for fixes and maintenance. 1.0 will mark the end of the beta.
 The in-site release notes (footer → version) carry the same history in Italian.
 
+## 0.24.1 — 2026-12-14
+- Craft Planner: the “Simula” button matches the width of the predicted quality above it, with centered text.
+
 ## 0.24.0 — 2026-12-14
 - **New:** quality simulator in the Craft Planner: one slider for all parts and one per part, with each stat's change updated live.
 
