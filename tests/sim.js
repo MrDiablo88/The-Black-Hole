@@ -602,6 +602,16 @@ async function run() {
       setR('u-two', 'member'); setR('u-test', 'member'); (db.stock || []).forEach((r, i, a) => { if (r.user_id === 'u-two') a.splice(i, 1); }); delete LT.stock; nav(); viewM = ''; await go('home'); await w(200); return out; });
     ok(label + ': ruoli, l’admin modifica il magazzino di un altro membro', rl.tab === 'ms' && rl.h2 === 'Magazzino di Altro' && rl.other && rl.back === 'Il mio magazzino', JSON.stringify(rl));
     ok(label + ': ruoli, solo il proprietario gestisce admin e manutenzione', rl.mt && !rl.adm.includes('Rendi admin') && rl.adm.includes('Revoca') && !rl.admOnAdm.includes('Revoca') && rl.own.includes('Togli admin') && rl.own.includes('Revoca') && rl.pill.includes('proprietario'), JSON.stringify(rl));
+    // 0.22.3: typed quantities survive a redraw, "0" + Enter deletes, late renders do not replace another tab
+    const fx = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, out = {}, q = k => (db.stock.find(r => r.user_id === 'u-test' && r.item_id === k) || {}).qty,
+      inp = n => document.querySelector('main input[aria-label="Quantità ' + n + '"]'), type = (e, v) => { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
+      for (const [k, n] of [['t:a', 'Prova A'], ['t:b', 'Prova B']]) await stockSet(k, n, 'Materiali', 5);
+      await go('ms'); await w(300); type(inp('Prova A'), '9'); stockRedraw(); out.shown = inp('Prova A').value; await w(800); out.saved = q('t:a');
+      type(inp('Prova B'), '0'); inp('Prova B').dispatchEvent(new Event('change', { bubbles: true })); await w(800); out.zero = q('t:b') === undefined;
+      me.role = M[me.id].role = 'owner'; await go('home'); tab = 'mt'; const p = mtT(); tab = 'home'; await p; await w(400); out.late = !/Area di manutenzione/.test(document.querySelector('main').textContent);
+      me.role = M[me.id].role = 'member'; db.stock = db.stock.filter(r => !String(r.item_id).startsWith('t:')); delete LT.stock; nav(); await go('home'); await w(200); return out; });
+    ok(label + ': magazzino, la quantità digitata resta dopo un ridisegno e «0» + Invio cancella', fx.shown === '9' && fx.saved === 9 && fx.zero, JSON.stringify(fx));
+    ok(label + ': manutenzione non sovrascrive la scheda aperta nel frattempo', fx.late, JSON.stringify(fx));
     await ctx.close();
   }
 
