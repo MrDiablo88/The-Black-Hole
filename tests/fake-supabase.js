@@ -24,6 +24,8 @@
       for (const o of st.orders.slice().reverse()) out = out.slice().sort((a, b) => { const x = a[o.k], y = b[o.k]; return (x > y ? 1 : x < y ? -1 : 0) * (o.asc ? 1 : -1); });
       if (st.range) out = out.slice(st.range[0], st.range[1] + 1);
       if (st.limit != null) out = out.slice(0, st.limit);
+      // like PostgREST: only the requested columns come back (a missing column in the list is a real bug)
+      if (st.cols && st.cols !== '*' && !/[()*]/.test(st.cols)) { const ks = st.cols.split(',').map(x => x.trim()); out = out.map(r => Object.fromEntries(ks.filter(k => k in r).map(k => [k, r[k]]))); }
       if (st.single) return { data: out[0] || null, error: out[0] ? null : { message: 'no rows', code: 'PGRST116' } };
       return { data: out, error: null };
     }
@@ -51,12 +53,13 @@
   function builder(table) {
     const st = { table, op: 'select', filters: [], orders: [], range: null, limit: null, single: false, ret: false, values: null, conflict: null };
     const b = {
-      select() { if (st.op !== 'select') st.ret = true; return b; },
+      select(c) { if (st.op !== 'select') st.ret = true; else st.cols = c; return b; },
       insert(v) { st.op = 'insert'; st.values = v; return b; },
       upsert(v, o) { st.op = 'upsert'; st.values = v; st.conflict = o && o.onConflict; return b; },
       update(v) { st.op = 'update'; st.values = v; return b; },
       delete() { st.op = 'delete'; return b; },
       eq(k, v) { st.filters.push(eqf(k, v)); return b; },
+      neq(k, v) { const f = eqf(k, v); st.filters.push(r => !f(r)); return b; },
       gte(k, v) { st.filters.push(r => String(r[k]) >= String(v)); return b; },
       lte(k, v) { st.filters.push(r => String(r[k]) <= String(v)); return b; },
       gt(k, v) { st.filters.push(r => String(r[k]) > String(v)); return b; },

@@ -661,6 +661,20 @@ async function run() {
       me.role = M[me.id].role = 'member'; db.stock = db.stock.filter(r => !String(r.item_id).startsWith('t:')); delete LT.stock; nav(); await go('home'); await w(200); return out; });
     ok(label + ': magazzino, la quantità digitata resta dopo un ridisegno e «0» + Invio cancella', fx.shown === '9' && fx.saved === 9 && fx.zero, JSON.stringify(fx));
     ok(label + ': manutenzione non sovrascrive la scheda aperta nel frattempo', fx.late, JSON.stringify(fx));
+    // full audit 0.25.1: seats read by the Events tab, emptied quantity kept, blueprint owners by alias, global search empty line
+    const au = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, out = {};
+      const keepEv = db.events, keepRs = db.event_rsvp;
+      db.events = [{ id: 'ev-au', kind: 'hauling', title: 'Posti visibili', starts_at: new Date(Date.now() + 864e5).toISOString(), created_by: 'u-two', seats: { Trasporto: 2 } }];
+      db.event_rsvp = [{ event_id: 'ev-au', member_id: 'u-two', status: 'yes', role: 'Trasporto', role_at: '2026-12-01T10:00:00Z' }];
+      await go('ev'); await w(600); const c = [...document.querySelectorAll('main .evc')].find(x => /Posti visibili/.test(x.textContent)); out.seats = c ? (c.querySelector('.rl i') || {}).textContent : null;
+      db.events = keepEv; db.event_rsvp = keepRs;
+      await stockSet('t:vuoto', 'Prova vuoto', 'Materiali', 4); await go('ms'); await w(400); const i = document.querySelector('main input[aria-label="Quantità Prova vuoto"]');
+      i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); await w(900); out.kept = (db.stock.find(r => r.item_id === 't:vuoto') || {}).qty; i.dispatchEvent(new Event('change', { bubbles: true })); out.back = i.value;
+      db.stock = db.stock.filter(r => r.item_id !== 't:vuoto'); delete LT.stock;
+      const arb = CAT.b.find(r => r[1] === 'Arbor MH1 Mining Laser'); BP.push({ user_id: 'u-two', bp_id: arb[0] }); out.owners = bpOwnersOfName('Arbor MH1', 'S1'); BP.pop();
+      gsOpen(); const gi = document.querySelector('#gsi'); gi.value = 'zzqxw'; gi.oninput(); out.none = /Nessun risultato nel sito/.test(document.querySelector('#gso').textContent); closeModal();
+      await go('home'); await w(200); return out; });
+    ok(label + ': audit, seats shown on the Events tab, an emptied quantity is not a delete, blueprint owners by alias, search says when nothing matches', au.seats === ' 1/2' && au.kept === 4 && au.back === '4' && au.owners.includes('u-two') && au.none, JSON.stringify(au));
     await ctx.close();
   }
 
