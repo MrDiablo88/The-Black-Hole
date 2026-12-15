@@ -7,7 +7,7 @@
 <link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Black Hole">
 <script>try{var t=localStorage.getItem("bhtheme");if(t)document.documentElement.dataset.theme=t;var d=t?t==="dark":!matchMedia("(prefers-color-scheme: light)").matches;document.querySelector('meta[name="color-scheme"]').content=d?"only dark":"only light"}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-<link rel="preload" href="catalog.json?v=0.25.0" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="catalog.json?v=0.25.1" as="fetch" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="all" onload="this.media='all'">
 <style>
 /* ===== themes ===== */
@@ -34,7 +34,7 @@
 .qpop th{font-size:12px;text-align:left;color:var(--mu);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--ln)}
 .qpop td{padding:6px;border-bottom:1px solid var(--ln);vertical-align:top}
 .qpop td.qsn{min-width:150px}.qpop .qsn{font-size:12px;color:var(--mu)}.qpop .qsn>div{display:flex;gap:8px;align-items:baseline}.qpop .qsn>div>span{flex:none;white-space:nowrap;min-width:50px;font-size:13px}
-.qpop .x{all:unset;cursor:pointer;color:var(--mu);font-size:20px;line-height:1;position:absolute;top:10px;right:14px}
+.qpop .x:focus-visible{outline:2px solid var(--ac);outline-offset:2px}.qpop .x{all:unset;cursor:pointer;color:var(--mu);font-size:20px;line-height:1;position:absolute;top:10px;right:14px}
 .qpop .qcs{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}.qpop .qc{display:inline-block;padding:1px 7px;border:1px solid;border-radius:999px;font:600 12px/1.5 var(--fd);white-space:nowrap}
 .qpop .qst td{padding:5px 6px}
 /* quality bar with Q500, Q700 and Q900 thresholds */
@@ -348,6 +348,7 @@ footer p{margin:0;flex:1 1 320px}
  footer{margin-bottom:calc(68px + env(safe-area-inset-bottom,0px));padding-bottom:20px}
 }
 @media (max-width:520px){.it{grid-template-columns:auto minmax(0,1fr);gap:10px}.it .qc,.it>b,.it>.num{grid-column:2}.ph{width:52px;height:52px;border-radius:13px}.ph.has{width:84px}.ph.ore{width:84px}.ph svg{width:28px;height:28px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat b{font-size:26px}.stkrow{grid-template-columns:auto minmax(0,1fr) auto}.stkrow>.num{grid-column:auto;white-space:nowrap}}
+@media (max-width:700px){.evpop{left:12px;right:12px;max-width:none;bottom:calc(var(--tbh,64px) + 10px + env(safe-area-inset-bottom,0px))}body:has(.evpop) .toast{bottom:calc(var(--tbh,64px) + 130px + env(safe-area-inset-bottom,0px))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 @media (max-width:700px){
  main{padding:12px 0 84px}
@@ -448,6 +449,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 <script>
 // Release notes shown in the site footer (newest first). SemVer: MINOR for new features, PATCH for fixes.
 const CHANGELOG=[
+ {v:'0.25.1',d:'15/12/2026',t:'Revisione completa',g:[['Correzioni',['Eventi: i posti per ruolo ora si vedono, il menu delle navi include la nave preferita, i promemoria su Discord partono davvero e senza doppioni.','Magazzino: svuotare il campo quantità non cancella più la voce; niente doppi inserimenti in «Da usare» e nei prestiti.','Divisione del bottino: le quote devono tornare con gli SCU estratti.','Blueprint: proprietari giusti per laser da mining, raschiatori e BroadSpec.']],['Miglioramenti',['Telefono: l’avviso di nuovo evento non copre più la barra in basso.','Testi, plurali e numeri in italiano più curati; nomi delle tipologie tradotti nel Database.','Più accessibile da tastiera e lettori di schermo; sito più veloce e più sicuro.']]]},
  {v:'0.25.0',d:'15/12/2026',t:'Posti per ruolo',g:[['Novità',['Eventi: chi organizza può indicare i posti per ogni ruolo; chi arriva dopo finisce in lista d’attesa.','Qualità prevista anche per i laser da mining, i raschiatori e il Geist ASD Core.']],['Miglioramenti',['Equipaggio dell’evento a colonne, con i posti occupati.','Scheda dei minerali con riepilogo: luoghi, sistemi, estrazione e signature.','Finestra della qualità prevista con barre più larghe.']]]},
  {v:'0.24.5',d:'15/12/2026',t:'Barre leggibili',g:[['Correzioni',['Finestra della qualità prevista: nelle barre degli slot tornano visibili le tacche Q 500, 700 e 900 e i valori Q non sono più sovradimensionati.']]]},
  {v:'0.24.4',d:'14/12/2026',t:'Ovali tutti uguali',g:[['Correzioni',['Craft Planner: anche i prodotti senza simulatore hanno l’ovale della qualità della stessa larghezza degli altri.']]]},
@@ -533,7 +535,7 @@ const ldEl=t=>el('div',{className:'ld',role:'status'},el('i',{'aria-hidden':'tru
 const skelEl=(n=3)=>el('div',{className:'sk',role:'status','aria-label':'Caricamento in corso'},...Array.from({length:n},()=>el('div',{className:'skr','aria-hidden':'true'},el('i',{className:'skc'}),el('div',{className:'sku'},el('i',{className:'skl'}),el('i',{className:'skl s'})))));
 const app=$('#app');let CAT,sb,me=null,M={},ST=[],BP=[],PL=[],LG=[],PT=[],tab='home',orgM='';
 $('#ver').append(el('b',{textContent:VER.stage}),'Versione '+VER.rev+' · '+VER.date);$('#ver').title='Versione beta. L’uscita dalla beta sarà la versione 1.0.';
-$('header .lg').onclick=()=>{if(me)go('home')};$('header .lg').style.cursor='pointer';$('header .lg').title='Home';
+{const L=$('header .lg');L.onclick=()=>{if(me)go('home')};L.style.cursor='pointer';L.title='Home';L.setAttribute('role','button');L.setAttribute('aria-label','Home');L.tabIndex=0;L.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();L.click()}}}
 $('#ver').append(' · Registro versioni');$('#ver').setAttribute('role','button');$('#ver').tabIndex=0;$('#ver').style.cursor='pointer';$('#ver').onclick=openChangelog;$('#ver').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openChangelog()}};
 // tables become stacked cards on phones: every cell gets its column name
 const stk=T=>{T.classList.add('st');const h=[...T.rows[0].cells].map(c=>c.textContent);[...T.rows].slice(1).forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''));return T};
@@ -612,14 +614,16 @@ const KEYS={members:['id'],stock:['user_id','item_id'],bp:['user_id','bp_id'],pl
 async function all(t){const out=[];for(let f=0;;f+=1000){let q=sb.from(t).select('*');for(const k of KEYS[t]||[])q=q.order(k);const{data,error}=await q.range(f,f+999);if(error)throw error;out.push(...data);if(data.length<1000)break}return out}
 // maxAge (ms): skip tables read recently. Without maxAge always reload (after a change).
 const LT={};
-async function load(which,maxAge){let w=which||['members','stock','bp','plans','logs','photos'];if(maxAge)w=w.filter(t=>!(Date.now()-(LT[t]||0)<maxAge));if(!w.length)return;const now=Date.now();const r=await Promise.all(w.map(t=>all(t).catch(e=>{if(t==='photos')return[];throw e})));if(w.includes('stock'))await Promise.all([resLoad(),loanLoad()]);w.forEach((t,i)=>{if(t==='members'){M={};r[i].forEach(m=>M[m.id]=m)}else if(t==='stock')ST=r[i];else if(t==='bp')BP=r[i];else if(t==='plans')PL=r[i];else if(t==='photos')PT=r[i];else LG=r[i];LT[t]=now})}
+// INF: reads already running, shared by callers; LW: time of the last hangar write (a read started before it is stale)
+const INF={};let LW=0;
+async function load(which,maxAge){if(!sb||!me)return;let w=which||['members','stock','bp','plans','logs','photos'];if(maxAge)w=w.filter(t=>!(Date.now()-(LT[t]||0)<maxAge));if(!w.length)return;const now=Date.now();const r=await Promise.all(w.map(t=>(INF[t]||(INF[t]=all(t).finally(()=>delete INF[t]))).catch(e=>{if(t==='photos')return[];throw e})));if(w.includes('stock'))await Promise.all([resLoad(),loanLoad()]);w.forEach((t,i)=>{if(t==='members'){M={};r[i].forEach(m=>M[m.id]=m)}else if(t==='stock'){if(LW>=now)return;ST=r[i]}else if(t==='bp')BP=r[i];else if(t==='plans')PL=r[i];else if(t==='photos')PT=r[i];else LG=r[i];LT[t]=now})}
 const myStock=()=>ST.filter(r=>r.user_id===me.id);
 // roles: the owner (only one) also has every admin power
 const isAdm=m=>!!m&&(m.role==='admin'||m.role==='owner'),isOwn=m=>!!m&&m.role==='owner',roleTxt=m=>m.role==='owner'?'proprietario':m.role==='admin'?'admin':'membro';
 // writes one of my hangar entries (q=0 deletes it). Queued so delete and undo reach the database in click order
 let SQ=Promise.resolve(),stockRedraw=()=>{};
 // u: whose hangar it is (admins can edit other members' hangars)
-const stockSet=(k,n,c,q,u=me.id)=>SQ=SQ.catch(()=>{}).then(async()=>{const x=q>0?await sb.from('stock').upsert({user_id:u,item_id:k,name:n,cat:c,qty:q,updated_at:new Date().toISOString()},{onConflict:'user_id,item_id'}):await sb.from('stock').delete().eq('user_id',u).eq('item_id',k);delete LT.stock;if(fail(x))return false;
+const stockSet=(k,n,c,q,u=me.id)=>SQ=SQ.catch(()=>{}).then(async()=>{const x=q>0?await sb.from('stock').upsert({user_id:u,item_id:k,name:n,cat:c,qty:q,updated_at:new Date().toISOString()},{onConflict:'user_id,item_id'}):await sb.from('stock').delete().eq('user_id',u).eq('item_id',k);delete LT.stock;if(fail(x))return false;LW=Date.now();
  const i=ST.findIndex(y=>y.user_id===u&&y.item_id===k);if(q>0){if(i>=0)ST[i].qty=q;else ST.push({user_id:u,item_id:k,name:n,cat:c,qty:q})}else if(i>=0)ST.splice(i,1);
  if(u===me.id&&k.startsWith('m:'))pipCheck(true);return true});
 // deletes an entry, with Undo to restore it
@@ -636,7 +640,8 @@ async function resLoad(){try{const a=await sb.from('craft_reservations').select(
  RSV=a.data.filter(r=>open.has(r.order_id)&&new Date(r.expires_at).getTime()>Date.now())}catch(e){RSV=[]}}
 // loan register: LOK is false when the table cannot be read (the site then ignores loans)
 let LN=[],LOK=false;
-async function loanLoad(){try{const a=await sb.from('loans').select('*').order('created_at',{ascending:false}).limit(300);LOK=!a.error;LN=a.error?[]:a.data||[]}catch(e){LOK=false;LN=[]}}
+// every open loan (they count against the hangar however old), plus the latest 50 closed ones for the history
+async function loanLoad(){try{const[a,b]=await Promise.all([sb.from('loans').select('*').eq('status','open').order('created_at',{ascending:false}),sb.from('loans').select('*').neq('status','open').order('created_at',{ascending:false}).limit(50)]);LOK=!a.error&&!b.error;LN=LOK?[...(a.data||[]),...(b.data||[])]:[]}catch(e){LOK=false;LN=[]}}
 const loanOpen=()=>LN.filter(l=>l.status==='open');
 const loanOut=(u,k)=>loanOpen().filter(l=>l.lender_id===u&&l.item_id===k);
 const loanSum=L=>num(L.reduce((a,l)=>a+ +l.qty,0));
@@ -657,7 +662,7 @@ function registerV(u){const md=u.user_metadata||{},i=el('input',{id:'handle',max
   ok=el('button',{className:'btn',type:'submit',textContent:'Conferma'});
  show(el('div',{className:'card center'},el('h2',{textContent:'Scegli il tuo nome'}),el('p',{className:'mu',textContent:'È il nome che vedranno gli altri membri. Usa preferibilmente il tuo nome in gioco.'}),
   el('form',{className:'row',style:'justify-content:center',onsubmit:async e=>{e.preventDefault();const v=i.value.trim();if(!v)return i.focus();ok.disabled=true;const r=await sb.from('members').insert({id:u.id,handle:v});ok.disabled=false;if(r.error)return toast(r.error.code==='23505'?'Questo nome è già in uso: scegline un altro.':r.error.message,1);start()}},i,ok)))}
-function pendingV(){show(el('div',{className:'card center'},el('h2',{textContent:'Richiesta inviata'}),el('p',{className:'mu',textContent:'Un amministratore della squadriglia deve approvare il tuo accesso. Quando succede, ricarica la pagina.'}),el('div',{className:'row',style:'justify-content:center'},el('button',{className:'btn',textContent:'Ricontrolla',onclick:start}),el('button',{className:'btn ghost',textContent:'Esci',onclick:()=>sb.auth.signOut()}))))}
+function pendingV(){show(el('div',{className:'card center'},el('h2',{textContent:'Richiesta inviata'}),el('p',{className:'mu',textContent:'Un amministratore della squadriglia deve approvare il tuo accesso. Quando succede, premi «Ricontrolla».'}),el('div',{className:'row',style:'justify-content:center'},el('button',{className:'btn',type:'button',textContent:'Ricontrolla',onclick:async e=>{const b=e.currentTarget;b.disabled=true;await start();if(b.isConnected){b.disabled=false;toast('Richiesta ancora in attesa di approvazione.')}}}),el('button',{className:'btn ghost',type:'button',textContent:'Esci',onclick:()=>sb.auth.signOut()}))))}
 // ---------- since your last visit ----------
 // The last visit time is stored in the browser, per member. A reload within half an hour is the same visit.
 const VIS={id:null,since:null};
@@ -665,6 +670,8 @@ function visitSince(){if(VIS.id===me.id)return VIS.since;VIS.id=me.id;VIS.since=
  try{const k='bhvisit:'+me.id,c=JSON.parse(localStorage.getItem(k)||'null'),now=Date.now();
   const since=c?(now-c.seen>18e5?c.seen:c.since):null;localStorage.setItem(k,JSON.stringify({seen:now,since}));VIS.since=since?new Date(since).toISOString():null}catch(e){}
  return VIS.since}
+// a tab left open for hours: the visit ends when the page is hidden, not when it was loaded
+document.addEventListener('visibilitychange',()=>{if(!document.hidden||!me)return;try{const k='bhvisit:'+me.id,c=JSON.parse(localStorage.getItem(k)||'null');if(c){c.seen=Date.now();localStorage.setItem(k,JSON.stringify(c))}}catch(e){}});
 async function sinceItems(since){const q=async p=>{try{const r=await p;return r.error?[]:r.data||[]}catch(e){return[]}};
  const [ev,or,ch,ln]=await Promise.all([
   q(sb.from('events').select('id,kind,title,starts_at,created_by,created_at').gt('created_at',since).order('created_at',{ascending:false}).limit(20)),
@@ -684,15 +691,15 @@ async function sinceItems(since){const q=async p=>{try{const r=await p;return r.
   .forEach(r=>out.push(['Ti serve: '+hn(r.user_id)+' ha '+num(+r.qty)+' di '+r.name,()=>go('org')]));
  return out}
 function sinceCard(){const since=visitSince();if(!since)return null;const box=el('div',{className:'card since',hidden:true});
- sinceItems(since).then(L=>{if(!L.length)return;box.hidden=false;box.append(el('h3',{textContent:'Dall’ultima tua visita'}),el('div',{className:'mu',textContent:new Date(since).toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}),el('ul',{},...L.map(([t,fn])=>el('li',{},el('button',{type:'button',textContent:t+' ›',onclick:fn})))))}).catch(()=>{});
+ sinceItems(since).then(L=>{if(!L.length)return;box.hidden=false;box.append(el('h3',{textContent:'Dalla tua ultima visita'}),el('div',{className:'mu',textContent:new Date(since).toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}),el('ul',{},...L.map(([t,fn])=>el('li',{},el('button',{type:'button',textContent:t+' ›',onclick:fn})))))}).catch(()=>{});
  return box}
 // ---------- tonight ----------
 // One row per member for the evening: the day changes at 5 AM (Italian time). TN = null if the table cannot be read.
-let TN=null,TNS=0;
+let TNS=0;
 const TNA={mining:'Mining',hauling:'Hauling',craft:'Craft',any:'Quello che c’è'};
 const tnDay=(t=Date.now())=>new Date(t-5*36e5).toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'});
 // when two or more overlap: same activity (anyone open to anything joins); the time is when everyone is in
-function tnMatch(L){let best=null;['mining','hauling','craft'].forEach(k=>{const g=L.filter(x=>x.activity===k||x.activity==='any');if(g.length>1&&(!best||g.length>best.g.length))best={k,g}});
+function tnMatch(L){let best=null;['mining','hauling','craft'].forEach(k=>{const g=L.filter(x=>x.activity===k||x.activity==='any');if(g.length>1&&g.some(x=>x.activity===k)&&(!best||g.length>best.g.length))best={k,g}});
  if(!best)return null;const night=t=>(t<'05:00'?'1':'0')+t,at=best.g.map(x=>x.from_time).sort((a,b)=>night(a).localeCompare(night(b))).pop();return{kind:best.k,at,n:best.g.length}}
 // local date and time for the form field, starting from the current evening
 function tnWhen(at){const d=new Date(tnDay()+'T'+at);if(at<'05:00')d.setDate(d.getDate()+1);const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())}
@@ -700,16 +707,16 @@ function tnEvent(m){const ti=el('input',{type:'text',maxLength:120,'aria-label':
  modal('Evento di stasera',el('form',{className:'frm',onsubmit:async e=>{e.preventDefault();if(!ti.value.trim()||!dt.value)return toast('Titolo e data sono obbligatori',true);ok.disabled=true;
   const x=await sb.from('events').insert({kind:m.kind,title:ti.value.trim(),starts_at:new Date(dt.value).toISOString()});ok.disabled=false;if(fail(x))return;closeModal();toast('Evento creato');go('ev')}},ti,dt,ok))}
 function tonightCard(){const box=el('div',{className:'card tn',hidden:true});tnPaint(box);return box}
-async function tnPaint(box){const seq=++TNS;let today=[];
+async function tnPaint(box){const seq=++TNS;let today=[],TN=null;
  try{const r=await sb.from('tonight').select('*').eq('day',tnDay()).order('from_time');TN=r.error?null:r.data||[]}catch(e){TN=null}
- if(TN===null||seq!==TNS){return}
+ if(TN===null||seq!==TNS||!me){return}
  const m=tnMatch(TN);
  if(m&&m.kind!=='craft'){try{const d=new Date(tnDay()+'T05:00'),r=await sb.from('events').select('id,kind').eq('kind',m.kind).gte('starts_at',d.toISOString()).lt('starts_at',new Date(+d+864e5).toISOString());today=r.data||[]}catch(e){}if(seq!==TNS)return}
  const mine=TN.find(x=>x.user_id===me.id),t=el('input',{type:'time',required:true,'aria-label':'Da che ora',value:mine?mine.from_time:'21:00'}),
   a=el('select',{'aria-label':'Cosa vuoi fare'},...Object.entries(TNA).map(([v,n])=>el('option',{value:v,textContent:n})));a.value=mine?mine.activity:'any';
  const send=el('button',{type:'submit',className:'btn',textContent:mine?'Aggiorna':'Ci sono'});
  const form=el('form',{className:'row',onsubmit:async e=>{e.preventDefault();if(!t.value)return t.focus();send.disabled=true;const x=await sb.from('tonight').upsert({user_id:me.id,day:tnDay(),from_time:t.value.slice(0,5),activity:a.value},{onConflict:'user_id'});send.disabled=false;if(fail(x))return;tnPaint(box)}},t,a,send,
-  mine?el('button',{type:'button',className:'btn ghost',textContent:'Non ci sono più',onclick:async e=>{e.currentTarget.disabled=true;if(fail(await sb.from('tonight').delete().eq('user_id',me.id)))return;tnPaint(box)}}):null);
+  mine?el('button',{type:'button',className:'btn ghost',textContent:'Non ci sono più',onclick:async e=>{const b=e.currentTarget;b.disabled=true;if(fail(await sb.from('tonight').delete().eq('user_id',me.id))){b.disabled=false;return}tnPaint(box)}}):null);
  let tip=null;
  if(m){const what=m.n+' per '+TNA[m.kind]+' dalle '+m.at;
   if(m.kind==='craft')tip=el('div',{className:'row tnm'},el('b',{textContent:'Siete in '+what+'.'}),el('button',{type:'button',className:'btn ghost',textContent:'Apri gli Ordini di gruppo',onclick:()=>go('ord')}));
@@ -746,19 +753,20 @@ function openChangelog(){
   CHANGELOG.forEach(r=>body.append(el('section',{className:'rel'},el('h3',{textContent:'v'+r.v+' · '+r.d}),el('p',{className:'mu',textContent:r.t}),...r.g.map(g=>el('div',{className:'relg'},el('b',{textContent:g[0]}),el('ul',{},...g[1].map(x=>el('li',{textContent:x}))))))));
 }
 function modal(title,...nodes){if(modalKill)modalKill(true);else modalBack=document.activeElement;
- const close=swap=>{d.remove();document.removeEventListener('keydown',kk);modalKill=null;if(swap===true)return;document.body.style.overflow='';if(modalBack&&modalBack.focus&&document.contains(modalBack))modalBack.focus({preventScroll:true})},kk=e=>{if(e.key==='Escape')close()},cb=el('button',{className:'btn ghost',type:'button',textContent:'Chiudi',onclick:close}),body=el('div',{className:'dmb'},...nodes.filter(x=>x!=null)),d=el('div',{id:'dm',className:'dm',role:'dialog','aria-modal':'true','aria-label':title,onclick:e=>{if(e.target===d)close()}},el('div',{className:'dmc'},el('div',{className:'dmh'},el('h2',{textContent:title,style:'margin:0'}),cb),body));document.addEventListener('keydown',kk);body.append=(...a)=>Element.prototype.append.apply(body,a.filter(x=>x!=null&&x!==false));modalKill=close;document.body.append(d);document.body.style.overflow='hidden';cb.focus({preventScroll:true});return body}
+ const close=swap=>{d.remove();document.removeEventListener('keydown',kk);modalKill=null;if(swap===true)return;document.body.style.overflow='';if(modalBack&&modalBack.focus&&document.contains(modalBack))modalBack.focus({preventScroll:true})},kk=e=>{if(e.key==='Escape')close()},cb=el('button',{className:'btn ghost',type:'button',textContent:'Chiudi',onclick:close}),body=el('div',{className:'dmb'},...nodes.filter(x=>x!=null)),d=el('div',{id:'dm',className:'dm',role:'dialog','aria-modal':'true','aria-label':title,onmousedown:e=>{d._dn=e.target===d},onclick:e=>{if(e.target===d&&d._dn)close()}},el('div',{className:'dmc'},el('div',{className:'dmh'},el('h2',{textContent:title,style:'margin:0'}),cb),body));document.addEventListener('keydown',kk);body.append=(...a)=>Element.prototype.append.apply(body,a.filter(x=>x!=null&&x!==false));modalKill=close;document.body.append(d);document.body.style.overflow='hidden';cb.focus({preventScroll:true});return body}
 const mt=(n,t)=>t.split(/\s+/).every(w=>n.includes(w));
 const tags=(...a)=>el('div',{className:'tg',style:'margin:2px 0 10px'},...a.filter(x=>x!==''&&x!=null&&x!==0).map(x=>el('i',{textContent:String(x)})));
-const dfail=(b,e)=>{b.textContent='';b.append(el('p',{className:'mu',textContent:'Impossibile leggere i dati ('+(e&&e.message||e)+'). Controlla che la cartella “data” sia stata caricata insieme al sito.'}))};
+const dfail=(b,e)=>{b.textContent='';b.append(el('p',{className:'mu',textContent:'Impossibile leggere i dati ('+(e&&e.message||e)+'). Controlla la connessione e riprova; se il problema resta, avvisa un amministratore.'}))};
 const fmtT=s=>s>=60?Math.floor(s/60)+' min'+(s%60?' '+s%60+' s':''):s+' s';
 const GRP=[['Armi FPS',['WeaponPersonal']],['Accessori armi',['WeaponAttachment']],['Armature',t=>/^Char_Armor_/.test(t)],['Abiti',t=>/^Char_(Clothing|Accessory|Head)/.test(t)],['Cibo e bevande',['Food','Drink','Bottle']],['Consumabili e gadget',['FPS_Consumable','Gadget','Grenade']],['Armi navali',['WeaponGun','WeaponDefensive','Turret','TurretBase','UtilityTurret']],['Missili e bombe',['Missile','MissileLauncher','Bomb','BombLauncher','EMP','SpaceMine','GroundVehicleMissileLauncher']],['Parti di nave',['QuantumDrive','PowerPlant','Shield','Cooler','Radar','JumpDrive','FuelTank','QuantumFuelTank','ShieldController','FlightController','MainThruster','ManneuverThruster','FuelIntake','ExternalFuelTank','LifeSupportGenerator']],['Mining e salvage',['WeaponMining','MiningModifier','SalvageModifier','SalvageHead','TractorBeam','TowingBeam']],['Paint',['Paints']]];
 const gOf=t=>{for(const [n,f] of GRP)if(typeof f==='function'?f(t):f.includes(t))return n;return 'Altro'};
 const TIT={AIModule:'Moduli IA',Armor:'Corazze',AttachedPart:'Parti agganciate',Battery:'Batterie',Bomb:'Bombe',BombLauncher:'Lanciabombe',Bottle:'Bottiglie',Cargo:'Merci e contenitori da carico',Char_Accessory_Eyes:'Occhiali',Char_Armor_Arms:'Armatura: braccia',Char_Armor_Backpack:'Armatura: zaini',Char_Armor_Helmet:'Caschi',Char_Armor_Legs:'Armatura: gambe',Char_Armor_Torso:'Armatura: torso',Char_Armor_Undersuit:'Sottotute',Char_Clothing_Backpack:'Zaini civili',Char_Clothing_Feet:'Scarpe',Char_Clothing_Hands:'Guanti',Char_Clothing_Hat:'Cappelli',Char_Clothing_Legs:'Pantaloni',Char_Clothing_Torso_0:'Magliette e camicie',Char_Clothing_Torso_1:'Giacche',Char_Head_Piercings:'Piercing',CommsController:'Controllo comunicazioni',Container:'Contenitori',ControlPanel:'Pannelli di controllo',Cooler:'Cooler',CoolerController:'Controllo cooler',Crafter:'Fabbricatori',Currency:'Valuta',Display:'Schermi',DockingAnimator:'Animazioni di attracco',DockingCollar:'Collari di attracco',Door:'Porte',DoorController:'Controllo porte',Drink:'Bevande',EMP:'Generatori EMP',Elevator:'Ascensori',EnergyController:'Controllo energia',ExternalFuelTank:'Serbatoi esterni',FPS_Consumable:'Consumabili',Flair_Cockpit:'Decorazioni da abitacolo',Flair_Floor:'Decorazioni da pavimento',Flair_Surface:'Decorazioni da tavolo',Flair_Wall:'Decorazioni da parete',FlightController:'Controllo di volo',Food:'Cibo',FuelIntake:'Prese carburante',FuelTank:'Serbatoi',Gadget:'Gadget',Grenade:'Granate',GroundVehicleMissileLauncher:'Lanciamissili per veicoli',InventoryContainer:'Vani di inventario',JumpDrive:'Jump drive',LifeSupportGenerator:'Supporto vitale',LightController:'Controllo luci',MainThruster:'Propulsori principali',ManneuverThruster:'Propulsori di manovra',MiningModifier:'Moduli da mining',Misc:'Varie',Missile:'Missili',MissileController:'Controllo missili',MissileLauncher:'Rastrelliere missili',MobiGlas:'mobiGlas',Module:'Moduli nave',NOITEM_Vehicle:'Parti interne dei veicoli',Paints:'Livree',PowerPlant:'Power plant',QuantumDrive:'Quantum drive',QuantumFuelTank:'Serbatoi quantum',QuantumInterdictionGenerator:'Interdizione quantum',Radar:'Radar',Relay:'Relè',RemovableChip:'Chip rimovibili',SalvageFillerStation:'Stazioni di riempimento salvage',SalvageHead:'Testine da salvage',SalvageModifier:'Moduli da salvage',Seat:'Sedili',SeatAccess:'Accessi ai sedili',SeatDashboard:'Cruscotti',SelfDestruct:'Autodistruzione',Shield:'Scudi',ShieldController:'Controllo scudi',SpaceMine:'Mine spaziali',Suit:'Tute',TargetSelector:'Selettori bersaglio',ToolArm:'Bracci utensile',TowingBeam:'Raggi da traino',TractorBeam:'Raggi traenti',Turret:'Torrette',TurretBase:'Basi torretta',Usable:'Oggetti utilizzabili',UtilityTurret:'Torrette di servizio',WeaponAttachment:'Accessori per armi',WeaponController:'Controllo armi',WeaponDefensive:'Contromisure',WeaponGun:'Cannoni e repeater',WeaponMining:'Laser da mining',WeaponMount:'Supporti armi',WeaponPersonal:'Armi personali',WheeledController:'Controllo veicoli a ruote'};
 const tName=t=>TIT[t]||hum(t);
 const S={it:{q:'',g:'',t:'',m:''},sh:{q:'',k:'',c:'',m:''},bp:{q:'',t:'',m:'',d:''},mi:{q:''},co:{q:'',c:'',z:'',m:''},ms:{q:'',t:'',g:'',s:'',u:''},k:'it'};
-function pager(out,rows,make,label){out.textContent='';const grid=el('div',{className:'dbg'}),more=el('div',{className:'row',style:'justify-content:center;margin-top:14px'});let n=0,obs=null;
- const add=()=>{if(obs){obs.disconnect();obs=null}rows.slice(n,n+60).forEach(r=>grid.append(make(r)));n+=60;more.textContent='';if(n<rows.length){const b=el('button',{className:'btn ghost',type:'button',textContent:'Mostra altri ('+(rows.length-n)+')',onclick:add});more.append(b);if('IntersectionObserver'in window){obs=new IntersectionObserver(e=>{if(e[0].isIntersecting)add()},{rootMargin:'500px'});obs.observe(b)}}};
- out.append(el('p',{className:'mu',textContent:rows.length+' '+label}),grid,more);if(!rows.length)grid.replaceWith(el('p',{className:'mu',textContent:'Nessun risultato.'}));else add()}
+const ONE={oggetti:'oggetto','navi e veicoli':'nave o veicolo',minerali:'minerale',componenti:'componente',missioni:'missione',blueprint:'blueprint'},nf0=n=>Number(n).toLocaleString('it-IT');
+function pager(out,rows,make,label){if(out._io)out._io.disconnect();out.textContent='';const grid=el('div',{className:'dbg'}),more=el('div',{className:'row',style:'justify-content:center;margin-top:14px'});let n=0,obs=null;
+ const add=()=>{if(obs){obs.disconnect();obs=null}rows.slice(n,n+60).forEach(r=>grid.append(make(r)));n+=60;more.textContent='';if(n<rows.length){const b=el('button',{className:'btn ghost',type:'button',textContent:'Mostra altri ('+nf0(rows.length-n)+')',onclick:add});more.append(b);if('IntersectionObserver'in window){obs=out._io=new IntersectionObserver(e=>{if(e[0].isIntersecting)add()},{rootMargin:'500px'});obs.observe(b)}}};
+ out.append(el('p',{className:'mu',textContent:nf0(rows.length)+' '+(rows.length===1?ONE[label]||label:label)}),grid,more);if(!rows.length)grid.replaceWith(el('p',{className:'mu',textContent:'Nessun risultato.'}));else add()}
 const card=(title,sub,chips,fn)=>el('button',{className:'dbc',type:'button',onclick:fn},el('b',{textContent:title}),el('div',{className:'mu',textContent:sub}),tags(...chips));
 // ---- items
 async function itemsView(bar,out){const I=await dget('items-index.json'),st=S.it,cnt={};I.items.forEach(r=>{const g=gOf(I.types[r[2]]);cnt[g]=(cnt[g]||0)+1});
@@ -776,7 +784,7 @@ async function itemsView(bar,out){const I=await dget('items-index.json'),st=S.it
 async function itemDetail(I,r){const [u,n,ti,sub,sz,gr,mi]=r,t=I.types[ti],body=modal(n,ldEl('Carico i dettagli…'));let d;
  try{d={...((await dget('items/'+t.replace(/[^A-Za-z0-9_]/g,'_')+'.json'))[u]||{})}}catch(e){return dfail(body,e)}
  const desc=d.description;delete d.description;const cn=d.className;delete d.className;delete d.sub;const ra=d.rarity;delete d.rarity;const rows=[];flat(d,'',rows,0);body.textContent='';
- body.append(tags(gOf(t),hum(t),sub&&hum(sub),mi&&I.mfr[mi-1],sz?'Taglia '+sz:'',gr>1?'Grado '+gr:'',ra),descBlock(desc),rows.length?kv(rows):el('p',{className:'mu',textContent:'Nessun dato tecnico per questo oggetto.'}),cn?el('p',{className:'mu',textContent:'Nome interno: '+cn}):null)}
+ body.append(tags(gOf(t),tName(t),sub&&hum(sub),mi&&I.mfr[mi-1],sz?'Taglia '+sz:'',gr>1?'Grado '+gr:'',ra),descBlock(desc),rows.length?kv(rows):el('p',{className:'mu',textContent:'Nessun dato tecnico per questo oggetto.'}),cn?el('p',{className:'mu',textContent:'Nome interno: '+cn}):null)}
 // ---- ships
 const KIND={ship:'Navi',ground:'Veicoli di terra'};
 async function shipsView(bar,out){const A=await dget('ships-index.json'),st=S.sh,careers=[...new Set(A.map(r=>r[3]).filter(Boolean))].sort(),mf=[...new Set(A.map(r=>r[2]).filter(Boolean))].sort();
@@ -794,9 +802,9 @@ async function shipDetail(r){const body=modal(r[1],ldEl('Carico i dettagli…'))
 // ---- blueprints
 async function bpView(bar,out){const B=await dget('blueprints-index.json'),st=S.bp,types=[...new Set(B.map(r=>r[2]).filter(Boolean))].sort(),mats=[...new Set(B.flatMap(r=>r[5]))].sort();
  const q=el('input',{type:'search',placeholder:'Cerca un blueprint…','aria-label':'Cerca',value:st.q,style:'flex:1 1 240px'}),row=el('div',{className:'row'},q);
- const apply=()=>{const t=st.q.toLowerCase();pager(out,B.filter(r=>(!st.t||r[2]===st.t)&&(!st.m||r[5].includes(st.m))&&(!st.d||r[4])&&(!t||mt(r[1].toLowerCase(),t))),r=>card(r[1],[hum(r[2]),r[3]&&hum(r[3])].filter(Boolean).join(' · '),[r[4]?'Disponibile subito':'Da sbloccare',...r[5].slice(0,3),r[5].length>3?'+'+(r[5].length-3):''],()=>bpDetail(r)),'blueprint')};
+ const apply=()=>{const t=st.q.toLowerCase();pager(out,B.filter(r=>(!st.t||r[2]===st.t)&&(!st.m||r[5].includes(st.m))&&(!st.d||r[4])&&(!t||mt(r[1].toLowerCase(),t))),r=>card(r[1],[tName(r[2]),r[3]&&hum(r[3])].filter(Boolean).join(' · '),[r[4]?'Disponibile subito':'Da sbloccare',...r[5].slice(0,3),r[5].length>3?'+'+(r[5].length-3):''],()=>bpDetail(r)),'blueprint')};
  q.oninput=(()=>{let tm;return()=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=q.value.trim();apply()},250)}})();
- row.append(el('select',{'aria-label':'Tipo',onchange:e=>{st.t=e.target.value;apply()}},el('option',{value:'',textContent:'Tutti i tipi'}),...types.map(t=>el('option',{value:t,textContent:hum(t),selected:st.t===t}))),el('select',{'aria-label':'Materiale',onchange:e=>{st.m=e.target.value;apply()}},el('option',{value:'',textContent:'Qualsiasi materiale'}),...mats.map(t=>el('option',{value:t,textContent:'Usa '+t,selected:st.m===t}))),el('select',{'aria-label':'Disponibilità',onchange:e=>{st.d=e.target.value;apply()}},el('option',{value:'',textContent:'Tutti'}),el('option',{value:'1',textContent:'Solo disponibili subito',selected:!!st.d})));bar.append(row);apply()}
+ row.append(el('select',{'aria-label':'Tipo',onchange:e=>{st.t=e.target.value;apply()}},el('option',{value:'',textContent:'Tutti i tipi'}),...types.map(t=>el('option',{value:t,textContent:tName(t),selected:st.t===t}))),el('select',{'aria-label':'Materiale',onchange:e=>{st.m=e.target.value;apply()}},el('option',{value:'',textContent:'Qualsiasi materiale'}),...mats.map(t=>el('option',{value:t,textContent:'Usa '+t,selected:st.m===t}))),el('select',{'aria-label':'Disponibilità',onchange:e=>{st.d=e.target.value;apply()}},el('option',{value:'',textContent:'Tutti'}),el('option',{value:'1',textContent:'Solo disponibili subito',selected:!!st.d})));bar.append(row);apply()}
 const reqL=n=>{if(n.k)return el('li',{textContent:n.name+' × '+(n.k==='resource'?n.q+' SCU':n.q)+(n.min?'  (qualità minima '+n.min+')':'')});const li=el('li',{});if(n.g){li.append(el('b',{textContent:n.g+(n.n>1?' ×'+n.n:'')}));(n.mods||[]).forEach(m=>li.append(el('div',{className:'mu',textContent:'Influenza: '+m.name+(m.q0!=null?' ('+qRng(m)+')':'')})))}const ul=el('ul',{});(n.c||[]).forEach(c=>ul.append(reqL(c)));li.append(ul);return li};
 async function bpDetail(r){const body=modal(r[1],ldEl('Carico la ricetta…'));let d;try{d=(await dget('blueprints.json'))[r[0]]}catch(e){return dfail(body,e)}if(!d)return dfail(body,'blueprint non trovato');body.textContent='';
  const pools=(d.pools||[]).map(poolName);
@@ -808,7 +816,7 @@ async function bpDetail(r){const body=modal(r[1],ldEl('Carico la ricetta…'));l
 const KM={ship:'Nave',hand:'A mano (FPS)',roc:'Veicolo ROC',vehicle:'Veicolo'};
 async function miView(bar,out){const OR=(await dget('mining.json')).ores,st=S.mi,rows=Object.entries(OR).map(([k,v])=>[k,cap(k),v.belts.length,(v.signatures||[]).join(' / ')]).sort((a,b)=>a[1].localeCompare(b[1]));
  const q=el('input',{type:'search',placeholder:'Cerca un minerale…','aria-label':'Cerca',value:st.q,style:'flex:1 1 240px'});
- const apply=()=>{const t=st.q.toLowerCase();pager(out,rows.filter(r=>!t||mt(r[1].toLowerCase(),t)),r=>card(r[1],(r[3]?'Signature '+r[3]+' · ':'')+(r[2]?'Presente in '+r[2]+' punti di estrazione':'Nessun punto di estrazione noto'),[],()=>oreInfo(r[0],true)),'minerali')};
+ const apply=()=>{const t=st.q.toLowerCase();pager(out,rows.filter(r=>!t||mt(r[1].toLowerCase(),t)),r=>card(r[1],(r[3]?'Signature '+r[3]+' · ':'')+(r[2]?'Presente in '+plur(r[2],'punto','punti')+' di estrazione':'Nessun punto di estrazione noto'),[],()=>oreInfo(r[0],true)),'minerali')};
  q.oninput=()=>{st.q=q.value.trim();apply()};bar.append(el('div',{className:'row'},q));apply()}
 // scanner signature (game data): one rock = sig, the radar adds up nearby rocks. cl = [cluster probability, min rocks, max rocks]
 const SIGX=6,sigN=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
@@ -834,7 +842,7 @@ async function oreInfo(name,sig){const body=modal(cap(name),skelEl(3));const dc=
    oth?el('p',{className:'mu',textContent:'Se la roccia è di un altro minerale, lo scanner mostra la signature di quella roccia: '+cap(key)+' è tra i minerali che contiene.'}):null,
    dep?el('p',{className:'mu',textContent:'A mano (3.000) e con il veicolo (4.000) la signature è uguale per tutti i minerali: indica il deposito, non il minerale.'}):null))}
  else if(o.signatures&&o.signatures.length)body.append(el('p',{className:'sigbox'},el('b',{textContent:'Signature riportate dalla community: '}),el('span',{textContent:o.signatures.join(' / ')})),el('p',{className:'mu',textContent:'Nei dati del gioco non ci sono punti di estrazione per questo materiale: confronta il valore con lo scanner in gioco.'}));
- Object.entries(by).forEach(([sy,l])=>body.append(el('div',{className:'sec'},el('h3',{textContent:sy&&sy!=='null'?sy:'Altri luoghi'}),el('span',{textContent:plur(l.length,'luogo','luoghi')})),stk(el('table',{className:'kv wide orl'},el('tr',{},...['Luogo','Roccia','Tipo','Signature','Probabilità','% di materiale'].map(h=>el('th',{textContent:h}))),...l.map(b=>el('tr',{},el('td',{textContent:b.place||''}),el('td',{textContent:hum(String(b.rock||'').replace(/^MineableRock_/,''))}),el('td',{textContent:(KM[b.kind]||hum(b.kind))+(b.tier?' · '+b.tier:'')}),el('td',{textContent:b.sig?sigN(b.sig)+(b.cl&&b.cl[2]>1?' (fino a ×'+b.cl[2]+')':''):''}),el('td',{textContent:b.spawnShare!=null?String(Math.round(b.spawnShare*1000)/1000):''}),el('td',{textContent:b.minPercent!=null?b.minPercent+'–'+b.maxPercent+'%':''})))))))}
+ Object.entries(by).forEach(([sy,l])=>body.append(el('div',{className:'sec'},el('h3',{textContent:sy&&sy!=='null'?sy:'Altri luoghi'}),el('span',{textContent:plur(l.length,'luogo','luoghi')})),stk(el('table',{className:'kv wide orl'},el('tr',{},...['Luogo','Roccia','Tipo','Signature','Probabilità','% di materiale'].map(h=>el('th',{textContent:h}))),...l.map(b=>el('tr',{},el('td',{textContent:b.place||''}),el('td',{textContent:hum(String(b.rock||'').replace(/^MineableRock_/,''))}),el('td',{textContent:(KM[b.kind]||hum(b.kind))+(b.tier?' · '+b.tier:'')}),el('td',{textContent:b.sig?sigN(b.sig)+(b.cl&&b.cl[2]>1?' (fino a ×'+b.cl[2]+')':''):''}),el('td',{textContent:b.spawnShare!=null?nf(b.spawnShare):''}),el('td',{textContent:b.minPercent!=null?b.minPercent+'–'+b.maxPercent+'%':''})))))))}
 // ---------- translation to Italian (on request) ----------
 const TRC=(()=>{try{return JSON.parse(localStorage.getItem('bh_tr')||'{}')}catch(e){return{}}})();
 const trSave=()=>{try{const k=Object.keys(TRC);if(k.length>300)k.slice(0,120).forEach(x=>delete TRC[x]);localStorage.setItem('bh_tr',JSON.stringify(TRC))}catch(e){}};
@@ -865,7 +873,7 @@ async function compView(bar,out){const C=await dget('components-index.json'),st=
  const apply=()=>{const t=st.q.toLowerCase();pager(out,C.items.filter(r=>(st.c===''||r[2]===+st.c)&&(st.z===''||r[3]===+st.z)&&(!st.m||C.mfr[r[5]-1]===st.m)&&(!t||mt(r[1].toLowerCase(),t)||(r[5]&&C.mfr[r[5]-1].toLowerCase().includes(t)))),r=>card(r[1],[C.cats[r[2]],r[5]&&C.mfr[r[5]-1]].filter(Boolean).join(' · '),[r[3]?'Taglia '+r[3]:'',r[4]>1?'Grado '+r[4]:'',...Object.entries(r[6]||{}).slice(0,2).map(([k,v])=>ks(k,v))],()=>compDetail(C,r)),'componenti')};
  const draw=()=>{chips.textContent='';[['','Tutti ('+C.items.length+')']].concat(C.cats.map((c,i)=>cnt[i]?[String(i),c+' ('+cnt[i]+')']:null).filter(Boolean)).forEach(([v,t])=>chips.append(el('button',{type:'button',className:'chip'+(st.c===v?' on':''),textContent:t,onclick:()=>{st.c=v;draw();apply()}})))};
  q.oninput=(()=>{let tm;return()=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=q.value.trim();apply()},250)}})();
- row.append(el('select',{'aria-label':'Taglia',onchange:e=>{st.z=e.target.value;apply()}},el('option',{value:'',textContent:'Tutte le taglie'}),...sizes.map(z=>el('option',{value:String(z),textContent:'Taglia '+z,selected:st.z===String(z)}))),el('select',{'aria-label':'Produttore',onchange:e=>{st.m=e.target.value;apply()}},el('option',{value:'',textContent:'Tutti i produttori'}),...C.mfr.map(m=>el('option',{value:m,textContent:m,selected:st.m===m}))));
+ row.append(el('select',{'aria-label':'Taglia',onchange:e=>{st.z=e.target.value;apply()}},el('option',{value:'',textContent:'Tutte le taglie'}),...sizes.map(z=>el('option',{value:String(z),textContent:z?'Taglia '+z:'Senza taglia',selected:st.z===String(z)}))),el('select',{'aria-label':'Produttore',onchange:e=>{st.m=e.target.value;apply()}},el('option',{value:'',textContent:'Tutti i produttori'}),...C.mfr.map(m=>el('option',{value:m,textContent:m,selected:st.m===m}))));
  bar.append(chips,row);draw();apply()}
 // stats where the comparison makes sense: 1 = higher is better, -1 = lower is better
 const CMP={hp:1,mass:-1,em:-1,ir:-1,power:-1,powerOutput:1,coolantOutput:1,MaxShieldHealth:1,MaxShieldRegen:1,DownedRegenDelay:-1,DamagedRegenDelay:-1,driveSpeed:1,quantumFuelRequirement:-1,spoolUpTime:-1,cooldownTime:-1,jammerRange:1,lockTime:-1,lockRangeMax:1,linearSpeed:1};
@@ -1018,11 +1026,12 @@ function msT(){if(msFor&&(!isAdm(me)||!M[msFor]||msFor===me.id))msFor=null;const
  // save half a second after the last change; "wait" keeps unsaved entries so a redraw cannot replace them with old values
  const wait={},cancel=k=>{clearTimeout(tm[k]);delete wait[k]},save=k=>{const r=mine[k];cancel(k);if(!r)return;wait[k]=r;tm[k]=setTimeout(()=>{delete wait[k];stockSet(k,r.n,r.c,r.q>0?r.q:0,U)},500)};
  const del=(k,r)=>{cancel(k);const q=r.q>0?r.q:(+(ST.find(y=>y.user_id===U&&y.item_id===k)||{}).qty||0);delete mine[k];drawOwn();stockDel(k,r.n,r.c,q,U)};
- const jump=el('button',{type:'button',className:'btn ghost jump',onclick:()=>hh.scrollIntoView({behavior:'smooth',block:'start'})}),hh=el('div',{className:'sec'},el('h3',{textContent:oth?'Nell’hangar di '+who:'Nel mio hangar'}),el('span',{textContent:'tocca il cestino per eliminare'}));
+ const jump=el('button',{type:'button',className:'btn ghost jump',onclick:()=>hh.scrollIntoView({behavior:'smooth',block:'start'})}),hh=el('div',{className:'sec'},el('h3',{textContent:oth?'Nell’hangar di '+who:'Nel mio hangar'}),el('span',{textContent:'il cestino elimina la voce'}));
  const drawOwn=()=>{own.textContent='';Object.entries(mine).filter(([,r])=>r.q>0).sort((a,b)=>a[1].c.localeCompare(b[1].c)||a[1].n.localeCompare(b[1].n)).forEach(([k,r])=>{
-   const inp=el('input',{type:'number',min:0,step:'any',value:r.q,'aria-label':'Quantità '+r.n,oninput:e=>{r.q=parseFloat(e.target.value)||0;save(k)},onchange:()=>{if(!(r.q>0)){delete mine[k];drawOwn()}}});
+   const inp=el('input',{type:'number',min:0,step:'any',value:r.q,'aria-label':'Quantità '+r.n,// an emptied field is not a zero: nothing is saved until a number is typed (on change the old value comes back)
+   oninput:e=>{if(e.target.value.trim()==='')return;r.q=parseFloat(e.target.value)||0;save(k)},onchange:e=>{if(e.target.value.trim()===''){e.target.value=r.q;return}if(!(r.q>0)){delete mine[k];drawOwn()}}});
    own.append(el('div',{className:'it'},pic(k,nm(k)),el('div',{},r.n,el('div',{className:'mu',textContent:r.c+(loanTxt(U,k)?' · in prestito: '+loanTxt(U,k):'')})),el('div',{className:'qc'},inp,delBtn('Elimina dal magazzino: '+r.n,()=>del(k,r)))))});
-  const n=own.children.length;jump.hidden=!n;jump.textContent='Quello che hai: '+plur(n,'voce','voci')+' — modifica o elimina ↓';
+  const n=own.children.length;jump.hidden=!n;jump.textContent=(oth?'Nel magazzino di '+who:'Quello che hai')+': '+plur(n,'voce','voci')+' — modifica o elimina ↓';
   if(!n)own.textContent=oth?who+' non ha ancora nulla in magazzino: usa “Aggiungi” qui sopra.':'Non hai ancora aggiunto nulla: usa “Aggiungi” qui sopra.';flush()};
  stockRedraw=()=>{for(const k in mine)delete mine[k];uSt().forEach(r=>mine[r.item_id]={n:r.name,c:r.cat,q:+r.qty});Object.assign(mine,wait);drawOwn()};
  const add=(sec,i,v)=>{if(!(v>0))return toast('Inserisci una quantità maggiore di zero.',1);const c=mine[i[0]],n=i[4]?i[4]+' · '+i[1]:i[1];const prima=c?c.q:0;if(c)c.q=num(c.q+v);else mine[i[0]]={n,c:sec.t,q:v};save(i[0]);drawOwn();
@@ -1030,11 +1039,12 @@ function msT(){if(msFor&&(!isAdm(me)||!M[msFor]||msFor===me.id))msFor=null;const
   toast('Aggiunto: '+n+' ×'+num(v),0,['Annulla',async()=>{cancel(i[0]);if(await stockSet(i[0],n,sec.t,prima,U)){stockRedraw();toast('Aggiunta annullata: '+n)}}])};
  const drawRes=()=>{res.textContent='';const sec=SEC.find(x=>x.id===sel.value),t=nrm(f.value);
   const line=(k,title,sub,extra,get)=>{const q=el('input',{type:'number',min:0,step:'any',value:1,'aria-label':'Quantità da aggiungere'});res.append(el('div',{className:'it'},pic(sec.id,k),el('div',{},title,sub?el('div',{className:'mu',textContent:sub}):null,extra),el('div',{className:'qc'},q,el('button',{className:'btn',textContent:'Aggiungi',onclick:()=>add(sec,get(),parseFloat(q.value))}))))};
-  if(sec.id==='m')[...new Set(sec.i.map(i=>i[4]))].filter(m=>!t||nrm(m).includes(t)).slice(0,40).forEach(m=>{const qs=sec.i.filter(i=>i[4]===m),qsel=el('select',{},...qs.map(i=>el('option',{value:i[0],textContent:i[1]})));line(m,m,'Scegli la qualità:',el('div',{},qsel,' ',el('button',{className:'lv',type:'button',textContent:'Dove si trova ↗',onclick:()=>oreInfo(m)})),()=>qs.find(i=>i[0]===qsel.value))});
+  if(sec.id==='m')[...new Set(sec.i.map(i=>i[4]))].filter(m=>!t||nrm(m).includes(t)).slice(0,40).forEach(m=>{const qs=sec.i.filter(i=>i[4]===m),qsel=el('select',{'aria-label':'Qualità di '+m},...qs.map(i=>el('option',{value:i[0],textContent:i[1]})));line(m,m,'Scegli la qualità:',el('div',{},qsel,' ',el('button',{className:'lv',type:'button',textContent:'Dove si trova ↗',onclick:()=>oreInfo(m)})),()=>qs.find(i=>i[0]===qsel.value))});
   else sec.i.filter(i=>!t||nrm(i[1]).includes(t)).slice(0,40).forEach(i=>line(i[1],i[1],i[3],null,()=>i));
-  if(!res.children.length)res.textContent='Nessun risultato.';flush()};
+  const tot=sec.id==='m'?new Set(sec.i.filter(i=>!t||nrm(i[4]).includes(t)).map(i=>i[4])).size:sec.i.filter(i=>!t||nrm(i[1]).includes(t)).length;
+  if(!res.children.length)res.textContent='Nessun risultato.';else if(tot>40)res.append(el('p',{className:'mu',textContent:'… e altri '+(tot-40)+': scrivi parte del nome per trovarli.'}));flush()};
  sel.onchange=f.oninput=drawRes;
- show(oth?el('div',{className:'row'},el('button',{className:'btn ghost',type:'button',textContent:'← Profilo di '+who,onclick:async()=>{const id=U;await go('mem');viewM=id;msub='st';memT();window.scrollTo(0,0)}})):null,el('h2',{textContent:oth?'Magazzino di '+who:'Il mio magazzino'}),oth?el('div',{className:'mtwarn',role:'note'},el('b',{textContent:'Modifica da admin'}),el('span',{textContent:' Stai cambiando il magazzino di '+who+': le modifiche valgono subito e le vedono tutti.'})):el('p',{className:'mu',textContent:'Quello che aggiungi qui compare nel Magazzino di squadriglia e lo vedono tutti i membri. Solo tu e gli admin potete modificarlo.'}),jump,el('details',{open:true,className:'card'},el('summary',{textContent:'Aggiungi componenti e materiali'}),el('div',{className:'row',style:'margin-top:10px'},sel,f),res),hh,own);drawRes();drawOwn()}
+ show(oth?el('div',{className:'row'},el('button',{className:'btn ghost',type:'button',textContent:'← Profilo di '+who,onclick:async()=>{const id=U;await go('mem');if(tab!=='mem')return;viewM=id;msub='st';memT();window.scrollTo(0,0)}})):null,el('h2',{textContent:oth?'Magazzino di '+who:'Il mio magazzino'}),oth?el('div',{className:'mtwarn',role:'note'},el('b',{textContent:'Modifica da admin'}),el('span',{textContent:' Stai cambiando il magazzino di '+who+': le modifiche valgono subito e le vedono tutti.'})):el('p',{className:'mu',textContent:'Quello che aggiungi qui compare nel Magazzino di squadriglia e lo vedono tutti i membri. Solo tu e gli admin potete modificarlo.'}),jump,el('details',{open:true,className:'card'},el('summary',{textContent:'Aggiungi componenti e materiali'}),el('div',{className:'row',style:'margin-top:10px'},sel,f),res),hh,own);drawRes();drawOwn()}
 function mpT(){show(profileCard(),photoCard())}
 // ---------- squad hangar (read only) ----------
 const plN=()=>{const t={};PL.forEach(p=>t[p.item_id]=num((t[p.item_id]||0)+ +p.qty));return t};
@@ -1048,8 +1058,8 @@ function qDist(lots){const t=QTIERS.map(([min,label],i)=>({label,color:qCol(min)
 function orgT(){const sel=el('select',{id:'o-cat','aria-label':'Categoria'},el('option',{value:'',textContent:'Tutte le categorie'}),...CAT.s.map(s=>el('option',{textContent:s.t}))),ms=el('select',{id:'o-mem','aria-label':'Membro'},el('option',{value:'',textContent:'Tutti i membri'}),...memOpts()),f=el('input',{type:'search',id:'o-f',placeholder:'Cerca…','aria-label':'Cerca nel magazzino di squadriglia'}),box=el('div',{className:'card'}),pl=plN();
  sel.value=OF.s;f.value=OF.f;ms.value=orgM;
  let cur=[];const exp=el('button',{className:'btn ghost',type:'button',textContent:'Esporta CSV',title:'Scarica l’elenco filtrato, si apre con Excel',onclick:()=>{if(!cur.length)return toast('Nessun articolo da esportare.',1);
-   const q=v=>'"'+String(v).replace(/"/g,'""')+'"',rows=[['Articolo','Categoria','Totale','Da usare','Chi lo possiede']].concat(cur.map(x=>[x.n,x.c,String(num(x.t)).replace('.',','),pl[x.k]?String(pl[x.k]).replace('.',','):'',x.w.join(' · ')]));
-   const a=el('a',{href:URL.createObjectURL(new Blob(['﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'})),download:'magazzino-org-'+new Date().toISOString().slice(0,10)+'.csv'});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}});
+   const q=v=>{v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'},rows=[['Articolo','Categoria','Totale','Da usare','Chi lo possiede']].concat(cur.map(x=>[x.n,x.c,String(num(x.t)).replace('.',','),pl[x.k]?String(pl[x.k]).replace('.',','):'',x.w.join(' · ')]));
+   const a=el('a',{href:URL.createObjectURL(new Blob(['﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'})),download:'magazzino-squadriglia-'+new Date().toISOString().slice(0,10)+'.csv'});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}});
  const d=()=>{OF.s=sel.value;OF.f=f.value;orgM=ms.value;box.textContent='';const s=nrm(f.value),g={};
   ST.filter(r=>(!sel.value||r.cat===sel.value)&&(!ms.value||r.user_id===ms.value)).forEach(r=>{const x=g[r.item_id]=g[r.item_id]||{k:r.item_id,n:r.name,c:r.cat,t:0,w:[]};x.t+=+r.qty;const pr=loanTxt(r.user_id,r.item_id);x.w.push(hn(r.user_id)+': '+num(+r.qty)+(pr?' (in prestito '+pr+')':''))});
   cur=Object.values(g).filter(x=>!s||nrm(x.n+' '+x.c).includes(s)).sort((p,q)=>p.n.localeCompare(q.n));const mat={},mOf=k=>String(k).startsWith('m:')?k.slice(2).split('|')[0]:'';cur.forEach(x=>{const m=mOf(x.k);if(!m)return;const q=/Q (\d+)/.exec(x.k.split('|')[1]||'');(mat[m]=mat[m]||[]).push({q:q?+q[1]:null,qty:x.t})});
@@ -1061,14 +1071,14 @@ function orgT(){const sel=el('select',{id:'o-cat','aria-label':'Categoria'},el('
 // ---------- loans ----------
 // The lender records it here: it stays in their hangar but is committed. Used subtracts it, Returned just closes it.
 // button that asks for a second tap before changing quantities
-function twoTap(label,ask,cls,fn){let w=0,t;const b=el('button',{type:'button',className:cls,textContent:label,onclick:async()=>{if(!w){w=1;b.textContent=ask;t=setTimeout(()=>{w=0;b.textContent=label},4000);return}clearTimeout(t);b.disabled=true;await fn();b.disabled=false;w=0;b.textContent=label}});return b}
+function twoTap(label,ask,cls,fn){let w=0,t;const b=el('button',{type:'button',className:cls,textContent:label,onclick:async()=>{if(!w){w=1;b.textContent=ask;t=setTimeout(()=>{w=0;b.textContent=label},4000);return}clearTimeout(t);b.disabled=true;try{await fn()}finally{b.disabled=false;w=0;b.textContent=label}}});return b}
 const loanErr=e=>toast(e&&e.message||'Errore',1);
 async function loanAdd(rows){const r=await sb.from('loans').insert(rows.map(x=>({lender_id:me.id,status:'open',note:'',order_id:null,...x})));if(fail(r))return false;await loanLoad();return true}
-async function loanClose(l,out){const r=await sb.rpc('loan_close',{p_id:l.id,p_outcome:out});if(r.error)loanErr(r.error);else toast(out==='used'?'Segnato come usato: tolto dal magazzino':'Segnato come restituito');delete LT.stock;await load(['stock','logs']);stockRedraw()}
+async function loanClose(l,out){const r=await sb.rpc('loan_close',{p_id:l.id,p_outcome:out});if(r.error)loanErr(r.error);else toast(out==='used'?'Segnato come usato: tolto dal magazzino':'Segnato come restituito');delete LT.stock;try{await load(['stock','logs'])}catch(e){}stockRedraw()}
 async function loanCancel(l){if(fail(await sb.from('loans').delete().eq('id',l.id)))return;await loanLoad();stockRedraw();toast('Prestito annullato')}
 const loanWhen=d=>new Date(d||Date.now()).toLocaleDateString('it-IT',{day:'numeric',month:'long'});
 async function presT(){const head=[el('h2',{textContent:'Prestiti'}),el('p',{className:'mu',textContent:'Quando dai del materiale a un altro membro, segnalo qui. Resta nel tuo magazzino ma risulta impegnato, finché uno dei due preme «Usato» (viene tolto) o «Restituito».'})];
- if(!LT.stock)show(...head,skelEl(2));await load(['stock'],20000);if(tab!=='pres')return;
+ if(!LT.stock)show(...head,skelEl(2));try{await load(['stock'],20000)}catch(e){if(tab==='pres')show(...head,el('div',{className:'card err',textContent:'Impossibile leggere il magazzino: '+(e.message||e)}));return}if(tab!=='pres')return;
  if(!LOK)return show(...head,el('div',{className:'card',textContent:'Registro prestiti non raggiungibile: riprova tra poco.'}));
  const free=r=>num(Math.max(0,+r.qty-loanSum(loanOut(me.id,r.item_id)))),mine=myStock().filter(r=>free(r)>0).sort((a,b)=>a.name.localeCompare(b.name));
  const it=el('select',{id:'p-it','aria-label':'Materiale da prestare'},el('option',{value:'',textContent:mine.length?'Cosa hai dato…':'Il tuo magazzino è vuoto'}),...mine.map(r=>el('option',{value:r.item_id,textContent:r.name+' (liberi '+free(r)+')'}))),
@@ -1077,7 +1087,7 @@ async function presT(){const head=[el('h2',{textContent:'Prestiti'}),el('p',{cla
  const form=el('form',{className:'card',onsubmit:async e=>{e.preventDefault();const r=mine.find(x=>x.item_id===it.value),v=parseFloat(q.value);if(!r)return toast('Scegli cosa hai dato.',1);if(!to.value)return toast('Scegli a chi.',1);if(!(v>0))return toast('Inserisci una quantità maggiore di zero.',1);if(v>free(r)+1e-9)return toast('Ne hai liberi solo '+free(r)+'.',1);
    ok.disabled=true;const done=await loanAdd([{borrower_id:to.value,item_id:r.item_id,name:r.name,cat:r.cat,qty:v,note:note.value.trim()}]);ok.disabled=false;if(done){toast('Prestito segnato: '+r.name+' ×'+num(v)+' a '+hn(to.value));presT()}}},el('div',{className:'row'},it,to,q,note,ok));
  const row=(l,who,acts)=>el('div',{className:'it'},pic(l.item_id,nm(l.item_id)),el('div',{},l.name+'  ×'+num(+l.qty),el('div',{className:'mu',textContent:who+' · '+loanWhen(l.created_at)+(l.note?' · '+l.note:'')})),el('div',{className:'qc'},...acts));
- const acts=l=>[el('button',{type:'button',className:'btn ghost',textContent:'Restituito',onclick:()=>loanClose(l,'returned')}),twoTap('Usato','Togliere dal magazzino?','btn ghost',()=>loanClose(l,'used'))];
+ const acts=l=>[el('button',{type:'button',className:'btn ghost',textContent:'Restituito',onclick:e=>{e.currentTarget.disabled=true;loanClose(l,'returned')}}),twoTap('Usato','Togliere dal magazzino?','btn ghost',()=>loanClose(l,'used'))];
  const open=loanOpen(),given=open.filter(l=>l.lender_id===me.id),got=open.filter(l=>l.borrower_id===me.id),others=open.filter(l=>l.lender_id!==me.id&&l.borrower_id!==me.id),closed=LN.filter(l=>l.status!=='open').slice(0,20);
  const sec=(t,L,empty,mk)=>[el('div',{className:'sec'},el('h3',{textContent:t}),el('span',{textContent:String(L.length)})),el('div',{className:'card'},...(L.length?L.map(mk):[el('span',{className:'mu',textContent:empty})]))];
  stockRedraw=()=>{if(tab==='pres')presT()};
@@ -1097,11 +1107,13 @@ function useT(){const mine=myStock().filter(r=>r.qty>0).sort((a,b)=>a.name.local
    if(!r.length)lst.append(el('p',{className:'mu',style:'padding:10px',textContent:'Nessun risultato per “'+s.value+'”.'}));flush()};
   s.oninput=dl;pick.append(el('div',{className:'mu',textContent:'1. Scegli cosa stai per usare'}),s,lst);dl()};
  go1.onclick=async()=>{const v=parseFloat(q.value);if(!cur)return toast('Scegli prima un articolo dal tuo magazzino.',1);if(!(v>0))return toast('Inserisci una quantità maggiore di zero.',1);
-  if(fail(await sb.from('plans').insert({user_id:me.id,item_id:cur.item_id,name:cur.name,cat:cur.cat,qty:v,note:note.value.trim()})))return;await load(['plans']);toast('Aggiunto: '+cur.name);useT()};
+  go1.disabled=true;const x=await sb.from('plans').insert({user_id:me.id,item_id:cur.item_id,name:cur.name,cat:cur.cat,qty:v,note:note.value.trim()});go1.disabled=false;if(fail(x))return;try{await load(['plans'])}catch(e){}toast('Aggiunto: '+cur.name);useT()};
+ q.onkeydown=note.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go1.click()}};
  form.append(el('label',{},'2. Quantità',q),el('label',{style:'grid-column:span 2'},'Per cosa lo usi (facoltativo)',note),el('div',{},go1));
  const sorted=PL.slice().sort((a,b)=>a.created_at<b.created_at?1:-1),lm=el('div',{className:'card'}),lo=el('div',{className:'card'});
  sorted.forEach(p=>{const mineP=p.user_id===me.id,have=mineP&&sm[p.item_id]?+sm[p.item_id].qty:0,acts=el('div',{className:'qc'});
-  if(mineP)acts.append(el('button',{className:'btn',textContent:'Usato',title:'Scala dal magazzino, registra nel log e rimuove la voce',onclick:async()=>{if(fail(await sb.rpc('use_plan',{p_id:p.id})))return;await load(['stock','plans','logs']);toast('Scalato dal magazzino: '+p.name);useT()}}),el('button',{className:'btn ghost',textContent:'Annulla',title:'Rimuove la voce senza scalare',onclick:async()=>{if(fail(await sb.from('plans').delete().eq('id',p.id)))return;await load(['plans']);useT()}}));
+  if(mineP){const u=twoTap('Usato','Scalare dal magazzino?','btn',async()=>{if(fail(await sb.rpc('use_plan',{p_id:p.id})))return;try{await load(['stock','plans','logs'])}catch(e){}toast('Scalato dal magazzino: '+p.name);useT()});u.title='Scala dal magazzino, registra nel log e rimuove la voce';
+   acts.append(u,el('button',{type:'button',className:'btn ghost',textContent:'Annulla',title:'Rimuove la voce senza scalare',onclick:async e=>{const b=e.currentTarget;b.disabled=true;if(fail(await sb.from('plans').delete().eq('id',p.id))){b.disabled=false;return}try{await load(['plans'])}catch(e){}useT()}}))}
   (mineP?lm:lo).append(el('div',{className:'it'},pic(p.item_id,nm(p.item_id)),el('div',{},p.name+'  ×'+num(+p.qty),el('div',{className:'mu',textContent:(mineP?'':hn(p.user_id))+(p.note?(mineP?'':' · ')+p.note:'')+(mineP&&have<+p.qty?' · attenzione: nel magazzino ne hai solo '+num(have):'')})),acts))});
  if(!lm.children.length)lm.textContent='Non hai ancora segnato nulla.';if(!lo.children.length)lo.textContent='Nessun altro membro ha segnato materiali.';
  show(el('h2',{textContent:'Da usare'}),el('p',{className:'mu',textContent:'Segna quello che stai per usare, così gli altri lo vedono. Quando premi “Usato” la quantità viene tolta dal tuo magazzino, l’utilizzo finisce nel Log e la voce sparisce.'}),
@@ -1159,8 +1171,8 @@ function qShow(btn,r,plan,cr){if(qOpen&&qOpen._b===btn)return;qClose();const slo
  const qm=QM[qKey(r[0])],qmOk=qm&&qm.s.length===r[6].length?qm:null;T.append(el('tr',{},el('th',{textContent:'Qualità'}),el('th',{textContent:'Pezzi'}),...(nar?[el('th',{textContent:'Materiali per slot'})]:r[6].map((x,i)=>el('th',{textContent:sn(i)}))),...(qmOk&&!nar?[el('th',{textContent:'Rispetto al pezzo base'})]:[])));
  plan.forEach(g=>T.append(el('tr',{},el('td',{},qq(g.q),qMeter(g.q)),el('td',{className:'num',textContent:'× '+g.n}),
   ...(nar?[el('td',{className:'qsn'},...g.sq.map((x,i)=>el('div',{},el('span',{},qq(x.q)),el('div',{},sn(i)+' · '+x.m,qMeter(x.q)))),...(qmOk?[el('div',{className:'qcs'},...(qStats(qmOk,g.sq)||[]).map(x=>qChip(x)))]:[]))]:g.sq.map(x=>el('td',{className:'qsn'},x.m+' ',qq(x.q),qMeter(x.q)))),...(qmOk&&!nar?[el('td',{},el('div',{className:'qcs'},...(qStats(qmOk,g.sq)||[]).map(x=>qChip(x))))]:[]))));
- pop.append(el('button',{className:'x',type:'button','aria-label':'Chiudi',textContent:'×',onclick:qClose}),el('h4',{textContent:r[0]+' · '+[r[2],r[3]].filter(Boolean).join(' ')}),
-  el('div',{className:'mu',style:'font-size:13px',textContent:'Con il magazzino di squadriglia di adesso: '+tot+(tot===1?' pezzo craftabile':' pezzi craftabili')+', dai lotti migliori ai peggiori.'+(tot<cr?' Altri '+(cr-tot)+' non si possono fare: i lotti rimasti sono sotto la qualità minima richiesta da uno slot.':'')}),T);
+ pop.append(el('button',{className:'x',type:'button','aria-label':'Chiudi',textContent:'×',onclick:()=>{const b=qOpen&&qOpen._b;qClose();if(b&&b.focus)b.focus({preventScroll:true})}}),el('h4',{textContent:r[0]+' · '+[r[2],r[3]].filter(Boolean).join(' ')}),
+  el('div',{className:'mu',style:'font-size:13px',textContent:'Con il magazzino di squadriglia di adesso: '+tot+(tot===1?' pezzo craftabile':' pezzi craftabili')+', dai lotti migliori ai peggiori.'+(tot<cr?(cr-tot===1?' Un altro non si può fare':' Altri '+(cr-tot)+' non si possono fare')+': i lotti rimasti sono sotto la qualità minima richiesta da uno slot.':'')}),T);
  const best=plan[0],st0=best&&qStats(qmOk,best.sq),st=st0&&st0.filter(x=>x.b!=null);
  if(st&&st.length){const S=el('table',{className:'qst'});S.append(el('tr',{},...(nar?['Statistica','Base','Q '+best.q,'Diff.']:['Statistica','Pezzo base','Craftato Q '+best.q,'Differenza']).map(h=>el('th',{textContent:h}))));
   st.forEach(x=>{S.append(el('tr',{},el('td',{textContent:(QSL[x.k]||[x.k])[0]}),el('td',{className:'num',textContent:qFmt(x.k,x.b)}),el('td',{className:'num'},el('b',{textContent:qFmt(x.k,x.v)})),el('td',{},qChip(x,nar))))});
@@ -1211,13 +1223,13 @@ function qCell(r,cr,rows){const td=el('td'),plan=cr>0?qPlan(r,qSlots(r),rows):[]
 // OB = null if the table cannot be read (features stay hidden), otherwise the list of comparisons.
 let OB=null,OBp=null;
 async function obLoad(){try{const r=await sb.from('craft_observations').select('*').order('created_at',{ascending:false}).limit(300);OB=r.error?null:(r.data||[])}catch(e){OB=null}return OB}
-const obP=()=>OBp||(OBp=obLoad()),obSpec=r=>[r[2],r[3]].filter(Boolean).join(' · '),obFor=r=>(OB||[]).filter(o=>o.product===r[0]&&(o.spec||'')===obSpec(r)),sgn=n=>(n>0?'+':'')+n;
+const obP=()=>OBp||(OBp=obLoad().then(v=>{if(v==null)OBp=null;return v},e=>{OBp=null;throw e})),obSpec=r=>[r[2],r[3]].filter(Boolean).join(' · '),obFor=r=>(OB||[]).filter(o=>o.product===r[0]&&(o.spec||'')===obSpec(r)),sgn=n=>(n>0?'+':'')+n;
 function obSum(r){const L=obFor(r).filter(o=>o.obs_q!=null&&o.est_q!=null);if(!L.length)return '';const d=L.map(o=>o.obs_q-o.est_q);
  return L.length+(L.length===1?' confronto':' confronti')+' con il gioco: scarto medio sulla qualità '+sgn(Math.round(d.reduce((a,b)=>a+b,0)/d.length))+', in valore assoluto '+Math.round(d.reduce((a,b)=>a+Math.abs(b),0)/d.length)+'.'}
 async function obOpen(r,g){qClose();const body=modal('Com’è venuto: '+r[0],ldEl('Carico…'));await obLoad();body.textContent='';
  if(OB===null)return body.append(el('p',{className:'mu',textContent:'Confronto con il gioco non raggiungibile: riprova tra poco.'}));
  const qm=QM[qKey(r[0])],st=g&&qm&&qm.s.length===r[6].length?qStats(qm,g.sq):null,pp=st&&st.find(e=>e.k===PIPK),estP=pp?(pp.b!=null?pp.v:pp.add):null,lots=g?g.sq.map(x=>x.m+' Q '+(x.q==null?'n.d.':x.q)).join(', '):'';
- const iq=el('input',{type:'number',id:'ob-q',min:0,max:1000,step:1,placeholder:'0-1000'}),ip=el('input',{type:'number',id:'ob-p',min:-10,max:100,step:1,placeholder:'pip'}),it=el('input',{type:'text',id:'ob-t',maxLength:300,placeholder:'Es. integrità 680, velocità…'}),iv=el('input',{type:'text',id:'ob-v',maxLength:40,value:'LIVE 4.10.3'}),ok=el('button',{className:'btn',type:'submit',textContent:'Salva il confronto'});
+ const iq=el('input',{type:'number',id:'ob-q',min:0,max:1000,step:1,placeholder:'0-1000'}),ip=el('input',{type:'number',id:'ob-p',min:-10,max:100,step:1,placeholder:'pip'}),it=el('input',{type:'text',id:'ob-t',maxLength:300,placeholder:'Es. integrità 680, velocità…'}),iv=el('input',{type:'text',id:'ob-v',maxLength:40,value:'LIVE '+((((Object.values(QM).find(x=>x&&x.live)||{}).live)||{}).v||'4.10.3')}),ok=el('button',{className:'btn',type:'submit',textContent:'Salva il confronto'});
  body.append(el('p',{className:'mu',textContent:'La stima del sito'+(g&&g.q!=null?' era Q '+g.q:' non c’era')+(estP!=null?', '+estP+' pip':'')+(lots?' (lotti: '+lots+')':'')+'. Scrivi cosa hai visto nel gioco sul pezzo craftato: aiuta la squadriglia a capire se la stima è giusta.'}),
   el('form',{className:'frm',onsubmit:async e=>{e.preventDefault();const q=iq.value===''?null:Math.round(+iq.value),pi=ip.value===''?null:Math.round(+ip.value),tx=it.value.trim();
    if(q==null&&pi==null&&!tx)return toast('Scrivi almeno un valore visto nel gioco',1);if(q!=null&&!(q>=0&&q<=1000))return iq.focus();if(pi!=null&&!(pi>=-10&&pi<=100))return ip.focus();
@@ -1238,7 +1250,7 @@ function glCard(){if(GL===null)return null;const by={};GL.forEach(g=>{const k=g.
  if(!L.length){const e=emptyBox('cr','Nessun obiettivo ancora.','Scegli le ricette che vorresti: il sito dirà quali minerali cercare.','Scegli una ricetta',()=>go('craft'));e.className='empty in';return c.append(e),c}
  const t=orgTot(),need={},cnt={};L.forEach(x=>Object.entries(recNeed(x.r)).forEach(([m,q])=>{need[m]=num((need[m]||0)+q);cnt[m]=(cnt[m]||0)+1}));
  const miss=Object.keys(need).map(m=>({m,need:need[m],have:num(t[m]||0),miss:num(Math.max(0,need[m]-(t[m]||0))),n:cnt[m]})).filter(x=>x.miss>0).sort((a,b)=>b.n-a.n||b.miss-a.miss);
- c.append(el('ul',{},...L.map(x=>{const ow=bpOwnersOfName(x.r[0]);return el('li',{},el('b',{textContent:x.product+(x.spec?' · '+x.spec:'')}),' · ★ '+x.u.length+' ('+[...new Set(x.u)].map(hn).join(', ')+') · '+(ow.length?'può craftarlo: '+ow.map(hn).join(', '):'nessun blueprint posseduto')+' · craftabili ora: '+craftN(recNeed(x.r),t))})),
+ c.append(el('ul',{},...L.map(x=>{const ow=bpOwnersOfName(x.r[0],x.r[2]);return el('li',{},el('b',{textContent:x.product+(x.spec?' · '+x.spec:'')}),' · ★ '+x.u.length+' ('+[...new Set(x.u)].map(hn).join(', ')+') · '+(ow.length?'può craftarlo: '+ow.map(hn).join(', '):'nessun blueprint posseduto')+' · craftabili ora: '+craftN(recNeed(x.r),t))})),
   el('div',{className:'mu',style:'font-size:12px;font-weight:600;margin-top:8px',textContent:'Minerali da cercare (per tutti gli obiettivi, un pezzo ciascuno)'}),
   miss.length?el('ul',{},...miss.map(x=>el('li',{textContent:x.m+': mancano '+ordQty(x.miss,x.m)+' (servono '+ordQty(x.need,x.m)+', in magazzino '+ordQty(x.have,x.m)+') · per '+x.n+(x.n===1?' obiettivo':' obiettivi')}))):el('p',{className:'mu',style:'margin:4px 0 0',textContent:'Con il magazzino di adesso si possono fare tutti gli obiettivi.'}));return c}
 // ---------- craft planner ----------
@@ -1251,7 +1263,7 @@ function craftT(){const t={};stockFree().forEach(r=>{if(String(r.item_id).starts
  const tipi=[...new Set(CAT.c.map(r=>r[1]))],sel=el('select',{id:'c-t','aria-label':'Tipologia'},el('option',{value:'',textContent:'Tutte le tipologie'}),...tipi.map(x=>el('option',{textContent:x}))),f=el('input',{type:'search',id:'c-f',placeholder:'Cerca…','aria-label':'Cerca un prodotto'}),z=el('input',{type:'checkbox',id:'c-z'}),box=el('div',{className:'card sc cplw'});
  const d=()=>{const s=nrm(f.value),T=el('table'),rows=stockFree();let n=0;T.append(el('tr',{},...['Prodotto','Tipologia','Size · Grade','Classe','Priorità','Materiali (serve / squadriglia)','Craftabili','Qualità prevista'].map(x=>el('th',{textContent:x}))));
   CAT.c.forEach(r=>{if((sel.value&&r[1]!==sel.value)||(s&&!nrm(r[0]).includes(s)))return;const need=recNeed(r),ks=Object.keys(need),cr=craftN(need,t);if(z.checked&&!(cr>0))return;n++;
-   const mt=el('td');ks.forEach((k,j)=>mt.append(el('span',{className:(t[k]||0)>=need[k]?'ok':'bad',textContent:(j?' · ':'')+k+' '+need[k]+' '+UNIT(k,true)+' / '+(t[k]||0)})));
+   const mt=el('td');ks.forEach((k,j)=>mt.append(el('span',{className:(t[k]||0)>=need[k]?'ok':'bad',textContent:(j?' · ':'')+k+' '+num(need[k]).toLocaleString('it-IT')+' '+UNIT(k,true)+' / '+num(t[k]||0).toLocaleString('it-IT')})));
    T.append(el('tr',{},el('td',{},...(GL!==null?[glStar(r,d)]:[]),r[0]),el('td',{textContent:r[1]}),el('td',{textContent:[r[2],r[3]].filter(Boolean).join(' · ')}),el('td',{textContent:r[4]}),el('td',{textContent:r[5]}),mt,el('td',{className:cr>0?'num':'',textContent:cr}),qCell(r,cr,rows)))});box.textContent='';if(n)T.classList.add('cpl');box.append(n?stk(T):el('p',{className:'mu',style:'margin:0',textContent:z.checked?'Con le scorte attuali del magazzino di squadriglia non si può craftare nulla.':'Nessun prodotto trovato.'}))};
  sel.onchange=f.oninput=z.onchange=d;if(!QBP)qLoad().then(()=>{if(box.isConnected)d()}).catch(()=>{});glLoad().then(()=>{if(box.isConnected)d()});pipCheck();show(el('h2',{textContent:'Craft Planner'}),el('p',{className:'mu',textContent:'I fabbisogni sommano tutte le qualità del minerale nel magazzino della squadriglia. Premi il tasto ⓘ nella colonna Qualità prevista per vedere a che qualità verrebbe ogni pezzo.'+(RSV.length?' I lotti prenotati per gli ordini di gruppo non sono contati.':'')}),el('div',{className:'row'},sel,f,el('label',{},z,' solo craftabili')),box);d()}
 // ---------- pip tier alert ----------
@@ -1261,7 +1273,7 @@ const PIPK='itemresource_powergeneration',pipId=r=>r[0]+(r[2]?' '+r[2]:'');
 function pipNow(){const o={};CAT.c.forEach(r=>{const qm=QM[qKey(r[0])];if(!qm||qm.s.length!==r[6].length||!qm.s.some(x=>x.m.some(m=>m[0]===PIPK)))return;
  let best=null;qPlan(r,qSlots(r),ST).forEach(g=>{const x=(qStats(qm,g.sq)||[]).find(e=>e.k===PIPK);if(x){const v=x.b!=null?x.v:x.add;if(best==null||v>best)best=v}});if(best!=null)o[pipId(r)]=best});return o}
 const pipLS=(k,v)=>{const key='bh'+k+'_'+me.id;try{if(v===undefined)return JSON.parse(localStorage.getItem(key)||'null');localStorage.setItem(key,JSON.stringify(v))}catch(e){return null}};
-async function pipCheck(fromSave){if(!me||!CAT)return;try{await qLoad()}catch(e){return}const now=pipNow(),prev=pipLS('pip');pipLS('pip',now);if(!prev)return;
+async function pipCheck(fromSave){if(!me||!CAT)return;try{await qLoad()}catch(e){return}const now=pipNow(),prev=pipLS('pip');pipLS('pip',prev?Object.fromEntries(Object.entries(now).map(([k,v])=>[k,prev[k]!=null?Math.max(v,prev[k]):v])):now);if(!prev)return;
  const up=Object.keys(now).filter(k=>prev[k]!=null&&now[k]>prev[k]).map(k=>({p:k,a:prev[k],b:now[k],t:Date.now()}));if(!up.length)return;
  const L=(pipLS('pipn')||[]).filter(x=>!up.some(u=>u.p===x.p));pipLS('pipn',[...up,...L].slice(0,8));
  toast((fromSave?'Il tuo lotto porta ':'Salto di pip: ')+up.map(u=>u.p+' a '+u.b+' pip (+'+(u.b-u.a)+')').join(', '));pipPaint()}
@@ -1288,14 +1300,16 @@ function ordPlan(r,n,own,oid){const slots=qSlots(r),P=ordPools(own,oid);
   for(const b of P[m]||[]){if(rem<=1e-6)break;if(mn&&!(b.q!=null&&b.q>=mn))continue;const u=Math.min(b.left,rem);if(u<=1e-9)continue;b.left-=u;rem-=u;picks.push({u:b.u,iid:b.iid,lab:b.lab,q:b.q,use:num(u),res:b.res});if(b.q==null)unk=true;else{w+=u;wq+=u*b.q}}
   return{m,g:(slots&&slots[i].g)||'Slot '+(i+1),need,mn,picks,miss:rem>1e-6?num(rem):0,q:unk||!w?null:Math.round(wq/w),qx:unk||!w?null:wq/w}})}
 async function ordDiscord(id,event){try{const r=await sb.functions.invoke('order-discord',{body:{order_id:id,event}});if(r&&r.data&&r.data.sent)toast(event==='new'?'Ordine annunciato anche su Discord':'Completamento annunciato su Discord')}catch(e){}}
-const bpCid=()=>{const c={};CAT.b.forEach(r=>c[nrm(r[1])]=r[0]);return c},bpOwnersOfName=n=>{const id=bpCid()[nrm(n)];return id?[...new Set(BP.filter(x=>x.bp_id===id).map(x=>x.user_id))]:[]};
-async function ordLoad(){await load(['stock']).catch(()=>{});const r=await sb.from('craft_orders').select('*').order('created_at',{ascending:false});if(r.error)throw r.error;OR=r.data||[];return OR}
+let BPC=null;const bpCid=()=>BPC||(BPC=CAT.b.reduce((c,r)=>{const k=qKey(r[1]);(c[k]=c[k]||[]).push(r);return c},{})),
+ bpIdOf=(n,sz)=>{const L=bpCid()[QALIAS[qKey(n)]||qKey(n)]||[];return(L.find(r=>sz&&String(r[3]).replace(/^S/,'')===String(sz).replace(/^S/,''))||L[0]||[])[0]},
+ bpOwnersOfName=(n,sz)=>{const id=bpIdOf(n,sz);return id?[...new Set(BP.filter(x=>x.bp_id===id).map(x=>x.user_id))]:[]};
+async function ordLoad(){await load(['stock'],5000).catch(()=>{});const r=await sb.from('craft_orders').select('*').order('created_at',{ascending:false});if(r.error)throw r.error;OR=r.data||[];return OR}
 async function ordAsk(o,r,u,picks,btn){const body='@'+hn(u)+', per l’ordine di craft «'+r[0]+' × '+o.qty+'» mi presteresti '+picks.map(x=>ordQty(x.use,x.m)+' di '+x.m+(x.q!=null?' Q '+x.q:'')).join(', ')+'? Grazie! (dagli Ordini di gruppo)';
  const res=await sb.from('chat').insert({user_id:me.id,body:body.slice(0,500)}).select().single();if(fail(res)){btn.disabled=false;return}chatAdd(res.data);toast('Richiesta inviata in chat a '+hn(u))}
 function ordCard(o){const r=ordRec(o),mine=o.user_id===me.id,boss=mine||isAdm(me),c=el('div',{className:'card ord'}),pl=r&&o.status!=='done'?ordPlan(r,o.qty,o.user_id,o.id):null;
  c.append(el('div',{className:'oh'},av(o.user_id,'sm'),el('div',{},el('h3',{textContent:o.product+(o.spec?' · '+o.spec:'')+' × '+o.qty}),el('div',{className:'mu',textContent:(mine?'Il tuo ordine':'Ordine di '+hn(o.user_id))+' · '+new Date(o.created_at||Date.now()).toLocaleDateString('it-IT',{day:'numeric',month:'long'})+(o.status==='done'?' · completato':'')}))));
  if(o.note)c.append(el('p',{style:'margin:4px 0',textContent:o.note}));
- if(r){const ow=bpOwnersOfName(r[0]);c.append(el('p',{className:'mu bpo',style:'font-size:13px;margin:4px 0',textContent:ow.length?'Può craftarlo (blueprint posseduto): '+ow.map(hn).join(', '):'Nessun membro ha ancora segnato questo blueprint.'}))}
+ if(r){const ow=bpOwnersOfName(r[0],r[2]);c.append(el('p',{className:'mu bpo',style:'font-size:13px;margin:4px 0',textContent:ow.length?'Può craftarlo (blueprint posseduto): '+ow.map(hn).join(', '):'Nessun membro ha ancora segnato questo blueprint.'}))}
  if(!r){c.append(el('p',{className:'mu',textContent:'Questo prodotto non è più nel catalogo.'}))}
  else if(pl){const T=el('table');
   T.append(el('tr',{},...['Slot','Serve','Lotti consigliati','Qualità dello slot'].map(h=>el('th',{textContent:h}))));
@@ -1315,14 +1329,14 @@ function ordCard(o){const r=ordRec(o),mine=o.user_id===me.id,boss=mine||isAdm(me
   else if(full)c.append(el('p',{className:'mu',style:'font-size:13px;margin:6px 0 0',textContent:(mine?'Bastano i tuoi lotti':'Bastano i lotti di '+hn(o.user_id))+': nessun prestito da chiedere.'}))}
  if(pl){const res=resBox(o,pl);if(res)c.append(res);
   if(pl.some(x=>x.miss))c.append(el('div',{className:'row',style:'margin-top:8px'},el('button',{className:'btn ghost',type:'button',textContent:'Organizza spedizione di mining',onclick:()=>tripOpen(o,r,pl)})))}
- if(boss){let w=0;const del=el('button',{className:'btn ghost',type:'button',textContent:'Elimina',onclick:async()=>{if(!w){w=1;del.textContent='Eliminare?';setTimeout(()=>{w=0;del.textContent='Elimina'},3000);return}if(fail(await sb.from('craft_orders').delete().eq('id',o.id)))return;OR=OR&&OR.filter(x=>x.id!==o.id);RSV=RSV.filter(x=>x.order_id!==o.id);ordRe()}});
+ if(boss){const del=twoTap('Elimina','Eliminare?','btn ghost',async()=>{if(fail(await sb.from('craft_orders').delete().eq('id',o.id)))return;OR=OR&&OR.filter(x=>x.id!==o.id);RSV=RSV.filter(x=>x.order_id!==o.id);ordRe()});
   c.append(el('div',{className:'row',style:'margin-top:8px'},o.status==='done'?el('button',{className:'btn ghost',type:'button',textContent:'Riapri',onclick:async e=>{const b=e.currentTarget;b.disabled=true;if(fail(await sb.from('craft_orders').update({status:'open'}).eq('id',o.id))){b.disabled=false;return}o.status='open';await resLoad();ordRe()}}):el('button',{className:'btn',type:'button',textContent:'Segna come fatto',onclick:async e=>{const b=e.currentTarget;b.disabled=true;if(fail(await sb.from('craft_orders').update({status:'done'}).eq('id',o.id))){b.disabled=false;return}o.status='done';await resLoad();ordDiscord(o.id,'done');ordRe()}}),del))}
  return c}
 async function ordT(){const head=[el('h2',{textContent:'Ordini di gruppo'}),el('p',{className:'mu',textContent:'Pubblica cosa vuoi craftare: il sito sceglie tra i magazzini di tutti i membri i lotti di qualità più alta e ti prepara le richieste di prestito da mandare in chat.'})];
- if(!OR){show(...head,skelEl(2));try{await Promise.all([ordLoad(),qLoad(),glLoad()])}catch(e){if(tab!=='ord')return;return show(...head,el('div',{className:'card',textContent:'Ordini non raggiungibili: '+e.message}))}if(tab!=='ord')return}
+ if(!OR){show(...head,skelEl(2));try{await Promise.all([ordLoad(),qLoad().catch(()=>{}),glLoad()])}catch(e){if(tab!=='ord')return;return show(...head,el('div',{className:'card',textContent:'Ordini non raggiungibili: '+e.message}))}if(tab!=='ord')return}
  const sel=el('select',{id:'o-p','aria-label':'Prodotto da craftare',required:true},el('option',{value:'',textContent:'Scegli il prodotto…'}));
  [...new Set(CAT.c.map(r=>r[1]))].forEach(t=>sel.append(el('optgroup',{label:t},...CAT.c.map((r,i)=>[r,i]).filter(([r])=>r[1]===t).map(([r,i])=>el('option',{value:i,textContent:r[0]+' · '+[r[2],r[3]].filter(Boolean).join(' ')})))));
- const qn=el('input',{type:'number',id:'o-n',min:1,max:50,step:1,value:1,'aria-label':'Pezzi',style:'max-width:110px'}),note=el('input',{type:'text',id:'o-note',maxLength:200,placeholder:'Nota (facoltativa)','aria-label':'Nota'}),ok=el('button',{className:'btn',type:'submit',textContent:'Pubblica ordine'}),dc=el('input',{type:'checkbox',id:'o-dc',checked:true});
+ const qn=el('input',{type:'number',id:'o-n',min:1,max:50,step:1,value:1,'aria-label':'Pezzi',title:'Pezzi',style:'max-width:110px'}),note=el('input',{type:'text',id:'o-note',maxLength:200,placeholder:'Nota (facoltativa)','aria-label':'Nota'}),ok=el('button',{className:'btn',type:'submit',textContent:'Pubblica ordine'}),dc=el('input',{type:'checkbox',id:'o-dc',checked:true});
  const form=el('form',{className:'card',onsubmit:async e=>{e.preventDefault();const r=CAT.c[+sel.value],n=Math.round(+qn.value);if(!sel.value||!r)return sel.focus();if(!(n>=1&&n<=50))return qn.focus();ok.disabled=true;
   const x=await sb.from('craft_orders').insert({user_id:me.id,product:r[0],spec:[r[2],r[3]].filter(Boolean).join(' · '),qty:n,note:note.value.trim()}).select().single();ok.disabled=false;if(fail(x))return;if(OR)OR.unshift(x.data);toast('Ordine pubblicato: '+r[0]+' × '+n);if(dc.checked)ordDiscord(x.data.id,'new');ordRe()}},
   el('div',{className:'row'},sel,qn,note,el('label',{title:'Manda un avviso nel canale Discord della squadriglia (se l’admin l’ha attivato)'},dc,' Annuncia su Discord'),ok));
@@ -1357,7 +1371,7 @@ function tripPlan(r,pl,O){const by={},lines=[],places=[],spot=b=>b.place+(b.syst
   lines.push('• '+name+': mancano '+ordQty(m.miss,name)+' · '+[...m.t].join(', ')+'\n  Dove: '+(L.length?L.map(b=>spot(b)+' · '+(KM[b.kind]||hum(b.kind||''))).join('; '):'non risulta nei dati di mining'))});
  return{lines,place:places.join(', ').slice(0,200)}}
 async function tripOpen(o,r,pl){const body=modal('Spedizione di mining',ldEl('Preparo la lista…'));let O;try{O=(await dget('mining.json')).ores}catch(e){return dfail(body,e)}
- const t=tripPlan(r,pl,O),ti=el('input',{type:'text',id:'tr-t',maxLength:120,'aria-label':'Titolo',value:('Mining per «'+r[0]+' × '+o.qty+'»').slice(0,120)}),dt=el('input',{type:'datetime-local',id:'tr-d','aria-label':'Data e ora'}),lo=el('input',{type:'text',id:'tr-l',maxLength:200,'aria-label':'Luogo',value:t.place,placeholder:'Luogo'}),
+ const t=tripPlan(r,pl,O),ti=el('input',{type:'text',id:'tr-t',maxLength:120,'aria-label':'Titolo',value:('Mining per «'+r[0]+' × '+o.qty+'»').slice(0,120)}),dt=el('input',{type:'datetime-local',id:'tr-d','aria-label':'Data e ora',value:tnWhen('21:00')}),lo=el('input',{type:'text',id:'tr-l',maxLength:200,'aria-label':'Luogo',value:t.place,placeholder:'Luogo'}),
   de=el('textarea',{id:'tr-n',maxLength:2000,rows:9,'aria-label':'Dettagli',value:('Materiali che mancano per l’ordine:\n'+t.lines.join('\n')+'\nA fine uscita aprite questo evento e premete «Dividi il bottino»: l’ordine si aggiorna da solo.').slice(0,2000)}),
   ok=el('button',{className:'btn',type:'submit',textContent:'Crea evento Mining'});
  body.textContent='';body.append(el('form',{className:'frm',onsubmit:async e=>{e.preventDefault();if(!ti.value.trim()||!dt.value)return toast('Titolo e data sono obbligatori',true);ok.disabled=true;
@@ -1366,15 +1380,15 @@ async function tripOpen(o,r,pl){const body=modal('Spedizione di mining',ldEl('Pr
 function bpCover(){const own={};BP.forEach(r=>(own[r.bp_id]=own[r.bp_id]||new Set()).add(r.user_id));
  const tot=CAT.b.length,cov=CAT.b.filter(r=>own[r[0]]).length,pc=tot?Math.round(cov*100/tot):0,byT={};CAT.b.forEach(r=>{const x=byT[r[2]]=byT[r[2]]||{n:0,c:0};x.n++;if(own[r[0]])x.c++});
  const mem=Object.values(M).filter(m=>m.approved).map(m=>({m,n:BP.filter(b=>b.user_id===m.id).length})).sort((a,b)=>b.n-a.n||a.m.handle.localeCompare(b.m.handle)),mx=Math.max(1,...mem.map(x=>x.n));
- const cid=bpCid(),none=CAT.c.filter(r=>{const id=cid[nrm(r[0])];return id&&!own[id]}),noBp=CAT.c.filter(r=>!cid[nrm(r[0])]).length;
+ const none=CAT.c.filter(r=>{const id=bpIdOf(r[0],r[2]);return id&&!own[id]}),noBp=CAT.c.filter(r=>!bpIdOf(r[0],r[2])).length;
  const bar=(a,b)=>el('div',{className:'cvb',role:'img','aria-label':a+' su '+b},el('i',{style:'width:'+(b?Math.round(a*100/b):0)+'%'}));
- return el('details',{className:'card bpc',open:true},el('summary',{},el('b',{textContent:'Copertura della squadriglia: '+cov+' blueprint su '+tot+' ('+pc+'%)'})),bar(cov,tot),
-  el('h3',{textContent:'Per tipologia'}),el('div',{className:'cg'},...Object.entries(byT).sort((a,b)=>a[0].localeCompare(b[0])).map(([t,x])=>el('div',{},el('span',{textContent:t}),el('b',{textContent:x.c+'/'+x.n}),bar(x.c,x.n)))),
+ return el('details',{className:'card bpc bpcv',open:true},el('summary',{},el('b',{textContent:'Copertura della squadriglia: '+cov+' blueprint su '+tot+' ('+pc+'%)'})),bar(cov,tot),
+  el('h3',{textContent:'Per tipologia'}),el('div',{className:'cg'},...Object.entries(byT).sort((a,b)=>a[0].localeCompare(b[0])).map(([t,x])=>el('div',{},el('span',{textContent:tName(t)}),el('b',{textContent:x.c+'/'+x.n}),bar(x.c,x.n)))),
   el('h3',{textContent:'Per membro'}),el('div',{className:'cg'},...mem.map(x=>el('div',{},el('span',{textContent:x.m.handle}),el('b',{textContent:String(x.n)}),bar(x.n,mx)))),
   el('h3',{textContent:'Craft Planner: prodotti che nessuno può craftare'}),
-  el('p',{className:'mu',style:'margin:0 0 4px',textContent:none.length?plur(none.length,'prodotto','prodotti')+' senza nessun blueprint tra i membri (clicca per cercarlo qui sotto).':'Ogni prodotto del Craft Planner ha almeno un membro che può craftarlo.'}),
+  el('p',{className:'mu',style:'margin:0 0 4px',textContent:none.length?plur(none.length,'prodotto','prodotti')+' senza nessun blueprint tra i membri (clicca un nome per cercarlo qui sotto).':'Ogni prodotto del Craft Planner ha almeno un membro che può craftarlo.'}),
   el('div',{className:'chips'},...none.slice(0,40).map(r=>el('button',{type:'button',className:'chip',textContent:r[0],onclick:()=>{const f=$('#b-f');if(f){f.value=r[0];f.oninput&&f.oninput();f.scrollIntoView({block:'center'})}}}))),
-  none.length>40?el('p',{className:'mu',textContent:'… e altri '+(none.length-40)+'.'}):null,noBp?el('p',{className:'mu',style:'font-size:12.5px',textContent:plur(noBp,'prodotto','prodotti')+' del Craft Planner non ha un blueprint nei dati di gioco.'}):null)}
+  none.length>40?el('p',{className:'mu',textContent:'… e altri '+(none.length-40)+'.'}):null,noBp?el('p',{className:'mu',style:'font-size:12.5px',textContent:plur(noBp,'prodotto','prodotti')+' del Craft Planner '+(noBp===1?'non ha':'non hanno')+' un blueprint nei dati di gioco.'}):null)}
 function bpT(){const own={};BP.forEach(r=>(own[r.bp_id]=own[r.bp_id]||[]).push(r.user_id));const mineS=new Set(BP.filter(r=>r.user_id===me.id).map(r=>r.bp_id));
  const tipi=[...new Set(CAT.b.map(r=>r[2]))].sort(),sel=el('select',{id:'b-t','aria-label':'Tipologia'},el('option',{value:'',textContent:'Tutte le tipologie'}),...tipi.map(x=>el('option',{textContent:x}))),f=el('input',{type:'search',id:'b-f',placeholder:'Cerca…','aria-label':'Cerca un blueprint'}),z=el('input',{type:'checkbox',id:'b-z'}),box=el('div',{className:'card sc'});
  const d=()=>{const s=nrm(f.value),T=el('table');T.append(el('tr',{},...['Blueprint','Tipologia','Size','Mio','Posseduto da'].map(x=>el('th',{textContent:x}))));let n=0;
@@ -1382,7 +1396,7 @@ function bpT(){const own={};BP.forEach(r=>(own[r.bp_id]=own[r.bp_id]||[]).push(r
    const ow=el('td'),paint=()=>{const l=others.map(hn);if(mineS.has(r[0]))l.unshift(hn(me.id));ow.textContent=l.length?l.join(', '):'NON POSSEDUTO';ow.className=l.length?'':'bad'};paint();
    // the checkbox also updates in-memory data so Home, profiles and the assistant see it at once
    const cb=el('input',{type:'checkbox',checked:mineS.has(r[0]),'aria-label':'Posseggo '+r[1],onchange:async e=>{const x=e.target.checked;e.target.disabled=true;const res=x?await sb.from('bp').insert({user_id:me.id,bp_id:r[0]}):await sb.from('bp').delete().eq('user_id',me.id).eq('bp_id',r[0]);e.target.disabled=false;if(fail(res)){e.target.checked=!x;return}
-    if(x){mineS.add(r[0]);BP.push({user_id:me.id,bp_id:r[0]})}else{mineS.delete(r[0]);BP=BP.filter(b=>!(b.user_id===me.id&&b.bp_id===r[0]))}paint()}});
+    if(x){mineS.add(r[0]);BP.push({user_id:me.id,bp_id:r[0]})}else{mineS.delete(r[0]);BP=BP.filter(b=>!(b.user_id===me.id&&b.bp_id===r[0]))}paint();const cv=$('main .bpcv');if(cv){const n=bpCover();n.open=cv.open;cv.replaceWith(n)}}});
    T.append(el('tr',{},el('td',{textContent:r[1]}),el('td',{textContent:r[2]}),el('td',{textContent:r[3]}),el('td',{},cb),ow))}
   box.textContent='';box.append(n?stk(T):el('p',{className:'mu',style:'margin:0',textContent:'Nessun blueprint trovato.'}));if(n>300)box.append(el('p',{className:'mu',textContent:'Mostrati i primi 300: usa la ricerca o i filtri.'}))};
  sel.onchange=f.oninput=z.onchange=d;show(el('h2',{textContent:'Blueprint'}),el('p',{className:'mu',textContent:'Spunta “Mio” sui blueprint che possiedi.'}),bpCover(),el('div',{className:'row'},sel,f,el('label',{},z,' solo non posseduti')),box);d()}
@@ -1416,7 +1430,7 @@ async function setT(){const head=[el('h2',{textContent:'Set di armatura'}),el('p
   const list=el('div',{className:'armm'},...Object.keys(need).sort().map(m=>{const have=num(t[m]||0),miss=num(Math.max(0,need[m]-have)),pc=Math.min(100,Math.round(have/need[m]*100));
    return el('div',{className:'am'},el('div',{className:'amh'},el('b',{textContent:m}),el('span',{className:'amx '+(miss?'bad':'ok'),textContent:miss?'mancano '+ordQty(miss,m):'✓ c’è'})),
     el('div',{className:'amb'+(miss?'':' full'),role:'img','aria-label':pc+'% di quello che serve'},el('i',{style:'width:'+pc+'%'})),el('div',{className:'mu',textContent:'in magazzino '+ordQty(have,m)+' · serve '+ordQty(need[m],m)}))}));
-  const cr=craftN(one,t);card.append(T,list,el('p',{className:cr>=armSel.n?'ok':'mu',textContent:'Con il magazzino di adesso si possono fare '+cr+' set'+(parts.some(p=>p!=='Zaino'&&armSel.off[p])?' con i pezzi scelti':' completi')+'.'}),
+  const cr=craftN(one,t);card.append(T,list,el('p',{className:cr>=armSel.n?'ok':'mu',textContent:'Con il magazzino di adesso '+(cr===1?'si può fare 1 set':'si possono fare '+cr+' set')+(parts.some(p=>p!=='Zaino'&&armSel.off[p])?' con i pezzi scelti':cr===1?' completo':' completi')+'.'}),
    el('div',{className:'mu',style:'font-size:12px;font-weight:600',textContent:'Chi ha il blueprint'}),el('ul',{},...on.map(p=>{const ow=bpOwnersOfName(g.p[p].name);return el('li',{textContent:p+' ('+g.p[p].name+'): '+(ow.length?ow.map(hn).join(', '):'nessuno')})})));out.append(card)};
  q.oninput=fill;sel.onchange=()=>{armSel.k=sel.value;armSel.off={Zaino:true};draw()};n.oninput=()=>{const v=Math.round(+n.value);if(v>=1&&v<=20){armSel.n=v;draw()}};
  fill();draw();show(...head,el('div',{className:'card'},el('div',{className:'row'},q,sel,n)),out)}
@@ -1428,12 +1442,13 @@ function gsIndex(){const L=[],add=(g,t,sub,f)=>L.push({g,t,sub,n:nrm(t+' '+(sub|
  CAT.b.forEach(r=>add('Blueprint',r[1],[r[2],r[3]].filter(Boolean).join(' · '),()=>openOrgBp(r[1])));
  Object.values(M).filter(m=>m.approved).forEach(m=>add('Membri',m.handle,m.ship||'',()=>go('mem').then(()=>openM(m.id))));
  return L}
-function gsOpen(){if($('#gsi'))return;const inp=el('input',{type:'search',id:'gsi',placeholder:'Cerca materiali, ricette, blueprint, membri, sezioni…','aria-label':'Cerca nel sito',autocomplete:'off',style:'width:100%'}),out=el('div',{className:'gso',role:'listbox','aria-label':'Risultati'}),idx=gsIndex();let cur=[],pos=0;
- const hi=()=>{[...out.querySelectorAll('[role=option]')].forEach((b,i)=>{b.classList.toggle('on',i===pos);b.setAttribute('aria-selected',String(i===pos));if(i===pos)b.scrollIntoView({block:'nearest'})})},
+function gsOpen(){if($('#gsi'))return;const inp=el('input',{type:'search',id:'gsi',placeholder:'Cerca materiali, ricette, blueprint, membri, sezioni…','aria-label':'Cerca nel sito',autocomplete:'off',role:'combobox','aria-controls':'gso','aria-expanded':'true','aria-autocomplete':'list',style:'width:100%'}),out=el('div',{className:'gso',id:'gso',role:'listbox','aria-label':'Risultati'}),idx=gsIndex();let cur=[],pos=0;
+ const hi=()=>{[...out.querySelectorAll('[role=option]')].forEach((b,i)=>{b.classList.toggle('on',i===pos);b.setAttribute('aria-selected',String(i===pos));if(!b.id)b.id='gso'+i;if(i===pos){b.scrollIntoView({block:'nearest'});inp.setAttribute('aria-activedescendant',b.id)}})},
  go1=x=>{closeModal();x.f()},
  run=()=>{const q=nrm(inp.value.trim());out.textContent='';cur=[];pos=0;if(q.length<2){out.append(el('p',{className:'mu',textContent:'Scrivi almeno due lettere. Scorciatoia: Ctrl+K (Cmd+K su Mac).'}));return}
   const ws=q.split(/\s+/),hits=idx.filter(x=>ws.every(w=>x.n.includes(w))).sort((a,b)=>(b.n.startsWith(q)-a.n.startsWith(q))||a.t.length-b.t.length),by={};hits.forEach(x=>{const l=by[x.g]=by[x.g]||[];if(l.length<5)l.push(x)});
   Object.entries(by).forEach(([g,l])=>{out.append(el('div',{className:'gh',textContent:g}));l.forEach(x=>{cur.push(x);out.append(el('button',{type:'button',role:'option',className:'gsr',onclick:()=>go1(x)},el('b',{textContent:x.t}),x.sub?el('span',{className:'mu',textContent:x.sub}):null))})});
+  if(!hits.length)out.append(el('p',{className:'mu',textContent:'Nessun risultato nel sito.'}));
   out.append(el('div',{className:'gh',textContent:'Cerca nel Database di gioco'}));Object.entries(VIEWS).forEach(([k,v])=>{const x={f:()=>openDb(k,inp.value.trim())};cur.push(x);out.append(el('button',{type:'button',role:'option',className:'gsr',onclick:()=>go1(x)},el('b',{textContent:'«'+inp.value.trim()+'» in '+v[0]})))});hi()};
  inp.oninput=run;inp.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(cur.length){pos=(pos+(e.key==='ArrowDown'?1:cur.length-1))%cur.length;hi()}}else if(e.key==='Enter'&&cur[pos]){e.preventDefault();go1(cur[pos])}};
  modal('Cerca nel sito',inp,out);run();inp.focus()}
@@ -1441,8 +1456,9 @@ const gsBtn=()=>{const b=el('button',{type:'button',className:'ub gsb',title:'Ce
 // ---------- hangar photos ----------
 const photoUrl=p=>sb.storage.from('hangar').getPublicUrl(p.path).data.publicUrl,byNew=(a,b)=>a.created_at<b.created_at?1:-1;
 function resizePhoto(f,max=1400){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);const k=Math.min(1,max/Math.max(i.width,i.height)),w=Math.max(1,Math.round(i.width*k)),h=Math.max(1,Math.round(i.height*k)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(i,0,0,w,h);c.toBlob(b=>b?ok(b):no(new Error('Immagine non convertibile')),'image/jpeg',.82)};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('Non riesco a leggere questa immagine: prova con un JPG o un PNG.'))};i.src=u})}
-function lightbox(p){const old=$('#lb');if(old)old.remove();const back=document.activeElement,k=e=>{if(e.key==='Escape'){e.stopImmediatePropagation();close()}},close=()=>{d.remove();document.removeEventListener('keydown',k,true);if(back&&back.focus)back.focus({preventScroll:true})},cb=el('button',{className:'btn ghost',type:'button',textContent:'Chiudi',onclick:close});
- const d=el('div',{id:'lb',className:'lb',role:'dialog','aria-modal':'true','aria-label':'Foto dell’hangar',onclick:e=>{if(e.target===d)close()}},el('img',{src:photoUrl(p),alt:p.caption||'Foto dell’hangar'}),el('div',{className:'lc'},el('span',{textContent:(p.caption?p.caption+' · ':'')+hn(p.user_id)}),cb));document.body.append(d);document.addEventListener('keydown',k,true);cb.focus({preventScroll:true})}
+let lbClose=null;
+function lightbox(p){if(lbClose)lbClose();const back=document.activeElement,k=e=>{if(e.key==='Escape'){e.stopImmediatePropagation();close()}},close=()=>{lbClose=null;d.remove();document.removeEventListener('keydown',k,true);if(back&&back.focus)back.focus({preventScroll:true})},cb=el('button',{className:'btn ghost',type:'button',textContent:'Chiudi',onclick:close});
+ const d=el('div',{id:'lb',className:'lb',role:'dialog','aria-modal':'true','aria-label':'Foto dell’hangar',onclick:e=>{if(e.target===d)close()}},el('img',{src:photoUrl(p),alt:p.caption||'Foto dell’hangar'}),el('div',{className:'lc'},el('span',{textContent:(p.caption?p.caption+' · ':'')+hn(p.user_id)}),cb));document.body.append(d);document.addEventListener('keydown',k,true);lbClose=close;cb.focus({preventScroll:true})}
 async function delPhoto(p){if(fail(await sb.from('photos').delete().eq('id',p.id)))return false;await sb.storage.from('hangar').remove([p.path]);PT=PT.filter(x=>x.id!==p.id);return true}
 function photoGrid(list,mine,redraw){const g=el('div',{className:'pg'});
  list.forEach(p=>{const c=el('div',{className:'pc'},el('span',{className:'mu',textContent:p.caption||(mine?'':hn(p.user_id))}));
@@ -1469,7 +1485,7 @@ function galT(){const ms=el('select',{id:'g-m','aria-label':'Filtra per membro'}
   ids.forEach(u=>{const l=PT.filter(p=>p.user_id===u).sort(byNew);box.append(el('div',{className:'sec',style:'align-items:center'},av(u,''),el('h3',{textContent:M[u].handle}),el('span',{textContent:l.length+' foto'}),el('button',{className:'btn ghost',type:'button',style:'margin-left:auto',textContent:'Apri profilo',onclick:async()=>{await go('mem');openM(u)}})),photoGrid(l,false,d))})};
  ms.onchange=d;show(el('h2',{textContent:'Hangar dei membri'}),el('p',{className:'mu',textContent:'Le foto degli hangar e delle flotte, raggruppate per membro. Clicca una foto per ingrandirla.'}),el('div',{className:'row'},ms),box);d()}
 let viewM='',msub='st';
-function openM(id){if(!M[id]||!M[id].approved)return;viewM=id;msub='st';memT();window.scrollTo(0,0)}
+function openM(id){if(tab!=='mem'||!M[id]||!M[id].approved)return;viewM=id;msub='st';memT();window.scrollTo(0,0)}
 function memberV(id){const m=M[id];if(!m){viewM='';return memT()}
  const sts=ST.filter(r=>r.user_id===id),bps=BP.filter(r=>r.user_id===id),lgs=LG.filter(r=>r.user_id===id).sort((a,b)=>a.created_at<b.created_at?1:-1),phs=PT.filter(p=>p.user_id===id).sort(byNew),bm=new Map(CAT.b.map(r=>[r[0],r])),
   f=el('input',{type:'search',placeholder:'Cerca…','aria-label':'Cerca',style:'flex:1 1 200px'}),body=el('div'),seg=el('div',{className:'seg',role:'group','aria-label':'Sezione del profilo'});
@@ -1495,11 +1511,11 @@ function memberV(id){const m=M[id];if(!m){viewM='';return memT()}
   el('div',{className:'stats',style:'max-width:none;margin:0 0 14px'},...[[sts.length,'articoli nel magazzino'],[bps.length,'blueprint'],[lgs.length,'utilizzi registrati']].map(([n,l])=>el('div',{className:'stat'},el('b',{textContent:n}),el('span',{textContent:l})))),
   seg,el('div',{className:'row'},f),body);draw()}
 function memT(){if(viewM)return memberV(viewM);const admin=isAdm(me),owner=isOwn(me),n={},p={};ST.forEach(r=>n[r.user_id]=(n[r.user_id]||0)+1);BP.forEach(r=>p[r.user_id]=(p[r.user_id]||0)+1);
- const redraw=async()=>{await load(['members']);nav();if(tab==='mem')memT()},act=async(id,patch)=>{if(!fail(await sb.from('members').update(patch).eq('id',id)))await redraw()},grid=el('div',{className:'mg'});
+ const redraw=async()=>{try{await load(['members'])}catch(e){toast('Aggiornamento dell’elenco non riuscito: ricarica la pagina.',1)}nav();if(tab==='mem')memT()},act=async(id,patch)=>{if(!fail(await sb.from('members').update(patch).eq('id',id)))await redraw()},grid=el('div',{className:'mg'});
  Object.values(M).filter(m=>m.approved).sort((a,b)=>a.handle.localeCompare(b.handle)).forEach(m=>{const c=el('div',{className:'qc'});
   c.append(el('button',{className:'btn ghost',textContent:'Apri profilo',onclick:()=>openM(m.id)}));
   // the owner is untouchable; admins manage plain members only; roles only by the owner
-  if(admin&&m.id!==me.id&&!isOwn(m)&&(owner||m.role==='member')){c.append(el('button',{className:'btn ghost',textContent:'Revoca',onclick:()=>act(m.id,{approved:false})}),owner?(m.role==='admin'?el('button',{className:'btn ghost',textContent:'Togli admin',onclick:()=>act(m.id,{role:'member'})}):el('button',{className:'btn ghost',textContent:'Rendi admin',onclick:()=>act(m.id,{role:'admin'})})):null)}
+  if(admin&&m.id!==me.id&&!isOwn(m)&&(owner||m.role==='member')){c.append(twoTap('Revoca','Revocare l’accesso?','btn ghost',()=>act(m.id,{approved:false})),owner?(m.role==='admin'?el('button',{className:'btn ghost',textContent:'Togli admin',onclick:()=>act(m.id,{role:'member'})}):el('button',{className:'btn ghost',textContent:'Rendi admin',onclick:()=>act(m.id,{role:'admin'})})):null)}
   const sp=specList(m);
   grid.append(el('div',{className:'card mc'},el('div',{className:'mt',role:m.approved?'button':'',tabIndex:m.approved?0:-1,title:m.approved?'Apri il profilo di '+m.handle:'',onclick:()=>openM(m.id),onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openM(m.id)}}},av(m.id,'lg'),el('div',{},el('h3',{textContent:m.handle}),el('span',{className:'pill '+(m.approved?'ok':'warn'),textContent:m.approved?roleTxt(m):'in attesa'}))),
    m.bio?el('p',{className:'bio',textContent:m.bio}):null,
@@ -1507,8 +1523,7 @@ function memT(){if(viewM)return memberV(viewM);const admin=isAdm(me),owner=isOwn
    m.ship?shipLine(m.ship):el('p',{className:'mu',style:'margin:0',textContent:'Nave preferita non scelta'}),
    el('p',{className:'mu',style:'margin:0',textContent:plur(n[m.id]||0,'voce','voci')+' nel magazzino · '+(p[m.id]||0)+' blueprint'}),c))});
  const pend=admin?Object.values(M).filter(m=>!m.approved).sort((a,b)=>a.created_at<b.created_at?1:-1):[];
- const reqs=pend.length?el('div',{className:'card req'},el('h2',{textContent:'Richieste di accesso ('+pend.length+')',style:'margin-top:0'}),el('p',{className:'mu',textContent:'Queste persone hanno fatto il login con Discord e aspettano la tua approvazione.'}),...pend.map(m=>{const rb=el('button',{className:'btn ghost',type:'button',textContent:'Rifiuta'});let w=0;
-  rb.onclick=async()=>{if(!w){w=1;rb.textContent='Rifiuta?';setTimeout(()=>{w=0;rb.textContent='Rifiuta'},3000);return}if(!fail(await sb.from('members').delete().eq('id',m.id)))await redraw()};
+ const reqs=pend.length?el('div',{className:'card req'},el('h2',{textContent:'Richieste di accesso ('+pend.length+')',style:'margin-top:0'}),el('p',{className:'mu',textContent:'Queste persone hanno fatto il login con Discord e aspettano la tua approvazione.'}),...pend.map(m=>{const rb=twoTap('Rifiuta','Rifiuta?','btn ghost',async()=>{if(!fail(await sb.from('members').delete().eq('id',m.id)))await redraw()});
   return el('div',{className:'it'},av(m.id,''),el('div',{},el('b',{textContent:m.handle}),el('div',{className:'mu',textContent:'Richiesta del '+new Date(m.created_at).toLocaleDateString('it-IT',{day:'numeric',month:'long'})})),el('div',{className:'qc'},el('button',{className:'btn',type:'button',textContent:'Approva',onclick:()=>act(m.id,{approved:true})}),rb))})):null;
  show(reqs,el('h2',{textContent:'Membri ('+Object.values(M).filter(m=>m.approved).length+')'}),grid)}
 // ---------- light / dark theme ----------
@@ -1535,7 +1550,7 @@ function openOrgBp(q){closeModal();go('bp').then(()=>{const f=$('#b-f');if(f){f.
 const P=(...k)=>el('p',{},...k),H=t=>el('h3',{textContent:t}),mats=(d)=>{const out=[];const w=(n)=>{if(n.k)out.push(n);else(n.c||[]).forEach(w)};const t=(d.tiers||[])[0];if(t&&t.req)w(t.req);return out};
 function oreWhere(O,name){const key=oreKey(O,name);if(!key)return '';const b=(O[key].belts||[]).filter(x=>x.place)[0];return b?b.place+(b.system?' ('+b.system+')':'')+' · '+(KM[b.kind]||hum(b.kind||'')):''}
 // answer: recipe of one or more pieces (an armor set or a single item)
-async function asRecipe(rows,label,D,more){const {BD,O}=D;await load(['members','stock','bp']).catch(()=>{});
+async function asRecipe(rows,label,D,more){const {BD,O}=D;await load(['members','stock','bp'],15000).catch(()=>{});
  const cid={};CAT.b.forEach(r=>cid[r[1].toLowerCase()]=r[0]);const owners=r=>{const id=cid[r[1].toLowerCase()];return id?BP.filter(x=>x.bp_id===id).map(x=>x.user_id):[]};
  const tot={},byP=rows.map(r=>({r,d:BD[r[0]]||{},ow:owners(r)}));let time=0,levels=1;
  byP.forEach(x=>{mats(x.d).forEach(m=>{const k=m.k+'|'+m.name;tot[k]=tot[k]||{k:m.k,name:m.name,q:0};tot[k].q=num(tot[k].q+(+m.q||0))});time+=((x.d.tiers||[])[0]||{}).time||0;levels=Math.max(levels,(x.d.tiers||[]).length)});
@@ -1545,7 +1560,7 @@ async function asRecipe(rows,label,D,more){const {BD,O}=D;await load(['members',
  const l1=el('li',{});l1.append(el('b',{textContent:'Il blueprint. '}));
  if(mine.length===byP.length)l1.append(rows.length>1?'Hai già tutti i blueprint del set tra i tuoi.':'Ce l’hai già tra i tuoi blueprint.');
  else{const parts=[];if(mine.length)parts.push('Tu hai: '+mine.map(x=>x.r[1]).join(', ')+'.');if(oth.length)parts.push('Li possiedono altri membri: '+oth.map(x=>x.r[1]+' ('+[...new Set(x.ow)].map(hn).join(', ')+')').join('; ')+'. Chiedi a loro di craftarlo o di passartelo.');
-  const dflt=byP.filter(x=>!x.ow.length&&x.d.default);if(dflt.length)parts.push((dflt.length===byP.length?'È':'Alcuni pezzi sono')+' disponibile fin dall’inizio nel gioco.');
+  const dflt=byP.filter(x=>!x.ow.length&&x.d.default);if(dflt.length)parts.push((dflt.length===byP.length?(byP.length>1?'Sono disponibili':'È disponibile'):'Alcuni pezzi sono disponibili')+' fin dall’inizio nel gioco.');
   if(none.length)parts.push('In squadriglia non lo possiede nessuno'+(rows.length>1?' per: '+none.map(x=>x.r[1]).join(', '):'')+'; si ottiene come ricompensa di missioni'+(none.some(x=>(x.d.rw||[]).length)?', ad esempio: '+[...new Set(none.flatMap(x=>(x.d.rw||[]).slice(0,2).map(y=>y[0])))].slice(0,3).join('; '):'')+'.');
   l1.append(parts.join(' '))}
  // 2 materials
@@ -1706,13 +1721,13 @@ async function aiTurn(text,status){const mark=AI.msgs.length,R=[];AI.msgs.push({
   const stop='Ho fatto troppi passaggi senza arrivare a una risposta: prova con una domanda più precisa.';AI.msgs.push({role:'assistant',content:stop});return{text:stop,R}}
  catch(e){AI.msgs.length=mark;throw e}}
 function aiWelcome(ask){const sug=['Cosa mi serve per craftare un set di armatura Palatino?','Dove conviene minare il Quantainium?','Cosa possiamo craftare adesso con il magazzino di squadriglia?','Quali missioni di trasporto pagano di più?','Confronta i quantum drive di taglia 2','Cosa è successo nella squadriglia nelle ultime due settimane?'];
- return el('div',{},P('Ciao '+(me&&me.handle||'')+'! Sono ',el('b',{textContent:'Event Horizon'}),', l’assistente IA della squadriglia. Leggo il database del gioco e i dati della squadriglia (magazzino, blueprint, membri, log) e ti rispondo in italiano.'),P(el('span',{className:'mu',textContent:'Prova a chiedermi:'})),el('div',{className:'row'},...sug.map(s=>abtn(s,()=>ask(s)))))}
+ return el('div',{},P('Ciao '+(me&&me.handle||'')+'! Sono ',el('b',{textContent:'Event Horizon'}),', l’assistente IA della squadriglia. Leggo il database del gioco e i dati della squadriglia (magazzino, blueprint, membri, log) e ti rispondo in italiano.'),P(el('span',{className:'mu',textContent:'Prova a chiedermi:'})),el('div',{className:'row'},...sug.map(s=>abtn(s,()=>AS.ask(s)))))}
 // mode picked by hand (ai/classic); automatic fallback to classic does not change it
 const asMode=m=>{AS.mode=m;try{localStorage.setItem('bhasmode',m)}catch(e){}};
 function aiSwitchNote(e){const c=e&&e.code;
  if(c==='limit')return aiOut();
  if(c==='quota')return'La quota IA gratuita di oggi è finita per tutta la squadriglia: ti ho passato all’assistente classico, che funziona anche senza IA. L’IA torna domani.';
- if(AI.off)return'L’IA non è disponibile ('+AI.off+'): ti ho passato all’assistente classico, che funziona anche senza IA.';
+ if(AI.off)return'L’IA non è disponibile ('+String(AI.off).replace(/\.$/,'')+'): ti ho passato all’assistente classico, che funziona anche senza IA.';
  return aiLeft()===0?aiOut():''}
 function openAs(pre){if(!aiOn())return openAsClassic(pre,CFG.AI&&AI.off?aiSwitchNote():'');if(AS.mode==='classic')return openAsClassic(pre);
  if(AI.orgOut===new Date().toISOString().slice(0,10))return openAsClassic(pre,aiSwitchNote({code:'quota'}));
@@ -1730,7 +1745,7 @@ function openAs(pre){if(!aiOn())return openAsClassic(pre,CFG.AI&&AI.off?aiSwitch
    // any other error: answer with the classic assistant anyway; the AI can be retried
    w.append(P(el('span',{className:'mu',textContent:'L’IA non ha risposto ('+(e.message||'errore')+'). Ecco la risposta dell’assistente classico (senza IA):'})));
    try{w.append(await asAnswer(t))}catch(x){}
-   w.append(el('div',{className:'row'},abtn('Riprova con l’IA',()=>ask(t),false)))}
+   w.append(el('div',{className:'row'},abtn('Riprova con l’IA',()=>AS.ask(t),false)))}
   AI.busy=false;send.disabled=false;w.scrollIntoView({block:'nearest'});if(!matchMedia('(pointer:coarse)').matches)inp.focus({preventScroll:true})};
  AS.ask=t=>ask(t);
  body.textContent='';if(AI.nodes.length)AI.nodes.forEach(d=>msgs.append(d));else bub(0,aiWelcome(ask));
@@ -1755,7 +1770,7 @@ function briefingCard(){if(!aiOn())return null;const box=el('div',{className:'ca
  let c=null;try{c=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
  if(AI.brief)gen();else if(c&&Date.now()-c.t<216e5)paint(c.txt,c.t);else box.append(h(),P(el('span',{className:'mu',textContent:'Un riassunto di cosa è successo nella squadriglia negli ultimi giorni e di cosa conviene fare, scritto dall’IA con i dati del sito.'})),el('div',{className:'row'},abtn('Genera il briefing',gen,false)));
  return box}
-function openAsClassic(pre,note){const body=modal('Assistente del sito'),msgs=el('div',{className:'asm'}),inp=el('input',{type:'text',placeholder:'Scrivi cosa devi fare, es. devo craftare una Palatino Raider Camo','aria-label':'Scrivi all’assistente',enterKeyHint:'send',autocomplete:'off'}),form=el('form',{className:'asf'},inp,el('button',{className:'btn',type:'submit',textContent:'Invia'}));
+function openAsClassic(pre,note){const body=modal('Assistente del sito'),msgs=el('div',{className:'asm',role:'log','aria-live':'polite'}),inp=el('input',{type:'text',placeholder:'Scrivi cosa devi fare, es. devo craftare una Palatino Raider Camo','aria-label':'Scrivi all’assistente',enterKeyHint:'send',autocomplete:'off'}),form=el('form',{className:'asf'},inp,el('button',{className:'btn',type:'submit',textContent:'Invia'}));
  const bub=(u,...k)=>{const d=el('div',{className:'asb'+(u?' u':'')},...k);msgs.append(d);AS.log.push(d);d.scrollIntoView({block:'nearest'});return d};
  const ask=async t=>{t=String(t).trim();if(!t)return;bub(1,t);const w=bub(0,el('span',{className:'mu',textContent:'Cerco nei dati del sito…'}));try{const r=await asAnswer(t);w.textContent='';w.append(r)}catch(e){w.textContent='';w.append(P('Qualcosa è andato storto ('+(e&&e.message||e)+'). Controlla che la cartella “data” sia stata caricata insieme al sito e riprova.'))}w.scrollIntoView({block:'nearest'})};
  AS.ask=t=>ask(t);
@@ -1807,7 +1822,7 @@ function chatToggle(v){CH.open=v===undefined?!CH.open:v;const p=$('#chatp'),f=$(
  if(had)(tc&&tc.offsetParent?tc:f).focus();
  if(tc){tc.classList.toggle('on',CH.open);tc.setAttribute('aria-expanded',String(CH.open))}if(tb&&tb.offsetHeight)document.documentElement.style.setProperty('--tbh',tb.offsetHeight+'px');
  if(CH.open){CH.sig='';chatPaint();const l=$('#chatl');l.scrollTop=l.scrollHeight;if(!matchMedia('(pointer:coarse)').matches)$('#chati').focus();chatLoad()}else chatBadge()}
-async function chatSend(){const i=$('#chati'),v=i.value.trim();if(!v||CH.busy)return;CH.busy=true;const r=await sb.from('chat').insert({user_id:me.id,body:v}).select().single();CH.busy=false;if(fail(r))return;if(i.value.trim()===v)i.value='';chatAdd(r.data);const l=$('#chatl');l.scrollTop=l.scrollHeight}
+async function chatSend(){const i=$('#chati'),v=i.value.trim();if(!v||CH.busy)return;CH.busy=true;const r=await sb.from('chat').insert({user_id:me.id,body:v}).select().single();CH.busy=false;if(fail(r))return;if(i.value.trim()===v)i.value='';chatAdd(r.data);const l=$('#chatl');if(l)l.scrollTop=l.scrollHeight}
 // ---------- new event alerts (realtime, like chat) ----------
 const EV={sub:null,n:0,next:null,bar:null,tick:null,poll:null,ids:new Set(),since:null,gen:0,seq:0,form:null};
 // Fallback: if realtime misses an event, the page polls every 30 seconds.
@@ -1819,13 +1834,13 @@ const evHH=()=>{const h=$('header');document.documentElement.style.setProperty('
 // starting point for the fallback poll: server time of the latest event, so the device clock does not matter
 function evSince(){const g=EV.gen;sb.from('events').select('created_at').order('created_at',{ascending:false}).limit(1).then(r=>{if(g===EV.gen)EV.since=(!r.error&&r.data&&r.data[0]&&r.data[0].created_at)||new Date().toISOString()})}
 function evInit(){if(EV.sub||!me)return;evSince();
- try{EV.sub=sb.channel('events-room').on('postgres_changes',{event:'*',schema:'public',table:'events'},p=>{if(p.eventType==='INSERT'&&p.new&&!EV.ids.has(p.new.id)){EV.ids.add(p.new.id);evNew(p.new)}evNext()}).subscribe()}catch(e){}
+ try{EV.sub=sb.channel('events-room').on('postgres_changes',{event:'*',schema:'public',table:'events'},p=>{if(p.eventType==='INSERT'&&p.new&&!EV.ids.has(p.new.id)){EV.ids.add(p.new.id);evNew(p.new)}else if(p.eventType!=='INSERT'&&tab==='ev')evT();evNext()}).subscribe()}catch(e){}
  if(!EV.bar){EV.bar=el('div',{id:'evcd',hidden:true},
   el('button',{type:'button',className:'evgo',title:'Apri la scheda Eventi',onclick:()=>go('ev')},el('span',{className:'evt'}),el('span',{className:'evr'})),
   // hidden until the next visit (phone only); a different event brings it back
   el('button',{type:'button',className:'evx',textContent:'×','aria-label':'Nascondi il conto alla rovescia',onclick:()=>{try{sessionStorage.setItem('bhevx',EV.next?EV.next.id:'')}catch(e){}EV.hid=EV.next&&EV.next.id;evPaint()}}));const h=$('header');if(h)h.after(EV.bar);else document.body.prepend(EV.bar);
   evHH();window.addEventListener('resize',evHH)}
- evNext();EV.tick=setInterval(evPaint,1000);EV.poll=setInterval(()=>{evNext();evPoll()},30000)}
+ evNext();EV.tick=setInterval(evPaint,1000);EV.poll=setInterval(()=>{if(document.hidden)return;evNext();evPoll()},30000)}
 async function evNext(){if(!me)return;const r=await sb.from('events').select('id,kind,title,starts_at').gte('starts_at',new Date(Date.now()-2*36e5).toISOString()).order('starts_at',{ascending:true}).limit(1);
  if(r.error)return;EV.next=(r.data&&r.data[0])||null;evPaint()}
 function evPaint(){const b=EV.bar;if(!b)return;const ev=EV.next;if(!ev){b.hidden=true;return}
@@ -1839,7 +1854,7 @@ function evNew(ev){if(!ev||ev.created_by===me.id)return;
  if(tab==='ev'){evT();return}
  EV.n++;nav();evPop(ev)}
 function evPop(ev){document.querySelectorAll('.evpop').forEach(x=>x.remove());
- const when=new Date(ev.starts_at).toLocaleString('it-IT',{timeZone:'Europe/Rome',dateStyle:'short',timeStyle:'short'}),
+ const when=new Date(ev.starts_at).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'}),
   d=el('div',{className:'evpop',role:'status'},
    el('b',{textContent:'Nuovo evento · '+(ev.kind==='mining'?'Mining':'Hauling')}),
    el('span',{textContent:ev.title+' · '+when+' · creato da '+hn(ev.created_by)}),
@@ -1946,10 +1961,10 @@ function crewLine(ev,yes){const box=el('div',{className:'crew'}),nm=r=>hn(r.memb
  [...new Set([...(EVROLES[ev.kind]||ROLES),...yes.map(r=>r.role).filter(Boolean)])].forEach(role=>{const s=crewSplit(ev,yes,role),full=s.n>0&&s.inn.length>=s.n;
   box.append(el('div',{className:'rl'+(s.inn.length?' on':'')+(full?' full':'')},el('div',{className:'rh'},el('b',{textContent:role}),s.n?el('i',{textContent:' '+s.inn.length+'/'+s.n}):null),el('small',{textContent:s.inn.map(nm).join(', ')||'manca'}),s.wait.length?el('small',{className:'wt',textContent:' · in attesa: '+s.wait.map(nm).join(', ')}):null))});
  const no=yes.filter(r=>!r.role);if(no.length)box.append(el('div',{className:'rl'},el('b',{textContent:'Senza ruolo'}),el('small',{textContent:no.map(nm).join(', ')})));return box}
-function crewPick(ev,row,yes){const fleet=[...new Set([...((M[me.id]&&M[me.id].fleet)||[]),row.ship].filter(Boolean))];
+function crewPick(ev,row,yes){const pm=M[me.id]||{},fleet=[...new Set([...(pm.fleet||[]),pm.ship,row.ship].filter(Boolean))];
  const mk=(k,label,first,list,lab)=>{const s=el('select',{id:'crew-'+k+'-'+ev.id,'aria-label':label+' per '+ev.title,onchange:async()=>{s.disabled=true;const v=s.value||null,q=()=>sb.from('event_rsvp').update(k==='role'?{role:v,role_at:v?new Date().toISOString():null}:{[k]:v}).eq('event_id',ev.id).eq('member_id',me.id);let r=await q();
   // database not migrated yet (no role_at column): save the role alone
-  if(r.error&&k==='role')r=await sb.from('event_rsvp').update({role:v}).eq('event_id',ev.id).eq('member_id',me.id);s.disabled=false;if(!fail(r))evT()}},el('option',{value:'',textContent:first}),...list.map(v=>el('option',{value:v,textContent:lab?lab(v):v})));s.value=row[k]||'';return s};
+  if(r.error&&k==='role')r=await sb.from('event_rsvp').update({role:v}).eq('event_id',ev.id).eq('member_id',me.id);s.disabled=false;if(fail(r)){s.value=row[k]||'';return}evT()}},el('option',{value:'',textContent:first}),...list.map(v=>el('option',{value:v,textContent:lab?lab(v):v})));s.value=row[k]||'';return s};
  return el('div',{className:'row crp'},mk('ship','La tua nave',fleet.length?'La tua nave…':'Nessuna nave nel profilo',fleet),mk('role','Il tuo ruolo','Il tuo ruolo…',EVROLES[ev.kind]||ROLES,v=>{const s=crewSplit(ev,yes,v);return s.n&&s.inn.length>=s.n&&!s.inn.some(r=>r.member_id===me.id)?v+' (al completo: lista d’attesa)':v}))}
 // compact answers: three counters with avatars; a tap shows the names
 function rsvpBox(ev,mine,my,opts){const bs=[],ls=[];Object.keys(opts).forEach(s=>{const U=mine.filter(r=>r.status===s),names=U.map(r=>hn(r.member_id)).join(', ')||'nessuno',id='rs-'+s+'-'+ev.id,list=el('p',{className:'rsn mu',id,hidden:true,textContent:opts[s]+': '+names});
@@ -1969,7 +1984,7 @@ function haulOpen(ev,yes){const sec=CAT.s.find(x=>x.id==='m'),mats=[...new Set(s
  const part=(r,i)=>{const id=sel()[i].id;return id in r.ov?r.ov[id]:splitEq(r.v,sel().length)[i]};
  const drawQuote=()=>{quote.textContent='';const m=sel();rows.forEach(r=>{if(!r.id||!(r.v>0)||!m.length)return;const sum=el('span'),upd=()=>{const t=num(m.reduce((a,_,i)=>a+part(r,i),0));sum.textContent='Assegnati '+scu(t)+' di '+scu(r.v);sum.className=Math.abs(t-r.v)<0.005?'ok':'bad'};
    quote.append(el('div',{className:'gh',textContent:r.m+' · '+r.id.split('|')[1]}),...m.map((x,i)=>el('label',{className:'hq'},el('span',{textContent:x.handle}),el('input',{type:'number',min:0,step:'any',value:part(r,i),'aria-label':'Quota di '+x.handle+' · '+r.m,oninput:e=>{r.ov[x.id]=Math.max(0,parseFloat(e.target.value)||0);upd()}}))),el('div',{style:'font-size:13px;margin:2px 0 8px'},sum));upd()})};
- const drawWho=()=>{who.textContent='';all.forEach(m=>who.append(el('label',{className:'chip'+(crew.has(m.id)?' on':'')},el('input',{type:'checkbox',checked:crew.has(m.id),onchange:e=>{e.target.checked?crew.add(m.id):crew.delete(m.id);reset();drawWho();drawQuote()}}),' '+m.handle)))};
+ const drawWho=()=>{who.textContent='';all.forEach(m=>who.append(el('label',{className:'chip'+(crew.has(m.id)?' on':'')},el('input',{type:'checkbox',checked:crew.has(m.id),onchange:e=>{e.target.checked?crew.add(m.id):crew.delete(m.id);e.target.parentNode.classList.toggle('on',e.target.checked);reset();drawQuote()}}),' '+m.handle)))};
  const drawLoot=()=>{loot.textContent='';rows.forEach((r,k)=>{
    const q=el('select',{'aria-label':'Qualità',onchange:e=>{r.id=e.target.value;drawQuote()}}),fillQ=()=>{q.textContent='';sec.i.filter(i=>i[4]===r.m).forEach(i=>q.append(el('option',{value:i[0],textContent:i[1]})));if(r.id)q.value=r.id;else r.id=q.value||''},
     ms=el('select',{'aria-label':'Minerale',onchange:e=>{r.m=e.target.value;r.id='';r.ov={};fillQ();drawQuote()}},el('option',{value:'',textContent:'Minerale…'}),...mats.map(m=>el('option',{value:m,textContent:m})));
@@ -1977,10 +1992,12 @@ function haulOpen(ev,yes){const sec=CAT.s.find(x=>x.id==='m'),mats=[...new Set(s
    loot.append(el('div',{className:'hl'},ms,q,el('input',{type:'number',min:0,step:'any',placeholder:'SCU','aria-label':'SCU estratti',value:r.v||'',oninput:e=>{r.v=Math.max(0,parseFloat(e.target.value)||0);r.ov={};drawQuote()}}),
     rows.length>1?delBtn('Togli questa riga',()=>{rows.splice(k,1);drawLoot();drawQuote()}):el('span')))})};
  const ok=el('button',{className:'btn',type:'button',id:'h-ok',textContent:'Conferma e aggiungi ai magazzini',onclick:async()=>{const m=sel(),shares=[];
+   // hand-typed shares must add up to what was mined: no SCU created or lost
+   const bad=m.length&&rows.find(r=>r.id&&r.v>0&&Math.abs(num(m.reduce((a,_,i)=>a+part(r,i),0))-r.v)>=0.005);if(bad)return toast('Le quote di '+bad.m+' non tornano con gli SCU estratti: correggile.',1);
    rows.forEach(r=>{if(r.id&&r.v>0)m.forEach((x,i)=>{const v=num(part(r,i));if(v>0)shares.push({member_id:x.id,item_id:r.id,qty:v})})});
    if(!shares.length)return toast('Scegli almeno un minerale, la quantità e chi c’era.',1);
    ok.disabled=true;const res=await sb.rpc('haul_add',{p_event:ev.id,p_shares:shares});if(res.error){ok.disabled=false;return toast(res.error.message,1)}
-   delete LT.stock;await load(['stock']);closeModal();toast('Bottino diviso: le quote sono nei magazzini');if(tab==='ev')evT()}});
+   delete LT.stock;await load(['stock']).catch(()=>{});closeModal();toast('Bottino diviso: le quote sono nei magazzini');if(tab==='ev')evT()}});
  body.append(el('div',{className:'mu hh',textContent:'1. Chi c’era'}),who,el('div',{className:'mu hh',textContent:'2. Cosa avete estratto'}),loot,
   el('button',{type:'button',className:'btn ghost',textContent:'+ Aggiungi minerale',onclick:()=>{rows.push({m:'',id:'',v:0,ov:{}});drawLoot()}}),el('div',{className:'mu hh',textContent:'3. Quote'}),quote,el('div',{style:'margin-top:12px'},ok));
  drawWho();drawLoot();drawQuote()}
@@ -1995,16 +2012,16 @@ function haulHistory(hauls,shares,past,rsvp){const box=[];
   ...hauls.map(h=>{const by={};shares.filter(x=>x.haul_id===h.id).forEach(x=>(by[x.member_id]=by[x.member_id]||[]).push(scu(+x.qty)+' di '+x.name));
    return el('div',{className:'card haul'},el('b',{textContent:h.title}),el('div',{className:'mu',style:'font-size:13px',textContent:loanWhen(h.created_at)+' · registrato da '+hn(h.created_by)}),
     ...Object.entries(by).map(([u,L])=>el('div',{style:'font-size:14px'},el('b',{textContent:hn(u)}),': '+L.join(', '))),
-    h.created_by===me.id||isAdm(me)?el('div',{className:'row',style:'margin-top:8px'},twoTap('Annulla divisione','Togliere le quote dai magazzini?','btn ghost',async()=>{const r=await sb.rpc('haul_undo',{p_id:h.id});if(r.error)return toast(r.error.message,1);delete LT.stock;await load(['stock']);toast('Divisione annullata');evT()})):null)}));
+    h.created_by===me.id||isAdm(me)?el('div',{className:'row',style:'margin-top:8px'},twoTap('Annulla divisione','Togliere le quote dai magazzini?','btn ghost',async()=>{const r=await sb.rpc('haul_undo',{p_id:h.id});if(r.error)return toast(r.error.message,1);delete LT.stock;await load(['stock']).catch(()=>{});toast('Divisione annullata');evT()})):null)}));
  return box}
 const haulCan=(ev,rs)=>ev.created_by===me.id||isAdm(me)||rs.some(r=>r.member_id===me.id&&r.status==='yes');
 // New event form: the same node while the tab is open, so a refresh never clears what is being typed
 function evForm(){
-  const kindS=el('select',{},el('option',{value:'mining',textContent:'Mining'}),el('option',{value:'hauling',textContent:'Hauling'}));
-  const ti=el('input',{type:'text',maxLength:120,placeholder:'Titolo, es. Mining Aaron Halo'});
-  const dt=el('input',{type:'datetime-local'});
-  const lo=el('input',{type:'text',maxLength:200,placeholder:'Luogo (sistema, pianeta, zona)'});
-  const de=el('textarea',{maxLength:2000,placeholder:'Dettagli: nave, ruolo, note'});
+  const kindS=el('select',{'aria-label':'Tipo di evento'},el('option',{value:'mining',textContent:'Mining'}),el('option',{value:'hauling',textContent:'Hauling'}));
+  const ti=el('input',{type:'text',maxLength:120,placeholder:'Titolo, es. Mining Aaron Halo','aria-label':'Titolo'});
+  const dt=el('input',{type:'datetime-local','aria-label':'Data e ora di inizio',title:'Data e ora di inizio'});
+  const lo=el('input',{type:'text',maxLength:200,placeholder:'Luogo (sistema, pianeta, zona)','aria-label':'Luogo'});
+  const de=el('textarea',{maxLength:2000,placeholder:'Dettagli: nave, ruolo, note','aria-label':'Dettagli'});
   // optional seats per role (empty = no limit); the fields follow the event type
   const seatI={},seatBox=el('div',{className:'seats'}),seatPaint=()=>{seatBox.textContent='';(EVROLES[kindS.value]||ROLES).forEach(role=>{const i=seatI[role]=seatI[role]||el('input',{type:'number',min:'1',max:'20',inputMode:'numeric',placeholder:'∞','aria-label':'Posti '+role});seatBox.append(el('label',{},el('span',{textContent:role}),i))})};
   kindS.onchange=seatPaint;seatPaint();
@@ -2027,7 +2044,7 @@ async function evT(){
   if(EV.n){EV.n=0;nav()}
   const seq=++EV.seq,isAdmin=isAdm(me);
   const since=new Date(Date.now()-864e5).toISOString();
-  const q=await sb.from('events').select('id,kind,title,location,description,starts_at,created_by').gte('starts_at',since).order('starts_at',{ascending:true}).limit(60);
+  const q=await sb.from('events').select('id,kind,title,location,description,starts_at,created_by,seats').gte('starts_at',since).order('starts_at',{ascending:true}).limit(60);
   const list=q.data||[];
   const [hq,pq]=await Promise.all([sb.from('hauls').select('*').order('created_at',{ascending:false}).limit(15),
     sb.from('events').select('id,kind,title,starts_at,created_by').eq('kind','mining').lt('starts_at',since).gte('starts_at',new Date(Date.now()-14*864e5).toISOString()).order('starts_at',{ascending:false}).limit(10)]);
@@ -2035,7 +2052,7 @@ async function evT(){
   const ids=list.concat(past).map(e=>e.id);
   const [{data:rs},{data:mm},hs]=await Promise.all([
     ids.length?sb.from('event_rsvp').select('*').in('event_id',ids):{data:[]},
-    sb.from('members').select('notify_discord').eq('id',me?.id).maybeSingle(),
+    me?sb.from('members').select('notify_discord').eq('id',me.id).maybeSingle():{data:null},
     hauls.length?sb.from('haul_shares').select('*').in('haul_id',hauls.map(h=>h.id)):{data:[]}]);
   const shares=hs.data||[];
   // if the tab changed or a newer refresh started meanwhile, do not redraw
@@ -2050,7 +2067,7 @@ async function evT(){
     const mine=(rs||[]).filter(r=>r.event_id===ev.id);
     const row=mine.find(r=>r.member_id===me.id),my=row?.status||'',yes=mine.filter(r=>r.status==='yes');
     const btns=Object.keys(opts).map(s=>el('button',{type:'button',className:(my===s?'btn':'btn ghost')+' evans','aria-pressed':String(my===s),textContent:opts[s],onclick:async()=>{
-      if(fail(await sb.from('event_rsvp').upsert({event_id:ev.id,member_id:me.id,status:s},{onConflict:'event_id,member_id'})))return;
+      if(fail(await sb.from('event_rsvp').upsert({event_id:ev.id,member_id:me.id,status:s,...(s!=='yes'&&row&&row.role?{role:null,role_at:null}:{})},{onConflict:'event_id,member_id'})))return;
       evT();
     }}));
     const more=[el('button',{type:'button',className:'btn ghost evics',textContent:'Aggiungi al calendario',title:'Scarica il file .ics (durata indicativa 2 ore)',onclick:()=>icsSave(ev)}),
@@ -2133,7 +2150,7 @@ function nav(){const ab=$('#as');if(ab)ab.hidden=!me;if(!me)return navClear();co
  if(!window.__um){window.__um=1;document.addEventListener('click',()=>{const m=$('#um');if(m)m.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('#um');if(m)m.hidden=true}})}
  u.append(gsBtn(),tg,um);if(!window.__gs){window.__gs=1;document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&me){e.preventDefault();gsOpen()}})}}
 const hashTab=()=>{const m=/^#\/([a-z]+)/.exec(location.hash);return m&&T[m[1]]?m[1]:''};
-async function go(k,fromHistory){qClose();msFor=k==='ms'?msNext:null;msNext=null;if(!T[k])k='home';if(k!==tab)delete BE[k];if(k==='mem')viewM='';tab=k;if(grp(k))lastIn[grp(k)[0]]=k;
+async function go(k,fromHistory){qClose();if(lbClose)lbClose();msFor=k==='ms'?msNext:null;msNext=null;if(!T[k])k='home';if(k!==tab)delete BE[k];if(k==='mem')viewM='';tab=k;if(grp(k))lastIn[grp(k)[0]]=k;
  if(!fromHistory&&hashTab()!==k)history.pushState(null,'','#/'+k);document.title=T[k][0]+' · The Black Hole';
  nav();window.scrollTo(0,0);if(k==='home'){try{await load(['members','stock','bp','plans','logs'],20000)}catch(e){}nav()}else if(!['mp','news','db','ut'].includes(k)){try{await load(null,20000)}catch(e){}nav()}if(tab===k)T[k][1]()}
 window.addEventListener('popstate',()=>{const k=hashTab()||'home';if(me&&k!==tab){closeModal();go(k,true)}});
@@ -2141,14 +2158,14 @@ window.addEventListener('popstate',()=>{const k=hashTab()||'home';if(me&&k!==tab
 // Catalog and session load together. "who" remembers who the site was started for: Supabase fires SIGNED_IN
 // again when returning to the browser tab, and without this check the page reloaded from scratch.
 let who=null,booting=null;
-const errV=t=>show(el('div',{className:'card err',textContent:t}));
+const errV=t=>show(el('div',{className:'card err'},el('p',{style:'margin:0 0 10px',textContent:t}),el('button',{className:'btn',type:'button',textContent:'Riprova',onclick:()=>location.reload()})));
 function start(){return booting||(booting=(async()=>{
  const[cat,ses]=await Promise.all([CAT||fetch('catalog.json?v='+VER.rev).then(r=>r.ok?r.json():null).catch(()=>null),sb.auth.getSession()]);
  if(!cat)return errV('catalog.json non trovato: caricalo insieme agli altri file del sito.');CAT=cat;
  const session=ses&&ses.data&&ses.data.session;navClear();
  // sign-out or account switch without reload: assistant conversations never carry over to another member
  if(who!==(session?session.user.id:null)){AI.msgs=[];AI.nodes=[];AI.brief=null;AS.log=[]}
- if(!session){me=null;who=null;chatDestroy();evDestroy();return loginV()}
+ if(!session){closeModal();me=null;who=null;chatDestroy();evDestroy();return loginV()}
  const{data:m,error}=await sb.from('members').select('*').eq('id',session.user.id).maybeSingle();if(error)return errV('Database non raggiungibile: '+error.message);
  if(!m)return registerV(session.user);if(!m.approved)return pendingV();
  me=m;who=m.id;show(skelEl(4));try{await load()}catch(e){return errV('Errore di lettura: '+e.message)}

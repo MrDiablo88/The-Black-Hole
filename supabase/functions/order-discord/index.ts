@@ -34,6 +34,14 @@ Deno.serve(async (req) => {
   if (event === "new" && (o.user_id !== u.user.id || Date.now() - new Date(o.created_at).getTime() > 10 * 60_000)) return json({ sent: false, reason: "non consentito" });
   if (event === "done" && o.status !== "done") return json({ sent: false, reason: "ordine non chiuso" });
 
+  // one announcement per order and event (table public.order_notices, service role only):
+  // repeated calls cannot flood the Discord channel
+  const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+  const claim = { order_id: o.id, event };
+  const { data: claimed, error: cErr } = await admin.from("order_notices").upsert(claim, { onConflict: "order_id,event", ignoreDuplicates: true }).select("order_id");
+  if (cErr) return json({ sent: false, reason: "registro annunci: " + cErr.message }, 500);
+  if (!claimed?.length) return json({ sent: false, reason: "già annunciato" });
+
   const { data: m } = await sb.from("members").select("handle").eq("id", o.user_id).maybeSingle();
   const who = clean(m?.handle) || "Un membro";
   const what = `**${clean(o.product)}${o.spec ? " · " + clean(o.spec) : ""} × ${o.qty}**`;
@@ -42,6 +50,9 @@ Deno.serve(async (req) => {
     : `✅ Ordine completato: ${what} di **${who}**.`;
 
   const r = await fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: text, allowed_mentions: { parse: [] } }) });
-  if (!r.ok) return json({ sent: false, reason: `discord ${r.status}` }, 502);
+  if (!r.ok) {
+    await admin.from("order_notices").delete().match(claim); // not delivered: a later call may retry
+    return json({ sent: false, reason: `discord ${r.status}` }, 502);
+  }
   return json({ sent: true });
 });
