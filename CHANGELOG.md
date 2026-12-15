@@ -3,6 +3,11 @@
 All notable changes to The Black Hole. Versioning follows [SemVer](https://semver.org): MINOR for new features, PATCH for fixes and maintenance. 1.0 will mark the end of the beta.
 The in-site release notes (footer → version) carry the same history in Italian.
 
+## 0.25.0 — 2026-12-15
+- **New:** seats per role in events, with a waitlist for late answers.
+- **New:** predicted quality for mining lasers, scrapers and the Geist ASD Core (all 90 products covered).
+- Event crew shown as columns with seat counts; mineral dialog opens with a summary; wider slot bars in the quality window.
+
 ## 0.24.5 — 2026-12-15
 - Predicted quality window: the Q500/700/900 marks show again on the slot bars, and slot quality values are no longer oversized.
 - Removed unused CSS.
