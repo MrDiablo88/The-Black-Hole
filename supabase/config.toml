@@ -1,0 +1,21 @@
+# Supabase CLI settings for the edge functions.
+# Functions called by pg_cron send no user token: JWT check off. Functions called by the site check the token.
+project_id = "kvhfeeqgsifuajhnaotm"
+
+[functions.ai]
+verify_jwt = false
+
+[functions.backup-hangar]
+verify_jwt = false
+
+[functions.event-reminders]
+verify_jwt = false
+
+[functions.sync-news]
+verify_jwt = false
+
+[functions.order-discord]
+verify_jwt = true
+
+[functions.restore-hangar]
+verify_jwt = true

@@ -7,7 +7,7 @@
 <link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Black Hole">
 <script>try{var t=localStorage.getItem("bhtheme");if(t)document.documentElement.dataset.theme=t;var d=t?t==="dark":!matchMedia("(prefers-color-scheme: light)").matches;document.querySelector('meta[name="color-scheme"]').content=d?"only dark":"only light"}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-<link rel="preload" href="catalog.json?v=0.25.0" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="catalog.json?v=0.25.1" as="fetch" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="all" onload="this.media='all'">
 <style>
 /* ===== themes ===== */
@@ -348,6 +348,7 @@ footer p{margin:0;flex:1 1 320px}
  footer{margin-bottom:calc(68px + env(safe-area-inset-bottom,0px));padding-bottom:20px}
 }
 @media (max-width:520px){.it{grid-template-columns:auto minmax(0,1fr);gap:10px}.it .qc,.it>b,.it>.num{grid-column:2}.ph{width:52px;height:52px;border-radius:13px}.ph.has{width:84px}.ph.ore{width:84px}.ph svg{width:28px;height:28px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat b{font-size:26px}.stkrow{grid-template-columns:auto minmax(0,1fr) auto}.stkrow>.num{grid-column:auto;white-space:nowrap}}
+@media (max-width:700px){.evpop{left:12px;right:12px;max-width:none;bottom:calc(var(--tbh,64px) + 10px + env(safe-area-inset-bottom,0px))}body:has(.evpop) .toast{bottom:calc(var(--tbh,64px) + 130px + env(safe-area-inset-bottom,0px))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 @media (max-width:700px){
  main{padding:12px 0 84px}
@@ -448,6 +449,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 <script>
 // Release notes shown in the site footer (newest first). SemVer: MINOR for new features, PATCH for fixes.
 const CHANGELOG=[
+ {v:'0.25.1',d:'15/12/2026',t:'Revisione completa',g:[['Correzioni',['Eventi: i posti per ruolo ora si vedono, il menu delle navi include la nave preferita, i promemoria su Discord partono davvero e senza doppioni.','Magazzino: svuotare il campo quantità non cancella più la voce; niente doppi inserimenti in «Da usare» e nei prestiti.','Divisione del bottino: le quote devono tornare con gli SCU estratti.','Blueprint: proprietari giusti per laser da mining, raschiatori e BroadSpec.']],['Miglioramenti',['Telefono: l’avviso di nuovo evento non copre più la barra in basso.','Testi, plurali e numeri in italiano più curati; nomi delle tipologie tradotti nel Database.','Più accessibile da tastiera e lettori di schermo; sito più veloce e più sicuro.']]]},
  {v:'0.25.0',d:'15/12/2026',t:'Posti per ruolo',g:[['Novità',['Eventi: chi organizza può indicare i posti per ogni ruolo; chi arriva dopo finisce in lista d’attesa.','Qualità prevista anche per i laser da mining, i raschiatori e il Geist ASD Core.']],['Miglioramenti',['Equipaggio dell’evento a colonne, con i posti occupati.','Scheda dei minerali con riepilogo: luoghi, sistemi, estrazione e signature.','Finestra della qualità prevista con barre più larghe.']]]},
  {v:'0.24.5',d:'15/12/2026',t:'Barre leggibili',g:[['Correzioni',['Finestra della qualità prevista: nelle barre degli slot tornano visibili le tacche Q 500, 700 e 900 e i valori Q non sono più sovradimensionati.']]]},
  {v:'0.24.4',d:'14/12/2026',t:'Ovali tutti uguali',g:[['Correzioni',['Craft Planner: anche i prodotti senza simulatore hanno l’ovale della qualità della stessa larghezza degli altri.']]]},
@@ -1369,7 +1371,7 @@ function tripPlan(r,pl,O){const by={},lines=[],places=[],spot=b=>b.place+(b.syst
   lines.push('• '+name+': mancano '+ordQty(m.miss,name)+' · '+[...m.t].join(', ')+'\n  Dove: '+(L.length?L.map(b=>spot(b)+' · '+(KM[b.kind]||hum(b.kind||''))).join('; '):'non risulta nei dati di mining'))});
  return{lines,place:places.join(', ').slice(0,200)}}
 async function tripOpen(o,r,pl){const body=modal('Spedizione di mining',ldEl('Preparo la lista…'));let O;try{O=(await dget('mining.json')).ores}catch(e){return dfail(body,e)}
- const t=tripPlan(r,pl,O),ti=el('input',{type:'text',id:'tr-t',maxLength:120,'aria-label':'Titolo',value:('Mining per «'+r[0]+' × '+o.qty+'»').slice(0,120)}),dt=el('input',{type:'datetime-local',id:'tr-d','aria-label':'Data e ora'}),lo=el('input',{type:'text',id:'tr-l',maxLength:200,'aria-label':'Luogo',value:t.place,placeholder:'Luogo'}),
+ const t=tripPlan(r,pl,O),ti=el('input',{type:'text',id:'tr-t',maxLength:120,'aria-label':'Titolo',value:('Mining per «'+r[0]+' × '+o.qty+'»').slice(0,120)}),dt=el('input',{type:'datetime-local',id:'tr-d','aria-label':'Data e ora',value:tnWhen('21:00')}),lo=el('input',{type:'text',id:'tr-l',maxLength:200,'aria-label':'Luogo',value:t.place,placeholder:'Luogo'}),
   de=el('textarea',{id:'tr-n',maxLength:2000,rows:9,'aria-label':'Dettagli',value:('Materiali che mancano per l’ordine:\n'+t.lines.join('\n')+'\nA fine uscita aprite questo evento e premete «Dividi il bottino»: l’ordine si aggiorna da solo.').slice(0,2000)}),
   ok=el('button',{className:'btn',type:'submit',textContent:'Crea evento Mining'});
  body.textContent='';body.append(el('form',{className:'frm',onsubmit:async e=>{e.preventDefault();if(!ti.value.trim()||!dt.value)return toast('Titolo e data sono obbligatori',true);ok.disabled=true;

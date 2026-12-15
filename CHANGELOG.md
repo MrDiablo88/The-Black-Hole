@@ -3,6 +3,11 @@
 All notable changes to The Black Hole. Versioning follows [SemVer](https://semver.org): MINOR for new features, PATCH for fixes and maintenance. 1.0 will mark the end of the beta.
 The in-site release notes (footer → version) carry the same history in Italian.
 
+## 0.25.1 — 2026-12-15
+- Full audit: seats shown on the Events tab, working and de-duplicated Discord reminders, emptied hangar quantities no longer delete entries, no double submits, loot shares must match the haul, correct blueprint owners.
+- Database: faster RLS, foreign-key indexes, server-side waitlist time, nightly cleanup; hangar file restore works from the site (CORS); order announcements posted once.
+- QoL, Italian wording, accessibility and phone layout fixes; security headers.
+
 ## 0.25.0 — 2026-12-15
 - **New:** seats per role in events, with a waitlist for late answers.
 - **New:** predicted quality for mining lasers, scrapers and the Geist ASD Core (all 90 products covered).

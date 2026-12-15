@@ -9,3 +9,10 @@
 
 /logo.jpg
   Cache-Control: public, max-age=604800
+
+# Basic hardening for every page
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
