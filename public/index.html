@@ -7,7 +7,7 @@
 <link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Black Hole">
 <script>try{var t=localStorage.getItem("bhtheme");if(t)document.documentElement.dataset.theme=t;var d=t?t==="dark":!matchMedia("(prefers-color-scheme: light)").matches;document.querySelector('meta[name="color-scheme"]').content=d?"only dark":"only light"}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-<link rel="preload" href="catalog.json?v=0.25.1" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="catalog.json?v=0.25.2" as="fetch" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="all" onload="this.media='all'">
 <style>
 /* ===== themes ===== */
@@ -449,6 +449,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 <script>
 // Release notes shown in the site footer (newest first). SemVer: MINOR for new features, PATCH for fixes.
 const CHANGELOG=[
+ {v:'0.25.2',d:'15/12/2026',t:'Backup completi',g:[['Miglioramenti',['Le copie del database includono anche obiettivi di craft, stime, prestiti, bottini e registro utilizzi, e si possono ripristinare dalla Manutenzione.']]]},
  {v:'0.25.1',d:'15/12/2026',t:'Revisione completa',g:[['Correzioni',['Eventi: i posti per ruolo ora si vedono, il menu delle navi include la nave preferita, i promemoria su Discord partono davvero e senza doppioni.','Magazzino: svuotare il campo quantità non cancella più la voce; niente doppi inserimenti in «Da usare» e nei prestiti.','Divisione del bottino: le quote devono tornare con gli SCU estratti.','Blueprint: proprietari giusti per laser da mining, raschiatori e BroadSpec.']],['Miglioramenti',['Telefono: l’avviso di nuovo evento non copre più la barra in basso.','Testi, plurali e numeri in italiano più curati; nomi delle tipologie tradotti nel Database.','Più accessibile da tastiera e lettori di schermo; sito più veloce e più sicuro.']]]},
  {v:'0.25.0',d:'15/12/2026',t:'Posti per ruolo',g:[['Novità',['Eventi: chi organizza può indicare i posti per ogni ruolo; chi arriva dopo finisce in lista d’attesa.','Qualità prevista anche per i laser da mining, i raschiatori e il Geist ASD Core.']],['Miglioramenti',['Equipaggio dell’evento a colonne, con i posti occupati.','Scheda dei minerali con riepilogo: luoghi, sistemi, estrazione e signature.','Finestra della qualità prevista con barre più larghe.']]]},
  {v:'0.24.5',d:'15/12/2026',t:'Barre leggibili',g:[['Correzioni',['Finestra della qualità prevista: nelle barre degli slot tornano visibili le tacche Q 500, 700 e 900 e i valori Q non sono più sovradimensionati.']]]},
@@ -959,7 +960,7 @@ async function dbRestoreBlock(){
   }catch(e){list.textContent='';list.append(el('p',{className:'err',textContent:'Impossibile leggere le copie del database: '+e.message}))}
   return box;
 }
-const DB_SEC=[['stock','magazzino (materiali e oggetti)'],['bp','blueprint posseduti'],['plans','piani di acquisto'],['photos','foto'],['chat','chat'],['eventi','eventi, presenze e avvisi'],['ordini','ordini di crafting di gruppo']];
+const DB_SEC=[['stock','magazzino (materiali e oggetti)'],['bp','blueprint posseduti'],['plans','piani di acquisto'],['photos','foto'],['chat','chat'],['eventi','eventi, presenze e avvisi'],['ordini','ordini di crafting di gruppo'],['prestiti','prestiti di materiali'],['bottini','bottini divisi (solo il registro: le quote nei magazzini sono nella sezione magazzino)'],['log','registro utilizzi'],['obiettivi','obiettivi di craft'],['stime','stime e risultati in gioco']];
 function restoreDbDialog(r){
   const when=new Date(r.created_at).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'});
   const body=modal('Ripristino del database',el('p',{className:'mu',textContent:'Copia: '+(r.label||'automatica')+' del '+when}));

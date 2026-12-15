@@ -23,5 +23,5 @@ Completed items live in `CHANGELOG.md`.
 
 | Date | Note | Status |
 |---|---|---|
-| 2026-12-14 | Database snapshots do not include craft goals, in-game results or “tonight”; restore does not cover loans and loot, although they are in the snapshot. Migration `20261216010000_backup_restore_full.sql` ready; the owner runs it in the SQL editor, then the site lists the new sections. | Pending |
+| 2026-12-14 | Database snapshots do not include craft goals, in-game results or “tonight”; restore does not cover loans and loot, although they are in the snapshot. Migration `20261216010000_backup_restore_full.sql` applied by the owner. | Done in 0.25.2 |
 | 2026-12-14 | `event-reminders` ignores the error when reading already sent notices, so a failed read could send reminders twice. Fix together with its next deploy. | Done in 0.25.1 |
