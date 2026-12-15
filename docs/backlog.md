@@ -7,7 +7,7 @@ Completed items live in `CHANGELOG.md`.
 
 | Last review | Area | Next |
 |---|---|---|
-| 2026-12-14 | Admin and settings (Members, profile, maintenance) | CSS |
+| 2026-12-15 | CSS | Global search |
 
 ## Open data questions
 
@@ -16,6 +16,7 @@ Completed items live in `CHANGELOG.md`.
 | 2026-12-09 | Selectable ore qualities in the hangar differ slightly from LIVE 4.10.3 data (Quartz, Janalite, Gold, Corundum, Jaclium). Kept as is so saved lot names do not change. | Review when 5.0 goes LIVE |
 | 2026-12-12 | Mineral list in the Database shows “4000 / 3000” for Aphorite, Dolivine and Beradom (community values). Game data: Aphorite and Dolivine are hand-mining only (3000), Beradom vehicle-only (4000). Proposal: use game values. | Pending |
 | 2026-12-13 | Predicted quality with two slots on the same stat (e.g. cooler cooling): the site multiplies the effects; some community sources say they add up. Needs an in-game test recorded via “Com’è venuto?”. | Pending |
+| 2026-12-15 | 7 catalog products (Arbor MH1/MH2, Helix I/II, Abrade, Cinch, Geist ASD Core) have no predicted quality: their blueprint names differ and mining/salvage stats are not handled. Game data has the modifiers. | Pending |
 
 ## Open maintenance items
 

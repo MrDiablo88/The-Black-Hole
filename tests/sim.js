@@ -246,6 +246,10 @@ async function run() {
     await qb.evaluate(b => b.click()).catch(() => {}); await page.waitForTimeout(300);
     const pop = await page.evaluate(() => { const p = document.querySelector('.qpop'); if (!p) return null; const r = p.getBoundingClientRect(); return { t: p.innerText, ok: r.left >= 0 && r.right <= innerWidth + 1 }; });
     ok(label + ': quality table with pieces, slots and stats fits the screen', !!pop && pop.ok && /× 1/.test(pop.t) && /Integrità \+19%/.test(pop.t) && /474 HP/.test(pop.t), pop ? pop.t.slice(0, 60).replace(/\s+/g, ' ') : 'nessuna tabella');
+    // slot cells must not inherit the link card style (.sl): thin threshold marks, inline quality value
+    const sc = await page.evaluate(() => { const td = document.querySelector('.qpop td.qsn'); if (!td) return null; const i = td.querySelector('.qmb i'), b = td.querySelector(':scope > b, span > b'), cs = getComputedStyle(i);
+      return { cells: document.querySelectorAll('.qpop td.sl').length, w: cs.width, h: cs.height, mark: cs.backgroundColor, val: b ? getComputedStyle(b).display : '' }; });
+    ok(label + ': quality bars in the slot cells show thin 500/700/900 marks', !!sc && sc.cells === 0 && sc.w === '2px' && sc.h === '6px' && sc.mark !== 'rgba(0, 0, 0, 0)' && sc.val === 'inline', JSON.stringify(sc));
     // 6b1) the quality window does not open on mouse hover
     if (!mobile) { await page.evaluate(() => qClose()); await page.locator('main .qb:not(.qsb)').first().hover(); await page.waitForTimeout(300);
       ok(label + ': quality window opens only on click, not on hover', !(await page.evaluate(() => !!document.querySelector('.qpop')))); }
