@@ -3,6 +3,9 @@
 All notable changes to The Black Hole. Versioning follows [SemVer](https://semver.org): MINOR for new features, PATCH for fixes and maintenance. 1.0 will mark the end of the beta.
 The in-site release notes (footer → version) carry the same history in Italian.
 
+## 0.25.2 — 2026-12-15
+- Database snapshots now include craft goals and in-game results; loans, loot, usage log, goals and estimates can be restored from Maintenance.
+
 ## 0.25.1 — 2026-12-15
 - Full audit: seats shown on the Events tab, working and de-duplicated Discord reminders, emptied hangar quantities no longer delete entries, no double submits, loot shares must match the haul, correct blueprint owners.
 - Database: faster RLS, foreign-key indexes, server-side waitlist time, nightly cleanup; hangar file restore works from the site (CORS); order announcements posted once.
