@@ -7,7 +7,7 @@
 <link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Black Hole">
 <script>try{var t=localStorage.getItem("bhtheme");if(t)document.documentElement.dataset.theme=t;var d=t?t==="dark":!matchMedia("(prefers-color-scheme: light)").matches;document.querySelector('meta[name="color-scheme"]').content=d?"only dark":"only light"}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-<link rel="preload" href="catalog.json?v=0.24.5" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="catalog.json?v=0.25.0" as="fetch" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="all" onload="this.media='all'">
 <style>
 /* ===== themes ===== */
@@ -33,12 +33,12 @@
 .qpop tr,.qpop td,.qpop th{background:none!important;box-shadow:none!important;border-radius:0!important;display:table-cell}.qpop tr{display:table-row}
 .qpop th{font-size:12px;text-align:left;color:var(--mu);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--ln)}
 .qpop td{padding:6px;border-bottom:1px solid var(--ln);vertical-align:top}
-.qpop .qsn{font-size:12px;color:var(--mu)}.qpop .qsn>div{display:flex;gap:8px;align-items:baseline}.qpop .qsn>div>span{flex:none;white-space:nowrap;min-width:50px;font-size:13px}
+.qpop td.qsn{min-width:150px}.qpop .qsn{font-size:12px;color:var(--mu)}.qpop .qsn>div{display:flex;gap:8px;align-items:baseline}.qpop .qsn>div>span{flex:none;white-space:nowrap;min-width:50px;font-size:13px}
 .qpop .x{all:unset;cursor:pointer;color:var(--mu);font-size:20px;line-height:1;position:absolute;top:10px;right:14px}
 .qpop .qcs{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}.qpop .qc{display:inline-block;padding:1px 7px;border:1px solid;border-radius:999px;font:600 12px/1.5 var(--fd);white-space:nowrap}
 .qpop .qst td{padding:5px 6px}
 /* quality bar with Q500, Q700 and Q900 thresholds */
-.qm{margin-top:4px;width:116px;max-width:100%}.qpop .qsn>div>div{flex:1;min-width:0}.qpop .qsn .qm{width:100%;max-width:116px}.qpop .qm small{white-space:normal}@media (max-width:599px){.qpop .qm{width:84px}.qpop .qsn .qm{max-width:none}.qpop{padding:12px}.qpop th{letter-spacing:0}.qpop .qst th,.qpop .qst td{padding:4px 3px;font-size:12.5px;word-break:break-word}.qpop .qst .qc{font-size:11px;padding:1px 5px}.qpop .qst b{font-size:13px}}.qmb{position:relative;height:6px;border-radius:3px;background:var(--ln);overflow:hidden}.qmb b{display:block;height:100%;border-radius:3px}
+.qm{margin-top:4px;width:116px;max-width:100%}.qpop td.qsn>.qm{display:block;width:100%}.qpop .qsn>div>div{flex:1;min-width:0}.qpop .qsn .qm{width:100%;max-width:190px}.qpop .qm small{white-space:normal}@media (max-width:599px){.qpop .qm{width:84px}.qpop .qsn .qm{max-width:none}.qpop{padding:12px}.qpop th{letter-spacing:0}.qpop .qst th,.qpop .qst td{padding:4px 3px;font-size:12.5px;word-break:break-word}.qpop .qst .qc{font-size:11px;padding:1px 5px}.qpop .qst b{font-size:13px}}.qmb{position:relative;height:6px;border-radius:3px;background:var(--ln);overflow:hidden}.qmb b{display:block;height:100%;border-radius:3px}
 .qmb i{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--card)}.qm small{display:block;margin-top:2px;font:500 11px/1.3 var(--ff);color:var(--mu);white-space:nowrap}
 /* group crafting orders */
 .ord{margin-bottom:14px}.ord h3{margin:0;font:700 17px var(--fd)}.ord .oh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.ord .oh .mu{font-size:13px}
@@ -267,6 +267,7 @@ tr:hover td{background:color-mix(in srgb,var(--card2) 60%,transparent)}
 @media (min-width:701px) and (max-width:1240px){.brand{display:none}}
 #evcd.soon{animation:evblink 1.2s ease-in-out infinite}
 #evcd.now{background:linear-gradient(180deg,#5fdc8a,#2ea55c);color:#06200f}
+.orsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0 4px}.ost{background:var(--panel),var(--card2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;min-width:0;box-shadow:var(--e1)}.ost span{display:block;font-size:12px;color:var(--mu);letter-spacing:.06em;text-transform:uppercase}.ost b{display:block;font:700 18px/1.25 var(--fd);color:var(--act);overflow-wrap:anywhere}
 .sigbox{margin:10px 0 4px;padding:9px 12px;border-radius:10px;border:1px solid var(--ln2);background:var(--card2)}.sigbox b{color:var(--ac)}
 .dmc.dmw{width:min(1120px,100%)}@media (min-width:900px){.kv.orl th,.kv.orl td{white-space:nowrap;padding-right:16px}.kv.orl td:last-child,.kv.orl th:last-child{padding-right:0}}
 .sgx>p{margin:4px 0 6px;font-size:13px}.sgr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;padding:8px 0;border-top:1px solid var(--ln)}.sgr>div:first-child{display:flex;flex-direction:column;min-width:0}.sgr small{font-size:12.5px}.sgr .tg{margin:0!important}.sgr .tg i{white-space:pre;font-variant-numeric:tabular-nums}
@@ -275,7 +276,8 @@ tr:hover td{background:color-mix(in srgb,var(--card2) 60%,transparent)}
 .evb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.crp{margin-top:8px}a.btn{text-decoration:none}
 .rsvp{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rsvc{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:5px 12px;border:1px solid var(--ln);border-radius:999px;background:var(--bg2);color:var(--tx);font:600 13px var(--ff);cursor:pointer}.rsvc.me{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
 .avs{display:inline-flex;align-items:center}.avs .av+.av{margin-left:-8px}.avs .av{border:2px solid var(--card2)}.avs .mu{margin-left:4px;font-size:12px}.rsn{flex-basis:100%;margin:0;overflow-wrap:anywhere}
-.crew{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.rl{font-size:12.5px;padding:3px 9px;border:1px dashed var(--ln2);border-radius:999px;color:var(--mu);overflow-wrap:anywhere}.rl.on{border-style:solid;color:var(--tx)}
+.seats{display:flex;flex-wrap:wrap;gap:8px}.seats label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mu);font-weight:600}.seats input{width:86px}.rl.full{border-color:var(--ok)}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}.rl{display:flex;flex-direction:column;gap:2px;min-width:0;padding:8px 10px;border:1px dashed var(--ln2);border-radius:12px;color:var(--mu);overflow-wrap:anywhere}.rl b{font:700 13px var(--fd);letter-spacing:.04em;text-transform:uppercase;color:var(--tx)}.rl i{font-style:normal;font:700 13px var(--fd);color:var(--ac)}.rl small{font-size:13px;color:inherit}.rl.on{border-style:solid;color:var(--tx)}.rl.full i{color:var(--ok)}.rl .rh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .empty{text-align:center;padding:24px 16px}.empty svg{width:38px;height:38px;fill:none;stroke:var(--ac);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.empty b{display:block;margin-top:6px}.empty p{margin:6px auto 12px;max-width:420px}.empty.in{padding:8px 0}
 .setp label{display:inline-flex;align-items:center;gap:4px;min-height:38px}
 .evpop{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:81;max-width:min(92vw,380px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:var(--card2);border:1px solid var(--ln2);border-left:4px solid var(--acc,#7ad);padding:12px 14px;border-radius:13px;box-shadow:var(--e2);animation:tin .2s ease}.evpop b{flex-basis:100%;font:700 13px/1.2 var(--fd)}.evpop span{flex:1;min-width:0;font-size:13px;color:var(--mu,inherit)}
@@ -446,6 +448,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 <script>
 // Release notes shown in the site footer (newest first). SemVer: MINOR for new features, PATCH for fixes.
 const CHANGELOG=[
+ {v:'0.25.0',d:'15/12/2026',t:'Posti per ruolo',g:[['Novità',['Eventi: chi organizza può indicare i posti per ogni ruolo; chi arriva dopo finisce in lista d’attesa.','Qualità prevista anche per i laser da mining, i raschiatori e il Geist ASD Core.']],['Miglioramenti',['Equipaggio dell’evento a colonne, con i posti occupati.','Scheda dei minerali con riepilogo: luoghi, sistemi, estrazione e signature.','Finestra della qualità prevista con barre più larghe.']]]},
  {v:'0.24.5',d:'15/12/2026',t:'Barre leggibili',g:[['Correzioni',['Finestra della qualità prevista: nelle barre degli slot tornano visibili le tacche Q 500, 700 e 900 e i valori Q non sono più sovradimensionati.']]]},
  {v:'0.24.4',d:'14/12/2026',t:'Ovali tutti uguali',g:[['Correzioni',['Craft Planner: anche i prodotti senza simulatore hanno l’ovale della qualità della stessa larghezza degli altri.']]]},
  {v:'0.24.3',d:'14/12/2026',t:'Caricamento più veloce',g:[['Miglioramenti',['Il catalogo si scarica in parallelo al resto della pagina.','Dati del gioco, catalogo e logo restano nella cache del browser fino alla versione successiva: le visite dopo la prima sono più rapide.']]]},
@@ -822,6 +825,9 @@ async function oreInfo(name,sig){const body=modal(cap(name),skelEl(3));const dc=
  const key=oreKey(OR,name)||Object.keys(OR).find(k=>nk(name).startsWith(nk(k)));body.textContent='';if(!key)return body.append(el('p',{className:'mu',textContent:'Per questo materiale non risultano punti di estrazione nei dati del gioco.'}));
  const o=OR[key],by={};o.belts.forEach(b=>(by[b.system||'null']=by[b.system||'null']||[]).push(b));body.append(el('p',{className:'mu',textContent:'Dove si trova '+cap(key)+', dai dati del gioco. La “probabilità” si confronta solo tra luoghi dello stesso tipo di estrazione (nave, a mano…).'}));
  const sr=sigRows(key,o);
+ // summary tiles: where it is, in which systems, how it is mined and the signature of its own rocks
+ {const pl=new Set(o.belts.map(b=>b.place).filter(Boolean)),sy=Object.keys(by).filter(k=>k!=='null'),ex=[...new Set(o.belts.map(b=>KM[b.kind]||hum(b.kind)).filter(Boolean))],sg=[...new Set(sr.filter(x=>x.own&&!x.dep).map(x=>x.sig))].sort((a,b)=>a-b);
+  body.append(el('div',{className:'orsum'},...[['Luoghi',String(pl.size||'—')],['Sistemi',sy.length?sy.join(', '):'—'],['Estrazione',ex.join(', ')||'—'],['Signature',sg.length?sigN(sg[0])+(sg.length>1?' +'+(sg.length-1):''):'—']].map(([t,v])=>el('div',{className:'ost'},el('span',{textContent:t}),el('b',{textContent:v})))))}
  if(sr.length){const oth=sr.some(x=>!x.own&&!x.dep),dep=sr.some(x=>x.dep);
   body.append(el('div',{className:'sigbox sgx'},el('b',{textContent:'Signature allo scanner'}),el('p',{className:'mu',textContent:'Una roccia dà il valore indicato; più rocce vicine si sommano (×2, ×3…). Per ogni roccia ci sono solo i multipli possibili secondo i dati del gioco.'}),
    ...sr.map(x=>el('div',{className:'sgr'},el('div',{},el('span',{textContent:x.label}),el('small',{className:'mu',textContent:x.sub})),tags(...x.chips))),
@@ -1119,10 +1125,12 @@ const qNext=q=>q==null?null:q<500?500:q<700?700:q<900?900:null;
 function qMeter(q){const n=qNext(q),t=q==null?'qualità non indicata':n?'mancano '+(n-q)+' a Q '+n:'fascia più alta';
  return el('div',{className:'qm',title:t},el('div',{className:'qmb'},el('b',{style:'width:'+((q||0)/10)+'%;background:'+qCol(q)}),...[500,700,900].map(v=>el('i',{style:'left:'+v/10+'%'}))),el('small',{textContent:t}))}
 let QBP=null,QBPp=null,QM={};
+// products whose blueprint has a longer name (same list as ALIAS in scripts/build-craft-mods.py)
+const QALIAS={arbormh1:'arbormh1mininglaser',arbormh2:'arbormh2mininglaser',helixi:'heliximininglaser',helixii:'helixiimininglaser',abradescraper:'abradescrapermodule',cinchscraper:'cinchscrapermodule',geistasdcore:'geistarmorcoreasdedition'};
 function qLoad(){return QBPp||(QBPp=Promise.all([dget('blueprints-index.json'),dget('blueprints.json'),dget('craft-mods.json').catch(()=>null)]).then(([B,BD,CM])=>{QM=CM&&CM.p||{};const m={};B.forEach(b=>{const t=BD[b[0]]&&(BD[b[0]].tiers||[])[0],k=qKey(b[1]);if(t&&t.req&&t.req.c)(m[k]=m[k]||[]).push(t.req.c)});return QBP=m}).catch(e=>{QBPp=null;throw e}))}
 // blueprint slots matched to the Craft Planner recipe (same order and materials), otherwise null
 // several blueprints with the same name (e.g. BroadSpec S2 and S3): use the one with the recipe's materials and, if possible, quantities
-function qSlots(r){const L=(QBP&&QBP[qKey(r[0])])||[],ok=c=>c.length===r[6].length&&c.every((x,i)=>x.c&&x.c.length===1&&qKey(x.c[0].name)===qKey(r[6][i][0])),c=L.find(c=>ok(c)&&c.every((x,i)=>Math.abs(x.c[0].q-r[6][i][1])<1e-6))||L.find(ok);return c||null}
+function qSlots(r){const L=(QBP&&QBP[QALIAS[qKey(r[0])]||qKey(r[0])])||[],ok=c=>c.length===r[6].length&&c.every((x,i)=>x.c&&x.c.length===1&&qKey(x.c[0].name)===qKey(r[6][i][0])),c=L.find(c=>ok(c)&&c.every((x,i)=>Math.abs(x.c[0].q-r[6][i][1])<1e-6))||L.find(ok);return c||null}
 function qPools(rows){const p={};(rows||stockFree()).forEach(r=>{if(!String(r.item_id).startsWith('m:'))return;const [m,l]=r.item_id.slice(2).split('|'),mq=/Q (\d+)/.exec(l||''),q=mq?+mq[1]:null,a=p[m]=p[m]||[],b=a.find(x=>x.q===q);if(b)b.left+= +r.qty;else a.push({q,left:+r.qty})});Object.values(p).forEach(a=>a.sort((x,y)=>(y.q??-1)-(x.q??-1)));return p}
 function qPlan(r,slots,rows){const P=qPools(rows),out=[],sl=r[6],mn=sl.map((x,i)=>{const v=slots&&slots[i].c[0].min;return v>1?v:0}),ok=(b,i)=>!mn[i]||(b.q!=null&&b.q>=mn[i]);
  for(let it=0;it<999;it++){const need={};sl.forEach(([m,n],i)=>{const k=m+'|'+mn[i];need[k]=(need[k]||0)+n});
@@ -1131,7 +1139,7 @@ function qPlan(r,slots,rows){const P=qPools(rows),out=[],sl=r[6],mn=sl.map((x,i)
   const q=sq.every(x=>x.q!=null)?Math.round(sq.reduce((s,x)=>s+x.q,0)/sq.length):null,k=q+'|'+sq.map(x=>x.q).join(','),g=out.find(x=>x.k===k);if(g)g.n++;else out.push({k,q,sq,n:1})}
  return out}
 // crafted item stats: component base value × segmented (linear) modifiers + additive pips, from blueprint data
-const QSL={health_maxhealth:['Integrità','HP',1,0,'Integrità'],itemresource_powergeneration:['Pip di energia','pip',1,0,'Pip'],quantum_speed:['Velocità quantum','Mm/s',1e-6,1,'Velocità QT'],quantum_fuelrequirement:['Consumo carburante quantum','',1000,2,'Consumo QT'],
+const QSL={laser_power:['Potenza laser','',1,0,'Potenza laser'],scraper_efficiency:['Efficienza di raschiatura','',1,0,'Efficienza'],scraper_radius:['Raggio di raschiatura','',1,0,'Raggio'],scraper_speed:['Velocità di raschiatura','',1,0,'Velocità raschiatura'],health_maxhealth:['Integrità','HP',1,0,'Integrità'],itemresource_powergeneration:['Pip di energia','pip',1,0,'Pip'],quantum_speed:['Velocità quantum','Mm/s',1e-6,1,'Velocità QT'],quantum_fuelrequirement:['Consumo carburante quantum','',1000,2,'Consumo QT'],
  shield_maxhealth:['Scudo massimo','HP',1,0,'Scudo'],itemresource_coolantgeneration:['Raffreddamento','',1,0,'Raffreddamento'],radar_minaimassistdistance:['Distanza minima assistenza mira','',1,0,'Assist. min'],radar_maxaimassistdistance:['Distanza massima assistenza mira','',1,0,'Assist. max'],
  weapon_damage:['Danno','',1,0,'Danno'],weapon_firerate:['Cadenza di fuoco','',1,0,'Cadenza'],weapon_recoil_handling:['Gestione rinculo','',1,0,'Gestione rinculo'],weapon_recoil_kick:['Rinculo','',1,0,'Rinculo'],weapon_recoil_smoothness:['Fluidità rinculo','',1,0,'Fluidità rinculo'],
  armor_damagemitigation:['Riduzione del danno','',1,0,'Riduzione danno'],armor_temperaturemax:['Temperatura massima sopportata','',1,0,'Temp. max'],armor_temperaturemin:['Temperatura minima sopportata','',1,0,'Temp. min']};
@@ -1931,13 +1939,18 @@ function icsText(ev){const c=evCal(ev);return ['BEGIN:VCALENDAR','VERSION:2.0','
 function icsSave(ev){const u=URL.createObjectURL(new Blob([icsText(ev)],{type:'text/calendar;charset=utf-8'})),a=el('a',{href:u,download:'evento-'+(nrm(ev.title).replace(/ /g,'-').slice(0,40)||'evento')+'.ics'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 const gcalUrl=ev=>{const c=evCal(ev);return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:c.title,dates:icsT(c.start)+'/'+icsT(c.end),location:c.where,details:c.text})};
 // who is coming, with which ship and role: roles nobody covers are marked as missing
-function crewLine(ev,yes){const box=el('div',{className:'crew'},el('span',{className:'mu',textContent:'Equipaggio'}));
- [...new Set([...(EVROLES[ev.kind]||ROLES),...yes.map(r=>r.role).filter(Boolean)])].forEach(role=>{const who=yes.filter(r=>r.role===role).map(r=>hn(r.member_id)+(r.ship?' ('+r.ship+')':''));
-  box.append(el('span',{className:'rl'+(who.length?' on':''),textContent:role+': '+(who.join(', ')||'manca')}))});
- const no=yes.filter(r=>!r.role);if(no.length)box.append(el('span',{className:'rl',textContent:'Senza ruolo: '+no.map(r=>hn(r.member_id)+(r.ship?' ('+r.ship+')':'')).join(', ')}));return box}
-function crewPick(ev,row){const fleet=[...new Set([...((M[me.id]&&M[me.id].fleet)||[]),row.ship].filter(Boolean))];
- const mk=(k,label,first,list)=>{const s=el('select',{id:'crew-'+k+'-'+ev.id,'aria-label':label+' per '+ev.title,onchange:async()=>{s.disabled=true;const r=await sb.from('event_rsvp').update({[k]:s.value||null}).eq('event_id',ev.id).eq('member_id',me.id);s.disabled=false;if(!fail(r))evT()}},el('option',{value:'',textContent:first}),...list.map(v=>el('option',{value:v,textContent:v})));s.value=row[k]||'';return s};
- return el('div',{className:'row crp'},mk('ship','La tua nave',fleet.length?'La tua nave…':'Nessuna nave nel profilo',fleet),mk('role','Il tuo ruolo','Il tuo ruolo…',EVROLES[ev.kind]||ROLES))}
+// seats per role: the first answers (by the time the role was chosen) fill the seats, the others wait
+const evSeats=ev=>ev&&ev.seats&&typeof ev.seats==='object'?ev.seats:{};
+function crewSplit(ev,yes,role){const n=+evSeats(ev)[role]||0,L=yes.filter(r=>r.role===role).sort((a,b)=>(a.role_at||'9').localeCompare(b.role_at||'9'));return n>0?{inn:L.slice(0,n),wait:L.slice(n),n}:{inn:L,wait:[],n:0}}
+function crewLine(ev,yes){const box=el('div',{className:'crew'}),nm=r=>hn(r.member_id)+(r.ship?' ('+r.ship+')':'');
+ [...new Set([...(EVROLES[ev.kind]||ROLES),...yes.map(r=>r.role).filter(Boolean)])].forEach(role=>{const s=crewSplit(ev,yes,role),full=s.n>0&&s.inn.length>=s.n;
+  box.append(el('div',{className:'rl'+(s.inn.length?' on':'')+(full?' full':'')},el('div',{className:'rh'},el('b',{textContent:role}),s.n?el('i',{textContent:' '+s.inn.length+'/'+s.n}):null),el('small',{textContent:s.inn.map(nm).join(', ')||'manca'}),s.wait.length?el('small',{className:'wt',textContent:' · in attesa: '+s.wait.map(nm).join(', ')}):null))});
+ const no=yes.filter(r=>!r.role);if(no.length)box.append(el('div',{className:'rl'},el('b',{textContent:'Senza ruolo'}),el('small',{textContent:no.map(nm).join(', ')})));return box}
+function crewPick(ev,row,yes){const fleet=[...new Set([...((M[me.id]&&M[me.id].fleet)||[]),row.ship].filter(Boolean))];
+ const mk=(k,label,first,list,lab)=>{const s=el('select',{id:'crew-'+k+'-'+ev.id,'aria-label':label+' per '+ev.title,onchange:async()=>{s.disabled=true;const v=s.value||null,q=()=>sb.from('event_rsvp').update(k==='role'?{role:v,role_at:v?new Date().toISOString():null}:{[k]:v}).eq('event_id',ev.id).eq('member_id',me.id);let r=await q();
+  // database not migrated yet (no role_at column): save the role alone
+  if(r.error&&k==='role')r=await sb.from('event_rsvp').update({role:v}).eq('event_id',ev.id).eq('member_id',me.id);s.disabled=false;if(!fail(r))evT()}},el('option',{value:'',textContent:first}),...list.map(v=>el('option',{value:v,textContent:lab?lab(v):v})));s.value=row[k]||'';return s};
+ return el('div',{className:'row crp'},mk('ship','La tua nave',fleet.length?'La tua nave…':'Nessuna nave nel profilo',fleet),mk('role','Il tuo ruolo','Il tuo ruolo…',EVROLES[ev.kind]||ROLES,v=>{const s=crewSplit(ev,yes,v);return s.n&&s.inn.length>=s.n&&!s.inn.some(r=>r.member_id===me.id)?v+' (al completo: lista d’attesa)':v}))}
 // compact answers: three counters with avatars; a tap shows the names
 function rsvpBox(ev,mine,my,opts){const bs=[],ls=[];Object.keys(opts).forEach(s=>{const U=mine.filter(r=>r.status===s),names=U.map(r=>hn(r.member_id)).join(', ')||'nessuno',id='rs-'+s+'-'+ev.id,list=el('p',{className:'rsn mu',id,hidden:true,textContent:opts[s]+': '+names});
   const b=el('button',{type:'button',className:'rsvc'+(my===s?' me':''),'aria-expanded':'false','aria-controls':id,title:names,onclick:()=>{const o=list.hidden;list.hidden=!o;b.setAttribute('aria-expanded',String(o))}},el('b',{textContent:opts[s]+' ('+U.length+')'}),U.length?el('span',{className:'avs','aria-hidden':'true'},...U.slice(0,4).map(r=>av(r.member_id,'sm')),U.length>4?el('span',{className:'mu',textContent:'+'+(U.length-4)}):null):null);bs.push(b);ls.push(list)});
@@ -1992,15 +2005,19 @@ function evForm(){
   const dt=el('input',{type:'datetime-local'});
   const lo=el('input',{type:'text',maxLength:200,placeholder:'Luogo (sistema, pianeta, zona)'});
   const de=el('textarea',{maxLength:2000,placeholder:'Dettagli: nave, ruolo, note'});
+  // optional seats per role (empty = no limit); the fields follow the event type
+  const seatI={},seatBox=el('div',{className:'seats'}),seatPaint=()=>{seatBox.textContent='';(EVROLES[kindS.value]||ROLES).forEach(role=>{const i=seatI[role]=seatI[role]||el('input',{type:'number',min:'1',max:'20',inputMode:'numeric',placeholder:'∞','aria-label':'Posti '+role});seatBox.append(el('label',{},el('span',{textContent:role}),i))})};
+  kindS.onchange=seatPaint;seatPaint();
+  const seatVals=()=>{const o={};(EVROLES[kindS.value]||ROLES).forEach(role=>{const n=Math.floor(+seatI[role].value);if(n>0)o[role]=Math.min(n,20)});return Object.keys(o).length?o:null};
   const cr=el('button',{type:'button',className:'btn',textContent:'Crea evento',onclick:async()=>{
     if(!ti.value.trim()||!dt.value)return toast('Titolo e data sono obbligatori',true);
     cr.disabled=true;
-    const r=await sb.from('events').insert({kind:kindS.value,title:ti.value.trim(),location:lo.value.trim()||null,description:de.value.trim()||null,starts_at:new Date(dt.value).toISOString()});
+    const sv=seatVals(),r=await sb.from('events').insert({kind:kindS.value,title:ti.value.trim(),location:lo.value.trim()||null,description:de.value.trim()||null,starts_at:new Date(dt.value).toISOString(),...(sv?{seats:sv}:{})});
     cr.disabled=false;
     if(fail(r))return;
     toast('Evento creato');EV.form=null;if(tab==='ev')evT();
   }});
-  const form=el('div',{className:'card frm evf',id:'evf'},el('h3',{textContent:'Nuovo evento'}),kindS,ti,dt,lo,de,cr);
+  const form=el('div',{className:'card frm evf',id:'evf'},el('h3',{textContent:'Nuovo evento'}),kindS,ti,dt,lo,de,el('div',{className:'mu',textContent:'Posti per ruolo (facoltativi): chi arriva dopo finisce in lista d’attesa.'}),seatBox,cr);
   // on phones the form opens from a button, so upcoming events are visible at once
   const nw=el('button',{type:'button',className:'btn evnew','aria-expanded':'false','aria-controls':'evf',textContent:'Nuovo evento',onclick:()=>{const on=form.classList.toggle('open');nw.setAttribute('aria-expanded',String(on));nw.textContent=on?'Chiudi':'Nuovo evento';if(on)ti.focus()}});
 
@@ -2057,7 +2074,7 @@ async function evT(){
         el('p',{className:'mu',textContent:'Organizza: '+hn(ev.created_by)}))),
       ev.description?el('p',{textContent:ev.description,style:'white-space:pre-line'}):null,
       el('div',{className:'evb'},...btns),
-      row&&my==='yes'?crewPick(ev,row):null,
+      row&&my==='yes'?crewPick(ev,row,yes):null,
       rsvpBox(ev,mine,my,opts),
       yes.length?crewLine(ev,yes):null,
       el('div',{className:'evb evx'},...more));

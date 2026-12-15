@@ -16,8 +16,8 @@ Completed items live in `CHANGELOG.md`.
 | 2026-12-09 | Selectable ore qualities in the hangar differ slightly from LIVE 4.10.3 data (Quartz, Janalite, Gold, Corundum, Jaclium). Kept as is so saved lot names do not change. | Review when 5.0 goes LIVE |
 | 2026-12-12 | Mineral list in the Database shows “4000 / 3000” for Aphorite, Dolivine and Beradom (community values). Game data: Aphorite and Dolivine are hand-mining only (3000), Beradom vehicle-only (4000). Proposal: use game values. | Pending |
 | 2026-12-13 | Predicted quality with two slots on the same stat (e.g. cooler cooling): the site multiplies the effects; some community sources say they add up. Needs an in-game test recorded via “Com’è venuto?”. | Pending |
-| 2026-12-15 | 7 catalog products (Arbor MH1/MH2, Helix I/II, Abrade, Cinch, Geist ASD Core) have no predicted quality: their blueprint names differ and mining/salvage stats are not handled. Game data has the modifiers. | Approved for the nightly run |
-| 2026-12-15 | Event seats per role: creator sets seats, card shows e.g. “Gunner 1/3”, waitlist when full. Needs a migration that the owner must apply (the nightly run cannot write to the database). Run prepares the SQL file and the UI. | Approved for the nightly run |
+| 2026-12-15 | 7 catalog products (Arbor MH1/MH2, Helix I/II, Abrade, Cinch, Geist ASD Core) have no predicted quality: their blueprint names differ and mining/salvage stats are not handled. Game data has the modifiers. | Done in 0.25.0 |
+| 2026-12-15 | Event seats per role: creator sets seats, card shows e.g. “Gunner 1/3”, waitlist when full. Migration `event_seats` applied on 2026-12-15. | Done in 0.25.0 |
 
 ## Open maintenance items
 

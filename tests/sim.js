@@ -187,7 +187,18 @@ async function run() {
     await card.locator('select[id^=crew-ship]').selectOption('Prospector'); await page.waitForTimeout(400);
     await card.locator('select[id^=crew-role]').selectOption('Mining'); await page.waitForTimeout(400);
     const crew = await card.locator('.crew').textContent();
-    ok(label + ': crew with filled and missing roles', /Mining: [^:]+\(Prospector\)/.test(crew) && /Scorta: manca/.test(crew), crew);
+    ok(label + ': crew with filled and missing roles', /Mining[^]*\(Prospector\)/.test(crew) && /Scorta\s*manca/.test(crew), crew);
+    // 0.25.0: seats per role, waitlist, form field only sent when filled
+    const seats = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, out = {};
+      const ev = { id: 'ev-seat', kind: 'hauling', title: 'Posti', seats: { Trasporto: 1 } }, rs = [{ member_id: 'u-two', role: 'Trasporto', role_at: '2026-12-01T10:00:00Z' }, { member_id: 'u-test', role: 'Trasporto', role_at: '2026-12-01T11:00:00Z' }, { member_id: 'u-test', role: null }].slice(0, 2);
+      const s = crewSplit(ev, rs, 'Trasporto'); out.split = s.inn.map(r => r.member_id).join() + '|' + s.wait.map(r => r.member_id).join();
+      out.line = crewLine(ev, rs).textContent; out.none = crewSplit({ id: 'x', kind: 'hauling' }, rs, 'Trasporto').wait.length;
+      const f = document.querySelector('#evf'), set = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
+      const ins = () => db.events.length, n0 = ins(); set(f.querySelector('input[type=text]'), 'Con posti'); set(f.querySelector('input[type=datetime-local]'), '2026-12-22T20:00'); set(f.querySelector('input[aria-label="Posti Mining"]'), '3');
+      f.querySelector('.btn').click(); await w(600); const e1 = db.events.slice(n0).pop(); out.seats = e1 && e1.seats;
+      await go('ev'); await w(500); const f2 = document.querySelector('#evf'); set(f2.querySelector('input[type=text]'), 'Senza posti'); set(f2.querySelector('input[type=datetime-local]'), '2026-12-23T20:00'); f2.querySelector('.btn').click(); await w(600);
+      const e2 = db.events.slice(-1)[0]; out.noSeats = !!e2 && e2.title === 'Senza posti' && !('seats' in e2); db.events = db.events.filter(e => !/posti/i.test(e.title)); await evT(); return out; });
+    ok(label + ': event seats per role fill in order, extra answers wait, empty seats are not sent', seats.split === 'u-two|u-test' && /Trasporto\s*1\/1[^]*in attesa: /.test(seats.line) && seats.none === 0 && seats.seats && seats.seats.Mining === 3 && seats.noSeats, JSON.stringify(seats));
     const [dl] = await Promise.all([page.waitForEvent('download'), card.locator('.evics').click()]);
     const ics = require('fs').readFileSync(await dl.path(), 'utf8');
     ok(label + ': Add to calendar downloads a valid .ics', /BEGIN:VEVENT\r\n/.test(ics) && /SUMMARY:Mining: Test mining sim\r\n/.test(ics) && /DTSTART:20261220T\d{6}Z/.test(ics) && ics.split('\r\n').every(l => Buffer.byteLength(l) <= 75), dl.suggestedFilename());
@@ -250,6 +261,10 @@ async function run() {
     const sc = await page.evaluate(() => { const td = document.querySelector('.qpop td.qsn'); if (!td) return null; const i = td.querySelector('.qmb i'), b = td.querySelector(':scope > b, span > b'), cs = getComputedStyle(i);
       return { cells: document.querySelectorAll('.qpop td.sl').length, w: cs.width, h: cs.height, mark: cs.backgroundColor, val: b ? getComputedStyle(b).display : '' }; });
     ok(label + ': quality bars in the slot cells show thin 500/700/900 marks', !!sc && sc.cells === 0 && sc.w === '2px' && sc.h === '6px' && sc.mark !== 'rgba(0, 0, 0, 0)' && sc.val === 'inline', JSON.stringify(sc));
+    // 0.25.0: the seven products that used to have no predicted quality now match their blueprint
+    const seven = await page.evaluate(async () => { await qLoad(); const names = ['Arbor MH1', 'Arbor MH2', 'Helix I', 'Helix II', 'Abrade Scraper', 'Cinch Scraper', 'Geist ASD Core'];
+      return names.map(n => { const r = CAT.c.find(x => x[0] === n), sl = r && qSlots(r), qm = r && QM[qKey(n)], st = qm && qStats(qm, qm.s.map(() => ({ q: 1000, qx: 1000 }))); return [n, !!sl, !!qm && qm.s.length === r[6].length, st ? st.length : 0]; }); });
+    ok(label + ': all 90 products have predicted quality (laser, scraper and Geist core included)', seven.every(x => x[1] && x[2] && x[3] > 0), JSON.stringify(seven));
     // 6b1) the quality window does not open on mouse hover
     if (!mobile) { await page.evaluate(() => qClose()); await page.locator('main .qb:not(.qsb)').first().hover(); await page.waitForTimeout(300);
       ok(label + ': quality window opens only on click, not on hover', !(await page.evaluate(() => !!document.querySelector('.qpop')))); }
