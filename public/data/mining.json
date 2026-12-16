@@ -1207,7 +1207,6 @@
     }
    ],
    "signatures": [
-    4000,
     3000
    ]
   },
@@ -1917,8 +1916,7 @@
     }
    ],
    "signatures": [
-    4000,
-    3000
+    4000
    ]
   },
   "beryl": {
@@ -4154,7 +4152,6 @@
     }
    ],
    "signatures": [
-    4000,
     3000
    ]
   },
@@ -9812,5 +9809,5 @@
    "signatures": []
   }
  },
- "signatureSource": "Signature e gruppi di rocce dai dati del gioco (voidput/sc-gamedata-dumps, 5.0.204.47090, game-mining-spawns.json; uguali in 4.10 LIVE). Le liste «signatures» per minerale vengono da starvein.app, verse-base.com, obsidiansquad.org, citizen-starter-guide.com e grimhex.net."
+ "signatureSource": "Signature e gruppi di rocce dai dati del gioco (voidput/sc-gamedata-dumps, 5.0.204.47090, game-mining-spawns.json; uguali in 4.10 LIVE). Le liste «signatures» per minerale vengono da starvein.app, verse-base.com, obsidiansquad.org, citizen-starter-guide.com e grimhex.net. Aphorite, Dolivine e Beradom usano il valore del gioco."
 }

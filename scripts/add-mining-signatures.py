@@ -36,6 +36,6 @@ for o in d['ores'].values():
         n += 1
 d['signatureSource'] = ('Signature e gruppi di rocce dai dati del gioco (voidput/sc-gamedata-dumps, ' + src['_build'] +
     ', game-mining-spawns.json; uguali in 4.10 LIVE). Le liste «signatures» per minerale vengono da starvein.app, verse-base.com, '
-    'obsidiansquad.org, citizen-starter-guide.com e grimhex.net.')
+    'obsidiansquad.org, citizen-starter-guide.com e grimhex.net. Aphorite, Dolivine e Beradom usano il valore del gioco.')
 json.dump(d, open(R, 'w'), ensure_ascii=False, indent=1)
 print(n, 'luoghi con signature;', miss, 'senza corrispondenza')

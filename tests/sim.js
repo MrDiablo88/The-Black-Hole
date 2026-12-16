@@ -651,12 +651,12 @@ async function run() {
       for (const [k, q] of [['m:Provite|Q 950 · S', 2], ['m:Provite|Q 720 · C', 5], ['m:Provite|Q 300 · F', 1], ['m:Unico|Q 600 · D', 3]]) await stockSet(k, k.slice(2).replace('|', ' · '), 'Materiali', q);
       await go('org'); await w(300); const h = [...document.querySelectorAll('main .mqh')].find(e => /Provite/.test(e.textContent));
       out.head = !!h && /totale 8/.test(h.textContent) && h.querySelectorAll('.qdist i').length === 3 && /Q 900\+: 2/.test(h.textContent) && /sotto Q 500: 1/.test(h.textContent);
-      const one = [...document.querySelectorAll('main .stkrow')].find(e => /Unico/.test(e.textContent)); out.one = !!one && one.querySelectorAll('.qdist i').length === 1;
+      const one = [...document.querySelectorAll('main .stkrow')].find(e => /Unico/.test(e.textContent)), tg = one && one.querySelector('.qtag'); out.one = !!tg && tg.textContent === 'Q 600 · D' && !one.querySelector('.qdist') && !/Unico · Q/.test(one.textContent);
       const C = await dget('components-index.json'), r = C.items.find(x => x[1] === 'JS-300'); await compDetail(C, r); await w(200);
       const b = [...document.querySelectorAll('.cmp')]; out.bars = b.length; out.best = b.some(e => e.textContent === 'il migliore'); out.note = !!document.querySelector('.cmpn');
       out.wide = document.documentElement.scrollWidth <= innerWidth + 1; closeModal();
       db.stock = db.stock.filter(r => !/^m:(Provite|Unico)/.test(r.item_id)); delete LT.stock; await go('home'); await w(200); return out; });
-    ok(label + ': barre qualità nel magazzino di squadriglia', gx.head && gx.one, JSON.stringify(gx));
+    ok(label + ': barre ed etichette qualità nel magazzino di squadriglia', gx.head && gx.one, JSON.stringify(gx));
     ok(label + ': confronto a barrette nei componenti', gx.bars >= 3 && gx.best && gx.note && gx.wide, JSON.stringify(gx));
     // 0.22.3: typed quantities survive a redraw, "0" + Enter deletes, late renders do not replace another tab
     const fx = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, out = {}, q = k => (db.stock.find(r => r.user_id === 'u-test' && r.item_id === k) || {}).qty,
@@ -681,6 +681,29 @@ async function run() {
       const arb = CAT.b.find(r => r[1] === 'Arbor MH1 Mining Laser'); BP.push({ user_id: 'u-two', bp_id: arb[0] }); out.owners = bpOwnersOfName('Arbor MH1', 'S1'); BP.pop();
       gsOpen(); const gi = document.querySelector('#gsi'); gi.value = 'zzqxw'; gi.oninput(); out.none = /Nessun risultato nel sito/.test(document.querySelector('#gso').textContent); closeModal();
       await go('home'); await w(200); return out; });
+    // 0.26.0: loan reminder, repeat event, phone layout of the event card, mineral signatures
+    const nf = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, out = {}, keep = { l: db.loans, e: db.events, r: db.event_rsvp };
+      const ago = d => new Date(Date.now() - d * 864e5).toISOString(), L = (id, a, b, d, n) => ({ id, lender_id: a, borrower_id: b, item_id: 't:' + id, name: n, cat: 'Materiali', qty: 2, note: '', order_id: null, status: 'open', created_at: ago(d) });
+      db.loans = [L('l1', 'u-test', 'u-two', 10, 'Vecchio mio'), L('l2', 'u-two', 'u-test', 9, 'Vecchio suo'), L('l3', 'u-test', 'u-two', 2, 'Recente'), L('l4', 'u-two', 'u-three', 30, 'Di altri')];
+      await go('home'); await w(600); const c = document.querySelector('main .lrem'); out.txt = c && !c.hidden ? c.textContent : ''; if (c && !c.hidden) c.querySelector('button').click(); await w(400); out.tab = tab;
+      db.loans = []; await go('home'); await w(500); out.none = document.querySelector('main .lrem').hidden;
+      const start = new Date(Date.now() + 864e5); start.setHours(21, 30, 0, 0);
+      db.events = [{ id: 'ev-rp', kind: 'hauling', title: 'Da ripetere', location: 'Stanton', description: 'Portate le navi', starts_at: start.toISOString(), created_by: 'u-two', seats: { Trasporto: 2 } }];
+      db.event_rsvp = [{ event_id: 'ev-rp', member_id: 'u-test', status: 'yes' }];
+      await go('ev'); await w(600); const card = [...document.querySelectorAll('main .evc')].find(x => /Da ripetere/.test(x.textContent));
+      const top = sel => new Set([...card.querySelectorAll(sel)].map(e => Math.round(e.getBoundingClientRect().top))).size;
+      await evNext(); await w(300); const cd = document.querySelector('#evcd .evr'); out.bar = cd ? getComputedStyle(cd).display : 'missing'; out.wide = document.documentElement.scrollWidth - innerWidth;
+      out.rows = [top('.rsvpb > .evans'), top('.crp > select')];
+      card.querySelector('.evrep').click(); await w(300); const f = document.querySelector('#evf'), v = s => (f.querySelector(s) || {}).value, d = new Date(v('input[type=datetime-local]'));
+      out.form = [v('select'), v('input[type=text]'), v('input[aria-label="Luogo"]'), v('textarea'), v('input[aria-label="Posti Trasporto"]'), Math.round((d - start) / 864e5), d.getHours(), d.getMinutes()].join('|');
+      out.open = getComputedStyle(f).display !== 'none'; out.saved = db.events.length; EV.form = null;
+      db.loans = keep.l; db.events = keep.e; db.event_rsvp = keep.r; await go('home'); await w(200);
+      const M2 = (await dget('mining.json')).ores; out.sig = ['aphorite', 'dolivine', 'beradom'].map(k => M2[k].signatures.join('/')).join(); return out; });
+    ok(label + ': loan reminder after 7 days, only for the two people involved', /Da restituire a .*Vecchio suo/.test(nf.txt) && /deve ancora restituirti: Vecchio mio/.test(nf.txt) && !/Recente|Di altri|null/.test(nf.txt) && nf.tab === 'pres' && nf.none, JSON.stringify(nf));
+    ok(label + ': Repeat event fills the form one week later without creating it', nf.form === 'hauling|Da ripetere|Stanton|Portate le navi|2|7|21|30' && nf.open && nf.saved === 1, JSON.stringify(nf));
+    if (mobile) ok(label + ': RSVP answers and crew selects each on one row', nf.rows[0] === 1 && nf.rows[1] === 1, JSON.stringify(nf.rows));
+    ok(label + ': event card styles leave the countdown bar alone, no sideways scroll', !/grid|missing/.test(nf.bar) && nf.wide <= 1, JSON.stringify([nf.bar, nf.wide]));
+    ok(label + ': Aphorite, Dolivine and Beradom show the game signature', nf.sig === '3000,3000,4000', nf.sig);
     const apo = await page.evaluate(() => [nrm('l’Oro'), nrm("l'Oro"), nrm('dell‘acqua')]);
     ok(label + ': search treats curly apostrophes like plain ones', apo.join('|') === 'oro|oro|acqua', apo.join('|'));
     ok(label + ': audit, seats shown on the Events tab, an emptied quantity is not a delete, blueprint owners by alias, search says when nothing matches', au.seats === ' 1/2' && au.kept === 4 && au.back === '4' && au.owners.includes('u-two') && au.none, JSON.stringify(au));
