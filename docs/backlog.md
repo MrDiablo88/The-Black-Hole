@@ -7,7 +7,7 @@ Completed items live in `CHANGELOG.md`.
 
 | Last review | Area | Next |
 |---|---|---|
-| 2026-12-15 | Full audit (all areas, edge functions, database) | Global search |
+| 2026-12-16 | Global search | Squad and personal hangar |
 
 ## Open data questions
 
@@ -23,7 +23,7 @@ Completed items live in `CHANGELOG.md`.
 
 | Date | Note | Status |
 |---|---|---|
-| 2026-12-15 | Group orders: keep a draft of the new-order form (product, pieces, note) while cards are redrawn or the tab changes; clear it after publishing. Add a sim check. | Approved for the nightly run |
-| 2026-12-15 | Migration history: rename local files in supabase/migrations to the versions recorded in the database, add the 8 migrations that exist only in the database (statements from supabase_migrations.schema_migrations, read-only), and mark the 4 local-only ones as applied. If writing the history table is not allowed, prepare the SQL for the owner. Refresh supabase/schema/schema-database.sql. | Approved for the nightly run |
+| 2026-12-15 | Group orders: keep a draft of the new-order form (product, pieces, note) while cards are redrawn or the tab changes; clear it after publishing. Add a sim check. | Done in 0.25.3 |
+| 2026-12-15 | Migration history: rename local files in supabase/migrations to the versions recorded in the database, add the 8 migrations that exist only in the database (statements from supabase_migrations.schema_migrations, read-only), and mark the 4 local-only ones as applied. If writing the history table is not allowed, prepare the SQL for the owner. Refresh supabase/schema/schema-database.sql. | Done in 0.25.3 |
 | 2026-12-14 | Database snapshots do not include craft goals, in-game results or “tonight”; restore does not cover loans and loot, although they are in the snapshot. Migration `20261216010000_backup_restore_full.sql` applied by the owner. | Done in 0.25.2 |
 | 2026-12-14 | `event-reminders` ignores the error when reading already sent notices, so a failed read could send reminders twice. Fix together with its next deploy. | Done in 0.25.1 |
