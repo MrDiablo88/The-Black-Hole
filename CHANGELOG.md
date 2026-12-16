@@ -3,6 +3,10 @@
 All notable changes to The Black Hole. Versioning follows [SemVer](https://semver.org): MINOR for new features, PATCH for fixes and maintenance. 1.0 will mark the end of the beta.
 The in-site release notes (footer → version) carry the same history in Italian.
 
+## 0.25.3 — 2026-12-16
+- Group orders: the new-order draft is kept across redraws and tab changes. Search accepts curly apostrophes.
+- Database: migration history aligned with the repository, full schema regenerated.
+
 ## 0.25.2 — 2026-12-15
 - Database snapshots now include craft goals and in-game results; loans, loot, usage log, goals and estimates can be restored from Maintenance.
 

@@ -287,9 +287,16 @@ async function run() {
     // 6d) group orders: publish, suggested lots across members, loan request in chat
     await page.evaluate(() => go('ord')); await page.waitForTimeout(800);
     const bi = await page.evaluate(() => CAT.c.findIndex(r => r[0] === 'Bolt'));
-    await page.selectOption('#o-p', String(bi)); await page.fill('#o-n', '1');
+    // the new-order draft survives a redraw and a tab change
+    await page.selectOption('#o-p', String(bi)); await page.fill('#o-n', '3'); await page.fill('#o-note', 'bozza di prova');
+    const draft = await page.evaluate(async () => { const w = () => new Promise(r => setTimeout(r, 500)), read = () => [document.querySelector('#o-p').value, document.querySelector('#o-n').value, document.querySelector('#o-note').value, document.querySelector('#o-dc').checked];
+      document.querySelector('#o-dc').click(); ordRe(); await w(); const redraw = read(); await go('home'); await go('ord'); await w(); return { redraw, back: read() }; });
+    ok(label + ': new-order draft kept across redraws and tab changes', [draft.redraw, draft.back].every(d => d[0] === String(bi) && d[1] === '3' && d[2] === 'bozza di prova' && d[3] === false), JSON.stringify(draft));
+    await page.locator('#o-dc').evaluate(b => b.click()); await page.fill('#o-note', ''); await page.fill('#o-n', '1');
     await page.locator('main form button[type=submit]').click(); await page.waitForTimeout(600);
     const ord = await page.evaluate(() => { const c = document.querySelector('main .ord'); return c ? c.innerText : ''; });
+    const cleared = await page.evaluate(() => [document.querySelector('#o-p').value, document.querySelector('#o-n').value, document.querySelector('#o-note').value]);
+    ok(label + ': new-order draft cleared after publishing', cleared.join('|') === '|1|', JSON.stringify(cleared));
     const insO = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'craft_orders').length);
     ok(label + ': group order published with suggested lots and quality', insO >= 1 && /Bolt/.test(ord) && /Altro · Q 912/.test(ord) && /Tu · Q 964/.test(ord) && /Q 9\d\d/.test(ord), ord.slice(0, 80).replace(/\s+/g, ' '));
     const chB = await page.evaluate(() => window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'chat').length);
@@ -674,6 +681,8 @@ async function run() {
       const arb = CAT.b.find(r => r[1] === 'Arbor MH1 Mining Laser'); BP.push({ user_id: 'u-two', bp_id: arb[0] }); out.owners = bpOwnersOfName('Arbor MH1', 'S1'); BP.pop();
       gsOpen(); const gi = document.querySelector('#gsi'); gi.value = 'zzqxw'; gi.oninput(); out.none = /Nessun risultato nel sito/.test(document.querySelector('#gso').textContent); closeModal();
       await go('home'); await w(200); return out; });
+    const apo = await page.evaluate(() => [nrm('l’Oro'), nrm("l'Oro"), nrm('dell‘acqua')]);
+    ok(label + ': search treats curly apostrophes like plain ones', apo.join('|') === 'oro|oro|acqua', apo.join('|'));
     ok(label + ': audit, seats shown on the Events tab, an emptied quantity is not a delete, blueprint owners by alias, search says when nothing matches', au.seats === ' 1/2' && au.kept === 4 && au.back === '4' && au.owners.includes('u-two') && au.none, JSON.stringify(au));
     await ctx.close();
   }
