@@ -7,7 +7,7 @@
 <link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Black Hole">
 <script>try{var t=localStorage.getItem("bhtheme");if(t)document.documentElement.dataset.theme=t;var d=t?t==="dark":!matchMedia("(prefers-color-scheme: light)").matches;document.querySelector('meta[name="color-scheme"]').content=d?"only dark":"only light"}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-<link rel="preload" href="catalog.json?v=0.25.3" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="catalog.json?v=0.26.0" as="fetch" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="all" onload="this.media='all'">
 <style>
 /* ===== themes ===== */
@@ -274,6 +274,8 @@ tr:hover td{background:color-mix(in srgb,var(--card2) 60%,transparent)}
 .evh{display:flex;gap:12px;align-items:flex-start}.evh>div:last-child{min-width:0;overflow-wrap:anywhere}.evh h3{margin:0 0 4px}.evh p{margin:2px 0}
 .evd{flex:none;width:64px;text-align:center;padding:7px 4px;border:1px solid var(--ln2);border-radius:12px;background:var(--card2)}.evd b{display:block;font:800 26px/1 var(--fd)}.evd span{display:block;font:700 12px/1.3 var(--fd);text-transform:uppercase;letter-spacing:.06em}.evd i{display:block;margin-top:3px;font-style:normal;font-size:11px;line-height:1.2;color:var(--ac)}
 .evb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.crp{margin-top:8px}a.btn{text-decoration:none}
+@media(max-width:600px){.rsvpb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.rsvpb>.evans{padding-left:4px;padding-right:4px;min-width:0}.row.crp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.row.crp>select{min-width:0;width:100%}}
+.qtag{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;border:1px solid currentColor;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:1px}
 .rsvp{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rsvc{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:5px 12px;border:1px solid var(--ln);border-radius:999px;background:var(--bg2);color:var(--tx);font:600 13px var(--ff);cursor:pointer}.rsvc.me{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
 .avs{display:inline-flex;align-items:center}.avs .av+.av{margin-left:-8px}.avs .av{border:2px solid var(--card2)}.avs .mu{margin-left:4px;font-size:12px}.rsn{flex-basis:100%;margin:0;overflow-wrap:anywhere}
 .seats{display:flex;flex-wrap:wrap;gap:8px}.seats label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mu);font-weight:600}.seats input{width:86px}.rl.full{border-color:var(--ok)}
@@ -431,7 +433,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 @media (max-width:700px){#evcd{padding-top:8px;padding-bottom:8px}#evcd .evgo{flex-wrap:nowrap;white-space:nowrap}#evcd .evt{overflow:hidden;text-overflow:ellipsis;min-width:0}#evcd .evr{flex:none}#evcd .evx{display:block}#evcd.hid{display:none}.evl{display:none}}
 /* tonight and since last visit */
 .tn ul,.since ul{list-style:none;margin:8px 0;padding:0}.tn li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--ln)}.tn h3,.since h3{margin:0 0 6px}.tn h3{margin-bottom:2px}.tn .tns{margin:0 0 8px}
-.tn .row select,.tn .row input{flex:0 1 auto}.since li{border-bottom:1px solid var(--ln)}.since li button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:9px 0;cursor:pointer}.since li button:hover{color:var(--ac)}
+.tn .row select,.tn .row input{flex:0 1 auto}.since li{border-bottom:1px solid var(--ln)}.since li button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:9px 0;cursor:pointer}.since li button:hover{color:var(--ac)}.lrem h3{margin:0 0 6px}.lrem ul{margin:8px 0;padding:0;list-style:none}.lrem li{padding:8px 0;border-bottom:1px solid var(--ln)}
 .qbw{display:inline-grid;grid-template-columns:minmax(0,1fr);width:168px;gap:6px}.qbw>span{font-size:13px}.qbw .qb{justify-content:center;box-sizing:border-box;width:100%}.qbw .qsb{margin-left:0}.qsb{margin-left:6px;color:var(--ac2);border-color:color-mix(in srgb,var(--ac) 45%,var(--ln2))}.qsb:hover{border-color:var(--ac)}
 .dmc.qsim{width:min(900px,100%)}.qsim .qsg{border:1px solid var(--ln);border-radius:14px;padding:12px 14px;background:var(--card2)}.qsim .qsh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.qsim .qsh>b{font:700 13px var(--fd);letter-spacing:.06em;text-transform:uppercase}
 .qsr{display:flex;align-items:center;gap:10px;margin:6px 0}.qsr input[type=range]{flex:1;min-width:0;accent-color:var(--ac);height:28px;margin:0;padding:0;background:none;border:0;box-shadow:none}.qsr input[type=number]{width:76px;flex:none;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
@@ -449,6 +451,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 <script>
 // Release notes shown in the site footer (newest first). SemVer: MINOR for new features, PATCH for fixes.
 const CHANGELOG=[
+ {v:'0.26.0',d:'16/12/2026',t:'Promemoria e replica eventi',g:[['Novità',['Home: promemoria per i prestiti aperti da più di 7 giorni.','Eventi: il pulsante «Ripeti evento» prepara lo stesso evento per la settimana dopo.']],['Miglioramenti',['Eventi e magazzino di squadriglia più ordinati sul telefono, con la qualità in un’etichetta colorata.']],['Correzioni',['Signature di Aphorite, Dolivine e Beradom allineate ai valori del gioco.']]]},
  {v:'0.25.3',d:'16/12/2026',t:'Piccole correzioni',g:[['Correzioni',['Ordini di gruppo: il nuovo ordine che stai scrivendo non si perde più cambiando scheda.','La ricerca funziona anche con l’apostrofo curvo delle tastiere dei telefoni.']]]},
  {v:'0.25.2',d:'15/12/2026',t:'Backup completi',g:[['Miglioramenti',['Le copie del database includono anche obiettivi di craft, stime, prestiti, bottini e registro utilizzi, e si possono ripristinare dalla Manutenzione.']]]},
  {v:'0.25.1',d:'15/12/2026',t:'Revisione completa',g:[['Correzioni',['Eventi: i posti per ruolo ora si vedono, il menu delle navi include la nave preferita, i promemoria su Discord partono davvero e senza doppioni.','Magazzino: svuotare il campo quantità non cancella più la voce; niente doppi inserimenti in «Da usare» e nei prestiti.','Divisione del bottino: le quote devono tornare con gli SCU estratti.','Blueprint: proprietari giusti per laser da mining, raschiatori e BroadSpec.']],['Miglioramenti',['Telefono: l’avviso di nuovo evento non copre più la barra in basso.','Testi, plurali e numeri in italiano più curati; nomi delle tipologie tradotti nel Database.','Più accessibile da tastiera e lettori di schermo; sito più veloce e più sicuro.']]]},
@@ -695,6 +698,13 @@ async function sinceItems(since){const q=async p=>{try{const r=await p;return r.
 function sinceCard(){const since=visitSince();if(!since)return null;const box=el('div',{className:'card since',hidden:true});
  sinceItems(since).then(L=>{if(!L.length)return;box.hidden=false;box.append(el('h3',{textContent:'Dalla tua ultima visita'}),el('div',{className:'mu',textContent:new Date(since).toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}),el('ul',{},...L.map(([t,fn])=>el('li',{},el('button',{type:'button',textContent:t+' ›',onclick:fn})))))}).catch(()=>{});
  return box}
+// loans open for more than a week: shown to whoever has to give back and to whoever lent
+const LOAN_DAYS=7;
+function loanCard(){const box=el('div',{className:'card lrem',hidden:true});
+ loanLoad().then(()=>{const age=l=>Math.floor((Date.now()-new Date(l.created_at))/864e5),L=loanOpen().filter(l=>(l.lender_id===me.id||l.borrower_id===me.id)&&age(l)>LOAN_DAYS).sort((a,b)=>age(b)-age(a));if(!L.length)return;
+  const txt=l=>(l.borrower_id===me.id?'Da restituire a '+hn(l.lender_id):hn(l.borrower_id)+' deve ancora restituirti')+': '+l.name+' ×'+num(+l.qty)+' (da '+age(l)+' giorni)';
+  box.hidden=false;box.append(el('h3',{textContent:'Promemoria prestiti'}),el('ul',{},...L.slice(0,5).map(l=>el('li',{textContent:txt(l)}))),...(L.length>5?[el('p',{className:'mu',textContent:'e altri '+(L.length-5)})]:[]),el('button',{className:'btn ghost',type:'button',textContent:'Apri Prestiti',onclick:()=>go('pres')}))}).catch(()=>{});
+ return box}
 // ---------- tonight ----------
 // One row per member for the evening: the day changes at 5 AM (Italian time). TN = null if the table cannot be read.
 let TNS=0;
@@ -733,7 +743,7 @@ function homeT(){const pn=pendN(),note=pn?el('div',{className:'card req'},el('b'
   el('div',{className:'stats'},st(mem,'membri'),st(uni,'articoli diversi'),st(ST.length,'voci nei magazzini'),st(bps,'blueprint posseduti')),
   el('div',{className:'row',style:'justify-content:center;margin-top:8px'},el('button',{className:'btn',textContent:'Aggiorna il mio magazzino',onclick:()=>go('ms')}),el('button',{className:'btn ghost',textContent:'Guarda il magazzino di squadriglia',onclick:()=>go('org')})),
   aiOn()?(()=>{const i=el('input',{type:'text',maxLength:1500,placeholder:matchMedia('(max-width:520px)').matches?'Chiedi a Event Horizon…':'Chiedi a Event Horizon, l’IA della squadriglia: es. dove mino il Taranite?','aria-label':'Domanda per l’assistente IA',enterKeyHint:'send'});return el('div',{className:'aiqw'},el('form',{className:'aiq',style:'margin:0',onsubmit:e=>{e.preventDefault();const t=i.value.trim();if(t){i.value='';openAs(t)}}},i,el('button',{className:'btn',type:'submit',textContent:'Chiedi'})),el('div',{style:'margin-top:8px;text-align:center'},aiQuotaEl()))})():null),
-  sinceCard(),tonightCard(),briefingCard(),el('div',{id:'pipc'}),
+  loanCard(),sinceCard(),tonightCard(),briefingCard(),el('div',{id:'pipc'}),
 
   el('div',{className:'steps'},step('Aggiungi','Cerca un componente o un minerale nella tua pagina e inserisci la quantità. Per i minerali scegli anche la qualità.'),step('Condividi','Quello che aggiungi compare subito nel Magazzino di squadriglia, con il totale e il nome di chi lo possiede.'),step('Costruisci','Il Craft Planner confronta i materiali della squadriglia con le ricette e dice cosa si può produrre.')),
   el('h2',{textContent:'Ultime dal gioco',style:'margin-top:26px'}),hn3,el('div',{className:'row'},el('button',{className:'btn ghost',textContent:'Tutte le news e i canali ufficiali',onclick:()=>go('news')})));newsFill(hn3,3);pipPaint();setTimeout(()=>pipCheck(),400)}
@@ -1065,9 +1075,10 @@ function orgT(){const sel=el('select',{id:'o-cat','aria-label':'Categoria'},el('
  const d=()=>{OF.s=sel.value;OF.f=f.value;orgM=ms.value;box.textContent='';const s=nrm(f.value),g={};
   ST.filter(r=>(!sel.value||r.cat===sel.value)&&(!ms.value||r.user_id===ms.value)).forEach(r=>{const x=g[r.item_id]=g[r.item_id]||{k:r.item_id,n:r.name,c:r.cat,t:0,w:[]};x.t+=+r.qty;const pr=loanTxt(r.user_id,r.item_id);x.w.push(hn(r.user_id)+': '+num(+r.qty)+(pr?' (in prestito '+pr+')':''))});
   cur=Object.values(g).filter(x=>!s||nrm(x.n+' '+x.c).includes(s)).sort((p,q)=>p.n.localeCompare(q.n));const mat={},mOf=k=>String(k).startsWith('m:')?k.slice(2).split('|')[0]:'';cur.forEach(x=>{const m=mOf(x.k);if(!m)return;const q=/Q (\d+)/.exec(x.k.split('|')[1]||'');(mat[m]=mat[m]||[]).push({q:q?+q[1]:null,qty:x.t})});
-  // several lots of one material: one summary bar above them; a single lot carries its own bar
+  // several lots of one material: one summary bar above them; every lot with a quality gets a colored tag next to the name
+  const title=x=>{const m=mOf(x.k),l=String(x.k).split('|')[1]||'',q=/Q (\d+)/.exec(l);if(!m||!q||!x.n.endsWith(' · '+l))return[x.n];return[x.n.slice(0,-l.length-3),el('span',{className:'qtag',style:'color:'+qCol(+q[1]),textContent:l})]};
   let last='';cur.forEach(x=>{const m=mOf(x.k),lots=mat[m];if(lots&&lots.length>1&&m!==last){const q=qDist(lots);box.append(el('div',{className:'mqh'},el('div',{className:'mqt'},el('b',{textContent:m}),el('span',{className:'mu',textContent:'totale '+num(lots.reduce((a,l)=>a+l.qty,0))})),q.bar,q.legend))}last=m;
-   box.append(el('div',{className:'it stkrow'},pic(x.k,nm(x.k)),el('div',{},x.n,el('div',{className:'mu',textContent:x.c+' · '+x.w.join(' · ')+(pl[x.k]?' · da usare: '+num(pl[x.k]):'')}),lots&&lots.length===1?qDist(lots).bar:null),el('div',{className:'stkend'},el('b',{className:'num',textContent:num(x.t)}),myDel(x.k))))});
+   box.append(el('div',{className:'it stkrow'},pic(x.k,nm(x.k)),el('div',{},...title(x),el('div',{className:'mu',textContent:x.c+' · '+x.w.join(' · ')+(pl[x.k]?' · da usare: '+num(pl[x.k]):'')})),el('div',{className:'stkend'},el('b',{className:'num',textContent:num(x.t)}),myDel(x.k))))});
   if(!box.children.length)box.textContent=ST.length?'Nessun articolo con questi filtri.':'Il magazzino di squadriglia è vuoto: ogni membro aggiunge le proprie scorte da “Il mio magazzino”.';flush()};
  sel.onchange=ms.onchange=f.oninput=d;stockRedraw=d;show(el('h2',{textContent:'Magazzino di squadriglia'}),el('p',{className:'mu',textContent:'Il cestino elimina solo la tua parte; quella degli altri la gestisce ciascuno. Per cambiare le quantità o aggiungere, apri «Il mio magazzino».'}),el('div',{className:'row'},el('button',{className:'btn',type:'button',textContent:'Il mio magazzino',onclick:()=>go('ms')})),el('div',{className:'row'},sel,ms,f,exp),box);d()}
 // ---------- loans ----------
@@ -2044,7 +2055,14 @@ function evForm(){
   // on phones the form opens from a button, so upcoming events are visible at once
   const nw=el('button',{type:'button',className:'btn evnew','aria-expanded':'false','aria-controls':'evf',textContent:'Nuovo evento',onclick:()=>{const on=form.classList.toggle('open');nw.setAttribute('aria-expanded',String(on));nw.textContent=on?'Chiudi':'Nuovo evento';if(on)ti.focus()}});
 
-  return {form,nw};
+  // "Repeat event": same data one week later (more weeks if that is already past), then the member checks the date and creates it
+  const fill=ev=>{kindS.value=ev.kind;seatPaint();ti.value=ev.title||'';lo.value=ev.location||'';de.value=ev.description||'';
+    Object.entries(seatI).forEach(([role,i])=>i.value=(ev.seats&&ev.seats[role])||'');
+    const d=new Date(ev.starts_at);do d.setDate(d.getDate()+7);while(d<=new Date());
+    const p=n=>String(n).padStart(2,'0');dt.value=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes());
+    if(!form.classList.contains('open')&&getComputedStyle(nw).display!=='none')nw.click();
+    form.scrollIntoView({block:'start'});dt.focus({preventScroll:true});toast('Modulo compilato: controlla la data e premi «Crea evento»')};
+  return {form,nw,fill};
 }
 async function evT(){
   if(EV.n){EV.n=0;nav()}
@@ -2084,6 +2102,7 @@ async function evT(){
       if(diviso)more.push(el('span',{className:'ok',textContent:'✓ bottino diviso'}));
       more.push(el('button',{type:'button',className:'btn ghost',textContent:haulOn?'Aggiungi solo il mio':'Carica il bottino',onclick:()=>go('ms')}));
     }
+    more.push(el('button',{type:'button',className:'btn ghost evrep',textContent:'Ripeti evento',title:'Compila il modulo con gli stessi dati, una settimana dopo',onclick:()=>box.fill(ev)}));
     if(isAdmin||ev.created_by===me.id)more.push(el('button',{type:'button',className:'btn ghost',textContent:'Elimina',onclick:async()=>{
       if(!confirm('Eliminare questo evento?'))return;
       if(fail(await sb.from('events').delete().eq('id',ev.id)))return;
@@ -2096,7 +2115,7 @@ async function evT(){
         el('p',{className:'mu',textContent:evKind(ev.kind)+' · '+time+(ev.location?' · '+ev.location:'')}),
         el('p',{className:'mu',textContent:'Organizza: '+hn(ev.created_by)}))),
       ev.description?el('p',{textContent:ev.description,style:'white-space:pre-line'}):null,
-      el('div',{className:'evb'},...btns),
+      el('div',{className:'evb rsvpb'},...btns),
       row&&my==='yes'?crewPick(ev,row,yes):null,
       rsvpBox(ev,mine,my,opts),
       yes.length?crewLine(ev,yes):null,
