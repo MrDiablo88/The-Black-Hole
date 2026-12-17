@@ -7,7 +7,7 @@
 <link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Black Hole">
 <script>try{var t=localStorage.getItem("bhtheme");if(t)document.documentElement.dataset.theme=t;var d=t?t==="dark":!matchMedia("(prefers-color-scheme: light)").matches;document.querySelector('meta[name="color-scheme"]').content=d?"only dark":"only light"}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-<link rel="preload" href="catalog.json?v=0.26.0" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="catalog.json?v=0.26.1" as="fetch" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="all" onload="this.media='all'">
 <style>
 /* ===== themes ===== */
@@ -451,6 +451,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 <script>
 // Release notes shown in the site footer (newest first). SemVer: MINOR for new features, PATCH for fixes.
 const CHANGELOG=[
+ {v:'0.26.1',d:'17/12/2026',t:'Schede che restano al loro posto',g:[['Correzioni',['Se cambi scheda mentre il sito sta ancora salvando, la pagina precedente non ricompare più sopra quella nuova.']]]},
  {v:'0.26.0',d:'16/12/2026',t:'Promemoria e replica eventi',g:[['Novità',['Home: promemoria per i prestiti aperti da più di 7 giorni.','Eventi: il pulsante «Ripeti evento» prepara lo stesso evento per la settimana dopo.']],['Miglioramenti',['Eventi e magazzino di squadriglia più ordinati sul telefono, con la qualità in un’etichetta colorata.']],['Correzioni',['Signature di Aphorite, Dolivine e Beradom allineate ai valori del gioco.']]]},
  {v:'0.25.3',d:'16/12/2026',t:'Piccole correzioni',g:[['Correzioni',['Ordini di gruppo: il nuovo ordine che stai scrivendo non si perde più cambiando scheda.','La ricerca funziona anche con l’apostrofo curvo delle tastiere dei telefoni.']]]},
  {v:'0.25.2',d:'15/12/2026',t:'Backup completi',g:[['Miglioramenti',['Le copie del database includono anche obiettivi di craft, stime, prestiti, bottini e registro utilizzi, e si possono ripristinare dalla Manutenzione.']]]},
@@ -1098,7 +1099,7 @@ async function presT(){const head=[el('h2',{textContent:'Prestiti'}),el('p',{cla
   to=el('select',{id:'p-to','aria-label':'A chi'},el('option',{value:'',textContent:'A chi…'}),...Object.values(M).filter(m=>m.approved&&m.id!==me.id).sort((a,b)=>a.handle.localeCompare(b.handle)).map(m=>el('option',{value:m.id,textContent:m.handle}))),
   q=el('input',{type:'number',id:'p-q',min:0,step:'any',placeholder:'Quantità','aria-label':'Quantità prestata'}),note=el('input',{type:'text',id:'p-n',maxLength:80,placeholder:'Nota (facoltativa)','aria-label':'Nota'}),ok=el('button',{className:'btn',type:'submit',textContent:'Segna prestito'});
  const form=el('form',{className:'card',onsubmit:async e=>{e.preventDefault();const r=mine.find(x=>x.item_id===it.value),v=parseFloat(q.value);if(!r)return toast('Scegli cosa hai dato.',1);if(!to.value)return toast('Scegli a chi.',1);if(!(v>0))return toast('Inserisci una quantità maggiore di zero.',1);if(v>free(r)+1e-9)return toast('Ne hai liberi solo '+free(r)+'.',1);
-   ok.disabled=true;const done=await loanAdd([{borrower_id:to.value,item_id:r.item_id,name:r.name,cat:r.cat,qty:v,note:note.value.trim()}]);ok.disabled=false;if(done){toast('Prestito segnato: '+r.name+' ×'+num(v)+' a '+hn(to.value));presT()}}},el('div',{className:'row'},it,to,q,note,ok));
+   ok.disabled=true;const done=await loanAdd([{borrower_id:to.value,item_id:r.item_id,name:r.name,cat:r.cat,qty:v,note:note.value.trim()}]);ok.disabled=false;if(done){toast('Prestito segnato: '+r.name+' ×'+num(v)+' a '+hn(to.value));if(tab==='pres')presT()}}},el('div',{className:'row'},it,to,q,note,ok));
  const row=(l,who,acts)=>el('div',{className:'it'},pic(l.item_id,nm(l.item_id)),el('div',{},l.name+'  ×'+num(+l.qty),el('div',{className:'mu',textContent:who+' · '+loanWhen(l.created_at)+(l.note?' · '+l.note:'')})),el('div',{className:'qc'},...acts));
  const acts=l=>[el('button',{type:'button',className:'btn ghost',textContent:'Restituito',onclick:e=>{e.currentTarget.disabled=true;loanClose(l,'returned')}}),twoTap('Usato','Togliere dal magazzino?','btn ghost',()=>loanClose(l,'used'))];
  const open=loanOpen(),given=open.filter(l=>l.lender_id===me.id),got=open.filter(l=>l.borrower_id===me.id),others=open.filter(l=>l.lender_id!==me.id&&l.borrower_id!==me.id),closed=LN.filter(l=>l.status!=='open').slice(0,20);
@@ -1110,6 +1111,8 @@ async function presT(){const head=[el('h2',{textContent:'Prestiti'}),el('p',{cla
   closed.length?el('details',{style:'margin-top:10px'},el('summary',{textContent:'Chiusi di recente ('+closed.length+')'}),el('div',{className:'card'},...closed.map(l=>row(l,hn(l.lender_id)+' → '+hn(l.borrower_id)+' · '+(l.status==='used'?'usato':'restituito'),[])))):null)}
 // ---------- to use ----------
 function useT(){const mine=myStock().filter(r=>r.qty>0).sort((a,b)=>a.name.localeCompare(b.name)),sm={};mine.forEach(r=>sm[r.item_id]=r);let cur=null;
+ // redraw after a save only if this tab is still open
+ const again=()=>{if(tab==='use')useT()};
  const q=el('input',{type:'number',min:0,step:'any',value:1,id:'u-qty'}),note=el('input',{type:'text',id:'u-note',placeholder:'Es. craft Quantum Drive',maxLength:80}),pick=el('div',{className:'pk'}),go1=el('button',{className:'btn',type:'button',textContent:'Aggiungi alla lista'}),form=el('div',{className:'fl'});
  const drawPick=()=>{pick.textContent='';form.hidden=!cur;
   if(!mine.length){pick.append(el('p',{className:'mu',textContent:'Il tuo magazzino è vuoto: aggiungi prima i materiali che possiedi, poi potrai segnarli qui.'}),el('div',{},el('button',{className:'btn',type:'button',textContent:'Vai al mio magazzino',onclick:()=>go('ms')})));return}
@@ -1120,13 +1123,13 @@ function useT(){const mine=myStock().filter(r=>r.qty>0).sort((a,b)=>a.name.local
    if(!r.length)lst.append(el('p',{className:'mu',style:'padding:10px',textContent:'Nessun risultato per “'+s.value+'”.'}));flush()};
   s.oninput=dl;pick.append(el('div',{className:'mu',textContent:'1. Scegli cosa stai per usare'}),s,lst);dl()};
  go1.onclick=async()=>{const v=parseFloat(q.value);if(!cur)return toast('Scegli prima un articolo dal tuo magazzino.',1);if(!(v>0))return toast('Inserisci una quantità maggiore di zero.',1);
-  go1.disabled=true;const x=await sb.from('plans').insert({user_id:me.id,item_id:cur.item_id,name:cur.name,cat:cur.cat,qty:v,note:note.value.trim()});go1.disabled=false;if(fail(x))return;try{await load(['plans'])}catch(e){}toast('Aggiunto: '+cur.name);useT()};
+  go1.disabled=true;const it=cur,x=await sb.from('plans').insert({user_id:me.id,item_id:it.item_id,name:it.name,cat:it.cat,qty:v,note:note.value.trim()});go1.disabled=false;if(fail(x))return;try{await load(['plans'])}catch(e){}toast('Aggiunto: '+it.name);again()};
  q.onkeydown=note.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go1.click()}};
  form.append(el('label',{},'2. Quantità',q),el('label',{style:'grid-column:span 2'},'Per cosa lo usi (facoltativo)',note),el('div',{},go1));
  const sorted=PL.slice().sort((a,b)=>a.created_at<b.created_at?1:-1),lm=el('div',{className:'card'}),lo=el('div',{className:'card'});
  sorted.forEach(p=>{const mineP=p.user_id===me.id,have=mineP&&sm[p.item_id]?+sm[p.item_id].qty:0,acts=el('div',{className:'qc'});
-  if(mineP){const u=twoTap('Usato','Scalare dal magazzino?','btn',async()=>{if(fail(await sb.rpc('use_plan',{p_id:p.id})))return;try{await load(['stock','plans','logs'])}catch(e){}toast('Scalato dal magazzino: '+p.name);useT()});u.title='Scala dal magazzino, registra nel log e rimuove la voce';
-   acts.append(u,el('button',{type:'button',className:'btn ghost',textContent:'Annulla',title:'Rimuove la voce senza scalare',onclick:async e=>{const b=e.currentTarget;b.disabled=true;if(fail(await sb.from('plans').delete().eq('id',p.id))){b.disabled=false;return}try{await load(['plans'])}catch(e){}useT()}}))}
+  if(mineP){const u=twoTap('Usato','Scalare dal magazzino?','btn',async()=>{if(fail(await sb.rpc('use_plan',{p_id:p.id})))return;try{await load(['stock','plans','logs'])}catch(e){}toast('Scalato dal magazzino: '+p.name);again()});u.title='Scala dal magazzino, registra nel log e rimuove la voce';
+   acts.append(u,el('button',{type:'button',className:'btn ghost',textContent:'Annulla',title:'Rimuove la voce senza scalare',onclick:async e=>{const b=e.currentTarget;b.disabled=true;if(fail(await sb.from('plans').delete().eq('id',p.id))){b.disabled=false;return}try{await load(['plans'])}catch(e){}again()}}))}
   (mineP?lm:lo).append(el('div',{className:'it'},pic(p.item_id,nm(p.item_id)),el('div',{},p.name+'  ×'+num(+p.qty),el('div',{className:'mu',textContent:(mineP?'':hn(p.user_id))+(p.note?(mineP?'':' · ')+p.note:'')+(mineP&&have<+p.qty?' · attenzione: nel magazzino ne hai solo '+num(have):'')})),acts))});
  if(!lm.children.length)lm.textContent='Non hai ancora segnato nulla.';if(!lo.children.length)lo.textContent='Nessun altro membro ha segnato materiali.';
  show(el('h2',{textContent:'Da usare'}),el('p',{className:'mu',textContent:'Segna quello che stai per usare, così gli altri lo vedono. Quando premi “Usato” la quantità viene tolta dal tuo magazzino, l’utilizzo finisce nel Log e la voce sparisce.'}),
@@ -1513,7 +1516,7 @@ function memberV(id){const m=M[id];if(!m){viewM='';return memT()}
   else if(msub==='bp'){const rows=bps.map(r=>bm.get(r.bp_id)||[r.bp_id,r.bp_id,'—','']).filter(r=>!t||nrm(r[1]+' '+r[2]).includes(t)).sort((a,b)=>String(a[2]).localeCompare(String(b[2]))||a[1].localeCompare(b[1]));
    if(!rows.length)body.append(note(bps.length?'Nessun risultato.':m.handle+' non ha ancora segnato blueprint.'));
    else{body.append(tbl(['Blueprint','Tipologia','Size'],rows.slice(0,400).map(r=>[el('td',{textContent:r[1]}),el('td',{textContent:r[2]}),el('td',{textContent:r[3]||'—'})])));if(rows.length>400)body.append(el('p',{className:'mu',textContent:'Mostrati i primi 400 su '+rows.length+': usa la ricerca.'}))}}
-  else if(msub==='ph'){body.append(phs.length?photoGrid(phs,false,()=>memberV(id)):note(m.handle+' non ha ancora caricato foto dell’hangar.'))}
+  else if(msub==='ph'){body.append(phs.length?photoGrid(phs,false,()=>stockRedraw()):note(m.handle+' non ha ancora caricato foto dell’hangar.'))}
   else{const rows=lgs.filter(r=>!t||nrm(r.name+' '+(r.note||'')).includes(t));
    if(!rows.length)body.append(note(lgs.length?'Nessun risultato.':m.handle+' non ha ancora registrato utilizzi.'));
    else body.append(tbl(['Data','Materiale','Quantità','Per cosa'],rows.slice(0,300).map(r=>[el('td',{className:'mu',style:'white-space:nowrap',textContent:new Date(r.created_at).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'})}),el('td',{textContent:r.name}),el('td',{className:'num',textContent:num(+r.qty)}),el('td',{textContent:r.note||'—'})])))}

@@ -668,6 +668,15 @@ async function run() {
       me.role = M[me.id].role = 'member'; db.stock = db.stock.filter(r => !String(r.item_id).startsWith('t:')); delete LT.stock; nav(); await go('home'); await w(200); return out; });
     ok(label + ': magazzino, la quantità digitata resta dopo un ridisegno e «0» + Invio cancella', fx.shown === '9' && fx.saved === 9 && fx.zero, JSON.stringify(fx));
     ok(label + ': manutenzione non sovrascrive la scheda aperta nel frattempo', fx.late, JSON.stringify(fx));
+    // a save that ends after the user changed tab must not redraw over the new one
+    const lr = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, out = {}, keep = { p: db.plans, f: db.photos }, from = sb.from.bind(sb);
+      sb.from = t => { const b = from(t), del = b.delete.bind(b); b.delete = () => { const x = del(), then = x.then.bind(x); x.then = (a, c) => w(300).then(() => then(a, c)); return x; }; return b; };
+      db.plans = [{ id: 'pl-late', user_id: 'u-test', item_id: 'x1', name: 'Stileron', cat: 'Materiali', qty: 1, note: '', created_at: '2026-12-01T00:00:00Z' }]; delete LT.plans; await load(['plans']);
+      await go('use'); await w(200); [...document.querySelectorAll('main button')].find(b => b.textContent === 'Annulla').click(); await go('log'); await w(700); out.use = document.querySelector('main h2').textContent;
+      db.photos = [{ id: 'ph-late', user_id: 'u-two', path: 'u-two/late.jpg', caption: 'Tardi', created_at: '2026-12-01T00:00:00Z' }]; delete LT.photos; await load(['photos']); me.role = M[me.id].role = 'admin';
+      await go('mem'); openM('u-two'); msub = 'ph'; memberV('u-two'); const x = document.querySelector('main .pc .x'); x.click(); x.click(); await go('log'); await w(700); out.mem = document.querySelector('main h2').textContent;
+      sb.from = from; me.role = M[me.id].role = 'member'; db.plans = keep.p; db.photos = keep.f; delete LT.plans; delete LT.photos; await load(['plans', 'photos']); msub = 'st'; nav(); await go('home'); await w(200); return out; });
+    ok(label + ': a late save does not replace the tab opened in the meantime', lr.use === 'Log utilizzi' && lr.mem === 'Log utilizzi', JSON.stringify(lr));
     // full audit 0.25.1: seats read by the Events tab, emptied quantity kept, blueprint owners by alias, global search empty line
     const au = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, out = {};
       const keepEv = db.events, keepRs = db.event_rsvp;
