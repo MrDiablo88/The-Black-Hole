@@ -360,8 +360,8 @@ async function run() {
     await page.evaluate(async () => { const add = (lab, q, u) => window.__SIM.db.stock.push({ user_id: u, item_id: 'm:' + lab, name: lab.split('|')[0], cat: 'Materiali', qty: q, updated_at: '2026-12-01T00:00:00Z' });
       add('Tungsten|Q 964 · S', 1.8, 'u-test'); add('Tungsten|Q 662 · D', 2, 'u-two'); add('Ouratite|Q 912 · A', 1, 'u-two'); await load(['stock']); await go('craft'); });
     await page.waitForTimeout(900); await page.locator('#c-f').fill('Bolt'); await page.waitForTimeout(300);
-    const head = await page.evaluate(() => { const tr = document.querySelectorAll('main table.cpl tr')[1]; if (!tr) return null; const t = i => tr.children[i].getBoundingClientRect().top; return { name: t(0), cr: t(6), q: t(7), cls: t(3), w: document.documentElement.scrollWidth <= innerWidth + 1 }; });
-    ok(label + (mobile ? ': Craft Planner, craftable count and quality next to the name' : ': Craft Planner, table unchanged on desktop'), !!head && head.w && (mobile ? Math.abs(head.cr - head.name) < 24 && head.q < head.cls : Math.abs(head.cr - head.name) < 4), JSON.stringify(head));
+    const head = await page.evaluate(() => { const tr = document.querySelectorAll('main table.cpl tr')[1]; if (!tr) return null; const t = i => tr.children[i].getBoundingClientRect().top; return { name: t(0), cr: t(6), q: t(7), cls: t(3), meta: /S2 · B · Militare/.test((tr.querySelector('.cmeta') || {}).offsetParent ? tr.querySelector('.cmeta').textContent : ''), w: document.documentElement.scrollWidth <= innerWidth + 1 }; });
+    ok(label + (mobile ? ': Craft Planner, craftable count and quality next to the name' : ': Craft Planner, table unchanged on desktop'), !!head && head.w && (mobile ? Math.abs(head.cr - head.name) < 24 && head.cls === 0 && head.meta : Math.abs(head.cr - head.name) < 4), JSON.stringify(head));
     if (label !== 'mobile360') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-craft.png` });
     // 6h) reserved lots: excluded from predicted quality and other orders, then released
     await page.evaluate(async () => { window.__SIM.db.craft_orders = []; window.__SIM.db.craft_reservations = []; RSV = []; OR = null; await go('ord'); });
@@ -677,6 +677,29 @@ async function run() {
       await go('mem'); openM('u-two'); msub = 'ph'; memberV('u-two'); const x = document.querySelector('main .pc .x'); x.click(); x.click(); await go('log'); await w(700); out.mem = document.querySelector('main h2').textContent;
       sb.from = from; me.role = M[me.id].role = 'member'; db.plans = keep.p; db.photos = keep.f; delete LT.plans; delete LT.photos; await load(['plans', 'photos']); msub = 'st'; nav(); await go('home'); await w(200); return out; });
     ok(label + ': a late save does not replace the tab opened in the meantime', lr.use === 'Log utilizzi' && lr.mem === 'Log utilizzi', JSON.stringify(lr));
+    // 0.27.0: refinery timers, craftable goal, decimal comma, event counts under the answers
+    const rf = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, out = {}, keep = { s: db.stock.map(r => ({ ...r })), g: db.craft_goals, o: db.craft_orders, e: db.events, r: db.event_rsvp }, main = () => document.querySelector('main');
+      db.refinery_jobs = []; await go('ms'); await w(500); const p = main().querySelector('.rfp'), set = (l, v) => { p.querySelector('[aria-label="' + l + '"]').value = v; };
+      p.open = true; p.querySelector('[aria-label="Materiale in raffineria"]').value = 'Tungsten'; p.querySelector('[aria-label="Materiale in raffineria"]').onchange(); set('Quantità in raffineria', '1.5'); set('Ore', '2'); p.querySelector('form .btn').click(); await w(500);
+      const j = db.refinery_jobs[0]; out.saved = !!j && j.qty === 1.5 && Math.abs(new Date(j.ready_at) - Date.now() - 72e5) < 6e4; out.wait = !p.querySelector('.rfget') && /pronto tra 2 h/.test(p.textContent);
+      await go('home'); await w(500); out.hidden = main().querySelector('.rfh').hidden;
+      j.ready_at = new Date(Date.now() - 1000).toISOString(); await go('home'); await w(500); const h = main().querySelector('.rfh'); out.ready = !h.hidden && /×1,5/.test(h.textContent);
+      const have = () => db.stock.filter(r => r.user_id === 'u-test' && r.item_id === j.item_id).reduce((a, r) => a + +r.qty, 0), before = have(); h.querySelector('.rfget').click(); await w(700); out.got = Math.abs(have() - before - 1.5) < 1e-9 && !db.refinery_jobs.length && h.hidden;
+      db.craft_orders = []; db.craft_goals = [{ id: 'g-rf', user_id: 'u-test', product: 'Bolt', spec: 'S2 · B', created_at: '2026-12-01T00:00:00Z' }];
+      for (const [m, q] of [['Tungsten', 5], ['Ouratite', 2]]) db.stock.push({ user_id: 'u-two', item_id: 'm:' + m + '|Q 700 · C', name: m + ' · Q 700 · C', cat: 'Materiali', qty: q }); delete LT.stock; await load(['stock']); await go('home'); await w(600);
+      const g = main().querySelector('.gready'); out.goal = !g.hidden && /Bolt · S2 · B ora si può craftare/.test(g.textContent); if (out.goal) { g.querySelector('button').click(); await w(700); const s = main().querySelector('#o-p'); out.order = tab === 'ord' && s && CAT.c[+s.value][0] === 'Bolt'; }
+      db.craft_orders = [{ id: 'o-rf', user_id: 'u-test', product: 'Bolt', spec: 'S2 · B', qty: 1, note: '', status: 'open', created_at: '2026-12-01T00:00:00Z' }]; await go('home'); await w(600); out.once = main().querySelector('.gready').hidden;
+      await go('org'); await w(300); out.comma = /×|totale/.test(main().textContent) && !/totale \d+\.\d/.test(main().textContent) && /1,5|totale \d+,\d/.test(main().textContent);
+      db.events = [{ id: 'ev-rf', kind: 'mining', title: 'Conteggi', starts_at: new Date(Date.now() + 864e5).toISOString(), created_by: 'u-two' }]; db.event_rsvp = [{ event_id: 'ev-rf', member_id: 'u-two', status: 'yes' }];
+      await go('ev'); await w(600); const c = [...main().querySelectorAll('.evc')].find(x => /Conteggi/.test(x.textContent)), a = [...c.querySelectorAll('.rsvpb .evans')].map(e => e.getBoundingClientRect().left), n = [...c.querySelectorAll('.rsvc')], l = n.map(e => e.getBoundingClientRect().left);
+      out.cols = a.length === 3 && l.length === 3 && a.every((x, i) => Math.abs(x - l[i]) < 2);
+      n[0].click(); await w(100); const list = document.getElementById(n[0].getAttribute('aria-controls')); out.names = !!list && !list.hidden && list.textContent.trim().length > 0 && n[0].getAttribute('aria-expanded') === 'true';
+      out.wide = document.documentElement.scrollWidth - innerWidth;
+      Object.assign(db, { stock: keep.s, craft_goals: keep.g, craft_orders: keep.o, events: keep.e, event_rsvp: keep.r }); delete LT.stock; await load(['stock']); OD = odNew(); await go('home'); await w(200); return out; });
+    ok(label + ': refinery timer saved, ready on Home, added to the hangar once', rf.saved && rf.wait && rf.hidden && rf.ready && rf.got, JSON.stringify(rf));
+    ok(label + ': craftable starred recipe on Home opens a prefilled order, hidden once ordered', rf.goal && rf.order && rf.once, JSON.stringify(rf));
+    ok(label + ': quantities use the decimal comma', rf.comma, JSON.stringify(rf));
+    ok(label + ': event names open from the counters, no sideways scroll' + (mobile ? ', counters under the answers' : ''), (!mobile || rf.cols) && rf.names && rf.wide <= 1, JSON.stringify(rf));
     // full audit 0.25.1: seats read by the Events tab, emptied quantity kept, blueprint owners by alias, global search empty line
     const au = await page.evaluate(async () => { const w = t => new Promise(r => setTimeout(r, t)), db = window.__SIM.db, out = {};
       const keepEv = db.events, keepRs = db.event_rsvp;

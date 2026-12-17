@@ -80,6 +80,7 @@
     rpc(name, args) { SIM.log.push({ op: 'rpc', table: name, values: args || null });
       // simplified versions of the database functions that change hangars
       const add = (u, k, n, q) => { const stock = tbl('stock'), r = stock.find(x => x.user_id === u && x.item_id === k); if (r) r.qty = +r.qty + q; else if (q > 0) stock.push({ user_id: u, item_id: k, name: n, cat: 'Materiali', qty: q }); SIM.db.stock = stock.filter(x => +x.qty > 0); };
+      if (name === 'refinery_collect') { const j = tbl('refinery_jobs').find(x => x.id === args.p_id); if (!j) return Promise.resolve({ data: null, error: { message: 'Lavoro di raffineria non trovato' } }); SIM.db.refinery_jobs = tbl('refinery_jobs').filter(x => x !== j); add(j.user_id, j.item_id, j.name, +j.qty); }
       if (name === 'loan_close') { const l = tbl('loans').find(x => x.id === args.p_id); l.status = args.p_outcome; if (args.p_outcome === 'used') add(l.lender_id, l.item_id, l.name, -l.qty); }
       if (name === 'haul_add') { const h = { id: ++SEQ, event_id: args.p_event, title: 'Bottino di prova', created_by: 'u-test', created_at: new Date().toISOString() }; tbl('hauls').push(h);
         for (const q of args.p_shares) { const n = q.item_id.slice(2).replace('|', ' · '); tbl('haul_shares').push({ haul_id: h.id, member_id: q.member_id, item_id: q.item_id, name: n, qty: q.qty }); add(q.member_id, q.item_id, n, q.qty); } }
