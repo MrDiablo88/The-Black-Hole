@@ -3,6 +3,9 @@
 All notable changes to The Black Hole. Versioning follows [SemVer](https://semver.org): MINOR for new features, PATCH for fixes and maintenance. 1.0 will mark the end of the beta.
 The in-site release notes (footer → version) carry the same history in Italian.
 
+## 0.26.1 — 2026-12-17
+- A save that finishes after you switch tab (To use, loans, a member’s hangar photos) no longer redraws over the new page.
+
 ## 0.26.0 — 2026-12-16
 - Loan reminder on Home after 7 days, and "Repeat event" on event cards.
 - Cleaner event card on phones, colored quality tags in the squad hangar; Aphorite, Dolivine and Beradom signatures now match game data.
