@@ -3,6 +3,10 @@
 All notable changes to The Black Hole. Versioning follows [SemVer](https://semver.org): MINOR for new features, PATCH for fixes and maintenance. 1.0 will mark the end of the beta.
 The in-site release notes (footer → version) carry the same history in Italian.
 
+## 0.27.0 — 2026-12-17
+- **New:** private refinery timers in My hangar, with a Home card and one-tap add to the hangar; Home card when a starred recipe becomes craftable.
+- Phones: compact Craft Planner rows, event answer counts under their buttons. Italian decimal comma everywhere.
+
 ## 0.26.1 — 2026-12-17
 - A save that finishes after you switch tab (To use, loans, a member’s hangar photos) no longer redraws over the new page.
 
