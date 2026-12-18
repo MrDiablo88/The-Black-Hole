@@ -7,7 +7,7 @@
 <link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Black Hole">
 <script>try{var t=localStorage.getItem("bhtheme");if(t)document.documentElement.dataset.theme=t;var d=t?t==="dark":!matchMedia("(prefers-color-scheme: light)").matches;document.querySelector('meta[name="color-scheme"]').content=d?"only dark":"only light"}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-<link rel="preload" href="catalog.json?v=0.28.0" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="catalog.json?v=0.28.1" as="fetch" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="all" onload="this.media='all'">
 <style>
 /* ===== themes ===== */
@@ -455,6 +455,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 <script>
 // Release notes shown in the site footer (newest first). SemVer: MINOR for new features, PATCH for fixes.
 const CHANGELOG=[
+ {v:'0.28.1',d:'18/12/2026',t:'Backup a giorni alterni',g:[['Miglioramenti',['Il backup del database ora è uno solo, alle 7 del mattino, a giorni alterni.']]]},
  {v:'0.28.0',d:'18/12/2026',t:'Craft con lotti mescolati',g:[['Novità',['«Com’è venuto in gioco?»: scegli la qualità di ogni parte, anche con lotti mescolati, e la stima si ricalcola.']]]},
  {v:'0.27.0',d:'17/12/2026',t:'Raffineria e obiettivi pronti',g:[['Novità',['Il mio magazzino: timer di raffineria. A tempo scaduto la Home ti avvisa e con un tocco aggiungi il materiale.','Home: quando una ricetta con la tua stella si può craftare compare l’avviso, con il pulsante per l’ordine di gruppo.']],['Miglioramenti',['Telefono: Craft Planner più compatto e risposte agli eventi con i conteggi sotto i pulsanti.','Quantità con la virgola in tutto il sito.']]]},
  {v:'0.26.1',d:'17/12/2026',t:'Schede che restano al loro posto',g:[['Correzioni',['Se cambi scheda mentre il sito sta ancora salvando, la pagina precedente non ricompare più sopra quella nuova.']]]},

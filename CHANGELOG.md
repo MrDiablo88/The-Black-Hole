@@ -3,6 +3,9 @@
 All notable changes to The Black Hole. Versioning follows [SemVer](https://semver.org): MINOR for new features, PATCH for fixes and maintenance. 1.0 will mark the end of the beta.
 The in-site release notes (footer → version) carry the same history in Italian.
 
+## 0.28.1 — 2026-12-18
+- Database backup now runs once, at 07:00 Italian time, every other day.
+
 ## 0.28.0 — 2026-12-18
 - **New:** “How did it turn out in game?” lets you set the quality of each part, so mixed-quality crafts are recorded and the estimate is recomputed from them.
 - Database: extra automatic backup every morning at 07:00 (Italian time).
