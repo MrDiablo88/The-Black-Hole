@@ -7,7 +7,7 @@ Completed items live in `CHANGELOG.md`.
 
 | Last review | Area | Next |
 |---|---|---|
-| 2026-12-17 | Squad and personal hangar | Game database |
+| 2026-12-18 | Game database | Craft Planner |
 
 ## Open data questions
 
