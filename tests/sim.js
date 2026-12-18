@@ -460,6 +460,11 @@ async function run() {
     await page.fill('#ob-q', '950'); await page.fill('#ob-t', 'Integrità 470'); await page.locator('#ob-q').evaluate(n => n.form.requestSubmit()); await page.waitForTimeout(900);
     const obs = await page.evaluate(() => { const l = window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'craft_observations').pop(), m = document.querySelector('.dmb'); return { v: l && l.values, t: m ? m.innerText : '' }; });
     ok(label + ': in-game result is saved next to the estimate and shown', !!obs.v && obs.v.obs_q === 950 && obs.v.product === 'Bolt' && obs.v.est_q > 800 && /gioco Q 950/.test(obs.t) && /Integrità 470/.test(obs.t), JSON.stringify(obs.v) + ' | ' + obs.t.slice(0, 40).replace(/\s+/g, ' '));
+    // custom mix: each part gets its own quality and the saved estimate follows it
+    await page.locator('.obq input[type=number]').first().fill('300'); await page.locator('.obq input[type=number]').first().evaluate(n => n.dispatchEvent(new Event('change', { bubbles: true })));
+    await page.fill('#ob-q', '400'); await page.locator('#ob-q').evaluate(n => n.form.requestSubmit()); await page.waitForTimeout(900);
+    const mix = await page.evaluate(() => (window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'craft_observations').pop() || {}).values);
+    ok(label + ': in-game result accepts a custom quality per part', !!mix && /Q 300/.test(mix.lots) && mix.obs_q === 400 && mix.est_q > 0 && mix.est_q < 950, JSON.stringify(mix));
     await page.evaluate(() => closeModal());
     await page.evaluate(async () => { window.__SIM.db.craft_goals = []; window.__SIM.db.craft_observations = []; window.__SIM.db.stock = window.__SIM.db.stock.filter(r => !String(r.item_id).startsWith('m:')); await load(['stock']); });
 
