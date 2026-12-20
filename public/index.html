@@ -7,7 +7,7 @@
 <link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Black Hole">
 <script>try{var t=localStorage.getItem("bhtheme");if(t)document.documentElement.dataset.theme=t;var d=t?t==="dark":!matchMedia("(prefers-color-scheme: light)").matches;document.querySelector('meta[name="color-scheme"]').content=d?"only dark":"only light"}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-<link rel="preload" href="catalog.json?v=0.29.0" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="catalog.json?v=0.29.1" as="fetch" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="all" onload="this.media='all'">
 <style>
 /* ===== themes ===== */
@@ -455,6 +455,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 <script>
 // Release notes shown in the site footer (newest first). SemVer: MINOR for new features, PATCH for fixes.
 const CHANGELOG=[
+ {v:'0.29.1',d:'20/12/2026',t:'Revisione dopo la 5.0',g:[['Correzioni',['Blueprint: 101 ricette che mancavano dall’elenco (Model-K2, Hellion, Verdict, Skarnov, mirini e accessori FPS, gadget da mining, ricariche mediche, mimetiche Raider…) ora si possono segnare come possedute.','Ricette aggiunte di recente mostrate come le altre, parte per parte.','Database: produttori dei nuovi oggetti con il nome giusto.','Minerali raccolti a mano: la signature ora compare anche nel riepilogo.']]]},
  {v:'0.29.0',d:'20/12/2026',t:'Star Citizen 5.0 LIVE',g:[['Novità',['Database del gioco aggiornato alla 5.0 LIVE (build 5.0.205): 28 nuovi blueprint (gadget da mining, ricariche mediche, fucile Skarnov, nuove mimetiche Hellion, Model-K2 e Verdict…), 5 nuovi veicoli (Origin M60, MISC Raptor e Pelican, Greycat MFC, Anvil HM6 Auxilia) e oltre 400 nuovi oggetti tra armature, abiti e armi.','I nuovi veicoli si possono scegliere come nave preferita.']],['Miglioramenti',['Ricette allineate alla 5.0 LIVE (raggi traenti, DustUp, Aztalan, Metamaterial) e nomi dei materiali corretti; qualità indicata anche nei blueprint aggiunti di recente.','Mining: punti di estrazione e rocce della 5.0 LIVE.','Missili, contromisure e radar con i valori della 5.0.']],['Manutenzione',['Tolti gli avvisi sulla versione di prova (PTU) negli scudi del Craft Planner e nel mining.']]]},
  {v:'0.28.1',d:'18/12/2026',t:'Backup a giorni alterni',g:[['Miglioramenti',['Il backup del database ora è uno solo, alle 7 del mattino, a giorni alterni.']]]},
  {v:'0.28.0',d:'18/12/2026',t:'Craft con lotti mescolati',g:[['Novità',['«Com’è venuto in gioco?»: scegli la qualità di ogni parte, anche con lotti mescolati, e la stima si ricalcola.']]]},
@@ -896,7 +897,7 @@ async function oreInfo(name,sig){const body=modal(cap(name),skelEl(3));const dc=
  const o=OR[key],by={};o.belts.forEach(b=>(by[b.system||'null']=by[b.system||'null']||[]).push(b));body.append(el('p',{className:'mu',textContent:'Dove si trova '+cap(key)+', dai dati del gioco. La “probabilità” si confronta solo tra luoghi dello stesso tipo di estrazione (nave, a mano…).'}));
  const sr=sigRows(key,o);
  // summary tiles: where it is, in which systems, how it is mined and the signature of its own rocks
- {const pl=new Set(o.belts.map(b=>b.place).filter(Boolean)),sy=Object.keys(by).filter(k=>k!=='null'),ex=[...new Set(o.belts.map(b=>KM[b.kind]||hum(b.kind)).filter(Boolean))],sg=[...new Set(sr.filter(x=>x.own&&!x.dep).map(x=>x.sig))].sort((a,b)=>a-b);
+ {const pl=new Set(o.belts.map(b=>b.place).filter(Boolean)),sy=Object.keys(by).filter(k=>k!=='null'),ex=[...new Set(o.belts.map(b=>KM[b.kind]||hum(b.kind)).filter(Boolean))],sg0=sr.filter(x=>x.own&&!x.dep),sg=[...new Set((sg0.length?sg0:sr.filter(x=>x.own)).map(x=>x.sig))].sort((a,b)=>a-b);
   body.append(el('div',{className:'orsum'},...[['Luoghi',String(pl.size||'—')],['Sistemi',sy.length?sy.join(', '):'—'],['Estrazione',ex.join(', ')||'—'],['Signature',sg.length?sigN(sg[0])+(sg.length>1?' +'+(sg.length-1):''):'—']].map(([t,v])=>el('div',{className:'ost'},el('span',{textContent:t}),el('b',{textContent:v})))))}
  if(sr.length){const oth=sr.some(x=>!x.own&&!x.dep),dep=sr.some(x=>x.dep);
   body.append(el('div',{className:'sigbox sgx'},el('b',{textContent:'Signature allo scanner'}),el('p',{className:'mu',textContent:'Una roccia dà il valore indicato; più rocce vicine si sommano (×2, ×3…). Per ogni roccia ci sono solo i multipli possibili secondo i dati del gioco.'}),

@@ -3,6 +3,10 @@
 All notable changes to The Black Hole. Versioning follows [SemVer](https://semver.org): MINOR for new features, PATCH for fixes and maintenance. 1.0 will mark the end of the beta.
 The in-site release notes (footer → version) carry the same history in Italian.
 
+## 0.29.1 — 2026-12-20
+- Blueprints: 101 recipes missing from the ownership list (Model-K2, Hellion, Verdict, Skarnov, FPS optics and attachments, mining gadgets, med refills, Raider camos…) can now be marked as owned.
+- Recently added recipes shown part by part like the others; manufacturers of the new items use the existing names; hand-mined ores show their signature in the summary.
+
 ## 0.29.0 — 2026-12-20
 - **Star Citizen 5.0 LIVE:** game database updated to build 5.0.205.33738 (LIVE since 18 December): 28 new blueprints, 5 new vehicles (Origin M60, MISC Raptor and Pelican, Greycat MFC, Anvil HM6 Auxilia), 418 new items, components and mining spawns.
 - Recipes aligned with LIVE (tractor beams, DustUp, Aztalan, Metamaterial tests); material names fixed; quality modifiers on recently added blueprints.

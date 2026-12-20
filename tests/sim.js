@@ -355,6 +355,8 @@ async function run() {
     // 6i) 5.0 LIVE data: no leftover note about the test build, FR-86 base shield from game data
     const live = await page.evaluate(async () => { await qLoad(); return [typeof qLive, QM.fr86.live === undefined, QM.fr86.b.shield_maxhealth, document.documentElement.innerHTML.includes('viene dalla versione di prova')]; });
     ok(label + ': 5.0 LIVE data, no test-build note (FR-86 126,720 HP)', live[0] === 'undefined' && live[1] && live[2] === 126720 && !live[3], JSON.stringify(live));
+    const bpl = await page.evaluate(() => ['Model-K2 Rifle', 'BoreMax', 'Verdict LMG'].every(n => CAT.b.some(r => r[1] === n)));
+    ok(label + ': 5.0 blueprints can be marked as owned', bpl);
 
     // 6g) Craft Planner card header on mobile
     await page.evaluate(async () => { const add = (lab, q, u) => window.__SIM.db.stock.push({ user_id: u, item_id: 'm:' + lab, name: lab.split('|')[0], cat: 'Materiali', qty: q, updated_at: '2026-12-01T00:00:00Z' });
