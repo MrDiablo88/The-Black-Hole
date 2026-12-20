@@ -4,7 +4,7 @@ of each slot and the component base values used by predicted quality.
 
 Sources
 - public/data/blueprints.json keeps only the first segment of linear modifiers (Q0-500).
-  In the original StarCitizenWiki/scunpacked-data files (blueprints/<key>.json), modifiers reaching 1.0
+  In the game data (sc-gamedata-dumps, game-blueprints.json), modifiers reaching 1.0
   at Q500 continue with a symmetric second segment (Q501-1000, from 1.0 to 2-q0).
 - Power Pips (linear_integer_additive) are not in blueprints.json: their tiers are listed below in PIPS.
 - Base values: public/data/components.json (hp and stats of the component with the same name); quantum fuel from FUEL.
@@ -13,7 +13,7 @@ Usage: python3 scripts/build-craft-mods.py
 import json, re, os
 R = os.path.join(os.path.dirname(__file__), '..', 'public')
 key = lambda s: re.sub('[^a-z0-9]', '', s.lower())
-# Power Pip tiers (Voltage Regulator, Stator Cores) from scunpacked-data
+# Power Pip tiers (Voltage Regulator, Stator Cores) from the game blueprints (checked on 5.0.205 LIVE)
 A = [[0, 249, -2, -2], [250, 499, -1, -1], [500, 699, 0, 0], [700, 899, 1, 1], [900, 1000, 2, 2]]
 B = [[0, 399, -1, -1], [400, 899, 0, 0], [900, 1000, 1, 1]]
 C = [[0, 249, -3, -3], [250, 349, -2, -2], [350, 499, -1, -1], [500, 699, 0, 0], [700, 799, 1, 1], [800, 899, 2, 2], [900, 1000, 3, 3]]
@@ -21,16 +21,9 @@ PIPS = {'js300': (A, B), 'js400': (A, A), 'fulgur': (A, A), 'js500': (C, A), 'qu
         'fierellcascade': (B, B), 'bolide': (A, B), 'gammamax': (A, B), 'ionburst': (B, B), 'ionsurge': (A, B),
         'ionsurgepro': (A, A), 'newdawn': (A, A)}
 # full-precision quantum fuel use: components.json rounds it to 4 decimals (Colossus 0.0055 instead of 0.005488).
-# Same values in scunpacked-data 4.10.3 LIVE (ship-items.json) and sc-gamedata-dumps 5.0.204 PTU, read on 2026-12-08.
+# Same values in sc-gamedata-dumps 5.0.205 LIVE, checked on 2026-12-20.
 FUEL = {'bolt': 0.01962, 'ts2': 0.14168, 'siren': 0.02058, 'spectre': 0.01862, 'spicule': 0.02071, 'balandin': 0.13524,
         'colossus': 0.005488, 'huracan': 0.006104, 'agni': 0.036064}
-# shields: the database is 5.0 PTU, but on LIVE (scunpacked-data 4.10.3, sc-gamedata-dumps 4.10.201.48085) the base shield differs.
-# name -> (database value, LIVE value), shown below the table. Remove once 5.0 is LIVE.
-SHIELD_LIVE = {'fr86': (126720, 105600), 'guardian': (2527, 2160), 'obscura': (7181, 7480), 'barbican': (86400, 72000),
-               'forcewall': (3707, 3168), 'palisade': (2527, 2160), 'fullblock': (126720, 105600), '5sarhada': (3510, 3000),
-               '5machimalli': (9600, 10000), '6makozane': (9600, 10000), '7malorica': (9600, 10000), '5caakura': (120000, 100000),
-               '6cabila': (120000, 100000), '7canargun': (120000, 100000), '6saarbiter': (3510, 3000), '7saconcord': (3510, 3000)}
-LIVE_VER = '4.10.3'
 # blueprint modifier name -> game key
 MK = {'Integrity': 'health_maxhealth', 'Quantum Speed': 'quantum_speed', 'Quantum Fuel Burn': 'quantum_fuelrequirement',
       'Max. Shield Strength': 'shield_maxhealth', 'Coolant Rating': 'itemresource_coolantgeneration',
@@ -91,9 +84,7 @@ for r in cat:
             # the precise value is used only while it matches the rounded database value: if the game changes, the database wins
             if g == 'quantum_fuelrequirement' and v is not None and k in FUEL and abs(FUEL[k] - v) <= 5e-5 + 1e-12: v = FUEL[k]
             if v is not None: e['b'][g] = v
-    sh = SHIELD_LIVE.get(k)
-    if sh and e['b'].get('shield_maxhealth') == sh[0]: e['live'] = {'v': LIVE_VER, 'shield_maxhealth': sh[1]}
     out[k] = e
-json.dump({'v': 1, 'fonte': 'StarCitizenWiki/scunpacked-data (blueprints) e components.json', 'p': out},
+json.dump({'v': 1, 'fonte': 'blueprints.json e components.json (sc-gamedata-dumps, 5.0 LIVE)', 'p': out},
           open(os.path.join(R, 'data', 'craft-mods.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(out), 'prodotti;', 'senza blueprint:', miss)

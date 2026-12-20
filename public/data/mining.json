@@ -1204,6 +1204,17 @@
       10,
       21
      ]
+    },
+    {
+     "system": "Nyx",
+     "place": "Nyx I",
+     "rock": "MineableRock_FPS_Aphorite_v5",
+     "kind": "hand",
+     "tier": null,
+     "spawnShare": null,
+     "minPercent": 50,
+     "maxPercent": 100,
+     "sig": 3000
     }
    ],
    "signatures": [
@@ -2275,6 +2286,17 @@
       1,
       2
      ]
+    },
+    {
+     "system": "Nyx",
+     "place": "Nyx I",
+     "rock": "MineableRock_SurfaceRare_Beryl_v5",
+     "kind": "ship",
+     "tier": "Rare",
+     "spawnShare": null,
+     "minPercent": 5.7,
+     "maxPercent": 88.3,
+     "sig": 1770
     }
    ],
    "signatures": [
@@ -4149,6 +4171,17 @@
       10,
       21
      ]
+    },
+    {
+     "system": "Nyx",
+     "place": "Nyx I",
+     "rock": "MineableRock_FPS_Dolivine_v5",
+     "kind": "hand",
+     "tier": null,
+     "spawnShare": null,
+     "minPercent": 50,
+     "maxPercent": 100,
+     "sig": 3000
     }
    ],
    "signatures": [
@@ -4431,6 +4464,17 @@
       10,
       25
      ]
+    },
+    {
+     "system": "Nyx",
+     "place": "Nyx I",
+     "rock": "MineableRock_GroundVehicle_Feynmaline_v5",
+     "kind": "vehicle",
+     "tier": null,
+     "spawnShare": null,
+     "minPercent": 50,
+     "maxPercent": 100,
+     "sig": 4000
     },
     {
      "system": "Stanton",
@@ -4752,6 +4796,17 @@
       10,
       21
      ]
+    },
+    {
+     "system": "Nyx",
+     "place": "Nyx I",
+     "rock": "MineableRock_GroundVehicle_Glacosite_v5",
+     "kind": "vehicle",
+     "tier": null,
+     "spawnShare": null,
+     "minPercent": 50,
+     "maxPercent": 100,
+     "sig": 4000
     }
    ],
    "signatures": []
@@ -7809,7 +7864,19 @@
    "resources": [
     "Sadaryx"
    ],
-   "belts": [],
+   "belts": [
+    {
+     "system": "Nyx",
+     "place": "Nyx I",
+     "rock": "MineableRock_FPS_Sadaryx_v5",
+     "kind": "hand",
+     "tier": null,
+     "spawnShare": null,
+     "minPercent": 50,
+     "maxPercent": 100,
+     "sig": 3000
+    }
+   ],
    "signatures": []
   },
   "saldynium": {
@@ -9809,5 +9876,5 @@
    "signatures": []
   }
  },
- "signatureSource": "Signature e gruppi di rocce dai dati del gioco (voidput/sc-gamedata-dumps, 5.0.204.47090, game-mining-spawns.json; uguali in 4.10 LIVE). Le liste «signatures» per minerale vengono da starvein.app, verse-base.com, obsidiansquad.org, citizen-starter-guide.com e grimhex.net. Aphorite, Dolivine e Beradom usano il valore del gioco."
+ "signatureSource": "Signature e gruppi di rocce dai dati del gioco (voidput/sc-gamedata-dumps, 5.0.205.33738 LIVE, game-mining-spawns.json). Le liste «signatures» per minerale vengono da starvein.app, verse-base.com, obsidiansquad.org, citizen-starter-guide.com e grimhex.net. Aphorite, Dolivine e Beradom usano il valore del gioco."
 }

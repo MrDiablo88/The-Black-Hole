@@ -3,6 +3,11 @@
 All notable changes to The Black Hole. Versioning follows [SemVer](https://semver.org): MINOR for new features, PATCH for fixes and maintenance. 1.0 will mark the end of the beta.
 The in-site release notes (footer → version) carry the same history in Italian.
 
+## 0.29.0 — 2026-12-20
+- **Star Citizen 5.0 LIVE:** game database updated to build 5.0.205.33738 (LIVE since 18 December): 28 new blueprints, 5 new vehicles (Origin M60, MISC Raptor and Pelican, Greycat MFC, Anvil HM6 Auxilia), 418 new items, components and mining spawns.
+- Recipes aligned with LIVE (tractor beams, DustUp, Aztalan, Metamaterial tests); material names fixed; quality modifiers on recently added blueprints.
+- Removed the PTU notes on shields (Craft Planner) and mining rocks; new vehicles available as favourite ship.
+
 ## 0.28.1 — 2026-12-18
 - Database backup now runs once, at 07:00 Italian time, every other day.
 

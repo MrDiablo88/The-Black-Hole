@@ -7,7 +7,7 @@
 <link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Black Hole">
 <script>try{var t=localStorage.getItem("bhtheme");if(t)document.documentElement.dataset.theme=t;var d=t?t==="dark":!matchMedia("(prefers-color-scheme: light)").matches;document.querySelector('meta[name="color-scheme"]').content=d?"only dark":"only light"}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin=""><link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-<link rel="preload" href="catalog.json?v=0.28.1" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="catalog.json?v=0.29.0" as="fetch" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="all" onload="this.media='all'">
 <style>
 /* ===== themes ===== */
@@ -455,6 +455,7 @@ th{background:var(--card2);text-transform:uppercase;letter-spacing:.06em;font-si
 <script>
 // Release notes shown in the site footer (newest first). SemVer: MINOR for new features, PATCH for fixes.
 const CHANGELOG=[
+ {v:'0.29.0',d:'20/12/2026',t:'Star Citizen 5.0 LIVE',g:[['Novità',['Database del gioco aggiornato alla 5.0 LIVE (build 5.0.205): 28 nuovi blueprint (gadget da mining, ricariche mediche, fucile Skarnov, nuove mimetiche Hellion, Model-K2 e Verdict…), 5 nuovi veicoli (Origin M60, MISC Raptor e Pelican, Greycat MFC, Anvil HM6 Auxilia) e oltre 400 nuovi oggetti tra armature, abiti e armi.','I nuovi veicoli si possono scegliere come nave preferita.']],['Miglioramenti',['Ricette allineate alla 5.0 LIVE (raggi traenti, DustUp, Aztalan, Metamaterial) e nomi dei materiali corretti; qualità indicata anche nei blueprint aggiunti di recente.','Mining: punti di estrazione e rocce della 5.0 LIVE.','Missili, contromisure e radar con i valori della 5.0.']],['Manutenzione',['Tolti gli avvisi sulla versione di prova (PTU) negli scudi del Craft Planner e nel mining.']]]},
  {v:'0.28.1',d:'18/12/2026',t:'Backup a giorni alterni',g:[['Miglioramenti',['Il backup del database ora è uno solo, alle 7 del mattino, a giorni alterni.']]]},
  {v:'0.28.0',d:'18/12/2026',t:'Craft con lotti mescolati',g:[['Novità',['«Com’è venuto in gioco?»: scegli la qualità di ogni parte, anche con lotti mescolati, e la stima si ricalcola.']]]},
  {v:'0.27.0',d:'17/12/2026',t:'Raffineria e obiettivi pronti',g:[['Novità',['Il mio magazzino: timer di raffineria. A tempo scaduto la Home ti avvisa e con un tocco aggiungi il materiale.','Home: quando una ricetta con la tua stella si può craftare compare l’avviso, con il pulsante per l’ordine di gruppo.']],['Miglioramenti',['Telefono: Craft Planner più compatto e risposte agli eventi con i conteggi sotto i pulsanti.','Quantità con la virgola in tutto il sito.']]]},
@@ -882,10 +883,10 @@ async function miView(bar,out){const OR=(await dget('mining.json')).ores,st=S.mi
 // scanner signature (game data): one rock = sig, the radar adds up nearby rocks. cl = [cluster probability, min rocks, max rocks]
 const SIGX=6,sigN=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 function sigRows(key,o){const g={};
- o.belts.filter(b=>b.sig).forEach(b=>{const r=String(b.rock).replace(/^MineableRock_/,''),pt=r.split('_'),min=pt[1]||r,v5=/_v5$/.test(r),dep=b.kind==='hand'||b.kind==='vehicle'||b.kind==='roc',
-   tier=(pt[0].match(/(Common|Uncommon|Rare|Epic|Legendary)$/)||[''])[0],k=b.kind+'|'+min+'|'+b.sig,x=g[k]=g[k]||{min,sig:b.sig,dep,v5,own:nk(min)===nk(key)||nk(min).startsWith(nk(key)),cl:null,where:new Set(),tier,kind:b.kind};
-  x.where.add(v5?'solo 5.0 di prova':/^Surface/.test(r)?'superficie':/^Asteroid/.test(r)?'asteroidi':'');if(b.cl&&(!x.cl||b.cl[2]>x.cl[2]))x.cl=b.cl});
- return Object.values(g).sort((a,b)=>(a.v5-b.v5)||(b.own-a.own)||(a.sig-b.sig)).map(x=>{const c=x.cl,u=x.dep?'depositi':'rocce',mx=c?c[2]:1,ch=[];
+ o.belts.filter(b=>b.sig).forEach(b=>{const r=String(b.rock).replace(/^MineableRock_/,'').replace(/_v5$/,''),pt=r.split('_'),min=pt[1]||r,dep=b.kind==='hand'||b.kind==='vehicle'||b.kind==='roc',
+   tier=(pt[0].match(/(Common|Uncommon|Rare|Epic|Legendary)$/)||[''])[0],k=b.kind+'|'+min+'|'+b.sig,x=g[k]=g[k]||{min,sig:b.sig,dep,own:nk(min)===nk(key)||nk(min).startsWith(nk(key)),cl:null,where:new Set(),tier,kind:b.kind};
+  x.where.add(/^Surface/.test(r)?'superficie':/^Asteroid/.test(r)?'asteroidi':'');if(b.cl&&(!x.cl||b.cl[2]>x.cl[2]))x.cl=b.cl});
+ return Object.values(g).sort((a,b)=>(b.own-a.own)||(a.sig-b.sig)).map(x=>{const c=x.cl,u=x.dep?'depositi':'rocce',mx=c?c[2]:1,ch=[];
   for(let n=1;n<=Math.min(mx,SIGX);n++)ch.push('×'+n+'  '+sigN(x.sig*n));if(mx>SIGX)ch.push('… ×'+mx+'  '+sigN(x.sig*mx));
   const grp=!c?'gruppo non indicato nei dati':c[0]>=1?(c[1]===c[2]?'sempre '+c[1]+' insieme':'in gruppi da '+c[1]+' a '+c[2]+' '+u):'di solito da sola; '+(c[0]<.01?'raramente':'nel '+Math.round(c[0]*100)+'% dei casi')+' in gruppo, fino a '+c[2];
   const w=[...x.where].filter(Boolean).join(' e ');
@@ -1224,8 +1225,6 @@ function qSeg(sg,q){let s=sg.find(x=>q>=x[0]&&q<=x[1]);if(!s)s=sg.reduce((b,x)=>
 // effect on the item: multipliers of slots affecting the same stat are multiplied, pips are added; b = component base value if known
 function qStats(qm,sq){if(!qm||sq.some(x=>x.q==null))return null;const o={},ord=[];qm.s.forEach((sl,i)=>sl.m.forEach(([k,t,sg])=>{const v=qSeg(sg,sq[i].qx??sq[i].q);if(!o[k]){o[k]={mul:1,add:0,pip:t==='add',hi:qSeg(sg,1000)>qSeg(sg,0)};ord.push(k)}const e=o[k];if(t==='add')e.add+=Math.round(v);else e.mul*=v}));
  return ord.map(k=>{const e=o[k],b=qm.b[k];return{k,b,v:b!=null?b*e.mul+e.add:null,mul:e.mul,add:e.add,pip:e.pip,hi:e.hi}})}
-// base values that differ between LIVE and the database (test build): one line of text per stat
-const qLive=(qm,st)=>{const l=qm&&qm.live;return l?st.filter(x=>l[x.k]!=null).map(x=>'Attenzione: il valore base di «'+(QSL[x.k]||[x.k])[0].toLowerCase()+'» qui sopra viene dalla versione di prova 5.0 (PTU). Nel gioco LIVE '+l.v+' il pezzo base ha '+qFmt(x.k,l[x.k])+' e quello craftato '+qFmt(x.k,l[x.k]*x.mul+x.add)+'.').join(' '):''};
 const qFmt=(k,v)=>{const d=QSL[k]||[k,'',1,2];return (v*d[2]).toLocaleString('it-IT',{maximumFractionDigits:d[3],minimumFractionDigits:d[3]})+(d[1]?' '+d[1]:'')};
 function qChip(x,short){const d=x.pip?x.add:x.mul-1,good=x.hi?d>0:d<0,c=Math.abs(d)<1e-9?'var(--mu)':good?'var(--ok)':'var(--bad)',L=(QSL[x.k]||[])[4]||x.k,pc=Math.round(d*100);
  return el('span',{className:'qc',style:'color:'+c+';border-color:'+c,textContent:x.pip?(d>0?'+':'')+d+' pip':(short?'':L+' ')+(pc>0?'+':'')+pc+'%'})}
@@ -1241,7 +1240,7 @@ function qShow(btn,r,plan,cr){if(qOpen&&qOpen._b===btn)return;qClose();const slo
  if(st&&st.length){const S=el('table',{className:'qst'});S.append(el('tr',{},...(nar?['Statistica','Base','Q '+best.q,'Diff.']:['Statistica','Pezzo base','Craftato Q '+best.q,'Differenza']).map(h=>el('th',{textContent:h}))));
   st.forEach(x=>{S.append(el('tr',{},el('td',{textContent:(QSL[x.k]||[x.k])[0]}),el('td',{className:'num',textContent:qFmt(x.k,x.b)}),el('td',{className:'num'},el('b',{textContent:qFmt(x.k,x.v)})),el('td',{},qChip(x,nar))))});
   pop.append(el('div',{className:'mu',style:'font-size:12px;font-weight:600;margin-top:4px',textContent:'Il pezzo migliore rispetto a quello base (di serie)'}),S)}
- const lv=st&&qLive(qmOk,st);if(lv)pop.append(el('div',{className:'mu qlv',style:'font-size:12px;margin-top:4px',textContent:lv}));
+
  if(st0&&st0.length>(st?st.length:0))pop.append(el('div',{className:'mu',style:'font-size:12px;margin-top:4px',textContent:'Per '+st0.filter(x=>x.b==null).map(x=>(QSL[x.k]||[x.k])[0].toLowerCase()).join(', ')+' il valore del pezzo base non è nel database: è indicata solo la variazione percentuale.'}));
  else if(!qmOk)pop.append(el('div',{className:'mu',style:'font-size:12px',textContent:'Effetto sulle statistiche non ancora disponibile per questo prodotto.'}));
  pop.append(el('div',{className:'mu',style:'font-size:12px;margin-top:6px',textContent:'Stima: usa prima i lotti di qualità più alta e, se uno slot mescola più lotti, fa la media pesata sulle quantità. Valori del pezzo base dal database del gioco; modificatori dai dati dei blueprint (sotto Q 500 il pezzo peggiora, sopra migliora). In gioco puoi scegliere tu quali lotti mettere in ogni slot. Le tacche sulle barre segnano le fasce Q 500, 700 e 900.'}));
@@ -1275,7 +1274,7 @@ async function qSim(r,plan){qClose();const body=modal('Simulatore qualità · '+
   el('div',{className:'row',style:'margin:8px 0 0'},...[500,700,900,1000].map(v=>el('button',{className:'btn ghost',type:'button',textContent:'Q '+v,onclick:()=>setAll(v)})),best?el('button',{className:'btn ghost',type:'button',textContent:'Lotti migliori del magazzino',title:'Usa le qualità del pezzo migliore che si può fare con il magazzino di squadriglia',onclick:()=>{best.sq.forEach((x,i)=>q[i]=cl(x.q,i));upd()}}):null)),
   el('h4',{className:'qsx',textContent:'Parti'}),el('div',{className:'qsps'},...P.map(p=>p.card)),el('h4',{className:'qsx',textContent:'Risultato'}),S,
   el('p',{className:'mu',style:'font-size:12px;margin:8px 0 0',textContent:'Valori del pezzo base dal database del gioco, modificatori dai dati dei blueprint: sotto Q 500 il pezzo peggiora, sopra migliora. Se più parti toccano la stessa statistica, i loro effetti si combinano.'}));
- const lv=qLive(ok,(qStats(ok,q.map(v=>({q:v})))||[]).filter(x=>x.b!=null));if(lv)body.append(el('p',{className:'mu qlv',style:'font-size:12px;margin:4px 0 0',textContent:lv}));
+
  upd()}
 function qCell(r,cr,rows){const td=el('td'),plan=cr>0?qPlan(r,qSlots(r),rows):[],sim=QM[qKey(r[0])]?el('button',{className:'qb qsb',type:'button',title:'Prova le qualità di ogni parte e guarda come cambiano le statistiche','aria-label':'Simula la qualità: '+r[0],onclick:e=>{e.stopPropagation();qSim(r,plan)}},el('span',{'aria-hidden':'true',textContent:'🎚'}),'Simula'):null;
  if(!(cr>0)||!plan.length){const t=el('span',{className:'mu',textContent:cr>0?'sotto la qualità minima':'—'});td.append(el('div',{className:'qbw'},t,sim||''));return td}
@@ -1939,7 +1938,7 @@ function evPop(ev){document.querySelectorAll('.evpop').forEach(x=>x.remove());
  document.body.append(d);setTimeout(()=>d.remove(),15000)}
 const FLEET={
 'Aegis':['Avenger Stalker','Avenger Titan','Avenger Titan Renegade','Avenger Warlock','Eclipse','Gladius','Gladius Valiant','Hammerhead','Idris-M','Idris-P','Javelin','Nautilus','Reclaimer','Redeemer','Retaliator','Retribution','Sabre','Sabre Comet','Sabre Firebird','Sabre Peregrine','Sabre Raven','Vanguard Harbinger','Vanguard Hoplite','Vanguard Sentinel','Vanguard Warden','Vulcan'],
-'Anvil':['Arrow','Asgard','Ballista','Ballista Dunestalker','Ballista Snowblind','C8 Pisces','C8R Pisces Rescue','C8X Pisces Expedition','Carrack','Crucible','F7A Hornet','F7A Hornet Mk II','F7C Hornet','F7C Hornet Mk II','F7C Hornet Wildfire','F7C-M Super Hornet','F7C-M Super Hornet Mk II','F7C-R Hornet Tracker','F7C-R Hornet Tracker Mk II','F7C-S Hornet Ghost','F7C-S Hornet Ghost Mk II','F8C Lightning','Gladiator','Hawk','Hurricane','Legionnaire','Liberator','Paladin','Spartan','Terrapin','Terrapin Medic','Valkyrie'],
+'Anvil':['Arrow','Asgard','Ballista','Ballista Dunestalker','Ballista Snowblind','C8 Pisces','C8R Pisces Rescue','C8X Pisces Expedition','Carrack','Crucible','F7A Hornet','F7A Hornet Mk II','F7C Hornet','F7C Hornet Mk II','F7C Hornet Wildfire','F7C-M Super Hornet','F7C-M Super Hornet Mk II','F7C-R Hornet Tracker','F7C-R Hornet Tracker Mk II','F7C-S Hornet Ghost','F7C-S Hornet Ghost Mk II','F8C Lightning','Gladiator','Hawk','HM6 Auxilia','Hurricane','Legionnaire','Liberator','Paladin','Spartan','Terrapin','Terrapin Medic','Valkyrie'],
 'Aopoa':['Khartu-al','Nox','Nox Kue',"San'tok.yāi"],
 'Argo':['ATLS','ATLS GEO','MOLE','MOTH','MPUV Cargo','MPUV Personnel','MPUV Tractor','RAFT','SRV'],
 'Banu':['Defender','Merchantman'],
@@ -1948,11 +1947,11 @@ const FLEET={
 'Drake':['Buccaneer','Caterpillar','Caterpillar Pirate Edition','Clipper','Corsair','Cutlass Black','Cutlass Blue','Cutlass Red','Cutlass Steel','Cutter','Cutter Rambler','Cutter Scout','Dragonfly Black','Dragonfly Yellowjacket','Golem','Golem OX','Herald','Ironclad','Ironclad Assault','Kraken','Kraken Privateer','Mule','Vulture'],
 'Esperia':['Blade','Glaive','Prowler','Prowler Utility','Scythe','Talon','Talon Shrike'],
 'Gatac':['Railen','Syulen'],
-'Greycat':['PTV','ROC','ROC-DS','STV'],
+'Greycat':['MFC','PTV','ROC','ROC-DS','STV'],
 'Kruger':['L-21 Wolf','L-22 Alpha Wolf','P-52 Merlin','P-72 Archimedes','P-72 Archimedes Emerald'],
 'Mirai':['Fury','Fury LX','Fury MX','Guardian','Guardian MX','Guardian QI','Pulse','Pulse LX'],
-'MISC':['Endeavor','Expanse','Fortune','Freelancer','Freelancer DUR','Freelancer MAX','Freelancer MIS','Hull A','Hull B','Hull C','Hull D','Hull E','Odyssey','Prospector','Razor','Razor EX','Razor LX','Reliant Kore','Reliant Mako','Reliant Sen','Reliant Tana','Starfarer','Starfarer Gemini','Starlancer MAX','Starlancer TAC'],
-'Origin':['100i','125a','135c','300i','315p','325a','350r','400i','600i Explorer','600i Touring','85X','890 Jump','G12','G12a','G12r','M50','X1','X1 Force','X1 Velocity'],
+'MISC':['Endeavor','Expanse','Fortune','Freelancer','Freelancer DUR','Freelancer MAX','Freelancer MIS','Hull A','Hull B','Hull C','Hull D','Hull E','Odyssey','Pelican','Prospector','Raptor','Razor','Razor EX','Razor LX','Reliant Kore','Reliant Mako','Reliant Sen','Reliant Tana','Starfarer','Starfarer Gemini','Starlancer MAX','Starlancer TAC'],
+'Origin':['100i','125a','135c','300i','315p','325a','350r','400i','600i Explorer','600i Touring','85X','890 Jump','G12','G12a','G12r','M50','M60','X1','X1 Force','X1 Velocity'],
 'RSI':['Apollo Medivac','Apollo Triage','Aurora CL','Aurora ES','Aurora LN','Aurora LX','Aurora MR','Constellation Andromeda','Constellation Aquila','Constellation Phoenix','Constellation Phoenix Emerald','Constellation Taurus','Galaxy','Lynx','Mantis','Meteor','Orion','Perseus','Polaris','Scorpius','Scorpius Antares','Ursa Rover','Zeus Mk II CL','Zeus Mk II ES','Zeus Mk II MR'],
 'Tumbril':['Cyclone','Cyclone AA','Cyclone MT','Cyclone RC','Cyclone RN','Cyclone TR','Nova','Storm','Storm AA']};
 const SPECS=['Pilota da caccia','Pilota cargo / trasporti','Minatore','Salvage','Esploratore','Medico / soccorso','Commerciante','Ingegnere / crafter','Fanteria / FPS','Cacciatore di taglie','Equipaggio navi capitali','Logistica / squadriglia'];

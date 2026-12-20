@@ -352,9 +352,9 @@ async function run() {
     const fuel = await page.evaluate(async () => { await qLoad(); return [QM.colossus.b.quantum_fuelrequirement, QM.bolt.b.quantum_fuelrequirement, qFmt('quantum_fuelrequirement', QM.colossus.b.quantum_fuelrequirement)].join(' '); });
     ok(label + ': exact quantum fuel use (Colossus 0.005488, Bolt 0.01962)', fuel === '0.005488 0.01962 5,49', fuel);
 
-    // 6i) shields: database base value (5.0 PTU) shown with the LIVE value; other products have no note
-    const live = await page.evaluate(async () => { await qLoad(); const f = k => qLive(QM[k], qStats(QM[k], QM[k].s.map(() => ({ q: 500 }))).filter(x => x.b != null)); return [f('fr86'), f('bolt')]; });
-    ok(label + ': LIVE value note for the FR-86 shield (105,600 HP)', /LIVE 4\.10\.3/.test(live[0]) && /105\.600 HP/.test(live[0]) && live[1] === '', live[0].slice(0, 90));
+    // 6i) 5.0 LIVE data: no leftover note about the test build, FR-86 base shield from game data
+    const live = await page.evaluate(async () => { await qLoad(); return [typeof qLive, QM.fr86.live === undefined, QM.fr86.b.shield_maxhealth, document.documentElement.innerHTML.includes('viene dalla versione di prova')]; });
+    ok(label + ': 5.0 LIVE data, no test-build note (FR-86 126,720 HP)', live[0] === 'undefined' && live[1] && live[2] === 126720 && !live[3], JSON.stringify(live));
 
     // 6g) Craft Planner card header on mobile
     await page.evaluate(async () => { const add = (lab, q, u) => window.__SIM.db.stock.push({ user_id: u, item_id: 'm:' + lab, name: lab.split('|')[0], cat: 'Materiali', qty: q, updated_at: '2026-12-01T00:00:00Z' });
