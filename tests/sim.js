@@ -5,6 +5,9 @@ const path = require('path');
 const SITE = process.env.SITE_URL || 'http://localhost:8765/index.html';
 const CHROME = process.env.CHROME_PATH || '/usr/bin/google-chrome';
 const fs = require('fs');
+// event dates are relative to today: hardcoded dates expire and the cards move to past events
+const FUT = n => { const d = new Date(Date.now() + n * 864e5), z = x => String(x).padStart(2, '0'); return { day: String(d.getDate()), iso: h => `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${h}` }; };
+const D3 = FUT(3), D4 = FUT(4), D3UTC = new Date(D3.iso('20:00')).toISOString().slice(0, 10).replace(/-/g, '');
 fs.mkdirSync(require('path').join(__dirname,'screenshots'),{recursive:true});
 const SUP = 'https://kvhfeeqgsifuajhnaotm.supabase.co';
 const SESSION = { access_token: 'tok', refresh_token: 'ref', token_type: 'bearer', expires_in: 3600,
@@ -167,7 +170,7 @@ async function run() {
       ok(label + ': on desktop the event form stays open', vis);
     }
     await page.locator('main input[type=text]').first().fill('Test mining sim');
-    await page.locator('main input[type=datetime-local]').first().fill('2026-12-20T20:00');
+    await page.locator('main input[type=datetime-local]').first().fill(D3.iso('20:00'));
     // the mobile bottom bar is fixed: scroll the button to the centre before clicking
     await page.locator('main button', { hasText: /Crea evento/ }).first().evaluate(b => b.scrollIntoView({ block: 'center' }));
     await page.locator('main button', { hasText: /Crea evento/ }).first().click();
@@ -181,7 +184,7 @@ async function run() {
     // date badge, compact answers, crew and calendar
     await page.evaluate(async () => { M[me.id].fleet = ['Prospector']; window.__SIM.db.event_rsvp.forEach(r => { r.ship = null; r.role = null; }); await evT(); });
     const card = page.locator('main .evc', { hasText: 'Test mining sim' });
-    ok(label + ': event card with date badge and three counters', await card.locator('.evd b').textContent() === '20' && await card.locator('.rsvc').count() === 3);
+    ok(label + ': event card with date badge and three counters', await card.locator('.evd b').textContent() === D3.day && await card.locator('.rsvc').count() === 3);
     await card.locator('.rsvc').first().click();
     ok(label + ': tapping a counter shows the names', await card.locator('.rsn:not([hidden])').count() === 1);
     await card.locator('select[id^=crew-ship]').selectOption('Prospector'); await page.waitForTimeout(400);
@@ -194,17 +197,17 @@ async function run() {
       const s = crewSplit(ev, rs, 'Trasporto'); out.split = s.inn.map(r => r.member_id).join() + '|' + s.wait.map(r => r.member_id).join();
       out.line = crewLine(ev, rs).textContent; out.none = crewSplit({ id: 'x', kind: 'hauling' }, rs, 'Trasporto').wait.length;
       const f = document.querySelector('#evf'), set = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
-      const ins = () => db.events.length, n0 = ins(); set(f.querySelector('input[type=text]'), 'Con posti'); set(f.querySelector('input[type=datetime-local]'), '2026-12-22T20:00'); set(f.querySelector('input[aria-label="Posti Mining"]'), '3');
+      const ins = () => db.events.length, n0 = ins(); set(f.querySelector('input[type=text]'), 'Con posti'); set(f.querySelector('input[type=datetime-local]'), new Date(Date.now() + 4 * 864e5).toISOString().slice(0, 11) + '20:00'); set(f.querySelector('input[aria-label="Posti Mining"]'), '3');
       f.querySelector('.btn').click(); await w(600); const e1 = db.events.slice(n0).pop(); out.seats = e1 && e1.seats;
-      await go('ev'); await w(500); const f2 = document.querySelector('#evf'); set(f2.querySelector('input[type=text]'), 'Senza posti'); set(f2.querySelector('input[type=datetime-local]'), '2026-12-23T20:00'); f2.querySelector('.btn').click(); await w(600);
+      await go('ev'); await w(500); const f2 = document.querySelector('#evf'); set(f2.querySelector('input[type=text]'), 'Senza posti'); set(f2.querySelector('input[type=datetime-local]'), new Date(Date.now() + 5 * 864e5).toISOString().slice(0, 11) + '20:00'); f2.querySelector('.btn').click(); await w(600);
       const e2 = db.events.slice(-1)[0]; out.noSeats = !!e2 && e2.title === 'Senza posti' && !('seats' in e2); db.events = db.events.filter(e => !/posti/i.test(e.title)); await evT(); return out; });
     ok(label + ': event seats per role fill in order, extra answers wait, empty seats are not sent', seats.split === 'u-two|u-test' && /Trasporto\s*1\/1[^]*in attesa: /.test(seats.line) && seats.none === 0 && seats.seats && seats.seats.Mining === 3 && seats.noSeats, JSON.stringify(seats));
     const [dl] = await Promise.all([page.waitForEvent('download'), card.locator('.evics').click()]);
     const ics = require('fs').readFileSync(await dl.path(), 'utf8');
-    ok(label + ': Add to calendar downloads a valid .ics', /BEGIN:VEVENT\r\n/.test(ics) && /SUMMARY:Mining: Test mining sim\r\n/.test(ics) && /DTSTART:20261220T\d{6}Z/.test(ics) && ics.split('\r\n').every(l => Buffer.byteLength(l) <= 75), dl.suggestedFilename());
+    ok(label + ': Add to calendar downloads a valid .ics', /BEGIN:VEVENT\r\n/.test(ics) && /SUMMARY:Mining: Test mining sim\r\n/.test(ics) && new RegExp('DTSTART:' + D3UTC + 'T\\d{6}Z').test(ics) && ics.split('\r\n').every(l => Buffer.byteLength(l) <= 75), dl.suggestedFilename());
     const esc = await page.evaluate(() => icsText({ id: 'x', kind: 'hauling', title: 'A, B; C\\D', starts_at: '2026-12-20T19:00:00Z', description: 'riga1\nriga2' }));
     ok(label + ': calendar file escapes commas, semicolons and newlines', esc.includes('SUMMARY:Hauling: A\\, B\\; C\\\\D') && esc.replace(/\r\n /g, '').includes('riga1\\nriga2'));
-    ok(label + ': Google Calendar link with dates', /calendar\.google\.com.*dates=20261220T/.test(await card.locator('a.evgc').getAttribute('href')));
+    ok(label + ': Google Calendar link with dates', new RegExp('calendar\\.google\\.com.*dates=' + D3UTC + 'T').test(await card.locator('a.evgc').getAttribute('href')));
     await page.screenshot({ path: __dirname + '/screenshots/' + label + '-eventi.png', fullPage: true });
     // armor sets and empty states
     await page.evaluate(() => go('set')); await page.waitForTimeout(1200);
@@ -389,7 +392,7 @@ async function run() {
     const trip = await page.evaluate(() => ({ t: (document.querySelector('#tr-t') || {}).value, l: (document.querySelector('#tr-l') || {}).value, n: (document.querySelector('#tr-n') || {}).value }));
     ok(label + ': expedition prefilled with materials, quantities, quality and locations', /Mining per «Bolt × 50»/.test(trip.t || '') && /mancano [\d.,]+ SCU/.test(trip.n || '') && /Dove: /.test(trip.n || '') && (trip.l || '').length > 3, (trip.l || '') + ' | ' + (trip.n || '').slice(0, 160).replace(/\n/g, ' '));
     if (label !== 'mobile360') await page.screenshot({ path: `${path.join(__dirname,'screenshots')}/${label}-spedizione.png` });
-    await page.fill('#tr-d', '2026-12-22T21:00'); await page.locator('#tr-n').evaluate(n => n.form.requestSubmit()); await page.waitForTimeout(900);
+    await page.fill('#tr-d', D4.iso('21:00')); await page.locator('#tr-n').evaluate(n => n.form.requestSubmit()); await page.waitForTimeout(900);
     const evi = await page.evaluate(() => { const e = window.__SIM.log.filter(x => x.op === 'insert' && x.table === 'events').pop(); return { k: e && e.values.kind, t: e && e.values.title, tab }; });
     ok(label + ': expedition creates a Mining event and opens Events', evi.k === 'mining' && /Mining per/.test(evi.t) && evi.tab === 'ev', JSON.stringify(evi));
     // 6j) database on mobile: search on top, Filters button and removable pills
