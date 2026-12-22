@@ -7,7 +7,7 @@ const CHROME = process.env.CHROME_PATH || '/usr/bin/google-chrome';
 const fs = require('fs');
 // event dates are relative to today: hardcoded dates expire and the cards move to past events
 const FUT = n => { const d = new Date(Date.now() + n * 864e5), z = x => String(x).padStart(2, '0'); return { day: String(d.getDate()), iso: h => `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${h}` }; };
-const D3 = FUT(3), D4 = FUT(4);
+const D3 = FUT(3), D4 = FUT(4), D3UTC = new Date(D3.iso('20:00')).toISOString().slice(0, 10).replace(/-/g, '');
 fs.mkdirSync(require('path').join(__dirname,'screenshots'),{recursive:true});
 const SUP = 'https://kvhfeeqgsifuajhnaotm.supabase.co';
 const SESSION = { access_token: 'tok', refresh_token: 'ref', token_type: 'bearer', expires_in: 3600,
@@ -204,10 +204,10 @@ async function run() {
     ok(label + ': event seats per role fill in order, extra answers wait, empty seats are not sent', seats.split === 'u-two|u-test' && /Trasporto\s*1\/1[^]*in attesa: /.test(seats.line) && seats.none === 0 && seats.seats && seats.seats.Mining === 3 && seats.noSeats, JSON.stringify(seats));
     const [dl] = await Promise.all([page.waitForEvent('download'), card.locator('.evics').click()]);
     const ics = require('fs').readFileSync(await dl.path(), 'utf8');
-    ok(label + ': Add to calendar downloads a valid .ics', /BEGIN:VEVENT\r\n/.test(ics) && /SUMMARY:Mining: Test mining sim\r\n/.test(ics) && /DTSTART:20261220T\d{6}Z/.test(ics) && ics.split('\r\n').every(l => Buffer.byteLength(l) <= 75), dl.suggestedFilename());
+    ok(label + ': Add to calendar downloads a valid .ics', /BEGIN:VEVENT\r\n/.test(ics) && /SUMMARY:Mining: Test mining sim\r\n/.test(ics) && new RegExp('DTSTART:' + D3UTC + 'T\\d{6}Z').test(ics) && ics.split('\r\n').every(l => Buffer.byteLength(l) <= 75), dl.suggestedFilename());
     const esc = await page.evaluate(() => icsText({ id: 'x', kind: 'hauling', title: 'A, B; C\\D', starts_at: '2026-12-20T19:00:00Z', description: 'riga1\nriga2' }));
     ok(label + ': calendar file escapes commas, semicolons and newlines', esc.includes('SUMMARY:Hauling: A\\, B\\; C\\\\D') && esc.replace(/\r\n /g, '').includes('riga1\\nriga2'));
-    ok(label + ': Google Calendar link with dates', /calendar\.google\.com.*dates=20261220T/.test(await card.locator('a.evgc').getAttribute('href')));
+    ok(label + ': Google Calendar link with dates', new RegExp('calendar\\.google\\.com.*dates=' + D3UTC + 'T').test(await card.locator('a.evgc').getAttribute('href')));
     await page.screenshot({ path: __dirname + '/screenshots/' + label + '-eventi.png', fullPage: true });
     // armor sets and empty states
     await page.evaluate(() => go('set')); await page.waitForTimeout(1200);
